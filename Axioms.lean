@@ -472,6 +472,27 @@ import Audit
 #print axioms Audit.LP.non_explosion
 #print axioms Audit.LP.material_detachment_fails
 
+-- Audit/Logic/Completeness.lean
+#print axioms Audit.LP.Complete.left
+#print axioms Audit.LP.Complete.right
+#print axioms Audit.LP.tableaux_complete
+#print axioms Audit.LP.designated_norms
+#print axioms Audit.LP.adequacy
+#print axioms Audit.LP.no_derivation_of_explosion
+#print axioms Audit.LP.selection_derivable
+#print axioms Audit.LP.transfer_underivable
+#print axioms Audit.LP.contradiction_insufficient
+
+-- Audit/Logic/Normal.lean
+#print axioms Audit.LP.normalize_correct
+#print axioms Audit.LP.normalize_positive
+
+-- Audit/Logic/Tableau.lean
+#print axioms Audit.LP.all_cons
+#print axioms Audit.LP.all_nil
+#print axioms Audit.LP.Closed.sound
+#print axioms Audit.LP.saturated
+
 -- Audit/Machine.lean
 #print axioms Audit.Machine.run_add
 #print axioms Audit.Machine.run_succ
@@ -659,3 +680,16 @@ import Audit
 #print axioms Audit.Machine.pure_invariant
 #print axioms Audit.Machine.sameBehavior_iff
 #print axioms Audit.Machine.sameAcceptance_iff
+
+-- Audit/Verdict.lean
+#print axioms Audit.Verdict.consistent_premises
+#print axioms Audit.Verdict.designation_is_not_a_decider
+#print axioms Audit.Verdict.inference
+#print axioms Audit.Verdict.lp_respects_classical
+#print axioms Audit.Verdict.bivalent_obstruction
+#print axioms Audit.Verdict.implementation_iff_sat
+#print axioms Audit.Verdict.implementation_iff_np
+#print axioms Audit.Verdict.oracle_algorithm
+#print axioms Audit.Verdict.class_invariance_iff
+#print axioms Audit.Verdict.open_obligations
+#print axioms Audit.Verdict.relativized_results

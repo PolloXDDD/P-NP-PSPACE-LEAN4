@@ -1,50 +1,6 @@
-import Audit.LP
-import Audit.Argument
-import Audit.Machine
-import Audit.Simulation
-import Audit.Classes
-import Audit.Reduction
-import Audit.QBF
-import Audit.SAT
-import Audit.Separation.Guess
-import Audit.Separation.Enumeration
-import Audit.Separation.Counting
-import Audit.Separation.Diagonal
-import Audit.Article
-import Audit.Compiler.Code
-import Audit.Compiler.Execution
-import Audit.Compiler.Transfer
-import Audit.Compiler.Copy
-import Audit.Compiler.Bounds
-import Audit.Compiler.Computable
-import Audit.Compiler.Basic
-import Audit.Compiler.Loop
-import Audit.Compiler.Recursion
-import Audit.Compiler.Realization
-import Audit.Compiler.Step
-import Audit.Compiler.Simulation
-import Audit.Compiler.Words
-import Audit.Compiler.Tree
-import Audit.Compiler.Nondeterminism
-import Audit.QBF.Reader
-import Audit.QBF.ReaderCode
-import Audit.QBF.MatrixSpace
-import Audit.QBF.Prefix
-import Audit.QBF.Space
-import Audit.Hardness.Clock
-import Audit.Hardness.Logic
-import Audit.Hardness.Blocks
-import Audit.Hardness.Actions
-import Audit.Hardness.Transition
-import Audit.Hardness.Link
-import Audit.Hardness.Reach
-import Audit.Hardness.Reduction
-import Audit.Hardness.Build
-import Audit.Hardness.BuildStep
-import Audit.Hardness.BuildReach
-import Audit.Results
-import Audit.Cook.Tableau
-import Audit.Cook.Hard
-import Audit.Cook.Guess
-import Audit.Cook.Verifier
-import Audit.Cook.Complete
+import Audit.Verdict
+
+/-!
+Auditoría del argumento de relativización en lógica paraconsistente.
+Véanse los enunciados de Audit.Verdict y la guía de lectura en README.md.
+-/
