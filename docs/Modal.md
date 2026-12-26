@@ -1,6 +1,6 @@
 # Lógica modal paraconsistente y existencia de sistemas
 
-[Auditoría del argumento](Auditoria.md) · [Máquinas y clases](Modelo.md) · [Índice](Indice.md)
+[Auditoría del argumento](Auditoria.md) · [Derivación](Derivacion.md) · [Equivalencia](Equivalencia.md) · [Índice](Indice.md)
 
 ## Dos niveles lógicos
 
@@ -51,7 +51,7 @@ Una prueba de necesidad elige una valuación que distingue los puntos relevantes
 
 [`Argument.frame_iff`](../Audit/Modal/Frames.lean#L17) hace la prueba con las premisas exactas del artículo. Al variar libremente los dos soportes, el traslado de cualquiera de las dos comparaciones vale en el marco si y solo si $\eta(A)=\eta(o)$. [`any_accessibility`](../Audit/Modal/Frames.lean) generaliza la obstrucción a cualquier relación de consecuencia correcta para todas las valuaciones bivalentes de al menos un marco con los tres nombres distintos.
 
-## Dos cálculos verificados
+## Los dos cálculos de partida
 
 ### Cálculo local
 
@@ -87,6 +87,15 @@ El cálculo sintáctico [`ReportNormal`](../Audit/Logic/ReportNormal.lean) susti
 
 El [testigo sintáctico](../Audit/Logic/ReportAdequacy.lean#L39) cumple reflexividad de las premisas, monotonía, corte, sustitución uniforme, extensión de la consecuencia base y no explosión. Hay una fórmula cuya posibilidad no basta para afirmarla en el punto local arbitrario. El traslado al **registro distinguido** sí es válido. En particular se obtienen $G$ y $¬@_o p$ desde $\Gamma$, mientras $@_B p$ sigue sin derivarse. El [evaluador booleano](../Audit/Logic/Evaluate.lean) y el [explorador de tres mundos](Explorador.html) permiten inspeccionar ambos signos.
 
+## Esquemas y cálculos adicionales
+
+El artículo permite más de una lectura de «sin barrera». [`Barrier.external_iff`](../Audit/Reduction/Barrier.lean) trata la ausencia externa de mundos con hechos opuestos. La fórmula del lenguaje objeto `absence p` expresa la negación de la coexistencia de los dos signos posibles. En una lógica con dos soportes, que esta negación esté designada es compatible con que la propia coexistencia esté designada.
+
+- [`BoxSupport` y `BoxValue`](../Audit/Reduction/Polarity.lean) distinguen conservar el apoyo positivo para todas las fórmulas y conservar el valor bilateral íntegro al comparar 0 con la caja. Con acceso universal, el primer esquema exige que los signos de 0 se propaguen a todos los mundos. El segundo fuerza homogeneidad.
+- [`Denial` e `Inbox`](../Audit/Reduction/Calculi.lean) validan el esquema interno de ausencia. El primero propaga desde 0 y el segundo recibe en 0. Las dos relaciones se definen por traducción a tableaux. Los correspondientes teoremas `adequacy` prueban la coincidencia exacta con cada semántica.
+- [`Global`](../Audit/Reduction/Invariant.lean) identifica valores en todos los mundos. Es paraconsistente y la posibilidad se reduce a la actualidad. [`Identification`](../Audit/Reduction/Identification.lean) solo exige que A y 0 compartan contenido además de las condiciones de `Inbox`. En este caso la modalidad sigue siendo genuina.
+- La [prueba con tres recepciones](Derivacion.md) se valida en `Reports`, `Inbox` e `Identification`. El [alcance de la equivalencia](Equivalencia.md) detalla lo que recibe cada fuente en las tres lecturas.
+
 ## Cuantificar sobre sistemas
 
 [`Modal.Systems`](../Audit/Modal/Systems.lean) define una relación de consecuencia sobre listas finitas de premisas. `Paraconsistent R` exige que existan $p,q$ para los que $p,\neg p$ no produzcan $q$. `System R` reúne las propiedades estructurales anteriores. `SoundIn R M` significa que toda derivación preserva la designación en el modelo $M$.
@@ -121,4 +130,4 @@ La conjunción es verdadera con A. Falla con B por la segunda observación y fal
 * N. D. Belnap, [*A Useful Four-Valued Logic*](https://doi.org/10.1007/978-94-010-1161-7_2), 1977.
 * S. Odintsov y H. Wansing, [*Modal logics with Belnapian truth values*](https://doi.org/10.3166/jancl.20.279-304), 2010.
 
-Las definiciones exactas y las pruebas de los dos cálculos utilizados aquí están en el repositorio. Las referencias sitúan la semántica de cuatro valores en su contexto.
+Las definiciones exactas y las pruebas de los cálculos estudiados están en el repositorio. Las referencias sitúan la semántica de cuatro valores en su contexto.

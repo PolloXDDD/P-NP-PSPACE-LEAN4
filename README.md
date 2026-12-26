@@ -6,7 +6,7 @@ A Lean 4 audit of *Proving P=NP=PSPACE Through Relativization in Paraconsistent 
 
 **Does this settle the ordinary complexity classes?** The ordinary equalities and their negations remain open. Receiving a report at 0 records what some oracle supports. Establishing equality of ordinary classes requires a result about machines without oracle access.
 
-[Main reduction](Audit/Reduction/Main.lean) · [Typed proof tree](Audit/Reduction/Derivation.lean) · [Interactive proof explorer](docs/Prueba.html) · [Theorem statements](docs/enunciados.txt) · [Axiom report](docs/axiomas.txt)
+[Main reduction](Audit/Reduction/Main.lean) · [Proof dependencies](docs/Dependencias.md) · [Typed proof tree](Audit/Reduction/Derivation.lean) · [Interactive proof explorer](docs/Prueba.html) · [Theorem statements](docs/enunciados.txt) · [Axiom report](docs/axiomas.txt)
 
 ## The proposed reduction to the empty oracle
 
@@ -61,6 +61,12 @@ One possible formalization adds the object-language formula `¬(◇φ ∧ ◇¬�
 
 Download the [proof explorer](docs/Prueba.html) and open it locally to switch calculi or remove premises. It uses [40 rows exported by Lean](docs/calculos.tsv). [`Experiment.answer_spec`](Audit/Reduction/Experiment.lean) proves the answers for all 14 formulas. A separate [three-world explorer](docs/Explorador.html) evaluates 4,096 assignments. Both tools work offline.
 
+### Does “equivalent” license the inference?
+
+[Three readings](docs/Equivalencia.md) give different answers. A material biconditional can have support even when its antecedent has both signs and its consequent lacks support. If the source is already a premise, proving both directions as rules **in that context** is equivalent to proving the target. In the incoming report calculus, the reverse rule fails without the original context.
+
+The [stronger identification calculus](Audit/Reduction/Identification.lean) allows A and 0 to be exchanged for every formula. It remains genuinely modal and still cannot derive Pᴮ = NPᴮ. This extra rule sends the objection at 0 back to A. Lean can therefore refute its soundness for the original oracle facts without deciding the ordinary problem. [`Equivalence.return_objection`](Audit/Reduction/Equivalence.lean) proves the underlying implication for any structural system satisfying the stated exchange condition.
+
 ## What Lean verifies about machines
 
 All results here use the repository’s [finite two-stack machine model](Audit/Machine.lean). A program is a list of instructions. A query costs one step and the machine has to prepare the query word. Lean verifies the completeness of SAT for NP and TQBF for PSPACE under polynomial-time many-one reductions in this model.
@@ -69,7 +75,7 @@ All results here use the repository’s [finite two-stack machine model](Audit/M
 | --- | --- |
 | For A = TQBF, Pᴬ = NPᴬ = PSPACEᴬ = PSPACE. The SAT program makes exactly one query and runs within `5(n+1)` steps. | [Relativized results](Audit/Verdict.lean), [query trace](Audit/Query.lean) |
 | A staged diagonal construction gives B. The exact unary language $U_B=\{1^n\mid\exists x,\ \lvert x\rvert=n\land x\in B\}$ belongs to NPᴮ and lies outside Pᴮ. It also lies outside ordinary P. | [Construction](Audit/Separation/Diagonal.lean), [unary proof](Audit/Reduction/Unary.lean), [ordinary lower bound](Audit/Reduction/Witness.lean) |
-| The same universal simulator works with each oracle when it keeps access to that oracle. Replacing the oracle by a polynomial-time implementation has a separate criterion. | [Universal simulation](Audit/Universal/Uniform.lean), [change of oracle](Audit/Universal/Change.lean) |
+| A uniform simulator has polynomial overhead in the encoded input, including the unary step count. The sharper time bound O(t log t) is outside the proof. | [Universal simulation](Audit/Universal/Run.lean), [change of oracle](Audit/Universal/Change.lean) |
 | An EXP-complete oracle yields a relativized collapse for which polynomial-time oracle elimination provably fails. Uniform time and space hierarchy results do specialize to 0. | [Elimination criteria](Audit/Transfer/Criteria.lean), [time hierarchy](Audit/Exp/Hierarchy.lean), [space hierarchy](Audit/Hierarchy/Examples.lean) |
 
 The proposed transfer from B makes real progress on one side. The remaining obligation for this witness is **$U_B\in NP$**. Proving it would separate P from NP. Replacing B by 0 inside the language definition gives the empty language and loses the witness.
@@ -95,7 +101,7 @@ lake env lean Axioms.lean
 bash scripts/verify.sh
 ```
 
-The last command compares all recorded outputs, checks both explorers, inspects every project declaration and replays the library with `leanchecker`. Only `propext`, `Classical.choice` and `Quot.sound` occur as axiom dependencies. There are no project axioms or incomplete proofs.
+The last command compares the recorded outputs, checks both explorers, inspects every project declaration and replays the library with `leanchecker`. Each of the 1,511 named theorems has a [signature, source link, proof references and axiom report](docs/Indice.md). The [dependency audit](docs/Dependencias.md) checks that the core modal derivation uses no machine definitions and that the designated machine proofs use no modal syntax. Only `propext`, `Classical.choice` and `Quot.sound` occur as axiom dependencies. There are no project axioms or incomplete proofs.
 
 ```lean
 import Audit
@@ -105,6 +111,8 @@ import Audit
 #check Audit.Reduction.reports_with_sources
 #print axioms Audit.Reduction.reports_with_sources
 #check Audit.Reduction.explicit_report
+#check Audit.Reduction.equivalence_audit
+#print axioms Audit.Reduction.Identification.audit
 #check Audit.Reduction.Inbox.optimal
 #check Audit.Reduction.erasure_tasks
 #check Audit.Reduction.simulation_audit
@@ -113,7 +121,9 @@ import Audit
 
 ## Technical notes in Spanish
 
+- [The proposed reduction and its quantifiers](docs/Reduccion.md)
 - [Step-by-step proof and countermodels](docs/Derivacion.md)
+- [Three readings of equivalence](docs/Equivalencia.md) and [transfer to the empty oracle](docs/Transferencia.md)
 - [Article audit](docs/Auditoria.md) and [modal semantics](docs/Modal.md)
 - [Machine model and reductions](docs/Modelo.md)
 - [Verification and trust boundary](docs/Verificacion.md)

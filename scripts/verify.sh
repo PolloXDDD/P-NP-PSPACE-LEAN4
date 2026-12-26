@@ -17,11 +17,8 @@ lake env lean --run scripts/Demo.lean > .lake/ejemplos.txt
 diff --unified docs/ejemplos.txt .lake/ejemplos.txt
 lake env lean --run scripts/Proof.lean > .lake/arbol.txt
 diff --unified docs/arbol.txt .lake/arbol.txt
-python3 - <<'PY'
-from pathlib import Path
-if Path('.lake/arbol.txt').read_text(encoding='utf-8') not in Path('docs/Derivacion.md').read_text(encoding='utf-8'):
-    raise SystemExit("El árbol de la guía no coincide con la derivación de Lean.")
-PY
+python3 scripts/links.py
+lake env lean .lake/Readme.lean > .lake/readme.txt
 lake env lean --run scripts/Compare.lean > .lake/calculos.tsv
 diff --unified docs/calculos.tsv .lake/calculos.tsv
 python3 scripts/compare.py
