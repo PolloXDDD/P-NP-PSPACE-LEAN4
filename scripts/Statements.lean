@@ -6,6 +6,14 @@ open Audit
 -- Reducción principal y lecturas de la barrera
 #check Reduction.main_reduction
 #check Reduction.absence_audit
+#check Reduction.Inbox.explicit_derivation
+#check Reduction.Inbox.leaves
+#check Reduction.Inbox.delivery_iff
+#check Reduction.Inbox.reception_required
+#check Reduction.Inbox.test_model
+#check Reduction.Inbox.no_explosion_after_delivery
+#check Reduction.Inbox.delivery_price
+#check Reduction.Inbox.no_concrete_delivery
 #check Reduction.erasure_tasks
 #check Reduction.simulation_audit
 #check Reduction.positive_controls

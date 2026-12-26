@@ -1025,6 +1025,15 @@ import Audit
 #print axioms Audit.Reduction.Denial.not_sound
 #print axioms Audit.Reduction.Denial.audit
 
+-- Audit/Reduction/Derivation.lean
+#print axioms Audit.Reduction.Inbox.leaves
+#print axioms Audit.Reduction.Inbox.explicit_derivation
+#print axioms Audit.Reduction.Inbox.reception_required
+#print axioms Audit.Reduction.Inbox.test_model
+#print axioms Audit.Reduction.Inbox.no_explosion_after_delivery
+#print axioms Audit.Reduction.Inbox.delivery_price
+#print axioms Audit.Reduction.Inbox.no_concrete_delivery
+
 -- Audit/Reduction/Dual.lean
 #print axioms Audit.Reduction.Dual.involution
 #print axioms Audit.Reduction.Dual.twice
@@ -1158,6 +1167,13 @@ import Audit
 #print axioms Audit.Reduction.gap_possible
 #print axioms Audit.Reduction.designated_laws
 #print axioms Audit.Reduction.material_no_transfer
+
+-- Audit/Reduction/Steps.lean
+#print axioms Audit.Reduction.Inbox.delivery_iff
+#print axioms Audit.Reduction.Inbox.Tree.sound
+#print axioms Audit.Reduction.Inbox.Tree.reports
+#print axioms Audit.Reduction.Inbox.Tree.tableau
+#print axioms Audit.Reduction.Inbox.Tree.from_mem
 
 -- Audit/Reduction/Unary.lean
 #print axioms Audit.Reduction.unary_spec

@@ -38,6 +38,48 @@ Audit.Reduction.absence_audit :
                           ¬Modal.SoundIn Reduction.Denial.Derives Article.concrete ∧
                             ¬Modal.SoundIn Reduction.Inbox.Derives Article.concrete ∧
                               ¬Reduction.BoxValue Article.concrete
+Audit.Reduction.Inbox.explicit_derivation :
+  Modal.Reports.Derives Argument.premises Reduction.Inbox.joint ∧
+    Reduction.Inbox.Derives Argument.premises Argument.goal ∧
+      Reduction.Inbox.Derives Argument.premises (Argument.separation Modal.World.ordinary Argument.Comparison.np) ∧
+        Reduction.Inbox.Derives Argument.premises Reduction.Inbox.joint
+Audit.Reduction.Inbox.leaves :
+  Reduction.Inbox.articleTree.sources = [1, 0] ∧
+    Reduction.Inbox.objectionTree.sources = [2] ∧
+      Reduction.Inbox.articleTree.deliveries = 2 ∧
+        Reduction.Inbox.objectionTree.deliveries = 1 ∧
+          Reduction.Inbox.jointTree.sources = [1, 0, 2] ∧ Reduction.Inbox.jointTree.deliveries = 3
+Audit.Reduction.Inbox.delivery_iff {α W : Type} {M : Modal.Model W α} (hu : Modal.Universal M.toFrame)
+  (hd : Modal.Pool.Distinct M.toFrame) : Reduction.Inbox.Delivery M ↔ Modal.Reports.generated M
+Audit.Reduction.Inbox.reception_required :
+  (∀ (d : Reduction.Inbox.Tree Argument.premises Argument.goal), 0 < d.deliveries) ∧
+    ∀ (d : Reduction.Inbox.Tree Argument.premises (Argument.separation Modal.World.ordinary Argument.Comparison.np)),
+      0 < d.deliveries
+Audit.Reduction.Inbox.test_model :
+  Reduction.Inbox.models Reduction.Inbox.exampleFrame ∧
+    Modal.Models Reduction.Inbox.exampleFrame Modal.World.ordinary Argument.premises ∧
+      Modal.Holds Reduction.Inbox.exampleFrame Modal.World.ordinary Reduction.Inbox.joint ∧
+        Modal.eval Reduction.Inbox.exampleFrame Modal.World.ordinary (Modal.Formula.atom Argument.Comparison.np) =
+            Modal.Value.both ∧
+          Modal.eval Reduction.Inbox.exampleFrame Modal.World.ordinary (Modal.Formula.atom Argument.Comparison.space) =
+              Modal.Value.yes ∧
+            Modal.eval Reduction.Inbox.exampleFrame Modal.World.B (Modal.Formula.atom Argument.Comparison.np) =
+                Modal.Value.no ∧
+              ¬Modal.Holds Reduction.Inbox.exampleFrame Modal.World.ordinary
+                    (Argument.equality Modal.World.B Argument.Comparison.np) ∧
+                ¬Modal.Holds Reduction.Inbox.exampleFrame Modal.World.ordinary
+                    (Argument.separation Modal.World.ordinary Argument.Comparison.space)
+Audit.Reduction.Inbox.no_explosion_after_delivery :
+  ¬Reduction.Inbox.Derives (Reduction.Inbox.joint :: Argument.premises)
+        (Argument.equality Modal.World.B Argument.Comparison.np) ∧
+    ¬Reduction.Inbox.Derives Argument.premises (Argument.equality Modal.World.B Argument.Comparison.np) ∧
+      ¬Nonempty (Reduction.Inbox.Tree Argument.premises (Argument.equality Modal.World.B Argument.Comparison.np))
+Audit.Reduction.Inbox.delivery_price (c : Argument.Comparison) :
+  (Modal.ValidIn Article.concrete [(Modal.Formula.atom c).dia] (Argument.equality Modal.World.ordinary c) ↔
+      Article.comparisonAt Machine.empty c) ∧
+    (Modal.ValidIn Article.concrete [(Modal.Formula.atom c).neg.dia] (Argument.separation Modal.World.ordinary c) ↔
+      ¬Article.comparisonAt Machine.empty c)
+Audit.Reduction.Inbox.no_concrete_delivery : ¬Reduction.Inbox.Delivery Article.concrete
 Audit.Reduction.erasure_tasks :
   (∀ (k : Nat),
       Machine.NPWith (Transfer.tail Separation.B k) (Reduction.U Separation.B) ∧
