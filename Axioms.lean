@@ -1064,6 +1064,7 @@ import Audit
 #print axioms Audit.Reduction.Global.hypothetical_reduction
 
 -- Audit/Reduction/Main.lean
+#print axioms Audit.Reduction.explicit_report
 #print axioms Audit.Reduction.main_reduction
 #print axioms Audit.Reduction.erasure_tasks
 #print axioms Audit.Reduction.simulation_audit
@@ -1121,6 +1122,22 @@ import Audit
 #print axioms Audit.Reduction.positive_query
 #print axioms Audit.Reduction.easier_bridge
 #print axioms Audit.Reduction.collapse_cost
+
+-- Audit/Reduction/Provenance.lean
+#print axioms Audit.Reduction.Inbox.constant_models
+#print axioms Audit.Reduction.Inbox.omit_models
+#print axioms Audit.Reduction.Inbox.needs_positive
+#print axioms Audit.Reduction.Inbox.needs_negative
+#print axioms Audit.Reduction.Inbox.deliver_positive
+#print axioms Audit.Reduction.Inbox.deliver_negative
+#print axioms Audit.Reduction.Inbox.exact_positive
+#print axioms Audit.Reduction.Inbox.exact_negative
+#print axioms Audit.Reduction.Inbox.and_iff
+#print axioms Audit.Reduction.Inbox.exact_goal
+#print axioms Audit.Reduction.Inbox.exact_joint
+#print axioms Audit.Reduction.Inbox.premise_cost
+#print axioms Audit.Reduction.Inbox.provenance
+#print axioms Audit.Reduction.Inbox.optimal
 
 -- Audit/Reduction/Quantifiers.lean
 #print axioms Audit.Reduction.specialize_zero

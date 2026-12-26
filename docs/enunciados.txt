@@ -1,3 +1,14 @@
+Audit.Reduction.explicit_report :
+  Modal.System Reduction.Inbox.Derives ∧
+    Modal.DistinguishesPossibility Reduction.Inbox.Derives ∧
+      (∀ (p : Argument.Statement), Reduction.Inbox.Derives [] (Reduction.Barrier.absence p)) ∧
+        Reduction.Inbox.Derives Argument.premises Argument.goal ∧
+          Reduction.Inbox.Derives Argument.premises (Argument.separation Modal.World.ordinary Argument.Comparison.np) ∧
+            Reduction.Inbox.Derives Argument.premises Reduction.Inbox.joint ∧
+              ¬Reduction.Inbox.Derives Argument.premises (Argument.equality Modal.World.B Argument.Comparison.np) ∧
+                ¬Reduction.Inbox.Derives (Reduction.Inbox.joint :: Argument.premises)
+                      (Argument.equality Modal.World.B Argument.Comparison.np) ∧
+                  ¬Modal.SoundIn Reduction.Inbox.Derives Article.concrete
 Audit.Reduction.main_reduction :
   Machine.PWith QBF.A = Machine.NPWith QBF.A ∧
     Machine.NPWith Separation.B (Reduction.U Separation.B) ∧
@@ -49,6 +60,27 @@ Audit.Reduction.Inbox.leaves :
       Reduction.Inbox.articleTree.deliveries = 2 ∧
         Reduction.Inbox.objectionTree.deliveries = 1 ∧
           Reduction.Inbox.jointTree.sources = [1, 0, 2] ∧ Reduction.Inbox.jointTree.deliveries = 3
+Audit.Reduction.Inbox.provenance {p : Argument.Statement} (d : Reduction.Inbox.Tree Argument.premises p) :
+  d.sources = Reduction.Inbox.inputs (Reduction.Global.project p) ∧ Reduction.Inbox.cost p ≤ d.deliveries
+Audit.Reduction.Inbox.optimal :
+  (∀ (d : Reduction.Inbox.Tree Argument.premises Argument.goal),
+      d.sources = [1, 0] ∧ Reduction.Inbox.articleTree.deliveries ≤ d.deliveries) ∧
+    (∀ (d : Reduction.Inbox.Tree Argument.premises (Argument.separation Modal.World.ordinary Argument.Comparison.np)),
+        d.sources = [2] ∧ Reduction.Inbox.objectionTree.deliveries ≤ d.deliveries) ∧
+      ∀ (d : Reduction.Inbox.Tree Argument.premises Reduction.Inbox.joint),
+        d.sources = [1, 0, 2] ∧ Reduction.Inbox.jointTree.deliveries ≤ d.deliveries
+Audit.Reduction.Inbox.exact_positive {Γ : List Argument.Statement} (h : Γ ⊆ Argument.premises)
+  (c : Argument.Comparison) :
+  Reduction.Inbox.Derives Γ (Argument.equality Modal.World.ordinary c) ↔ Argument.equality Modal.World.A c ∈ Γ
+Audit.Reduction.Inbox.exact_negative {Γ : List Argument.Statement} (h : Γ ⊆ Argument.premises) :
+  Reduction.Inbox.Derives Γ (Argument.separation Modal.World.ordinary Argument.Comparison.np) ↔
+    Argument.separation Modal.World.B Argument.Comparison.np ∈ Γ
+Audit.Reduction.Inbox.exact_goal {Γ : List Argument.Statement} (h : Γ ⊆ Argument.premises) :
+  Reduction.Inbox.Derives Γ Argument.goal ↔
+    Argument.equality Modal.World.A Argument.Comparison.np ∈ Γ ∧
+      Argument.equality Modal.World.A Argument.Comparison.space ∈ Γ
+Audit.Reduction.Inbox.exact_joint {Γ : List Argument.Statement} (h : Γ ⊆ Argument.premises) :
+  Reduction.Inbox.Derives Γ Reduction.Inbox.joint ↔ Argument.premises ⊆ Γ
 Audit.Reduction.Inbox.delivery_iff {α W : Type} {M : Modal.Model W α} (hu : Modal.Universal M.toFrame)
   (hd : Modal.Pool.Distinct M.toFrame) : Reduction.Inbox.Delivery M ↔ Modal.Reports.generated M
 Audit.Reduction.Inbox.reception_required :

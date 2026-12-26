@@ -1,4 +1,4 @@
-import Audit.Reduction.Derivation
+import Audit.Reduction.Provenance
 import Audit.Reduction.Unknown
 import Audit.Reduction.Maps
 import Audit.Transfer.Criteria
@@ -14,6 +14,24 @@ hipotético de validez en la interpretación computacional.
 -/
 namespace Audit.Reduction
 open Machine QBF Separation Argument Article Results Modal
+
+/-- La versión con modalidad genuina reúne ambas derivaciones. El
+último punto separa su semántica de la lectura ordinaria de las clases. -/
+theorem explicit_report :
+    System Inbox.Derives ∧ DistinguishesPossibility Inbox.Derives ∧
+    (∀ p : Statement, Inbox.Derives [] (Barrier.absence p)) ∧
+    Inbox.Derives premises goal ∧
+    Inbox.Derives premises (separation .ordinary .np) ∧
+    Inbox.Derives premises Inbox.joint ∧
+    ¬ Inbox.Derives premises (equality .B .np) ∧
+    ¬ Inbox.Derives (Inbox.joint :: premises) (equality .B .np) ∧
+    ¬ SoundIn Inbox.Derives concrete :=
+  ⟨by rw [Inbox.calculus_eq]; exact Inbox.system,
+   by rw [Inbox.calculus_eq]; exact Inbox.modality,
+   fun p => (Inbox.adequacy ..).mpr (Inbox.without_barrier p),
+   Inbox.articleTree.tableau,Inbox.objectionTree.tableau,Inbox.jointTree.tableau,
+   Inbox.no_explosion_after_delivery.2.1,Inbox.no_explosion_after_delivery.1,
+   by rw [Inbox.calculus_eq]; exact Inbox.audit.2.2.2.2.2.2.2.2⟩
 
 /-- El par A,B, la transferencia parcial de U B y las dos lecturas de la
 invarianza. Ninguna premisa externa es parámetro de este teorema. -/

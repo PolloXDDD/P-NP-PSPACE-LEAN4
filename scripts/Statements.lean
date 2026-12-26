@@ -4,10 +4,17 @@ import Audit
 open Audit
 
 -- Reducción principal y lecturas de la barrera
+#check Reduction.explicit_report
 #check Reduction.main_reduction
 #check Reduction.absence_audit
 #check Reduction.Inbox.explicit_derivation
 #check Reduction.Inbox.leaves
+#check Reduction.Inbox.provenance
+#check Reduction.Inbox.optimal
+#check Reduction.Inbox.exact_positive
+#check Reduction.Inbox.exact_negative
+#check Reduction.Inbox.exact_goal
+#check Reduction.Inbox.exact_joint
 #check Reduction.Inbox.delivery_iff
 #check Reduction.Inbox.reception_required
 #check Reduction.Inbox.test_model

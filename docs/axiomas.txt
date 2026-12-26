@@ -883,6 +883,7 @@
 'Audit.Reduction.Global.article_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Reduction.Global.not_sound_for_machines' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Reduction.Global.hypothetical_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reduction.explicit_report' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Reduction.main_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Reduction.erasure_tasks' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Reduction.simulation_audit' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -932,6 +933,20 @@
 'Audit.Reduction.positive_query' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Reduction.easier_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Reduction.collapse_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reduction.Inbox.constant_models' depends on axioms: [propext, Quot.sound]
+'Audit.Reduction.Inbox.omit_models' depends on axioms: [propext, Quot.sound]
+'Audit.Reduction.Inbox.needs_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reduction.Inbox.needs_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reduction.Inbox.deliver_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reduction.Inbox.deliver_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reduction.Inbox.exact_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reduction.Inbox.exact_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reduction.Inbox.and_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reduction.Inbox.exact_goal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reduction.Inbox.exact_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reduction.Inbox.premise_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reduction.Inbox.provenance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reduction.Inbox.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Reduction.specialize_zero' does not depend on any axioms
 'Audit.Reduction.all_iff_forward' does not depend on any axioms
 'Audit.Reduction.reflect_one_iff' does not depend on any axioms
