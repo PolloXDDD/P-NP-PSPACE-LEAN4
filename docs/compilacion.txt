@@ -1,0 +1,162 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+✔ [3/157] Built Audit.Machine (1.0s)
+✔ [5/157] Built Audit.Modal (1.0s)
+✔ [6/157] Built Audit.Simulation (476ms)
+✔ [9/157] Built Audit.Compiler.Code (1.3s)
+✔ [10/157] Built Audit.QBF (1.6s)
+✔ [13/157] Built Audit.Modal.Laws (526ms)
+✔ [15/157] Built Audit.Logic.Normal (1.4s)
+✔ [16/157] Built Audit.Classes (897ms)
+✔ [17/157] Built Audit.Compiler.Execution (621ms)
+✔ [21/157] Built Audit.Modal.Systems (640ms)
+✔ [23/157] Built Audit.Argument (901ms)
+✔ [24/157] Built Audit.Hardness.Logic (1.6s)
+✔ [25/157] Built Audit.Logic.Tableau (644ms)
+✔ [26/157] Built Audit.Compiler.Transfer (904ms)
+✔ [27/157] Built Audit.Separation.Guess (1.1s)
+✔ [28/157] Built Audit.Separation.Enumeration (1.7s)
+✔ [29/157] Built Audit.Separation.Counting (1.3s)
+✔ [30/157] Built Audit.Reduction (713ms)
+✔ [31/157] Built Audit.Compiler.Bounds (1.0s)
+✔ [39/157] Built Audit.Modal.Pooling (900ms)
+✔ [40/157] Built Audit.Logic.Completeness (1.0s)
+✔ [43/157] Built Audit.Hardness.Blocks (1.2s)
+✔ [47/157] Built Audit.Compiler.Copy (1.3s)
+✔ [48/157] Built Audit.Separation.Diagonal (965ms)
+✔ [49/157] Built Audit.SAT (1.1s)
+✔ [50/157] Built Audit.Modal.Frames (392ms)
+✔ [55/157] Built Audit.Modal.Witness (495ms)
+✔ [57/157] Built Audit.Logic.Profiles (757ms)
+✔ [58/157] Built Audit.Hardness.Actions (1.5s)
+✔ [59/157] Built Audit.Article (908ms)
+✔ [60/157] Built Audit.Compiler.Computable (1.6s)
+✔ [65/157] Built Audit.Query (702ms)
+✔ [66/157] Built Audit.Modal.Reports (533ms)
+✔ [67/157] Built Audit.Logic.Filtration (651ms)
+✔ [69/157] Built Audit.Hardness.Link (1.2s)
+✔ [73/157] Built Audit.Compiler.Basic (1.1s)
+✔ [74/157] Built Audit.Hardness.Transition (1.4s)
+✔ [77/157] Built Audit.Logic.Adequacy (458ms)
+✔ [79/157] Built Audit.Logic.ReportNormal (615ms)
+✔ [81/157] Built Audit.Logic.ReportFrames (811ms)
+✔ [83/157] Built Audit.Hardness.Reach (740ms)
+✔ [85/157] Built Audit.Logic.Evaluate (723ms)
+✔ [87/157] Built Audit.Compiler.Loop (938ms)
+✔ [89/157] Built Audit.Compiler.Realization (687ms)
+✔ [91/157] Built Audit.Compiler.Recursion (864ms)
+✔ [93/157] Built Audit.Compiler.Words (645ms)
+✔ [95/157] Built Audit.Compiler.Step (904ms)
+✔ [96/157] Built Audit.Hardness.Build (1.1s)
+✔ [99/157] Built Audit.Cook.Guess (1.5s)
+✔ [101/157] Built Audit.Compiler.Tree (1.6s)
+✔ [102/157] Built Audit.Hardness.Clock (797ms)
+✔ [103/157] Built Audit.Compiler.Simulation (832ms)
+✔ [104/157] Built Audit.QBF.Reader (1.8s)
+✔ [109/157] Built Audit.Hardness.Reduction (703ms)
+✔ [110/157] Built Audit.Hardness.BuildStep (1.3s)
+✔ [111/157] Built Audit.Cook.Verifier (1.2s)
+✔ [112/157] Built Audit.Compiler.Nondeterminism (784ms)
+✔ [117/157] Built Audit.QBF.Prefix (802ms)
+✔ [119/157] Built Audit.QBF.ReaderCode (944ms)
+✔ [121/157] Built Audit.Cook.Tableau (1.2s)
+✔ [123/157] Built Audit.QBF.MatrixSpace (1.4s)
+✔ [125/157] Built Audit.QBF.Space (1.8s)
+✔ [127/157] Built Audit.Hardness.BuildReach (3.4s)
+✔ [129/157] Built Audit.Results (259ms)
+✔ [131/157] Built Audit.OracleWorlds (296ms)
+✔ [133/157] Built Audit.Existence (508ms)
+✔ [135/157] Built Audit.Operational (667ms)
+✔ [136/157] Built Audit.Positive (655ms)
+✔ [139/157] Built Audit.Arbitrary (559ms)
+✔ [141/157] Built Audit.Reception (563ms)
+✔ [143/157] Built Audit.Logic.ReportAdequacy (282ms)
+✔ [145/157] Built Audit.Cook.Hard (3.1s)
+✔ [147/157] Built Audit.Cook.Complete (451ms)
+✔ [149/157] Built Audit.Executable (283ms)
+✔ [151/157] Built Audit.Verdict (263ms)
+✔ [153/157] Built Audit.Examples (235ms)
+✔ [155/157] Built Audit (193ms)
+Build completed successfully (157 jobs).
+781 teoremas en Axioms.lean
+781 teoremas en Indice.md
+3663 declaraciones revisadas en 76 módulos. Dependencias axiomáticas [propext, Classical.choice, Quot.sound]
+4096 valuaciones, 512 con las premisas designadas, 384 contraejemplos locales y 0 en recepción
+replaying Audit.Classes
+replaying Audit.SAT
+replaying Audit.Reception
+replaying Audit.Positive
+replaying Audit.Logic.Normal
+replaying Audit.Logic.Filtration
+replaying Audit.Logic.ReportFrames
+replaying Audit.Logic.Adequacy
+replaying Audit.Logic.Evaluate
+replaying Audit.Logic.Profiles
+replaying Audit.Logic.Tableau
+replaying Audit.Logic.ReportAdequacy
+replaying Audit.Logic.ReportNormal
+replaying Audit.Logic.Completeness
+replaying Audit.Executable
+replaying Audit.QBF.Reader
+replaying Audit.QBF.MatrixSpace
+replaying Audit.QBF.Space
+replaying Audit.QBF.ReaderCode
+replaying Audit.QBF.Prefix
+replaying Audit.Argument
+replaying Audit.Modal.Witness
+replaying Audit.Modal.Systems
+replaying Audit.Modal.Pooling
+replaying Audit.Modal.Frames
+replaying Audit.Modal.Reports
+replaying Audit.Modal.Laws
+replaying Audit.Operational
+replaying Audit.Article
+replaying Audit.Cook.Hard
+replaying Audit.Cook.Tableau
+replaying Audit.Cook.Complete
+replaying Audit.Cook.Verifier
+replaying Audit.Cook.Guess
+replaying Audit.Reduction
+replaying Audit.Compiler.Recursion
+replaying Audit.Compiler.Execution
+replaying Audit.Compiler.Code
+replaying Audit.Compiler.Computable
+replaying Audit.Compiler.Bounds
+replaying Audit.Compiler.Tree
+replaying Audit.Compiler.Nondeterminism
+replaying Audit.Compiler.Loop
+replaying Audit.Compiler.Realization
+replaying Audit.Compiler.Step
+replaying Audit.Compiler.Copy
+replaying Audit.Compiler.Words
+replaying Audit.Compiler.Simulation
+replaying Audit.Compiler.Transfer
+replaying Audit.Compiler.Basic
+replaying Audit.QBF
+replaying Audit.Hardness.Blocks
+replaying Audit.Hardness.Reach
+replaying Audit.Hardness.Link
+replaying Audit.Hardness.Transition
+replaying Audit.Hardness.Actions
+replaying Audit.Hardness.Build
+replaying Audit.Hardness.Reduction
+replaying Audit.Hardness.Clock
+replaying Audit.Hardness.Logic
+replaying Audit.Hardness.BuildReach
+replaying Audit.Hardness.BuildStep
+replaying Audit.Machine
+replaying Audit.Query
+replaying Audit.Examples
+replaying Audit.OracleWorlds
+replaying Audit.Separation.Counting
+replaying Audit.Separation.Enumeration
+replaying Audit.Separation.Diagonal
+replaying Audit.Separation.Guess
+replaying Audit.Results
+replaying Audit.Modal
+replaying Audit.Arbitrary
+replaying Audit.Existence
+replaying Audit.Verdict
+replaying Audit.Simulation
+replaying Audit
+Biblioteca, axiomas, índice, enunciados, ejemplos y kernel verificados.
+replaying Audit with --fresh
