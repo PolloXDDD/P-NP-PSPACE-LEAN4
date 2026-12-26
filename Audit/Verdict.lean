@@ -1,9 +1,13 @@
 import Audit.Query
+import Audit.Executable
 import Audit.Results
 import Audit.Cook.Complete
 import Audit.Logic.Adequacy
+import Audit.Modal.Frames
+import Audit.Logic.Evaluate
 import Audit.Operational
-import Audit.Reception
+import Audit.Arbitrary
+import Audit.Logic.ReportAdequacy
 
 /-!
 Puntos de entrada de la auditoría. Tienen tipos cerrados y se pueden
@@ -12,6 +16,23 @@ consultar con #check y #print axioms desde un archivo que importe Audit.
 namespace Audit.Verdict
 
 open Machine QBF Argument Article Modal Results Separation Existence
+
+/-- Dictamen para la lectura modal y el cuantificador existencial. El
+sistema de recepción tiene una derivación formal de la conjunción. Su
+corrección en la interpretación ordinaria falla. Para lenguajes arbitrarios
+se distingue la existencia desnuda de la existencia con lectura fiel. -/
+theorem modal_audit :
+    (¬ Derives premises goal) ∧
+    Reports.Derives premises goal ∧
+    Reports.Derives premises (separation .ordinary .np) ∧
+    (¬ Reports.Derives premises (equality .B .np)) ∧
+    Paraconsistent (Reports.Derives (α := Comparison)) ∧
+    (¬ Faithful Reports.Derives) ∧
+    Arbitrary.ExistsBare.{0} ∧
+    (Arbitrary.ExistsFaithful.{0} ↔ P = NP ∧ P = PSPACE) := by
+  obtain ⟨hs,_,hd,hn,hb,hf⟩ := Reports.syntactic_witness
+  exact ⟨fun h => joint_conclusion_fails ((adequacy ..).mp h),hd,hn,hb,hs.nonexplosive,
+    hf,Arbitrary.unknown_exists,Arbitrary.unknown_iff⟩
 
 /-- Las premisas se cumplen en el modelo de todos los oráculos. Para cada
 comparación hay dos posibilidades opuestas y ninguna contradicción local. -/

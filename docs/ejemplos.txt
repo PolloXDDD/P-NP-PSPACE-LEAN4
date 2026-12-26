@@ -1,0 +1,31 @@
+Ejemplo proposicional de tres mundos. Cada par indica apoyo y objeción.
+Fórmula     local     recepción
+@A p     10     10
+@B p     01     01
+@B ¬p     10     10
+@A q     10     10
+◇p     10     10
+◇¬p     10     10
+◇(p∧¬p)     01     11
+□p     01     01
+@o p     01     11
+@o ¬p     10     11
+meta     01     11
+
+SAT   entrada   consulta   reloj   TQBF   vacío   hojas
+x₀   01001   001001   30   acepta   rechaza   2
+x₀ ∧ ¬x₀   011000101001   0011000101001   65   rechaza   rechaza   2
+índice libre   1001   1001   25   rechaza   rechaza   1
+sin delimitador   00   0000   15   rechaza   rechaza   0
+
+TQBF con matriz x₀ = x₁
+∀∃   true
+∃∀   false
+
+variables   longitud SAT   reloj con oráculo   hojas del recorrido completo
+1   5   30   2
+2   6   35   4
+4   8   45   16
+8   12   65   256
+12   16   85   4096
+16   20   105   65536

@@ -2,6 +2,15 @@ import Audit
 
 -- Generado por python3 scripts/axioms.py --write
 
+-- Audit/Arbitrary.lean
+#print axioms Audit.Arbitrary.designated_context
+#print axioms Audit.Arbitrary.sound_result
+#print axioms Audit.Arbitrary.instance_nonexplosive
+#print axioms Audit.Arbitrary.unknown_exists
+#print axioms Audit.Arbitrary.instance_reading
+#print axioms Audit.Arbitrary.unknown_iff
+#print axioms Audit.Arbitrary.unknown_iff_tqbf
+
 -- Audit/Argument.lean
 #print axioms Audit.Argument.triangle_universal
 #print axioms Audit.Argument.three_distinct
@@ -40,7 +49,6 @@ import Audit
 #print axioms Audit.Article.conclusion_spec
 #print axioms Audit.Article.conclusion_chain
 #print axioms Audit.Article.independent_results
-#print axioms Audit.Article.hardness_direction
 #print axioms Audit.Article.B_transfer_price
 #print axioms Audit.Article.simulation_needs_decider
 #print axioms Audit.Article.diagonal_not_decidable
@@ -334,6 +342,20 @@ import Audit
 #print axioms Audit.Examples.free_variable_rejected
 #print axioms Audit.Examples.quantifier_order
 
+-- Audit/Executable.lean
+#print axioms Audit.Executable.treeCheck_eq_A
+#print axioms Audit.Executable.runSAT_eq
+#print axioms Audit.Executable.runSAT_spec
+#print axioms Audit.Executable.visit_spec
+#print axioms Audit.Executable.measured_spec
+#print axioms Audit.Executable.measured_correct
+#print axioms Audit.Executable.exact_leaves
+#print axioms Audit.Executable.family_size
+#print axioms Audit.Executable.family_yes
+#print axioms Audit.Executable.shift_clock
+#print axioms Audit.Executable.exhaustive_cost
+#print axioms Audit.Executable.no_leaf_clock
+
 -- Audit/Existence.lean
 #print axioms Audit.Existence.steps_iff
 #print axioms Audit.Existence.combined_derivation
@@ -507,6 +529,15 @@ import Audit
 #print axioms Audit.Modal.designated_norms
 #print axioms Audit.Modal.local_adequacy
 
+-- Audit/Logic/Evaluate.lean
+#print axioms Audit.Modal.Finite.compute_spec
+#print axioms Audit.Modal.Finite.evaluate_spec
+#print axioms Audit.Modal.Finite.raw_spec
+#print axioms Audit.Modal.Finite.direct
+#print axioms Audit.Modal.Finite.reports_spec
+#print axioms Audit.Modal.Finite.three_universal
+#print axioms Audit.Modal.Finite.sample_values
+
 -- Audit/Logic/Filtration.lean
 #print axioms Audit.Modal.Filtration.edge
 #print axioms Audit.Modal.Filtration.all_edges
@@ -535,6 +566,27 @@ import Audit
 #print axioms Audit.Modal.Filtration.pick_project
 #print axioms Audit.Modal.Filtration.selected
 
+-- Audit/Logic/ReportAdequacy.lean
+#print axioms Audit.Modal.Reports.adequacy
+#print axioms Audit.Modal.Reports.calculus_eq
+#print axioms Audit.Modal.Reports.syntactic_witness
+
+-- Audit/Logic/ReportFrames.lean
+#print axioms Audit.Modal.Reports.points_length
+#print axioms Audit.Modal.Reports.universal
+#print axioms Audit.Modal.Reports.distinct
+#print axioms Audit.Modal.Reports.small_generated
+#print axioms Audit.Modal.Reports.all_points
+#print axioms Audit.Modal.Reports.some_point
+#print axioms Audit.Modal.Reports.truth
+#print axioms Audit.Modal.Reports.holds_small
+
+-- Audit/Logic/ReportNormal.lean
+#print axioms Audit.Modal.Normal.replace_spec
+#print axioms Audit.Modal.Reports.expand_spec
+#print axioms Audit.Modal.Reports.unroll_spec
+#print axioms Audit.Modal.Reports.local_adequacy
+
 -- Audit/Logic/Tableau.lean
 #print axioms Audit.Modal.all_cons
 #print axioms Audit.Modal.all_nil
@@ -553,6 +605,11 @@ import Audit
 #print axioms Audit.Machine.query_length
 #print axioms Audit.Machine.reply_spec
 #print axioms Audit.Machine.different_runs
+
+-- Audit/Modal/Frames.lean
+#print axioms Audit.Argument.frame_iff
+#print axioms Audit.Argument.bivalent_on_distinct
+#print axioms Audit.Argument.any_accessibility
 
 -- Audit/Modal/Laws.lean
 #print axioms Audit.Modal.universal_equivalence
@@ -635,6 +692,7 @@ import Audit
 #print axioms Audit.Operational.diagnostic_yes
 #print axioms Audit.Operational.diagnostic_empty
 #print axioms Audit.Operational.diagnostic_B
+#print axioms Audit.Operational.reported_answer
 #print axioms Audit.Operational.diagnostic_premises
 #print axioms Audit.Operational.substitution_obstruction
 #print axioms Audit.Operational.no_structural_extension
@@ -668,6 +726,7 @@ import Audit
 #print axioms Audit.QBF.Reader.rank_decreases
 #print axioms Audit.QBF.Reader.width_bound
 #print axioms Audit.QBF.Reader.terminates
+#print axioms Audit.QBF.Reader.drive_spec
 #print axioms Audit.QBF.Reader.check_spec
 #print axioms Audit.QBF.Reader.can_check
 
@@ -770,6 +829,7 @@ import Audit
 #print axioms Audit.Results.tqbf_hard
 #print axioms Audit.Results.tqbf_complete
 #print axioms Audit.Results.A_complete
+#print axioms Audit.Results.hardness_direction
 #print axioms Audit.Results.A_collapse
 #print axioms Audit.Results.A_chain
 #print axioms Audit.Results.relativized_barrier
@@ -861,6 +921,7 @@ import Audit
 #print axioms Audit.Machine.sameAcceptance_iff
 
 -- Audit/Verdict.lean
+#print axioms Audit.Verdict.modal_audit
 #print axioms Audit.Verdict.consistent_premises
 #print axioms Audit.Verdict.existential_audit
 #print axioms Audit.Verdict.designation_is_not_a_decider

@@ -107,9 +107,6 @@ theorem independent_results :
     ¬ SameAcceptance A ∧ ¬ SameBehavior A :=
   ⟨sat_in_P_A, tqbf_in_P_A, B_separates, distinct_oracles, acceptance_changes, behavior_changes⟩
 
-theorem hardness_direction (h : tqbfComplete) : Included PSPACE (PWith A) :=
-  complete_lower (O := A) (by rw [oracle_language]; exact h)
-
 /-- Para el índice B el transporte de la igualdad equivaldría a separar las
 clases ordinarias. Esta equivalencia lógica no demuestra la separación. -/
 theorem B_transfer_price :

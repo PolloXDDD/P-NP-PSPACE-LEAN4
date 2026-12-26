@@ -6,7 +6,7 @@ import Audit.Compiler.Nondeterminism
 namespace Audit.QBF
 open Machine Compiler
 
-noncomputable def truthTree (w : Word) (qs : Word) (v : Word) :=
+def truthTree (w : Word) (qs : Word) (v : Word) :=
   Tree.value (fun u => Reader.check (w,u)) qs v
 
 theorem truthTree_spec (w : Word) (qs : List Quant) (v : Word) :
@@ -39,7 +39,7 @@ theorem truthTree_spec (w : Word) (qs : List Quant) (v : Word) :
       · rintro ⟨m,hw,hs,hm⟩
         exact ⟨⟨m,hw,hs,hm false⟩,⟨m,hw,hs,hm true⟩⟩
 
-noncomputable def treeCheck (w : Word) : Bool :=
+def treeCheck (w : Word) : Bool :=
   validPrefix w && truthTree (matrixPart w) (quantPart w) []
 
 theorem treeCheck_spec (w : Word) : treeCheck w = true ↔ TQBF w := by

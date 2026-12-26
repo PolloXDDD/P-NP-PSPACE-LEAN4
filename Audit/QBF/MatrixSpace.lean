@@ -72,13 +72,34 @@ theorem terminates (v : Word) (c : Cursor) (n N : Nat)
       obtain ⟨d,k,hk,tr,he⟩ := ih (next v c) (by omega) (by omega)
       exact ⟨d,k+1,Nat.succ_le_succ hk,Trace.more h hsize tr,he.trans (invariant v c)⟩
 
-noncomputable def check (z : Word × Word) : Bool := by
-  classical
-  exact decide (MatrixTrue z.1 z.2)
+/-- Evaluador ejecutable del lector para una asignación fija. Cada paso
+activo disminuye el rango. -/
+def drive (v : Word) : Nat → Cursor → Bool
+  | 0, c => result c
+  | t+1, c => if active c then drive v t (next v c) else result c
 
-theorem check_spec (w v : Word) : check (w,v) = true ↔ MatrixTrue w v := by
-  classical
-  simp [check]
+theorem drive_spec (v : Word) (t : Nat) (c : Cursor) (h : rank c ≤ t) :
+    drive v t c = true ↔ good v c := by
+  induction t generalizing c with
+  | zero =>
+    have hs : active c = false := by
+      cases e : active c with
+      | false => rfl
+      | true => have := rank_decreases v c e; omega
+    exact (terminal v hs).symm
+  | succ t ih =>
+    cases e : active c with
+    | false => simpa [drive,e] using (terminal v e).symm
+    | true =>
+      have hr := rank_decreases v c e
+      rw [drive,ite_eq_left e,ih _ (by omega),invariant]
+
+def check (z : Word × Word) : Bool :=
+  let c := Cursor.need z.1 []
+  drive z.2 (rank c) c
+
+theorem check_spec (w v : Word) : check (w,v) = true ↔ MatrixTrue w v :=
+  (drive_spec v _ (.need w []) (Nat.le_refl _)).trans (initial w v)
 
 theorem can_check {r : Resource} {O : Oracle} : Can r O check := by
   let size := (40 * arg + 30 : Bound)

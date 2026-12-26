@@ -20,6 +20,9 @@ theorem A_complete : CompleteFor PSPACE (language A) := by
   rw [oracle_language]
   exact tqbf_complete
 
+theorem hardness_direction : Included PSPACE (PWith A) :=
+  complete_lower A_complete
+
 theorem A_collapse : PWith A = NPWith A ∧ PWith A = PSPACEWith A :=
   complete_collapse A_complete
 

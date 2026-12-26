@@ -1,4 +1,5 @@
 import Audit.Existence
+import Audit.Modal.Reports
 
 /-!
 ¿Puede la regla ser puramente lógica y seguir siendo correcta cuando
@@ -51,6 +52,21 @@ theorem diagnostic_empty : ¬ Holds real empty diagnostic :=
 
 theorem diagnostic_B : ¬ Holds real B diagnostic :=
   fun h => Bool.false_ne_true (((diagnostic_spec _).mp h).2.symm.trans B_nil)
+
+/-- El significado de los informes se distingue observando la misma
+ejecución finita con el oráculo vacío. -/
+theorem reported_answer :
+    let p := Formula.atom (Observable.output satProgram sample 30 true)
+    let N := Reports.summary real
+    Holds N empty p ∧ Holds N empty (.neg p) ∧
+      (det satProgram empty sample 30).out = some false := by
+  have yes := ((holds_conj ..).mp diagnostic_yes).1
+  have no : (det satProgram empty sample 30).out = some false :=
+    program_output empty sample
+  refine ⟨⟨A,Or.inr ⟨rfl,trivial⟩,yes⟩,⟨empty,Or.inl rfl,?_⟩,no⟩
+  change (det satProgram empty sample 30).out ≠ some true
+  rw [no]
+  decide
 
 def replace : Observable → Formula Observable := fun _ => diagnostic
 

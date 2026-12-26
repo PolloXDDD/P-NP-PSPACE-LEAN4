@@ -60,7 +60,7 @@ theorem can_parse : Can .time empty (fun x => parse x 0) := by
   obtain ⟨k,hk,tr⟩ := parse_trace w 0 (2*w.length+1) (by simp)
   exact ⟨k,fun _ => hk,tr⟩
 
-noncomputable def verify (z : Word × Word) : Bool :=
+def verify (z : Word × Word) : Bool :=
   let a := parse z.1 0
   a.1.headD false && Reader.check (a.1.tail,z.2.take a.2)
 
