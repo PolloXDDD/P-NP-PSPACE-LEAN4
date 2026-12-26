@@ -30,6 +30,14 @@ open Audit
 #check Reduction.Sources.reception_alone
 #check Reduction.Experiment.answer_spec
 #check Reduction.Experiment.modality_checked
+#check Reduction.Equivalence.context_iff
+#check Reduction.Equivalence.article_iff
+#check Reduction.Equivalence.context_matters
+#check Reduction.Equivalence.detachment_iff
+#check Reduction.Equivalence.material_all_iff
+#check Reduction.Equivalence.material_without_transfer
+#check Reduction.Equivalence.independent_readings
+#check Reduction.Equivalence.return_objection
 #check Reduction.erasure_tasks
 #check Reduction.simulation_audit
 #check Reduction.positive_controls

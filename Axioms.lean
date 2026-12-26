@@ -1042,6 +1042,23 @@ import Audit
 #print axioms Audit.Reduction.Dual.reverse_order
 #print axioms Audit.Reduction.Dual.generated_iff
 
+-- Audit/Reduction/Equivalence.lean
+#print axioms Audit.Reduction.Equivalence.base_spec
+#print axioms Audit.Reduction.Equivalence.context_iff
+#print axioms Audit.Reduction.Equivalence.article_iff
+#print axioms Audit.Reduction.Equivalence.reports_direction
+#print axioms Audit.Reduction.Equivalence.context_matters
+#print axioms Audit.Reduction.Equivalence.material_value
+#print axioms Audit.Reduction.Equivalence.detachment_iff
+#print axioms Audit.Reduction.Equivalence.detach_if_consistent
+#print axioms Audit.Reduction.Equivalence.material_all_iff
+#print axioms Audit.Reduction.Equivalence.named_of_absence
+#print axioms Audit.Reduction.Equivalence.every_named
+#print axioms Audit.Reduction.Equivalence.material_without_transfer
+#print axioms Audit.Reduction.Equivalence.exchange_without_material
+#print axioms Audit.Reduction.Equivalence.independent_readings
+#print axioms Audit.Reduction.Equivalence.return_objection
+
 -- Audit/Reduction/Experiment.lean
 #print axioms Audit.Reduction.Experiment.adequate
 #print axioms Audit.Reduction.Experiment.denials

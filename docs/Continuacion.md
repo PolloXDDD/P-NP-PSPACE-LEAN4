@@ -11,5 +11,6 @@ La rama `audit/relativization` conserva el avance de la auditoría. El README pr
 - La [derivación](Derivacion.md) se reproduce con `lake env lean --run scripts/Proof.lean`. Se verificaron los mínimos del árbol y las premisas necesarias y suficientes en el cálculo completo.
 - La [tabla de cinco cálculos y ocho subconjuntos](calculos.tsv) se imprime con `lake env lean --run scripts/Compare.lean`. La corrección de 14 respuestas en cada caso se prueba en [Experiment](../Audit/Reduction/Experiment.lean). [Sources](../Audit/Reduction/Sources.lean) estudia las consecuencias de conservar intactas las dos fuentes.
 - El [visor interactivo](Prueba.html) permite retirar cada premisa y cambiar de cálculo. Los [ejemplos ejecutables](ejemplos.txt) incluyen la primera etapa de B y el corte de la consulta de SAT.
+- [Equivalence](../Audit/Reduction/Equivalence.lean) distingue el bicondicional material y el intercambio por secuentes. El control aislado del commit `58fd901` aceptó la biblioteca en los seis verificadores antes de esta ampliación.
 - Quedan pendientes la documentación de la reducción y los informes de comprobación desde una copia limpia. Los registros antiguos de `compilacion.txt` y `lake-check.json` corresponden a la versión anterior.
 - Las afirmaciones ordinarias P frente a NP y P frente a PSPACE siguen abiertas.

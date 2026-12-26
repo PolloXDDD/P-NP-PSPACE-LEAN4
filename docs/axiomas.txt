@@ -864,6 +864,21 @@
 'Audit.Reduction.Dual.designation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Reduction.Dual.reverse_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Reduction.Dual.generated_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reduction.Equivalence.base_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reduction.Equivalence.context_iff' depends on axioms: [propext]
+'Audit.Reduction.Equivalence.article_iff' depends on axioms: [propext, Quot.sound]
+'Audit.Reduction.Equivalence.reports_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reduction.Equivalence.context_matters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reduction.Equivalence.material_value' does not depend on any axioms
+'Audit.Reduction.Equivalence.detachment_iff' does not depend on any axioms
+'Audit.Reduction.Equivalence.detach_if_consistent' does not depend on any axioms
+'Audit.Reduction.Equivalence.material_all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reduction.Equivalence.named_of_absence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reduction.Equivalence.every_named' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reduction.Equivalence.material_without_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reduction.Equivalence.exchange_without_material' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reduction.Equivalence.independent_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reduction.Equivalence.return_objection' depends on axioms: [propext, Quot.sound]
 'Audit.Reduction.Experiment.adequate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Reduction.Experiment.denials' does not depend on any axioms
 'Audit.Reduction.Experiment.receives' depends on axioms: [propext, Quot.sound]

@@ -158,6 +158,47 @@ Audit.Reduction.Experiment.answer_spec (m : Reduction.Experiment.Mode) (x : Redu
     Reduction.Experiment.calculus m (Reduction.Experiment.selected x) (Reduction.Experiment.formula t)
 Audit.Reduction.Experiment.modality_checked (m : Reduction.Experiment.Mode) :
   Modal.DistinguishesPossibility (Reduction.Experiment.calculus m) ↔ m ≠ Reduction.Experiment.Mode.uniform
+Audit.Reduction.Equivalence.context_iff {α : Type} {R : Modal.Relation α} {Γ : List (Modal.Formula α)}
+  {p q : Modal.Formula α} (h : Modal.Tarski R) (hp : R Γ p) : Reduction.Equivalence.Exchange R Γ p q ↔ R Γ q
+Audit.Reduction.Equivalence.article_iff {S : Modal.Relation Argument.Comparison} (h : Modal.System S) :
+  (∀ (c : Argument.Comparison),
+      Reduction.Equivalence.Exchange S Argument.premises (Argument.equality Modal.World.A c)
+        (Argument.equality Modal.World.ordinary c)) ↔
+    S Argument.premises Argument.goal
+Audit.Reduction.Equivalence.context_matters (c : Argument.Comparison) :
+  Reduction.Equivalence.Exchange Modal.Reports.Derives Argument.premises (Argument.equality Modal.World.A c)
+      (Argument.equality Modal.World.ordinary c) ∧
+    ¬Reduction.Equivalence.Exchange Modal.Reports.Derives [] (Argument.equality Modal.World.A c)
+        (Argument.equality Modal.World.ordinary c)
+Audit.Reduction.Equivalence.detachment_iff (a : Modal.Value) :
+  (∀ (b : Modal.Value), a.pos → (Reduction.Equivalence.MaterialValue a b).pos → b.pos) ↔ ¬(a.pos ∧ a.neg)
+Audit.Reduction.Equivalence.material_all_iff {α W : Type} {M : Modal.Model W α} (hu : Modal.Universal M.toFrame) (w : W)
+  (p : Modal.Formula α) :
+  (∀ (u v : W), (Reduction.Equivalence.MaterialValue (Modal.eval M u p) (Modal.eval M v p)).pos) ↔
+    Modal.Holds M w (Reduction.Barrier.absence p)
+Audit.Reduction.Equivalence.material_without_transfer (c : Argument.Comparison) :
+  Reduction.Denial.Derives []
+      (Modal.bicond (Argument.equality Modal.World.A c) (Argument.equality Modal.World.ordinary c)) ∧
+    Reduction.Denial.Derives Argument.premises (Argument.equality Modal.World.A c) ∧
+      ¬Reduction.Denial.Derives Argument.premises (Argument.equality Modal.World.ordinary c) ∧
+        ¬Reduction.Equivalence.Exchange Reduction.Denial.Derives Argument.premises (Argument.equality Modal.World.A c)
+            (Argument.equality Modal.World.ordinary c)
+Audit.Reduction.Equivalence.independent_readings (c : Argument.Comparison) :
+  have a := Argument.equality Modal.World.A c;
+  have z := Argument.equality Modal.World.ordinary c;
+  (∃ S,
+      Modal.System S ∧
+        Modal.DistinguishesPossibility S ∧ S [] (Modal.bicond a z) ∧ ¬Reduction.Equivalence.Exchange S [] a z) ∧
+    ∃ S,
+      Modal.System S ∧
+        Modal.DistinguishesPossibility S ∧ Reduction.Equivalence.Exchange S [] a z ∧ ¬S [] (Modal.bicond a z)
+Audit.Reduction.Equivalence.return_objection {S : Modal.Relation Argument.Comparison} (h : Modal.System S)
+  (he :
+    ∀ (p : Modal.Formula Argument.Comparison),
+      Reduction.Equivalence.Exchange S [] (Modal.Formula.atW Modal.World.A p)
+        (Modal.Formula.atW Modal.World.ordinary p))
+  (hn : S Argument.premises (Argument.separation Modal.World.ordinary Argument.Comparison.np)) :
+  S Argument.premises (Argument.separation Modal.World.A Argument.Comparison.np)
 Audit.Reduction.erasure_tasks :
   (∀ (k : Nat),
       Machine.NPWith (Transfer.tail Separation.B k) (Reduction.U Separation.B) ∧
