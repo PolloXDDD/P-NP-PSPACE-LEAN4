@@ -1,3 +1,4 @@
+import Audit.Query
 import Audit.Results
 import Audit.Cook.Complete
 import Audit.Logic.Completeness

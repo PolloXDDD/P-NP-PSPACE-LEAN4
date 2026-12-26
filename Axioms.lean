@@ -311,6 +311,15 @@ import Audit
 #print axioms Audit.Cook.guess_verify
 #print axioms Audit.Cook.certificate_NP
 
+-- Audit/Examples.lean
+#print axioms Audit.Examples.designated_contradiction
+#print axioms Audit.Examples.sample_bits
+#print axioms Audit.Examples.concrete_difference
+#print axioms Audit.Examples.negative_sat
+#print axioms Audit.Examples.empty_word_rejected
+#print axioms Audit.Examples.free_variable_rejected
+#print axioms Audit.Examples.quantifier_order
+
 -- Audit/Hardness/Actions.lean
 #print axioms Audit.Hardness.eval_assign
 #print axioms Audit.Hardness.eval_copy
@@ -576,6 +585,15 @@ import Audit
 #print axioms Audit.QBF.expand_length
 #print axioms Audit.QBF.expand_reflects
 #print axioms Audit.QBF.sat_iff_tqbf
+
+-- Audit/Query.lean
+#print axioms Audit.QBF.query_code
+#print axioms Audit.QBF.fetched
+#print axioms Audit.QBF.instruction_cases
+#print axioms Audit.QBF.query_stops
+#print axioms Audit.QBF.query_before_halt
+#print axioms Audit.QBF.no_second_query
+#print axioms Audit.QBF.exactly_one_query
 
 -- Audit/Reduction.lean
 #print axioms Audit.Machine.execute_endQuery

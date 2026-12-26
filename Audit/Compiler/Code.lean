@@ -56,7 +56,7 @@ inductive Cmd where
   | skip
   | push (side : Side) (bit : Bool)
   | seq (a b : Cmd)
-  /-- La prueba consume un símbolo, salvo en las consultas.
+  /-- La bifurcación extrae el bit superior si hay uno, salvo en las consultas.
   Si `again` vale true, la rama vuelve a su propia prueba. -/
   | branch (test : Test) (again : Option Bool → Bool) (body : Option Bool → Cmd)
 

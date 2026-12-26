@@ -2,7 +2,7 @@ import Audit.Cook.Hard
 import Audit.Cook.Verifier
 import Audit.QBF.MatrixSpace
 
-/-! Completitud de SAT en la codificación binaria del artículo. -/
+/-! Completitud de SAT para la codificación binaria elegida en la auditoría. -/
 namespace Audit.Cook
 open Machine Compiler QBF
 

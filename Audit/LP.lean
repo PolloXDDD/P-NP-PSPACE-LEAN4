@@ -83,7 +83,7 @@ def Entails (Γ : List (Formula α)) (p : Formula α) : Prop :=
 def Equivalent (Γ : List (Formula α)) (p q : Formula α) : Prop :=
   ∀ v, Models v Γ → (Holds v p ↔ Holds v q)
 
-/-- Lectura material opcional de una implicación. No es el juicio de consecuencia. -/
+/-- Lectura material opcional de una implicación dentro de una fórmula. -/
 def material (p q : Formula α) : Formula α := .disj (.neg p) q
 
 def bicond (p q : Formula α) : Formula α := .conj (material p q) (material q p)
@@ -138,12 +138,12 @@ theorem equivalent_iff (Γ : List (Formula α)) :
     exact ⟨fun hp => h w ((models_cons ..).mpr ⟨hp, hw⟩),
       fun hq => k w ((models_cons ..).mpr ⟨hq, hw⟩)⟩
 
-/-- Una inconsistencia no impide extraer cada uno de los dos conjuntandos. -/
+/-- Proyección del primer conjuntando, incluso ante una inconsistencia. -/
 theorem project_left : Entails [.conj p q] p := by
   intro w h
   exact ((holds_conj ..).mp (h _ (.head _))).1
 
-/-- Una inferencia válida en LP vale también restringiendo a valores clásicos. -/
+/-- Inclusión de los valores clásicos en la matriz de LP. -/
 def classicalValue (b : Bool) : Value := if b then .t else .f
 
 def classicalEval (w : α → Bool) : Formula α → Bool

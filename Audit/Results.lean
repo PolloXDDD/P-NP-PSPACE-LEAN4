@@ -63,7 +63,7 @@ theorem np_bridge_iff : concreteTransfer .np ↔ P = NP := fixed_bridge_iff .np
 theorem space_bridge_iff : concreteTransfer .space ↔ P = PSPACE := fixed_bridge_iff .space
 
 /-- Puede cambiar el programa y el polinomio. Se exige la misma respuesta
-para *todas* las entradas de un lenguaje decidido en tiempo polinómico. -/
+para todas las entradas de un lenguaje decidido en tiempo polinómico. -/
 def PolynomialSimulation (O : Oracle) : Prop :=
   ∀ (M : Program) (p : Poly) (L : Language), DTime O L M p →
     ∃ N q, noOracle N ∧ DTime empty L N q

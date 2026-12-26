@@ -84,8 +84,8 @@ theorem conclusion_spec :
 theorem conclusion_chain : ordinaryConclusion ↔ P = NP ∧ NP = PSPACE :=
   ⟨fun h => ⟨h.1, h.1.symm.trans h.2⟩, fun h => ⟨h.1, h.1.trans h.2⟩⟩
 
-/-- La existencia de una consulta a SAT y el acceso a TQBF se comprueban
-por separado de la hipótesis de completitud usual. -/
+/-- La reducción de SAT con una consulta a TQBF se comprueba
+independientemente de la completitud de TQBF. -/
 theorem independent_results :
     PWith A SAT ∧ PWith A TQBF ∧ PWith B ≠ NPWith B ∧ A ≠ B ∧
     ¬ SameAcceptance A ∧ ¬ SameBehavior A :=

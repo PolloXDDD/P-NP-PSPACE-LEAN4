@@ -25,7 +25,7 @@ def wellScoped (n : Nat) : Matrix → Prop
   | .neg p => wellScoped n p
   | .conj p q | .disj p q => wellScoped n p ∧ wellScoped n q
 
-/-- Solo se usa con asignaciones de longitud suficiente. -/
+/-- En las fórmulas bien formadas todos los índices están dentro de la asignación. -/
 def eval (v : Word) : Matrix → Bool
   | .var i => v[i]?.getD false
   | .neg p => !(eval v p)
