@@ -248,6 +248,69 @@ import Audit
 #print axioms Audit.Compiler.Can.eqBool
 #print axioms Audit.Compiler.Can.take
 
+-- Audit/Cook/Complete.lean
+#print axioms Audit.Cook.parse_unary
+#print axioms Audit.Cook.parse_inv
+#print axioms Audit.Cook.unary_length
+#print axioms Audit.Cook.parse_trace
+#print axioms Audit.Cook.can_parse
+#print axioms Audit.Cook.can_verify
+#print axioms Audit.Cook.verify_spec
+#print axioms Audit.Cook.sat_in_NP
+#print axioms Audit.Cook.sat_complete
+#print axioms Audit.Cook.hard_to_P
+#print axioms Audit.Cook.ordinary_iff_sat
+
+-- Audit/Cook/Guess.lean
+#print axioms Audit.Cook.weave_length
+#print axioms Audit.Cook.gather_weave
+#print axioms Audit.Cook.split_weave
+#print axioms Audit.Cook.gather_trace
+#print axioms Audit.Cook.can_splitWord
+#print axioms Audit.Cook.choices_length
+#print axioms Audit.Cook.choices_cover
+#print axioms Audit.Cook.guess_one
+#print axioms Audit.Cook.collect_bits
+#print axioms Audit.Cook.restore_bits
+#print axioms Audit.Cook.after_guess
+
+-- Audit/Cook/Hard.lean
+#print axioms Audit.Cook.build_row
+#print axioms Audit.Cook.build_eitherStep
+#print axioms Audit.Cook.build_tableau
+#print axioms Audit.Cook.build_formula
+#print axioms Audit.Cook.build_sat
+#print axioms Audit.Cook.build_reduction
+#print axioms Audit.Cook.sat_hard
+
+-- Audit/Cook/Tableau.lean
+#print axioms Audit.Cook.alternate_step
+#print axioms Audit.Cook.header_alt
+#print axioms Audit.Cook.rep_alt
+#print axioms Audit.Cook.eval_either
+#print axioms Audit.Cook.scope_either
+#print axioms Audit.Cook.row_succ
+#print axioms Audit.Cook.row_zero
+#print axioms Audit.Cook.initial_row
+#print axioms Audit.Cook.scope_tableau
+#print axioms Audit.Cook.extend_path
+#print axioms Audit.Cook.tableau_sound
+#print axioms Audit.Cook.tableau_complete
+#print axioms Audit.Cook.sat_tableau
+#print axioms Audit.Cook.reduce_correct
+
+-- Audit/Cook/Verifier.lean
+#print axioms Audit.Cook.safe_test
+#print axioms Audit.Cook.Clean.append
+#print axioms Audit.Cook.clean_emit
+#print axioms Audit.Cook.safe_execute
+#print axioms Audit.Cook.safe_step
+#print axioms Audit.Cook.safe_run
+#print axioms Audit.Cook.clean_verifier
+#print axioms Audit.Cook.verify_moves
+#print axioms Audit.Cook.guess_verify
+#print axioms Audit.Cook.certificate_NP
+
 -- Audit/Hardness/Actions.lean
 #print axioms Audit.Hardness.eval_assign
 #print axioms Audit.Hardness.eval_copy

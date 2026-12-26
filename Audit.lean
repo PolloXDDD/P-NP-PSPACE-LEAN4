@@ -43,3 +43,8 @@ import Audit.Hardness.Build
 import Audit.Hardness.BuildStep
 import Audit.Hardness.BuildReach
 import Audit.Results
+import Audit.Cook.Tableau
+import Audit.Cook.Hard
+import Audit.Cook.Guess
+import Audit.Cook.Verifier
+import Audit.Cook.Complete
