@@ -4,11 +4,11 @@ import Audit.Separation.Diagonal
 
 /-!
 Lectura de las proposiciones del artículo en un modelo de computación.
-Se distingue la validez en todas las valuaciones LP de la verdad en esta
+Se distingue la validez en todos los modelos modales de la verdad en esta
 interpretación concreta, donde las igualdades son igualdades de Lean.
 -/
 namespace Audit.Article
-open Machine Argument LP QBF Separation
+open Machine Argument Modal QBF Separation
 
 noncomputable def oracle : World → Oracle
   | .ordinary => empty
@@ -19,25 +19,33 @@ def comparisonAt (O : Oracle) : Comparison → Prop
   | .np => PWith O = NPWith O
   | .space => PWith O = PSPACEWith O
 
-def meaning (a : Claim) : Prop := comparisonAt (oracle a.world) a.comparison
+/-- Los puntos son todos los oráculos, incluidos los que no son computables.
+Cada igualdad designada aquí exige la igualdad extensional de las clases. -/
+noncomputable def concrete : Model Oracle Comparison :=
+  ⟨⟨fun _ _ => True,oracle⟩,fun O c => .classical (comparisonAt O c)⟩
 
-/-- La interpretación canónica conserva la igualdad extensional de clases.
-Esta asignación no decide computacionalmente los problemas abiertos. -/
-noncomputable def concrete : Valuation Claim := by
-  classical
-  exact fun a => classicalValue (decide (meaning a))
+theorem concrete_bivalent : Bivalent concrete := fun _ _ => Iff.rfl
+theorem concrete_universal : Universal concrete.toFrame := fun _ _ => trivial
+
+variable {O : Oracle}
 
 theorem equality_spec (w : World) (c : Comparison) :
-    Holds concrete (equality w c) ↔ comparisonAt (oracle w) c := by
-  classical
-  change (classicalValue (decide (comparisonAt (oracle w) c))).pos = true ↔ _
-  by_cases h : comparisonAt (oracle w) c <;> simp [h, classicalValue, Value.pos]
+    Holds concrete O (equality w c) ↔ comparisonAt (oracle w) c := Iff.rfl
 
 theorem separation_spec (w : World) (c : Comparison) :
-    Holds concrete (separation w c) ↔ ¬ comparisonAt (oracle w) c := by
-  classical
-  change (classicalValue (decide (comparisonAt (oracle w) c))).flip.pos = true ↔ _
-  by_cases h : comparisonAt (oracle w) c <;> simp [h, classicalValue, Value.flip, Value.pos]
+    Holds concrete O (separation w c) ↔ ¬ comparisonAt (oracle w) c := Iff.rfl
+
+theorem possible_spec (c : Comparison) :
+    Holds concrete O (possible c) ↔ ∃ U, comparisonAt U c :=
+  ⟨fun ⟨U,_,h⟩ => ⟨U,h⟩,fun ⟨U,h⟩ => ⟨U,trivial,h⟩⟩
+
+theorem possibleNeg_spec (c : Comparison) :
+    Holds concrete O (possibleNeg c) ↔ ∃ U, ¬ comparisonAt U c :=
+  ⟨fun ⟨U,_,h⟩ => ⟨U,h⟩,fun ⟨U,h⟩ => ⟨U,trivial,h⟩⟩
+
+theorem necessary_spec (c : Comparison) :
+    Holds concrete O (.box (.atom c)) ↔ ∀ U, comparisonAt U c :=
+  ⟨fun h U => h U trivial,fun h U _ => h U⟩
 
 theorem distinct_oracles : A ≠ B := by
   intro e
@@ -46,10 +54,18 @@ theorem distinct_oracles : A ≠ B := by
   rw [e]
   exact B_nil
 
-theorem concrete_B : Holds concrete (separation .B .np) :=
+theorem B_nonempty : B ≠ empty :=
+  fun e => Bool.false_ne_true ((congrFun e []).symm.trans B_nil)
+
+theorem named_distinct (i j : World) (h : oracle i = oracle j) : i = j := by
+  cases i <;> cases j <;> first | rfl | exact (A_nonempty h).elim |
+    exact (A_nonempty h.symm).elim | exact (B_nonempty h).elim | exact (B_nonempty h.symm).elim |
+    exact (distinct_oracles h).elim | exact (distinct_oracles h.symm).elim
+
+theorem concrete_B : Holds concrete O (separation .B .np) :=
   (separation_spec ..).mpr B_separates
 
-theorem no_B_equality : ¬ Holds concrete (equality .B .np) :=
+theorem no_B_equality : ¬ Holds concrete O (equality .B .np) :=
   fun h => B_separates ((equality_spec ..).mp h)
 
 /-- Ninguna igualdad se introduce como hipótesis global ni como campo de un modelo. -/
@@ -67,16 +83,16 @@ def concreteTransfer (c : Comparison) : Prop :=
 def uniformTransfer (c : Comparison) : Prop :=
   ∀ O, comparisonAt O c ↔ comparisonAt empty c
 
-theorem barrier_spec : Models concrete barrier ↔ barrierClaim := by
+theorem barrier_spec : Models concrete O barrier ↔ barrierClaim := by
   simp only [barrier, models_cons, models_nil, equality_spec, separation_spec, and_true]
   exact Iff.rfl
 
-theorem premises_spec : Models concrete premises ↔ collapseAtA := by
+theorem premises_spec : Models concrete O premises ↔ collapseAtA := by
   rw [premises, models_cons, equality_spec, barrier_spec]
   exact ⟨fun h => ⟨h.2.1, h.1⟩, fun h => ⟨h.2, h.1, B_separates⟩⟩
 
 theorem conclusion_spec :
-    Holds concrete (.conj (equality .ordinary .np) (equality .ordinary .space)) ↔
+    Holds concrete O (.conj (equality .ordinary .np) (equality .ordinary .space)) ↔
     ordinaryConclusion := by
   rw [holds_conj, equality_spec, equality_spec]
   exact Iff.rfl

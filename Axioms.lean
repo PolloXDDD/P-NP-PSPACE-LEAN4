@@ -3,12 +3,15 @@ import Audit
 -- Generado por python3 scripts/axioms.py --write
 
 -- Audit/Argument.lean
-#print axioms Audit.Argument.different_atoms
+#print axioms Audit.Argument.triangle_universal
+#print axioms Audit.Argument.three_distinct
 #print axioms Audit.Argument.choose_A
 #print axioms Audit.Argument.choose_B
 #print axioms Audit.Argument.choose_equality
 #print axioms Audit.Argument.free_ground
+#print axioms Audit.Argument.counter_bivalent
 #print axioms Audit.Argument.coexistence
+#print axioms Audit.Argument.possibilities
 #print axioms Audit.Argument.first_step_fails
 #print axioms Audit.Argument.conclusion_fails
 #print axioms Audit.Argument.joint_conclusion_fails
@@ -16,11 +19,20 @@ import Audit
 #print axioms Audit.Argument.material_equivalence_fails
 #print axioms Audit.Argument.even_with_contradiction
 #print axioms Audit.Argument.no_negative_transfer
+#print axioms Audit.Argument.strong_counter
+#print axioms Audit.Argument.strong_failure
 
 -- Audit/Article.lean
+#print axioms Audit.Article.concrete_bivalent
+#print axioms Audit.Article.concrete_universal
 #print axioms Audit.Article.equality_spec
 #print axioms Audit.Article.separation_spec
+#print axioms Audit.Article.possible_spec
+#print axioms Audit.Article.possibleNeg_spec
+#print axioms Audit.Article.necessary_spec
 #print axioms Audit.Article.distinct_oracles
+#print axioms Audit.Article.B_nonempty
+#print axioms Audit.Article.named_distinct
 #print axioms Audit.Article.concrete_B
 #print axioms Audit.Article.no_B_equality
 #print axioms Audit.Article.barrier_spec
@@ -313,12 +325,29 @@ import Audit
 
 -- Audit/Examples.lean
 #print axioms Audit.Examples.designated_contradiction
+#print axioms Audit.Examples.absent_supports
+#print axioms Audit.Examples.possibilities_without_actuality
 #print axioms Audit.Examples.sample_bits
 #print axioms Audit.Examples.concrete_difference
 #print axioms Audit.Examples.negative_sat
 #print axioms Audit.Examples.empty_word_rejected
 #print axioms Audit.Examples.free_variable_rejected
 #print axioms Audit.Examples.quantifier_order
+
+-- Audit/Existence.lean
+#print axioms Audit.Existence.steps_iff
+#print axioms Audit.Existence.combined_derivation
+#print axioms Audit.Existence.positive_witness
+#print axioms Audit.Existence.some_system
+#print axioms Audit.Existence.negative_witness
+#print axioms Audit.Existence.all_sources_unsound
+#print axioms Audit.Existence.no_faithful_all_names
+#print axioms Audit.Existence.sound_derivation
+#print axioms Audit.Existence.faithful_pool_iff
+#print axioms Audit.Existence.left_iff
+#print axioms Audit.Existence.faithful_existence_iff
+#print axioms Audit.Existence.minimal_faithful_iff
+#print axioms Audit.Existence.faithful_iff_tqbf
 
 -- Audit/Hardness/Actions.lean
 #print axioms Audit.Hardness.eval_assign
@@ -461,46 +490,56 @@ import Audit
 #print axioms Audit.Hardness.scope_dispatch
 #print axioms Audit.Hardness.scope_transition
 
--- Audit/LP.lean
-#print axioms Audit.LP.Value.supports
-#print axioms Audit.LP.Value.flip_supports
-#print axioms Audit.LP.Value.meet_supports
-#print axioms Audit.LP.Value.join_supports
-#print axioms Audit.LP.Value.double_flip
-#print axioms Audit.LP.models_nil
-#print axioms Audit.LP.models_cons
-#print axioms Audit.LP.holds_neg
-#print axioms Audit.LP.holds_conj
-#print axioms Audit.LP.holds_disj
-#print axioms Audit.LP.holds_both
-#print axioms Audit.LP.equivalent_iff
-#print axioms Audit.LP.project_left
-#print axioms Audit.LP.classical_embedding
-#print axioms Audit.LP.classical_holds
-#print axioms Audit.LP.entails_classically
-#print axioms Audit.LP.non_explosion
-#print axioms Audit.LP.material_detachment_fails
+-- Audit/Logic/Adequacy.lean
+#print axioms Audit.Modal.adequacy
+#print axioms Audit.Modal.finite_countermodel
+#print axioms Audit.Modal.no_derivation_of_explosion
+#print axioms Audit.Modal.no_derivation_modal_explosion
+#print axioms Audit.Modal.selection_derivable
+#print axioms Audit.Modal.transfer_underivable
+#print axioms Audit.Modal.contradiction_insufficient
+#print axioms Audit.Modal.strengthened_underivable
 
 -- Audit/Logic/Completeness.lean
-#print axioms Audit.LP.Complete.left
-#print axioms Audit.LP.Complete.right
-#print axioms Audit.LP.tableaux_complete
-#print axioms Audit.LP.designated_norms
-#print axioms Audit.LP.adequacy
-#print axioms Audit.LP.no_derivation_of_explosion
-#print axioms Audit.LP.selection_derivable
-#print axioms Audit.LP.transfer_underivable
-#print axioms Audit.LP.contradiction_insufficient
+#print axioms Audit.Modal.Complete.left
+#print axioms Audit.Modal.Complete.right
+#print axioms Audit.Modal.tableaux_complete
+#print axioms Audit.Modal.designated_norms
+#print axioms Audit.Modal.local_adequacy
+
+-- Audit/Logic/Filtration.lean
+#print axioms Audit.Modal.Filtration.edge
+#print axioms Audit.Modal.Filtration.all_edges
+#print axioms Audit.Modal.Filtration.some_edge
+#print axioms Audit.Modal.Filtration.truth
+#print axioms Audit.Modal.Filtration.premises_preserved
+#print axioms Audit.Modal.Filtration.goal_preserved
 
 -- Audit/Logic/Normal.lean
-#print axioms Audit.LP.normalize_correct
-#print axioms Audit.LP.normalize_positive
+#print axioms Audit.Modal.Normal.every_spec
+#print axioms Audit.Modal.Normal.any_spec
+#print axioms Audit.Modal.normalize_correct
+#print axioms Audit.Modal.normalize_positive
+#print axioms Audit.Modal.read_surjective
+
+-- Audit/Logic/Profiles.lean
+#print axioms Audit.Modal.Filtration.mem_parts
+#print axioms Audit.Modal.Filtration.basis_contains
+#print axioms Audit.Modal.Filtration.profiles_length
+#print axioms Audit.Modal.Filtration.mem_profiles
+#print axioms Audit.Modal.Filtration.states_length
+#print axioms Audit.Modal.Filtration.states_all
+#print axioms Audit.Modal.Filtration.Table.adjacent
+#print axioms Audit.Modal.Filtration.mark_injective
+#print axioms Audit.Modal.Filtration.agrees
+#print axioms Audit.Modal.Filtration.pick_project
+#print axioms Audit.Modal.Filtration.selected
 
 -- Audit/Logic/Tableau.lean
-#print axioms Audit.LP.all_cons
-#print axioms Audit.LP.all_nil
-#print axioms Audit.LP.Closed.sound
-#print axioms Audit.LP.saturated
+#print axioms Audit.Modal.all_cons
+#print axioms Audit.Modal.all_nil
+#print axioms Audit.Modal.Closed.sound
+#print axioms Audit.Modal.saturated
 
 -- Audit/Machine.lean
 #print axioms Audit.Machine.run_add
@@ -514,6 +553,115 @@ import Audit
 #print axioms Audit.Machine.query_length
 #print axioms Audit.Machine.reply_spec
 #print axioms Audit.Machine.different_runs
+
+-- Audit/Modal/Laws.lean
+#print axioms Audit.Modal.universal_equivalence
+#print axioms Audit.Modal.box_T
+#print axioms Audit.Modal.box_four
+#print axioms Audit.Modal.dia_five
+#print axioms Audit.Modal.name_to_dia
+#print axioms Audit.Modal.box_to_actual_iff
+#print axioms Audit.Modal.possible_to_actual_iff
+#print axioms Audit.Modal.name_to_actual_iff
+#print axioms Audit.Modal.classical_fragment
+#print axioms Audit.Modal.no_glut
+#print axioms Audit.Modal.inconsistency_possible
+#print axioms Audit.Modal.non_explosion
+#print axioms Audit.Modal.modal_non_explosion
+#print axioms Audit.Modal.material_detachment_fails
+
+-- Audit/Modal/Pooling.lean
+#print axioms Audit.Modal.Pool.source_at
+#print axioms Audit.Modal.Pool.same_sources
+#print axioms Audit.Modal.Pool.collect_eq
+#print axioms Audit.Modal.Pool.collect_fixed
+#print axioms Audit.Modal.Pool.generated_iff
+#print axioms Audit.Modal.Pool.same_eval
+#print axioms Audit.Modal.Pool.stable
+#print axioms Audit.Modal.Pool.transfer
+#print axioms Audit.Modal.Pool.transfer_in
+
+-- Audit/Modal/Reports.lean
+#print axioms Audit.Modal.Reports.below_refl
+#print axioms Audit.Modal.Reports.other
+#print axioms Audit.Modal.Reports.at_summary
+#print axioms Audit.Modal.Reports.generated_iff
+#print axioms Audit.Modal.Reports.upwards
+#print axioms Audit.Modal.Reports.stable
+#print axioms Audit.Modal.Reports.transfer
+#print axioms Audit.Modal.Reports.possible_to_report
+#print axioms Audit.Modal.Reports.test_generated
+#print axioms Audit.Modal.Reports.is_system
+#print axioms Audit.Modal.Reports.genuinely_modal
+
+-- Audit/Modal/Systems.lean
+#print axioms Audit.Modal.semantic_tarski
+#print axioms Audit.Modal.semantic_subst
+#print axioms Audit.Modal.semantic_system
+#print axioms Audit.Modal.system_paraconsistent
+#print axioms Audit.Modal.entailment_system
+
+-- Audit/Modal/Witness.lean
+#print axioms Audit.Modal.Pool.four_universal
+#print axioms Audit.Modal.Pool.four_distinct
+#print axioms Audit.Modal.Pool.test_generated
+#print axioms Audit.Modal.Pool.non_explosive
+#print axioms Audit.Modal.Pool.genuinely_modal
+#print axioms Audit.Modal.Pool.is_system
+#print axioms Audit.Modal.Pool.transfer_iff
+
+-- Audit/Modal.lean
+#print axioms Audit.Modal.Value.ext
+#print axioms Audit.Modal.Value.double_flip
+#print axioms Audit.Modal.Value.both_iff
+#print axioms Audit.Modal.Value.neither_iff
+#print axioms Audit.Modal.models_nil
+#print axioms Audit.Modal.models_cons
+#print axioms Audit.Modal.holds_neg
+#print axioms Audit.Modal.holds_conj
+#print axioms Audit.Modal.holds_disj
+#print axioms Audit.Modal.holds_at
+#print axioms Audit.Modal.holds_box
+#print axioms Audit.Modal.holds_dia
+#print axioms Audit.Modal.holds_both
+#print axioms Audit.Modal.box_duality
+#print axioms Audit.Modal.dia_duality
+#print axioms Audit.Modal.eval_subst
+#print axioms Audit.Modal.models_subst
+
+-- Audit/Operational.lean
+#print axioms Audit.Operational.embedding
+#print axioms Audit.Operational.diagnostic_spec
+#print axioms Audit.Operational.diagnostic_yes
+#print axioms Audit.Operational.diagnostic_empty
+#print axioms Audit.Operational.diagnostic_B
+#print axioms Audit.Operational.diagnostic_premises
+#print axioms Audit.Operational.substitution_obstruction
+#print axioms Audit.Operational.no_structural_extension
+#print axioms Audit.Operational.single_step_price
+
+-- Audit/OracleWorlds.lean
+#print axioms Audit.OracleWorlds.distinct
+#print axioms Audit.OracleWorlds.consistent_premises
+#print axioms Audit.OracleWorlds.two_possibilities
+#print axioms Audit.OracleWorlds.neither_necessary
+#print axioms Audit.OracleWorlds.not_a_possible_contradiction
+#print axioms Audit.OracleWorlds.modal_profile
+#print axioms Audit.OracleWorlds.no_oracle_invariance
+#print axioms Audit.OracleWorlds.modal_step_iff
+#print axioms Audit.OracleWorlds.combined_generated
+#print axioms Audit.OracleWorlds.combined_both
+#print axioms Audit.OracleWorlds.designation_is_not_a_decider
+
+-- Audit/Positive.lean
+#print axioms Audit.Positive.positive_necessity
+#print axioms Audit.Positive.contested_premises
+#print axioms Audit.Positive.contested_both
+#print axioms Audit.Positive.contested_reflects
+#print axioms Audit.Positive.glut_to_positive
+#print axioms Audit.Positive.glut_iff
+#print axioms Audit.Positive.positive_iff
+#print axioms Audit.Positive.combined_fails_positive
 
 -- Audit/QBF/MatrixSpace.lean
 #print axioms Audit.QBF.Reader.stack_bound
@@ -594,6 +742,19 @@ import Audit
 #print axioms Audit.QBF.query_before_halt
 #print axioms Audit.QBF.no_second_query
 #print axioms Audit.QBF.exactly_one_query
+
+-- Audit/Reception.lean
+#print axioms Audit.Reception.generated
+#print axioms Audit.Reception.keeps_sources
+#print axioms Audit.Reception.received_both
+#print axioms Audit.Reception.sources
+#print axioms Audit.Reception.premises_received
+#print axioms Audit.Reception.article_received
+#print axioms Audit.Reception.objection_received
+#print axioms Audit.Reception.neither_source_replaced
+#print axioms Audit.Reception.no_faithfulness
+#print axioms Audit.Reception.positive_price
+#print axioms Audit.Reception.directed_witness
 
 -- Audit/Reduction.lean
 #print axioms Audit.Machine.execute_endQuery
@@ -701,9 +862,10 @@ import Audit
 
 -- Audit/Verdict.lean
 #print axioms Audit.Verdict.consistent_premises
+#print axioms Audit.Verdict.existential_audit
 #print axioms Audit.Verdict.designation_is_not_a_decider
 #print axioms Audit.Verdict.inference
-#print axioms Audit.Verdict.lp_respects_classical
+#print axioms Audit.Verdict.modal_respects_classical
 #print axioms Audit.Verdict.bivalent_obstruction
 #print axioms Audit.Verdict.implementation_iff_sat
 #print axioms Audit.Verdict.implementation_iff_np

@@ -1,15 +1,24 @@
 import Audit
 
-/- Resumen de tipos, sin expandir las pruebas. -/
+/- Enunciados principales, sin expandir las demostraciones. -/
 open Audit
 
-#check LP.non_explosion
-#check LP.adequacy
+#check Modal.non_explosion
+#check Modal.modal_non_explosion
+#check Modal.adequacy
+#check Modal.possible_to_actual_iff
+#check Modal.name_to_actual_iff
 #check Argument.coexistence
-#check Argument.even_with_contradiction
-#check Results.relativized_barrier
+#check Argument.strong_counter
+#check OracleWorlds.modal_profile
 #check Verdict.consistent_premises
 #check Verdict.inference
+#check Existence.some_system
+#check Reception.directed_witness
+#check Existence.minimal_faithful_iff
+#check Positive.positive_necessity
+#check Verdict.existential_audit
+#check Operational.no_structural_extension
 #check Verdict.designation_is_not_a_decider
 #check QBF.exactly_one_query
 #check QBF.sat_with_tqbf

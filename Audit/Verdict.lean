@@ -1,7 +1,9 @@
 import Audit.Query
 import Audit.Results
 import Audit.Cook.Complete
-import Audit.Logic.Completeness
+import Audit.Logic.Adequacy
+import Audit.Operational
+import Audit.Reception
 
 /-!
 Puntos de entrada de la auditoría. Tienen tipos cerrados y se pueden
@@ -9,30 +11,36 @@ consultar con #check y #print axioms desde un archivo que importe Audit.
 -/
 namespace Audit.Verdict
 
-open Machine QBF Argument Article LP Results Separation
+open Machine QBF Argument Article Modal Results Separation Existence
 
-/-- Las premisas se cumplen en la interpretación matemática canónica.
-Ninguna fórmula aparece ahí a la vez con su negación. -/
+/-- Las premisas se cumplen en el modelo de todos los oráculos. Para cada
+comparación hay dos posibilidades opuestas y ninguna contradicción local. -/
 theorem consistent_premises :
-    Models concrete premises ∧
-    ∀ p : Statement, ¬ (Holds concrete p ∧ Holds concrete (.neg p)) := by
-  refine ⟨all_premises, ?_⟩
-  classical
-  intro p hp
-  let w := fun a : Claim => decide (meaning a)
-  have he : concrete = classicalValue ∘ w := rfl
-  rw [holds_both, he, classical_embedding] at hp
-  generalize classicalEval _ p = b at hp
-  cases b <;> simp [classicalValue] at hp
+    (∀ O, Models concrete O premises) ∧
+    (∀ O (p : Statement), ¬ (Holds concrete O p ∧ Holds concrete O (.neg p))) ∧
+    (∀ O c, Holds concrete O (.dia (.atom c)) ∧ Holds concrete O (.dia (.neg (.atom c)))) :=
+  ⟨all_premises,OracleWorlds.consistent_premises.2,fun O c => OracleWorlds.two_possibilities c O⟩
 
-/-- Se puede designar también la igualdad sobre B en una valuación LP.
-Eso no construye un decisor para el lenguaje que separa las clases. -/
+/-- La lectura existencial permite testigos positivos y negativos.
+La corrección de las afirmaciones designadas caracteriza la meta abierta,
+incluso si la interpretación admite contradicciones. -/
+theorem existential_audit :
+    SomeSystem ∧
+    (∃ R : Logic, System R ∧ DistinguishesPossibility R ∧ Faithful R ∧ ¬ DerivesArticle R) ∧
+    (SomeFaithfulSystem ↔ ordinaryConclusion) ∧
+    (Positive.GlutWitness ↔ ordinaryConclusion) ∧
+    (Positive.PositiveWitness ↔ P TQBF) :=
+  ⟨some_system,negative_witness,faithful_existence_iff,Positive.glut_iff,
+    Positive.positive_iff.trans ordinary_iff_tqbf⟩
+
+/-- Se puede reunir evidencia positiva y negativa aun cuando la máquina
+exigida por el significado ordinario no exista en el mundo B. -/
 theorem designation_is_not_a_decider :
-    (∃ v, Models v premises ∧ Holds v (equality .B .np) ∧ Holds v (separation .B .np)) ∧
-    NPWith B (ExistsLength B) ∧ ¬ PWith B (ExistsLength B) := by
-  refine ⟨⟨fun _ => Value.both,?_,rfl,rfl⟩,witness_in_NP _,witness_not_in_P⟩
-  simp only [premises,barrier,models_cons,models_nil]
-  exact ⟨rfl,rfl,rfl,trivial⟩
+    (∀ O, Models OracleWorlds.combined O premises ∧
+      Holds OracleWorlds.combined O (equality .B .np) ∧
+      Holds OracleWorlds.combined O (separation .B .np)) ∧
+    NPWith B (ExistsLength B) ∧ ¬ PWith B (ExistsLength B) :=
+  OracleWorlds.designation_is_not_a_decider
 
 /-- Parte lógica del dictamen, en cada una de las dos comparaciones. -/
 theorem inference (c : Comparison) :
@@ -43,24 +51,19 @@ theorem inference (c : Comparison) :
   ⟨selection_derivable c,transfer_underivable c,conclusion_fails c,
     equivalence_fails c,no_uniform_transfer c⟩
 
-/-- La invalidez subsiste para cualquier relación de consecuencia que
-respete todos los contraejemplos bivalentes en este lenguaje proposicional. -/
-def RespectsClassical (R : List Statement → Statement → Prop) : Prop :=
-  ∀ Γ p, R Γ p → ∀ w : Claim → Bool,
-    (∀ q ∈ Γ, classicalEval w q = true) → classicalEval w p = true
+/-- Toda consecuencia que respete los modelos bivalentes de accesibilidad
+universal con nombres distintos debe respetar el contraejemplo del artículo. -/
+def RespectsClassical (R : Logic) : Prop :=
+  ∀ ⦃Γ p⦄, R Γ p → ∀ {W : Type} (M : Model W Comparison),
+    Bivalent M → Universal M.toFrame → Pool.Distinct M.toFrame → ValidIn M Γ p
 
-theorem lp_respects_classical : RespectsClassical Entails :=
-  fun _ _ h => entails_classically h
+theorem modal_respects_classical : RespectsClassical Entails :=
+  fun _ _ h _ M _ _ _ => h M
 
-theorem bivalent_obstruction {R : List Statement → Statement → Prop} (h : RespectsClassical R)
-    (c : Comparison) : ¬ R premises (equality .ordinary c) := by
-  intro hr
-  let w := fun a : Claim => decide (a.world = .A)
-  have hp : ∀ q ∈ premises, classicalEval w q = true := by
-    intro q hq
-    simp [premises,barrier] at hq
-    rcases hq with rfl | rfl | rfl <;> rfl
-  exact Bool.false_ne_true (h _ _ hr w hp)
+theorem bivalent_obstruction {R : Logic} (h : RespectsClassical R) (c : Comparison) :
+    ¬ R premises (equality .ordinary c) :=
+  fun hr => h hr classicalCounter counter_bivalent triangle_universal
+    (fun _ _ e => e) .ordinary (coexistence.1 _)
 
 /-- Reproducir todas las respuestas del programa de SAT con *algún*
 programa ordinario y algún reloj polinómico. -/

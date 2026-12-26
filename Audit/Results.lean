@@ -8,7 +8,7 @@ extensiones finitas. Las igualdades relativizadas se deducen desde las
 máquinas. Ninguna se presupone como hecho externo.
 -/
 namespace Audit.Results
-open Machine QBF Compiler Hardness Separation Article Argument LP
+open Machine QBF Compiler Hardness Separation Article Argument Modal
 
 theorem tqbf_hard : HardFor PSPACE TQBF := by
   rintro L ⟨M,p,h⟩
@@ -33,9 +33,9 @@ theorem B_space_separates : PWith B ≠ PSPACEWith B := by
   intro h
   exact B_separates (included_antisymm (P_subset_NP B) (by rw [h]; exact NP_subset_PSPACE B))
 
-theorem all_premises : Models concrete premises := premises_spec.mpr A_collapse
+theorem all_premises (O : Oracle) : Models concrete O premises := premises_spec.mpr A_collapse
 
-theorem canonical_barrier : Models concrete barrier := barrier_spec.mpr relativized_barrier
+theorem canonical_barrier (O : Oracle) : Models concrete O barrier := barrier_spec.mpr relativized_barrier
 
 theorem positive_A (c : Comparison) : comparisonAt A c := by
   cases c
@@ -89,8 +89,8 @@ theorem ordinary_iff_tqbf : ordinaryConclusion ↔ P TQBF := by
 theorem simulation_A_iff : PolynomialSimulation A ↔ ordinaryConclusion := by
   rw [simulation_iff,oracle_language,ordinary_iff_tqbf]
 
-theorem concrete_goals_iff :
-    Holds concrete (.conj (equality .ordinary .np) (equality .ordinary .space)) ↔
+theorem concrete_goals_iff (O : Oracle) :
+    Holds concrete O (.conj (equality .ordinary .np) (equality .ordinary .space)) ↔
     P TQBF := conclusion_spec.trans ordinary_iff_tqbf
 
 end Audit.Results

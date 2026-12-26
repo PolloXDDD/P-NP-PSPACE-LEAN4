@@ -3,11 +3,21 @@ import Audit.Verdict
 /-! Instancias pequeñas para inspeccionar la codificación y los casos límite.
 Todas se demuestran en Lean y forman parte de la compilación normal. -/
 namespace Audit.Examples
-open Machine QBF LP Argument
+open Machine QBF Modal Argument
 
 theorem designated_contradiction :
-    Models inconsistent [.atom true, .neg (.atom true)] ∧ ¬ Holds inconsistent (.atom false) :=
-  ⟨(models_cons ..).mpr ⟨rfl,(models_cons ..).mpr ⟨rfl,models_nil _⟩⟩,Bool.false_ne_true⟩
+    Models inconsistent () [.atom true,.neg (.atom true)] ∧
+    ¬ Holds inconsistent () (.atom false) := inconsistency_possible
+
+theorem absent_supports :
+    ∃ M : Model Unit Bool, ¬ Holds M () (.atom true) ∧ ¬ Holds M () (.neg (.atom true)) :=
+  ⟨⟨⟨fun _ _ => True,fun _ => ()⟩,fun _ _ => .neither⟩,id,id⟩
+
+theorem possibilities_without_actuality (c : Comparison) :
+    Holds classicalCounter .ordinary (.dia (.atom c)) ∧
+    Holds classicalCounter .ordinary (.dia (.neg (.atom c))) ∧
+    ¬ Holds classicalCounter .ordinary (.atom c) :=
+  ⟨(holds_dia ..).mpr ⟨.A,trivial,trivial⟩,(holds_dia ..).mpr ⟨.B,trivial,trivial⟩,id⟩
 
 def sample : Word := encodeSAT 1 (.var 0)
 

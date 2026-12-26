@@ -1,19 +1,22 @@
 import Audit.Logic.Tableau
-import Audit.Argument
 
-/-! Completitud de los tableaux para la consecuencia de LP. -/
-namespace Audit.LP
+/-! Completitud de los tableaux en un diagrama de sucesores finitos. -/
+namespace Audit.Modal
 
-variable {α : Type}
+variable {L : Type}
 
-def Complete (Γ Δ : List (Normal α)) : Prop :=
+def Complete (Γ Δ : List (Normal L)) : Prop :=
   ∀ ⦃G D⦄, Unsat G D Γ Δ → Closed G D Γ Δ
 
-variable {Γ Δ : List (Normal α)}
+variable {Γ Δ : List (Normal L)}
 
-theorem Complete.left (p : Normal α) (h : Complete Γ Δ) : Complete (p::Γ) Δ := by
+theorem Complete.left (p : Normal L) (h : Complete Γ Δ) : Complete (p::Γ) Δ := by
   induction p generalizing Γ with
-  | lit l =>
+  | top =>
+    intro G D hn
+    exact .leftTop (h (fun v g d ha hb => hn v g d (all_cons.mpr ⟨trivial,ha⟩) hb))
+  | bot => exact fun _ _ _ => .leftBot
+  | lit =>
     intro G D hn
     apply Closed.leftLit
     apply h
@@ -25,29 +28,28 @@ theorem Complete.left (p : Normal α) (h : Complete Γ Δ) : Complete (p::Γ) Δ
     apply Closed.leftBoth
     apply hp (hq h)
     intro v hg hd ha hb
-    rw [all_cons,all_cons] at ha
-    apply hn v hg hd _ hb
-    rw [all_cons,Normal.read,Bool.and_eq_true]
-    exact ⟨⟨ha.1,ha.2.1⟩,ha.2.2⟩
+    obtain ⟨a,b⟩ := all_cons.mp ha
+    obtain ⟨b,c⟩ := all_cons.mp b
+    exact hn v hg hd (all_cons.mpr ⟨⟨a,b⟩,c⟩) hb
   | either p q hp hq =>
     intro G D hn
     apply Closed.leftEither
     · apply hp h
       intro v hg hd ha hb
-      rw [all_cons] at ha
-      apply hn v hg hd _ hb
-      rw [all_cons,Normal.read,Bool.or_eq_true]
-      exact ⟨Or.inl ha.1,ha.2⟩
+      obtain ⟨a,b⟩ := all_cons.mp ha
+      exact hn v hg hd (all_cons.mpr ⟨Or.inl a,b⟩) hb
     · apply hq h
       intro v hg hd ha hb
-      rw [all_cons] at ha
-      apply hn v hg hd _ hb
-      rw [all_cons,Normal.read,Bool.or_eq_true]
-      exact ⟨Or.inr ha.1,ha.2⟩
+      obtain ⟨a,b⟩ := all_cons.mp ha
+      exact hn v hg hd (all_cons.mpr ⟨Or.inr a,b⟩) hb
 
-theorem Complete.right (p : Normal α) (h : Complete Γ Δ) : Complete Γ (p::Δ) := by
+theorem Complete.right (p : Normal L) (h : Complete Γ Δ) : Complete Γ (p::Δ) := by
   induction p generalizing Δ with
-  | lit l =>
+  | top => exact fun _ _ _ => .rightTop
+  | bot =>
+    intro G D hn
+    exact .rightBot (h (fun v g d ha hb => hn v g d ha (all_cons.mpr ⟨id,hb⟩)))
+  | lit =>
     intro G D hn
     apply Closed.rightLit
     apply h
@@ -59,27 +61,22 @@ theorem Complete.right (p : Normal α) (h : Complete Γ Δ) : Complete Γ (p::Δ
     apply Closed.rightBoth
     · apply hp h
       intro v hg hd ha hb
-      rw [all_cons] at hb
-      apply hn v hg hd ha
-      rw [all_cons,Normal.read,Bool.and_eq_false_iff]
-      exact ⟨Or.inl hb.1,hb.2⟩
+      obtain ⟨a,b⟩ := all_cons.mp hb
+      exact hn v hg hd ha (all_cons.mpr ⟨fun y => a y.1,b⟩)
     · apply hq h
       intro v hg hd ha hb
-      rw [all_cons] at hb
-      apply hn v hg hd ha
-      rw [all_cons,Normal.read,Bool.and_eq_false_iff]
-      exact ⟨Or.inr hb.1,hb.2⟩
+      obtain ⟨a,b⟩ := all_cons.mp hb
+      exact hn v hg hd ha (all_cons.mpr ⟨fun y => a y.2,b⟩)
   | either p q hp hq =>
     intro G D hn
     apply Closed.rightEither
     apply hp (hq h)
     intro v hg hd ha hb
-    rw [all_cons,all_cons] at hb
-    apply hn v hg hd ha
-    rw [all_cons,Normal.read,Bool.or_eq_false_iff]
-    exact ⟨⟨hb.1,hb.2.1⟩,hb.2.2⟩
+    obtain ⟨a,b⟩ := all_cons.mp hb
+    obtain ⟨b,c⟩ := all_cons.mp b
+    exact hn v hg hd ha (all_cons.mpr ⟨fun y => y.elim a b,c⟩)
 
-theorem tableaux_complete (Γ Δ : List (Normal α)) : Complete Γ Δ := by
+theorem tableaux_complete (Γ Δ : List (Normal L)) : Complete Γ Δ := by
   induction Γ with
   | cons p _ ih => exact ih.left p
   | nil =>
@@ -87,45 +84,30 @@ theorem tableaux_complete (Γ Δ : List (Normal α)) : Complete Γ Δ := by
     | nil => exact fun _ _ => saturated
     | cons p _ ih => exact ih.right p
 
-/-- Derivabilidad sintáctica: se cierra el intento de designar las
-premisas y dejar la conclusión sin soporte positivo. -/
-def Derives (prem : List (Formula α)) (goal : Formula α) : Prop :=
-  Closed [] [] (prem.map (fun p => normalize p true)) [normalize goal true]
+variable {α W : Type}
 
-theorem designated_norms (v : Valuation α) (prem : List (Formula α)) :
-    All (Normal.read v) true (prem.map (fun p => normalize p true)) ↔ Models v prem := by
+def ProofAt (D : Diagram W) (w : W) (prem : List (Formula α)) (p : Formula α) : Prop :=
+  Closed [] [] (prem.map (fun q => normalize D q w true)) [normalize D p w true]
+
+theorem designated_norms (D : Diagram W) (w : W) (v : Valuation W α)
+    (prem : List (Formula α)) :
+    All (Normal.read (readLiteral v)) (prem.map (fun q => normalize D q w true)) ↔
+      Models ⟨D.frame,v⟩ w prem := by
   simp [All,Models,normalize_positive]
 
-theorem adequacy (prem : List (Formula α)) (goal : Formula α) :
-    Derives prem goal ↔ Entails prem goal := by
+theorem local_adequacy (D : Diagram W) (w : W) (prem : List (Formula α)) (p : Formula α) :
+    ProofAt D w prem p ↔ ∀ v : Valuation W α, Models ⟨D.frame,v⟩ w prem → Holds ⟨D.frame,v⟩ w p := by
   constructor
   · intro h v hv
     apply (normalize_positive ..).mp
-    cases he : (normalize goal true).read v with
-    | true => rfl
-    | false =>
-      exact (Closed.sound h v all_nil all_nil ((designated_norms ..).mpr hv)
-        (all_cons.mpr ⟨he,all_nil⟩)).elim
+    apply Classical.byContradiction
+    intro hn
+    exact (Closed.sound h) _ all_nil all_nil ((designated_norms ..).mpr hv)
+      (all_cons.mpr ⟨hn,all_nil⟩)
   · intro h
     apply tableaux_complete
-    intro v _ _ hv hn
-    have he := (normalize_positive v goal).mpr (h v ((designated_norms ..).mp hv))
-    exact Bool.false_ne_true ((all_cons.mp hn).1.symm.trans he)
+    intro r _ _ hp hn
+    obtain ⟨v,rfl⟩ := read_surjective r
+    exact (all_cons.mp hn).1 ((normalize_positive ..).mpr (h v ((designated_norms ..).mp hp)))
 
-theorem no_derivation_of_explosion :
-    ¬ Derives [.atom true,.neg (.atom true)] (.atom false) :=
-  fun h => non_explosion ((adequacy ..).mp h)
-
-open Argument
-
-theorem selection_derivable (c : Comparison) : Derives premises (equality .A c) :=
-  (adequacy ..).mpr (choose_equality c)
-
-theorem transfer_underivable (c : Comparison) : ¬ Derives premises (equality .ordinary c) :=
-  fun h => conclusion_fails c ((adequacy ..).mp h)
-
-theorem contradiction_insufficient (c : Comparison) :
-    ¬ Derives (separation .A c :: premises) (equality .ordinary c) :=
-  fun h => even_with_contradiction c ((adequacy ..).mp h)
-
-end Audit.LP
+end Audit.Modal

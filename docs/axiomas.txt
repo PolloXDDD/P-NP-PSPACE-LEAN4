@@ -1,19 +1,31 @@
-'Audit.Argument.different_atoms' depends on axioms: [propext]
-'Audit.Argument.choose_A' depends on axioms: [propext, Classical.choice]
-'Audit.Argument.choose_B' depends on axioms: [propext, Classical.choice]
-'Audit.Argument.choose_equality' depends on axioms: [propext, Classical.choice]
-'Audit.Argument.free_ground' depends on axioms: [propext, Classical.choice]
+'Audit.Argument.triangle_universal' does not depend on any axioms
+'Audit.Argument.three_distinct' does not depend on any axioms
+'Audit.Argument.choose_A' does not depend on any axioms
+'Audit.Argument.choose_B' does not depend on any axioms
+'Audit.Argument.choose_equality' does not depend on any axioms
+'Audit.Argument.free_ground' does not depend on any axioms
+'Audit.Argument.counter_bivalent' depends on axioms: [propext]
 'Audit.Argument.coexistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Argument.possibilities' does not depend on any axioms
 'Audit.Argument.first_step_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Argument.conclusion_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Argument.joint_conclusion_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Argument.equivalence_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Argument.material_equivalence_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Audit.Argument.even_with_contradiction' depends on axioms: [propext, Classical.choice]
-'Audit.Argument.no_negative_transfer' depends on axioms: [propext, Classical.choice]
+'Audit.Argument.even_with_contradiction' does not depend on any axioms
+'Audit.Argument.no_negative_transfer' does not depend on any axioms
+'Audit.Argument.strong_counter' does not depend on any axioms
+'Audit.Argument.strong_failure' does not depend on any axioms
+'Audit.Article.concrete_bivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Article.concrete_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Article.equality_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Article.separation_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Article.possible_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Article.possibleNeg_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Article.necessary_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Article.distinct_oracles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Article.B_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Article.named_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Article.concrete_B' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Article.no_B_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Article.barrier_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -261,13 +273,28 @@
 'Audit.Cook.verify_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Cook.guess_verify' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Cook.certificate_NP' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Audit.Examples.designated_contradiction' depends on axioms: [propext, Classical.choice]
+'Audit.Examples.designated_contradiction' does not depend on any axioms
+'Audit.Examples.absent_supports' does not depend on any axioms
+'Audit.Examples.possibilities_without_actuality' does not depend on any axioms
 'Audit.Examples.sample_bits' does not depend on any axioms
 'Audit.Examples.concrete_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Examples.negative_sat' depends on axioms: [propext, Classical.choice]
 'Audit.Examples.empty_word_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Examples.free_variable_rejected' depends on axioms: [propext, Classical.choice]
 'Audit.Examples.quantifier_order' depends on axioms: [propext, Classical.choice]
+'Audit.Existence.steps_iff' depends on axioms: [propext, Quot.sound]
+'Audit.Existence.combined_derivation' depends on axioms: [propext, Quot.sound]
+'Audit.Existence.positive_witness' depends on axioms: [propext, Quot.sound]
+'Audit.Existence.some_system' depends on axioms: [propext, Quot.sound]
+'Audit.Existence.negative_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Existence.all_sources_unsound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Existence.no_faithful_all_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Existence.sound_derivation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Existence.faithful_pool_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Existence.left_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Existence.faithful_existence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Existence.minimal_faithful_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Existence.faithful_iff_tqbf' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Hardness.eval_assign' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Hardness.eval_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Hardness.eval_setBits' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -387,39 +414,45 @@
 'Audit.Hardness.scope_instruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Hardness.scope_dispatch' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Hardness.scope_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Audit.LP.Value.supports' does not depend on any axioms
-'Audit.LP.Value.flip_supports' does not depend on any axioms
-'Audit.LP.Value.meet_supports' depends on axioms: [propext, Classical.choice]
-'Audit.LP.Value.join_supports' depends on axioms: [propext, Classical.choice]
-'Audit.LP.Value.double_flip' does not depend on any axioms
-'Audit.LP.models_nil' depends on axioms: [propext, Classical.choice]
-'Audit.LP.models_cons' depends on axioms: [propext, Classical.choice]
-'Audit.LP.holds_neg' depends on axioms: [propext, Classical.choice]
-'Audit.LP.holds_conj' depends on axioms: [propext, Classical.choice]
-'Audit.LP.holds_disj' depends on axioms: [propext, Classical.choice]
-'Audit.LP.holds_both' depends on axioms: [propext, Classical.choice]
-'Audit.LP.equivalent_iff' depends on axioms: [propext, Classical.choice]
-'Audit.LP.project_left' depends on axioms: [propext, Classical.choice]
-'Audit.LP.classical_embedding' depends on axioms: [propext, Classical.choice]
-'Audit.LP.classical_holds' depends on axioms: [propext, Classical.choice]
-'Audit.LP.entails_classically' depends on axioms: [propext, Classical.choice]
-'Audit.LP.non_explosion' depends on axioms: [propext, Classical.choice]
-'Audit.LP.material_detachment_fails' depends on axioms: [propext, Classical.choice]
-'Audit.LP.Complete.left' depends on axioms: [propext, Quot.sound]
-'Audit.LP.Complete.right' depends on axioms: [propext, Quot.sound]
-'Audit.LP.tableaux_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Audit.LP.designated_norms' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Audit.LP.adequacy' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Audit.LP.no_derivation_of_explosion' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Audit.LP.selection_derivable' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Audit.LP.transfer_underivable' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Audit.LP.contradiction_insufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Audit.LP.normalize_correct' depends on axioms: [propext, Classical.choice]
-'Audit.LP.normalize_positive' depends on axioms: [propext, Classical.choice]
-'Audit.LP.all_cons' depends on axioms: [propext, Quot.sound]
-'Audit.LP.all_nil' depends on axioms: [propext, Quot.sound]
-'Audit.LP.Closed.sound' depends on axioms: [propext, Quot.sound]
-'Audit.LP.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Modal.adequacy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Modal.finite_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Modal.no_derivation_of_explosion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Modal.no_derivation_modal_explosion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Modal.selection_derivable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Modal.transfer_underivable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Modal.contradiction_insufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Modal.strengthened_underivable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Modal.Complete.left' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.Complete.right' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.tableaux_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Modal.designated_norms' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.local_adequacy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Modal.Filtration.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Modal.Filtration.all_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Modal.Filtration.some_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Modal.Filtration.truth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Modal.Filtration.premises_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Modal.Filtration.goal_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Modal.Normal.every_spec' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.Normal.any_spec' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.normalize_correct' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.normalize_positive' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.read_surjective' depends on axioms: [Quot.sound]
+'Audit.Modal.Filtration.mem_parts' does not depend on any axioms
+'Audit.Modal.Filtration.basis_contains' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.Filtration.profiles_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Modal.Filtration.mem_profiles' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.Filtration.states_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Modal.Filtration.states_all' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.Filtration.Table.adjacent' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.Filtration.mark_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Modal.Filtration.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Modal.Filtration.pick_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Modal.Filtration.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Modal.all_cons' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.all_nil' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.Closed.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Modal.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Machine.run_add' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Machine.run_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Machine.run_stopped' depends on axioms: [propext, Classical.choice]
@@ -431,6 +464,97 @@
 'Audit.Machine.query_length' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Machine.reply_spec' depends on axioms: [propext, Classical.choice]
 'Audit.Machine.different_runs' depends on axioms: [propext, Classical.choice]
+'Audit.Modal.universal_equivalence' does not depend on any axioms
+'Audit.Modal.box_T' does not depend on any axioms
+'Audit.Modal.box_four' does not depend on any axioms
+'Audit.Modal.dia_five' does not depend on any axioms
+'Audit.Modal.name_to_dia' does not depend on any axioms
+'Audit.Modal.box_to_actual_iff' does not depend on any axioms
+'Audit.Modal.possible_to_actual_iff' does not depend on any axioms
+'Audit.Modal.name_to_actual_iff' does not depend on any axioms
+'Audit.Modal.classical_fragment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Modal.no_glut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Modal.inconsistency_possible' does not depend on any axioms
+'Audit.Modal.non_explosion' does not depend on any axioms
+'Audit.Modal.modal_non_explosion' does not depend on any axioms
+'Audit.Modal.material_detachment_fails' does not depend on any axioms
+'Audit.Modal.Pool.source_at' does not depend on any axioms
+'Audit.Modal.Pool.same_sources' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.Pool.collect_eq' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.Pool.collect_fixed' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.Pool.generated_iff' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.Pool.same_eval' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.Pool.stable' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.Pool.transfer' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.Pool.transfer_in' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.Reports.below_refl' does not depend on any axioms
+'Audit.Modal.Reports.other' depends on axioms: [propext]
+'Audit.Modal.Reports.at_summary' depends on axioms: [propext]
+'Audit.Modal.Reports.generated_iff' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.Reports.upwards' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.Reports.stable' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.Reports.transfer' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.Reports.possible_to_report' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.Reports.test_generated' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.Reports.is_system' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.Reports.genuinely_modal' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.semantic_tarski' does not depend on any axioms
+'Audit.Modal.semantic_subst' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.semantic_system' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.system_paraconsistent' does not depend on any axioms
+'Audit.Modal.entailment_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Modal.Pool.four_universal' does not depend on any axioms
+'Audit.Modal.Pool.four_distinct' does not depend on any axioms
+'Audit.Modal.Pool.test_generated' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.Pool.non_explosive' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.Pool.genuinely_modal' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.Pool.is_system' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.Pool.transfer_iff' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.Value.ext' depends on axioms: [propext]
+'Audit.Modal.Value.double_flip' does not depend on any axioms
+'Audit.Modal.Value.both_iff' depends on axioms: [propext]
+'Audit.Modal.Value.neither_iff' depends on axioms: [propext]
+'Audit.Modal.models_nil' does not depend on any axioms
+'Audit.Modal.models_cons' does not depend on any axioms
+'Audit.Modal.holds_neg' does not depend on any axioms
+'Audit.Modal.holds_conj' does not depend on any axioms
+'Audit.Modal.holds_disj' does not depend on any axioms
+'Audit.Modal.holds_at' does not depend on any axioms
+'Audit.Modal.holds_box' does not depend on any axioms
+'Audit.Modal.holds_dia' does not depend on any axioms
+'Audit.Modal.holds_both' depends on axioms: [propext]
+'Audit.Modal.box_duality' does not depend on any axioms
+'Audit.Modal.dia_duality' does not depend on any axioms
+'Audit.Modal.eval_subst' depends on axioms: [propext, Quot.sound]
+'Audit.Modal.models_subst' depends on axioms: [propext, Quot.sound]
+'Audit.Operational.embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Operational.diagnostic_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Operational.diagnostic_yes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Operational.diagnostic_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Operational.diagnostic_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Operational.diagnostic_premises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Operational.substitution_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Operational.no_structural_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Operational.single_step_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.OracleWorlds.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.OracleWorlds.consistent_premises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.OracleWorlds.two_possibilities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.OracleWorlds.neither_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.OracleWorlds.not_a_possible_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.OracleWorlds.modal_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.OracleWorlds.no_oracle_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.OracleWorlds.modal_step_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.OracleWorlds.combined_generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.OracleWorlds.combined_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.OracleWorlds.designation_is_not_a_decider' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Positive.positive_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Positive.contested_premises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Positive.contested_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Positive.contested_reflects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Positive.glut_to_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Positive.glut_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Positive.positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Positive.combined_fails_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.QBF.Reader.stack_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.QBF.Reader.rank_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.QBF.Reader.width_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -497,6 +621,17 @@
 'Audit.QBF.query_before_halt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.QBF.no_second_query' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.QBF.exactly_one_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reception.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reception.keeps_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reception.received_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reception.sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reception.premises_received' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reception.article_received' depends on axioms: [propext, Quot.sound]
+'Audit.Reception.objection_received' depends on axioms: [propext, Quot.sound]
+'Audit.Reception.neither_source_replaced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reception.no_faithfulness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reception.positive_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Reception.directed_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Machine.execute_endQuery' depends on axioms: [propext, Classical.choice]
 'Audit.Machine.step_endQuery' depends on axioms: [propext, Classical.choice]
 'Audit.Machine.run_endQuery' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -586,10 +721,11 @@
 'Audit.Machine.sameBehavior_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Machine.sameAcceptance_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Verdict.consistent_premises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Verdict.existential_audit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Verdict.designation_is_not_a_decider' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Verdict.inference' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Audit.Verdict.lp_respects_classical' depends on axioms: [propext, Classical.choice]
-'Audit.Verdict.bivalent_obstruction' depends on axioms: [propext]
+'Audit.Verdict.modal_respects_classical' does not depend on any axioms
+'Audit.Verdict.bivalent_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Verdict.implementation_iff_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Verdict.implementation_iff_np' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Verdict.oracle_algorithm' depends on axioms: [propext, Classical.choice, Quot.sound]
