@@ -560,7 +560,7 @@ Audit.Modal.Reports.calculus_eq {α : Type} : Audit.Modal.Reports.Derives = Audi
 
 ### `Audit.Modal.Reports.syntactic_witness`
 
-[Prueba](../../Audit/Logic/ReportAdequacy.lean#L39) · [Axiomas](../axiomas.txt#L625) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 478
+[Prueba](../../Audit/Logic/ReportAdequacy.lean#L39) · [Axiomas](../axiomas.txt#L625) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 483
 
 ```lean
 Audit.Modal.Reports.syntactic_witness :

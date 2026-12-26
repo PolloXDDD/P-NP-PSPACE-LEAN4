@@ -4,12 +4,12 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 lean --version
 lake build
+lake env lean scripts/Scope.lean
 python3 scripts/axioms.py
 lake env lean Axioms.lean > .lake/axiomas.txt
 diff --unified docs/axiomas.txt .lake/axiomas.txt
 python3 scripts/axioms.py --index
 lake env lean scripts/Check.lean
-lake env lean scripts/Scope.lean
 python3 scripts/scope.py
 lake env lean scripts/Statements.lean > .lake/enunciados.txt
 diff --unified docs/enunciados.txt .lake/enunciados.txt

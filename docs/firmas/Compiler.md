@@ -23,7 +23,7 @@ Sin citas directas a otros teoremas del inventario.
 
 ### `Audit.Compiler.can_bits`
 
-[Prueba](../../Audit/Compiler/Basic.lean#L19) · [Axiomas](../axiomas.txt#L62) · Parámetros externos 4 · De prueba 0 · Teoremas en el cierre 17
+[Prueba](../../Audit/Compiler/Basic.lean#L19) · [Axiomas](../axiomas.txt#L62) · Parámetros externos 4 · De prueba 0 · Teoremas en el cierre 19
 
 ```lean
 Audit.Compiler.can_bits {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -91,7 +91,7 @@ Audit.Compiler.select_exec {r : Audit.Compiler.Resource} {O : Audit.Machine.Orac
 
 ### `Audit.Compiler.can_select`
 
-[Prueba](../../Audit/Compiler/Basic.lean#L52) · [Axiomas](../axiomas.txt#L67) · Parámetros externos 10 · De prueba 2 · Teoremas en el cierre 27
+[Prueba](../../Audit/Compiler/Basic.lean#L52) · [Axiomas](../axiomas.txt#L67) · Parámetros externos 10 · De prueba 2 · Teoremas en el cierre 29
 
 ```lean
 Audit.Compiler.can_select {α β : Type} [Audit.Compiler.Data α] [Audit.Compiler.Data β]
@@ -100,11 +100,11 @@ Audit.Compiler.can_select {α β : Type} [Audit.Compiler.Data α] [Audit.Compile
   Audit.Compiler.Can r O fun z => if z.fst = Bool.true then g z.snd else h z.snd
 ```
 
-**Citas directas** [`Compiler.Exec.weaken`](Compiler.md#auditcompilerexecweaken) · [`Compiler.Works.weaken`](Compiler.md#auditcompilerworksweaken) · [`Compiler.select_exec`](Compiler.md#auditcompilerselect_exec) · [`Compiler.width_pair`](Compiler.md#auditcompilerwidth_pair)
+**Citas directas** [`Compiler.Bound.mono`](Complementos.md#auditcompilerboundmono) · [`Compiler.Exec.weaken`](Compiler.md#auditcompilerexecweaken) · [`Compiler.Works.weaken`](Compiler.md#auditcompilerworksweaken) · [`Compiler.select_exec`](Compiler.md#auditcompilerselect_exec) · [`Compiler.width_pair`](Compiler.md#auditcompilerwidth_pair)
 
 ### `Audit.Compiler.Can.cond`
 
-[Prueba](../../Audit/Compiler/Basic.lean#L68) · [Axiomas](../axiomas.txt#L68) · Parámetros externos 12 · De prueba 3 · Teoremas en el cierre 61
+[Prueba](../../Audit/Compiler/Basic.lean#L68) · [Axiomas](../axiomas.txt#L68) · Parámetros externos 12 · De prueba 3 · Teoremas en el cierre 63
 
 ```lean
 Audit.Compiler.Can.cond {β γ : Type} [Audit.Compiler.Data β] [Audit.Compiler.Data γ]
@@ -117,7 +117,7 @@ Audit.Compiler.Can.cond {β γ : Type} [Audit.Compiler.Data β] [Audit.Compiler.
 
 ### `Audit.Compiler.Can.not`
 
-[Prueba](../../Audit/Compiler/Basic.lean#L72) · [Axiomas](../axiomas.txt#L69) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 66
+[Prueba](../../Audit/Compiler/Basic.lean#L72) · [Axiomas](../axiomas.txt#L69) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 68
 
 ```lean
 Audit.Compiler.Can.not {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -129,7 +129,7 @@ Audit.Compiler.Can.not {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.
 
 ### `Audit.Compiler.Can.and`
 
-[Prueba](../../Audit/Compiler/Basic.lean#L75) · [Axiomas](../axiomas.txt#L70) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 66
+[Prueba](../../Audit/Compiler/Basic.lean#L75) · [Axiomas](../axiomas.txt#L70) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 68
 
 ```lean
 Audit.Compiler.Can.and {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -141,7 +141,7 @@ Audit.Compiler.Can.and {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.
 
 ### `Audit.Compiler.Can.or`
 
-[Prueba](../../Audit/Compiler/Basic.lean#L79) · [Axiomas](../axiomas.txt#L71) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 66
+[Prueba](../../Audit/Compiler/Basic.lean#L79) · [Axiomas](../axiomas.txt#L71) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 68
 
 ```lean
 Audit.Compiler.Can.or {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -153,7 +153,7 @@ Audit.Compiler.Can.or {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.R
 
 ### `Audit.Compiler.can_cons`
 
-[Prueba](../../Audit/Compiler/Basic.lean#L83) · [Axiomas](../axiomas.txt#L72) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 15
+[Prueba](../../Audit/Compiler/Basic.lean#L83) · [Axiomas](../axiomas.txt#L72) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 17
 
 ```lean
 Audit.Compiler.can_cons {r : Audit.Compiler.Resource} {O : Audit.Machine.Oracle} (b : Bool) :
@@ -164,7 +164,7 @@ Audit.Compiler.can_cons {r : Audit.Compiler.Resource} {O : Audit.Machine.Oracle}
 
 ### `Audit.Compiler.Can.cons`
 
-[Prueba](../../Audit/Compiler/Basic.lean#L87) · [Axiomas](../axiomas.txt#L73) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 64
+[Prueba](../../Audit/Compiler/Basic.lean#L87) · [Axiomas](../axiomas.txt#L73) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 66
 
 ```lean
 Audit.Compiler.Can.cons {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -176,7 +176,7 @@ Audit.Compiler.Can.cons {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler
 
 ### `Audit.Compiler.can_tail`
 
-[Prueba](../../Audit/Compiler/Basic.lean#L92) · [Axiomas](../axiomas.txt#L74) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 29
+[Prueba](../../Audit/Compiler/Basic.lean#L92) · [Axiomas](../axiomas.txt#L74) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 31
 
 ```lean
 Audit.Compiler.can_tail {r : Audit.Compiler.Resource} {O : Audit.Machine.Oracle} :
@@ -187,7 +187,7 @@ Audit.Compiler.can_tail {r : Audit.Compiler.Resource} {O : Audit.Machine.Oracle}
 
 ### `Audit.Compiler.can_head`
 
-[Prueba](../../Audit/Compiler/Basic.lean#L99) · [Axiomas](../axiomas.txt#L75) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 36
+[Prueba](../../Audit/Compiler/Basic.lean#L99) · [Axiomas](../axiomas.txt#L75) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 38
 
 ```lean
 Audit.Compiler.can_head {r : Audit.Compiler.Resource} {O : Audit.Machine.Oracle} (f : Option Bool → Bool) :
@@ -198,7 +198,7 @@ Audit.Compiler.can_head {r : Audit.Compiler.Resource} {O : Audit.Machine.Oracle}
 
 ### `Audit.Compiler.Can.tail`
 
-[Prueba](../../Audit/Compiler/Basic.lean#L111) · [Axiomas](../axiomas.txt#L76) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 38
+[Prueba](../../Audit/Compiler/Basic.lean#L111) · [Axiomas](../axiomas.txt#L76) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 40
 
 ```lean
 Audit.Compiler.Can.tail {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -210,7 +210,7 @@ Audit.Compiler.Can.tail {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler
 
 ### `Audit.Compiler.Can.head`
 
-[Prueba](../../Audit/Compiler/Basic.lean#L114) · [Axiomas](../axiomas.txt#L77) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 45
+[Prueba](../../Audit/Compiler/Basic.lean#L114) · [Axiomas](../axiomas.txt#L77) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 47
 
 ```lean
 Audit.Compiler.Can.head {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -222,7 +222,7 @@ Audit.Compiler.Can.head {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler
 
 ### `Audit.Compiler.Can.isEmpty`
 
-[Prueba](../../Audit/Compiler/Basic.lean#L118) · [Axiomas](../axiomas.txt#L78) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 45
+[Prueba](../../Audit/Compiler/Basic.lean#L118) · [Axiomas](../axiomas.txt#L78) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 47
 
 ```lean
 Audit.Compiler.Can.isEmpty {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -234,7 +234,7 @@ Audit.Compiler.Can.isEmpty {α : Type} [Audit.Compiler.Data α] {r : Audit.Compi
 
 ### `Audit.Compiler.can_query`
 
-[Prueba](../../Audit/Compiler/Basic.lean#L121) · [Axiomas](../axiomas.txt#L79) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 34
+[Prueba](../../Audit/Compiler/Basic.lean#L121) · [Axiomas](../axiomas.txt#L79) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 36
 
 ```lean
 Audit.Compiler.can_query {r : Audit.Compiler.Resource} {O : Audit.Machine.Oracle} : Audit.Compiler.Can r O O
@@ -244,7 +244,7 @@ Audit.Compiler.can_query {r : Audit.Compiler.Resource} {O : Audit.Machine.Oracle
 
 ### `Audit.Compiler.Can.succ`
 
-[Prueba](../../Audit/Compiler/Basic.lean#L130) · [Axiomas](../axiomas.txt#L80) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 34
+[Prueba](../../Audit/Compiler/Basic.lean#L130) · [Axiomas](../axiomas.txt#L80) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 36
 
 ```lean
 Audit.Compiler.Can.succ {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -256,7 +256,7 @@ Audit.Compiler.Can.succ {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler
 
 ### `Audit.Compiler.Can.pred`
 
-[Prueba](../../Audit/Compiler/Basic.lean#L133) · [Axiomas](../axiomas.txt#L81) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 43
+[Prueba](../../Audit/Compiler/Basic.lean#L133) · [Axiomas](../axiomas.txt#L81) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 45
 
 ```lean
 Audit.Compiler.Can.pred {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -268,7 +268,7 @@ Audit.Compiler.Can.pred {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler
 
 ### `Audit.Compiler.Can.isZero`
 
-[Prueba](../../Audit/Compiler/Basic.lean#L139) · [Axiomas](../axiomas.txt#L82) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 49
+[Prueba](../../Audit/Compiler/Basic.lean#L139) · [Axiomas](../axiomas.txt#L82) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 51
 
 ```lean
 Audit.Compiler.Can.isZero {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -529,7 +529,7 @@ Audit.Compiler.Works.seq {α β γ : Type} [Audit.Compiler.Data α] [Audit.Compi
 
 ### `Audit.Compiler.Can.of_time`
 
-[Prueba](../../Audit/Compiler/Computable.lean#L70) · [Axiomas](../axiomas.txt#L105) · Parámetros externos 8 · De prueba 1 · Teoremas en el cierre 11
+[Prueba](../../Audit/Compiler/Computable.lean#L70) · [Axiomas](../axiomas.txt#L105) · Parámetros externos 8 · De prueba 1 · Teoremas en el cierre 13
 
 ```lean
 Audit.Compiler.Can.of_time {α β : Type} [Audit.Compiler.Data α] [Audit.Compiler.Data β]
@@ -541,7 +541,7 @@ Audit.Compiler.Can.of_time {α β : Type} [Audit.Compiler.Data α] [Audit.Compil
 
 ### `Audit.Compiler.Can.output`
 
-[Prueba](../../Audit/Compiler/Computable.lean#L74) · [Axiomas](../axiomas.txt#L106) · Parámetros externos 8 · De prueba 1 · Teoremas en el cierre 8
+[Prueba](../../Audit/Compiler/Computable.lean#L74) · [Axiomas](../axiomas.txt#L106) · Parámetros externos 8 · De prueba 1 · Teoremas en el cierre 10
 
 ```lean
 Audit.Compiler.Can.output {α β : Type} [Audit.Compiler.Data α] [Audit.Compiler.Data β]
@@ -553,7 +553,7 @@ Audit.Compiler.Can.output {α β : Type} [Audit.Compiler.Data α] [Audit.Compile
 
 ### `Audit.Compiler.Can.comp`
 
-[Prueba](../../Audit/Compiler/Computable.lean#L79) · [Axiomas](../axiomas.txt#L107) · Parámetros externos 12 · De prueba 2 · Teoremas en el cierre 20
+[Prueba](../../Audit/Compiler/Computable.lean#L79) · [Axiomas](../axiomas.txt#L107) · Parámetros externos 12 · De prueba 2 · Teoremas en el cierre 22
 
 ```lean
 Audit.Compiler.Can.comp {α β γ : Type} [Audit.Compiler.Data α] [Audit.Compiler.Data β]
@@ -561,7 +561,7 @@ Audit.Compiler.Can.comp {α β γ : Type} [Audit.Compiler.Data α] [Audit.Compil
   (hg : Audit.Compiler.Can r O g) (hf : Audit.Compiler.Can r O f) : Audit.Compiler.Can r O fun x => g (f x)
 ```
 
-**Citas directas** [`Compiler.Works.output`](Compiler.md#auditcompilerworksoutput) · [`Compiler.Works.seq`](Compiler.md#auditcompilerworksseq) · [`Compiler.Works.weaken`](Compiler.md#auditcompilerworksweaken)
+**Citas directas** [`Compiler.Bound.mono`](Complementos.md#auditcompilerboundmono) · [`Compiler.Works.output`](Compiler.md#auditcompilerworksoutput) · [`Compiler.Works.seq`](Compiler.md#auditcompilerworksseq) · [`Compiler.Works.weaken`](Compiler.md#auditcompilerworksweaken)
 
 ### `Audit.Compiler.Can.congr`
 
@@ -577,7 +577,7 @@ Sin citas directas a otros teoremas del inventario.
 
 ### `Audit.Compiler.can_id`
 
-[Prueba](../../Audit/Compiler/Computable.lean#L89) · [Axiomas](../axiomas.txt#L109) · Parámetros externos 4 · De prueba 0 · Teoremas en el cierre 15
+[Prueba](../../Audit/Compiler/Computable.lean#L89) · [Axiomas](../axiomas.txt#L109) · Parámetros externos 4 · De prueba 0 · Teoremas en el cierre 17
 
 ```lean
 Audit.Compiler.can_id {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -600,7 +600,7 @@ Audit.Compiler.writeWord_exec (O : Audit.Machine.Oracle) (w y : Audit.Machine.Wo
 
 ### `Audit.Compiler.can_const`
 
-[Prueba](../../Audit/Compiler/Computable.lean#L103) · [Axiomas](../axiomas.txt#L111) · Parámetros externos 7 · De prueba 0 · Teoremas en el cierre 35
+[Prueba](../../Audit/Compiler/Computable.lean#L103) · [Axiomas](../axiomas.txt#L111) · Parámetros externos 7 · De prueba 0 · Teoremas en el cierre 37
 
 ```lean
 Audit.Compiler.can_const {α β : Type} [Audit.Compiler.Data α] [Audit.Compiler.Data β]
@@ -611,7 +611,7 @@ Audit.Compiler.can_const {α β : Type} [Audit.Compiler.Data α] [Audit.Compiler
 
 ### `Audit.Compiler.can_fst`
 
-[Prueba](../../Audit/Compiler/Computable.lean#L108) · [Axiomas](../axiomas.txt#L112) · Parámetros externos 6 · De prueba 0 · Teoremas en el cierre 45
+[Prueba](../../Audit/Compiler/Computable.lean#L108) · [Axiomas](../axiomas.txt#L112) · Parámetros externos 6 · De prueba 0 · Teoremas en el cierre 47
 
 ```lean
 Audit.Compiler.can_fst {α β : Type} [Audit.Compiler.Data α] [Audit.Compiler.Data β]
@@ -622,7 +622,7 @@ Audit.Compiler.can_fst {α β : Type} [Audit.Compiler.Data α] [Audit.Compiler.D
 
 ### `Audit.Compiler.can_snd`
 
-[Prueba](../../Audit/Compiler/Computable.lean#L118) · [Axiomas](../axiomas.txt#L113) · Parámetros externos 6 · De prueba 0 · Teoremas en el cierre 34
+[Prueba](../../Audit/Compiler/Computable.lean#L118) · [Axiomas](../axiomas.txt#L113) · Parámetros externos 6 · De prueba 0 · Teoremas en el cierre 36
 
 ```lean
 Audit.Compiler.can_snd {α β : Type} [Audit.Compiler.Data α] [Audit.Compiler.Data β]
@@ -633,7 +633,7 @@ Audit.Compiler.can_snd {α β : Type} [Audit.Compiler.Data α] [Audit.Compiler.D
 
 ### `Audit.Compiler.Can.fst`
 
-[Prueba](../../Audit/Compiler/Computable.lean#L128) · [Axiomas](../axiomas.txt#L114) · Parámetros externos 10 · De prueba 1 · Teoremas en el cierre 53
+[Prueba](../../Audit/Compiler/Computable.lean#L128) · [Axiomas](../axiomas.txt#L114) · Parámetros externos 10 · De prueba 1 · Teoremas en el cierre 55
 
 ```lean
 Audit.Compiler.Can.fst {α β γ : Type} [Audit.Compiler.Data α] [Audit.Compiler.Data β]
@@ -645,7 +645,7 @@ Audit.Compiler.Can.fst {α β γ : Type} [Audit.Compiler.Data α] [Audit.Compile
 
 ### `Audit.Compiler.Can.snd`
 
-[Prueba](../../Audit/Compiler/Computable.lean#L131) · [Axiomas](../axiomas.txt#L115) · Parámetros externos 10 · De prueba 1 · Teoremas en el cierre 43
+[Prueba](../../Audit/Compiler/Computable.lean#L131) · [Axiomas](../axiomas.txt#L115) · Parámetros externos 10 · De prueba 1 · Teoremas en el cierre 45
 
 ```lean
 Audit.Compiler.Can.snd {α β γ : Type} [Audit.Compiler.Data α] [Audit.Compiler.Data β]
@@ -677,7 +677,7 @@ Audit.Compiler.Works.pair {α β γ : Type} [Audit.Compiler.Data α] [Audit.Comp
 
 ### `Audit.Compiler.Can.pair`
 
-[Prueba](../../Audit/Compiler/Computable.lean#L151) · [Axiomas](../axiomas.txt#L117) · Parámetros externos 12 · De prueba 2 · Teoremas en el cierre 51
+[Prueba](../../Audit/Compiler/Computable.lean#L151) · [Axiomas](../axiomas.txt#L117) · Parámetros externos 12 · De prueba 2 · Teoremas en el cierre 53
 
 ```lean
 Audit.Compiler.Can.pair {α β γ : Type} [Audit.Compiler.Data α] [Audit.Compiler.Data β]
@@ -686,7 +686,7 @@ Audit.Compiler.Can.pair {α β γ : Type} [Audit.Compiler.Data α] [Audit.Compil
   Audit.Compiler.Can r O fun a => (f a, g a)
 ```
 
-**Citas directas** [`Compiler.Works.output`](Compiler.md#auditcompilerworksoutput) · [`Compiler.Works.pair`](Compiler.md#auditcompilerworkspair) · [`Compiler.Works.weaken`](Compiler.md#auditcompilerworksweaken)
+**Citas directas** [`Compiler.Bound.mono`](Complementos.md#auditcompilerboundmono) · [`Compiler.Works.output`](Compiler.md#auditcompilerworksoutput) · [`Compiler.Works.pair`](Compiler.md#auditcompilerworkspair) · [`Compiler.Works.weaken`](Compiler.md#auditcompilerworksweaken)
 
 ## [Audit/Compiler/Copy.lean](../../Audit/Compiler/Copy.lean)
 
@@ -968,7 +968,7 @@ Sin citas directas a otros teoremas del inventario.
 
 ### `Audit.Compiler.loop_exec`
 
-[Prueba](../../Audit/Compiler/Loop.lean#L32) · [Axiomas](../axiomas.txt#L139) · Parámetros externos 15 · De prueba 2 · Teoremas en el cierre 25
+[Prueba](../../Audit/Compiler/Loop.lean#L32) · [Axiomas](../axiomas.txt#L139) · Parámetros externos 15 · De prueba 2 · Teoremas en el cierre 26
 
 ```lean
 Audit.Compiler.loop_exec {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -983,11 +983,11 @@ Audit.Compiler.loop_exec {α : Type} [Audit.Compiler.Data α] {r : Audit.Compile
     (r.cost (List.length y) (Audit.Compiler.loopCost r N (p.val N) n))
 ```
 
-**Citas directas** [`Compiler.Exec.from_time`](Compiler.md#auditcompilerexecfrom_time) · [`Compiler.Exec.weaken`](Compiler.md#auditcompilerexecweaken) · [`Compiler.Works.weaken`](Compiler.md#auditcompilerworksweaken) · [`Compiler.exit_exec`](Compiler.md#auditcompilerexit_exec) · [`Compiler.read_cons`](Compiler.md#auditcompilerread_cons) · [`Compiler.repeat_exec`](Compiler.md#auditcompilerrepeat_exec) · [`Compiler.skip_exec`](Compiler.md#auditcompilerskip_exec)
+**Citas directas** [`Compiler.Bound.mono`](Complementos.md#auditcompilerboundmono) · [`Compiler.Exec.from_time`](Compiler.md#auditcompilerexecfrom_time) · [`Compiler.Exec.weaken`](Compiler.md#auditcompilerexecweaken) · [`Compiler.Works.weaken`](Compiler.md#auditcompilerworksweaken) · [`Compiler.exit_exec`](Compiler.md#auditcompilerexit_exec) · [`Compiler.read_cons`](Compiler.md#auditcompilerread_cons) · [`Compiler.repeat_exec`](Compiler.md#auditcompilerrepeat_exec) · [`Compiler.skip_exec`](Compiler.md#auditcompilerskip_exec)
 
 ### `Audit.Compiler.Can.loop`
 
-[Prueba](../../Audit/Compiler/Loop.lean#L63) · [Axiomas](../axiomas.txt#L140) · Parámetros externos 16 · De prueba 4 · Teoremas en el cierre 67
+[Prueba](../../Audit/Compiler/Loop.lean#L63) · [Axiomas](../axiomas.txt#L140) · Parámetros externos 16 · De prueba 4 · Teoremas en el cierre 69
 
 ```lean
 Audit.Compiler.Can.loop {α β : Type} [Audit.Compiler.Data α] [Audit.Compiler.Data β]
@@ -1006,7 +1006,7 @@ Audit.Compiler.Can.loop {α β : Type} [Audit.Compiler.Data α] [Audit.Compiler.
 
 ### `Audit.Compiler.Can.spaceLoop`
 
-[Prueba](../../Audit/Compiler/Loop.lean#L92) · [Axiomas](../axiomas.txt#L141) · Parámetros externos 14 · De prueba 4 · Teoremas en el cierre 68
+[Prueba](../../Audit/Compiler/Loop.lean#L92) · [Axiomas](../axiomas.txt#L141) · Parámetros externos 14 · De prueba 4 · Teoremas en el cierre 70
 
 ```lean
 Audit.Compiler.Can.spaceLoop {α β : Type} [Audit.Compiler.Data α] [Audit.Compiler.Data β]
@@ -1076,7 +1076,7 @@ Audit.Compiler.finite_paths (M : Audit.Machine.Program) (O : Audit.Machine.Oracl
 
 ### `Audit.Compiler.can_simulatePath_using`
 
-[Prueba](../../Audit/Compiler/Nondeterminism.lean#L52) · [Axiomas](../axiomas.txt#L146) · Parámetros externos 5 · De prueba 1 · Teoremas en el cierre 114
+[Prueba](../../Audit/Compiler/Nondeterminism.lean#L52) · [Axiomas](../axiomas.txt#L146) · Parámetros externos 5 · De prueba 1 · Teoremas en el cierre 116
 
 ```lean
 Audit.Compiler.can_simulatePath_using {r : Audit.Compiler.Resource} {R O : Audit.Machine.Oracle}
@@ -1088,7 +1088,7 @@ Audit.Compiler.can_simulatePath_using {r : Audit.Compiler.Resource} {R O : Audit
 
 ### `Audit.Compiler.can_simulatePath`
 
-[Prueba](../../Audit/Compiler/Nondeterminism.lean#L66) · [Axiomas](../axiomas.txt#L147) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 116
+[Prueba](../../Audit/Compiler/Nondeterminism.lean#L66) · [Axiomas](../axiomas.txt#L147) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 118
 
 ```lean
 Audit.Compiler.can_simulatePath (M : Audit.Machine.Program) (O : Audit.Machine.Oracle) :
@@ -1099,7 +1099,7 @@ Audit.Compiler.can_simulatePath (M : Audit.Machine.Program) (O : Audit.Machine.O
 
 ### `Audit.Compiler.NP_subset_PSPACE`
 
-[Prueba](../../Audit/Compiler/Nondeterminism.lean#L70) · [Axiomas](../axiomas.txt#L148) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 151
+[Prueba](../../Audit/Compiler/Nondeterminism.lean#L70) · [Axiomas](../axiomas.txt#L148) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 153
 
 ```lean
 Audit.Compiler.NP_subset_PSPACE (O : Audit.Machine.Oracle) :
@@ -1110,7 +1110,7 @@ Audit.Compiler.NP_subset_PSPACE (O : Audit.Machine.Oracle) :
 
 ### `Audit.Compiler.complete_collapse`
 
-[Prueba](../../Audit/Compiler/Nondeterminism.lean#L81) · [Axiomas](../axiomas.txt#L149) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 177
+[Prueba](../../Audit/Compiler/Nondeterminism.lean#L81) · [Axiomas](../axiomas.txt#L149) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 179
 
 ```lean
 Audit.Compiler.complete_collapse {O : Audit.Machine.Oracle}
@@ -1122,7 +1122,7 @@ Audit.Compiler.complete_collapse {O : Audit.Machine.Oracle}
 
 ### `Audit.Compiler.ordinary_chain`
 
-[Prueba](../../Audit/Compiler/Nondeterminism.lean#L88) · [Axiomas](../axiomas.txt#L150) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 156
+[Prueba](../../Audit/Compiler/Nondeterminism.lean#L88) · [Axiomas](../axiomas.txt#L150) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 158
 
 ```lean
 Audit.Compiler.ordinary_chain :
@@ -1134,7 +1134,7 @@ Audit.Compiler.ordinary_chain :
 
 ### `Audit.Compiler.ordinary_iff_space`
 
-[Prueba](../../Audit/Compiler/Nondeterminism.lean#L91) · [Axiomas](../axiomas.txt#L151) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 158
+[Prueba](../../Audit/Compiler/Nondeterminism.lean#L91) · [Axiomas](../axiomas.txt#L151) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 160
 
 ```lean
 Audit.Compiler.ordinary_iff_space :
@@ -1176,7 +1176,7 @@ Audit.Compiler.decision_moves {r : Audit.Compiler.Resource} {O : Audit.Machine.O
 
 ### `Audit.Compiler.Can.time_decides`
 
-[Prueba](../../Audit/Compiler/Realization.lean#L39) · [Axiomas](../axiomas.txt#L154) · Parámetros externos 5 · De prueba 2 · Teoremas en el cierre 20
+[Prueba](../../Audit/Compiler/Realization.lean#L39) · [Axiomas](../axiomas.txt#L154) · Parámetros externos 5 · De prueba 2 · Teoremas en el cierre 22
 
 ```lean
 Audit.Compiler.Can.time_decides {O : Audit.Machine.Oracle} {L : Audit.Machine.Language}
@@ -1184,11 +1184,11 @@ Audit.Compiler.Can.time_decides {O : Audit.Machine.Oracle} {L : Audit.Machine.La
   (he : ∀ (x : Audit.Machine.Word), f x = Bool.true ↔ L x) : Audit.Machine.PWith O L
 ```
 
-**Citas directas** [`Compiler.decision_moves`](Compiler.md#auditcompilerdecision_moves) · [`Machine.run_stable`](General.md#auditmachinerun_stable)
+**Citas directas** [`Compiler.Bound.poly`](Complementos.md#auditcompilerboundpoly) · [`Compiler.decision_moves`](Compiler.md#auditcompilerdecision_moves) · [`Machine.run_stable`](General.md#auditmachinerun_stable)
 
 ### `Audit.Compiler.Can.space_decides`
 
-[Prueba](../../Audit/Compiler/Realization.lean#L51) · [Axiomas](../axiomas.txt#L155) · Parámetros externos 5 · De prueba 2 · Teoremas en el cierre 22
+[Prueba](../../Audit/Compiler/Realization.lean#L51) · [Axiomas](../axiomas.txt#L155) · Parámetros externos 5 · De prueba 2 · Teoremas en el cierre 24
 
 ```lean
 Audit.Compiler.Can.space_decides {O : Audit.Machine.Oracle} {L : Audit.Machine.Language}
@@ -1196,11 +1196,11 @@ Audit.Compiler.Can.space_decides {O : Audit.Machine.Oracle} {L : Audit.Machine.L
   (he : ∀ (x : Audit.Machine.Word), f x = Bool.true ↔ L x) : Audit.Machine.PSPACEWith O L
 ```
 
-**Citas directas** [`Compiler.decision_moves`](Compiler.md#auditcompilerdecision_moves) · [`Machine.accepts_at_halt`](General.md#auditmachineaccepts_at_halt) · [`Machine.run_stable`](General.md#auditmachinerun_stable)
+**Citas directas** [`Compiler.Bound.poly`](Complementos.md#auditcompilerboundpoly) · [`Compiler.decision_moves`](Compiler.md#auditcompilerdecision_moves) · [`Machine.accepts_at_halt`](General.md#auditmachineaccepts_at_halt) · [`Machine.run_stable`](General.md#auditmachinerun_stable)
 
 ### `Audit.Compiler.Can.reduces`
 
-[Prueba](../../Audit/Compiler/Realization.lean#L72) · [Axiomas](../axiomas.txt#L156) · Parámetros externos 5 · De prueba 2 · Teoremas en el cierre 15
+[Prueba](../../Audit/Compiler/Realization.lean#L72) · [Axiomas](../axiomas.txt#L156) · Parámetros externos 5 · De prueba 2 · Teoremas en el cierre 17
 
 ```lean
 Audit.Compiler.Can.reduces {L K : Audit.Machine.Language} {g : Audit.Machine.Word → Audit.Machine.Word}
@@ -1208,7 +1208,7 @@ Audit.Compiler.Can.reduces {L K : Audit.Machine.Language} {g : Audit.Machine.Wor
   (he : ∀ (x : Audit.Machine.Word), L x ↔ K (g x)) : Audit.Machine.Reduces L K
 ```
 
-**Citas directas** [`Compiler.At.head`](Compiler.md#auditcompilerathead) · [`Compiler.At.left`](Compiler.md#auditcompileratleft) · [`Compiler.At.right_emit`](Compiler.md#auditcompileratright_emit) · [`Compiler.at_self`](Compiler.md#auditcompilerat_self) · [`Machine.run_stable`](General.md#auditmachinerun_stable) · [`Machine.run_succ`](General.md#auditmachinerun_succ) · [`Machine.run_withoutQueries`](General.md#auditmachinerun_withoutqueries) · [`Machine.withoutQueries_pure`](General.md#auditmachinewithoutqueries_pure)
+**Citas directas** [`Compiler.At.head`](Compiler.md#auditcompilerathead) · [`Compiler.At.left`](Compiler.md#auditcompileratleft) · [`Compiler.At.right_emit`](Compiler.md#auditcompileratright_emit) · [`Compiler.Bound.poly`](Complementos.md#auditcompilerboundpoly) · [`Compiler.at_self`](Compiler.md#auditcompilerat_self) · [`Machine.run_stable`](General.md#auditmachinerun_stable) · [`Machine.run_succ`](General.md#auditmachinerun_succ) · [`Machine.run_withoutQueries`](General.md#auditmachinerun_withoutqueries) · [`Machine.withoutQueries_pure`](General.md#auditmachinewithoutqueries_pure)
 
 ## [Audit/Compiler/Recursion.lean](../../Audit/Compiler/Recursion.lean)
 
@@ -1228,7 +1228,7 @@ Audit.Compiler.recursion_trace {α β : Type} [Audit.Compiler.Data α] [Audit.Co
 
 ### `Audit.Compiler.can_recurse`
 
-[Prueba](../../Audit/Compiler/Recursion.lean#L36) · [Axiomas](../axiomas.txt#L158) · Parámetros externos 13 · De prueba 4 · Teoremas en el cierre 91
+[Prueba](../../Audit/Compiler/Recursion.lean#L36) · [Axiomas](../axiomas.txt#L158) · Parámetros externos 13 · De prueba 4 · Teoremas en el cierre 93
 
 ```lean
 Audit.Compiler.can_recurse {α β : Type} [Audit.Compiler.Data α] [Audit.Compiler.Data β]
@@ -1239,11 +1239,11 @@ Audit.Compiler.can_recurse {α β : Type} [Audit.Compiler.Data α] [Audit.Compil
   Audit.Compiler.Can r O fun a => f a.fst a.snd
 ```
 
-**Citas directas** [`Compiler.Can.comp`](Compiler.md#auditcompilercancomp) · [`Compiler.Can.fst`](Compiler.md#auditcompilercanfst) · [`Compiler.Can.isZero`](Compiler.md#auditcompilercaniszero) · [`Compiler.Can.loop`](Compiler.md#auditcompilercanloop) · [`Compiler.Can.not`](Compiler.md#auditcompilercannot) · [`Compiler.Can.pair`](Compiler.md#auditcompilercanpair) · [`Compiler.Can.pred`](Compiler.md#auditcompilercanpred) · [`Compiler.Can.snd`](Compiler.md#auditcompilercansnd) · [`Compiler.Can.succ`](Compiler.md#auditcompilercansucc) · [`Compiler.can_const`](Compiler.md#auditcompilercan_const) · [`Compiler.can_fst`](Compiler.md#auditcompilercan_fst) · [`Compiler.can_snd`](Compiler.md#auditcompilercan_snd) · [`Compiler.recursion_trace`](Compiler.md#auditcompilerrecursion_trace) · [`Compiler.width_nat`](Compiler.md#auditcompilerwidth_nat) · [`Compiler.width_pair`](Compiler.md#auditcompilerwidth_pair)
+**Citas directas** [`Compiler.Bound.mono`](Complementos.md#auditcompilerboundmono) · [`Compiler.Can.comp`](Compiler.md#auditcompilercancomp) · [`Compiler.Can.fst`](Compiler.md#auditcompilercanfst) · [`Compiler.Can.isZero`](Compiler.md#auditcompilercaniszero) · [`Compiler.Can.loop`](Compiler.md#auditcompilercanloop) · [`Compiler.Can.not`](Compiler.md#auditcompilercannot) · [`Compiler.Can.pair`](Compiler.md#auditcompilercanpair) · [`Compiler.Can.pred`](Compiler.md#auditcompilercanpred) · [`Compiler.Can.snd`](Compiler.md#auditcompilercansnd) · [`Compiler.Can.succ`](Compiler.md#auditcompilercansucc) · [`Compiler.can_const`](Compiler.md#auditcompilercan_const) · [`Compiler.can_fst`](Compiler.md#auditcompilercan_fst) · [`Compiler.can_snd`](Compiler.md#auditcompilercan_snd) · [`Compiler.recursion_trace`](Compiler.md#auditcompilerrecursion_trace) · [`Compiler.width_nat`](Compiler.md#auditcompilerwidth_nat) · [`Compiler.width_pair`](Compiler.md#auditcompilerwidth_pair)
 
 ### `Audit.Compiler.Can.add`
 
-[Prueba](../../Audit/Compiler/Recursion.lean#L65) · [Axiomas](../axiomas.txt#L159) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 92
+[Prueba](../../Audit/Compiler/Recursion.lean#L65) · [Axiomas](../axiomas.txt#L159) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 94
 
 ```lean
 Audit.Compiler.Can.add {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -1255,7 +1255,7 @@ Audit.Compiler.Can.add {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.
 
 ### `Audit.Compiler.Can.sub`
 
-[Prueba](../../Audit/Compiler/Recursion.lean#L72) · [Axiomas](../axiomas.txt#L160) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 92
+[Prueba](../../Audit/Compiler/Recursion.lean#L72) · [Axiomas](../axiomas.txt#L160) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 94
 
 ```lean
 Audit.Compiler.Can.sub {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -1267,7 +1267,7 @@ Audit.Compiler.Can.sub {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.
 
 ### `Audit.Compiler.Can.mul`
 
-[Prueba](../../Audit/Compiler/Recursion.lean#L79) · [Axiomas](../axiomas.txt#L161) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 93
+[Prueba](../../Audit/Compiler/Recursion.lean#L79) · [Axiomas](../axiomas.txt#L161) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 95
 
 ```lean
 Audit.Compiler.Can.mul {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -1279,7 +1279,7 @@ Audit.Compiler.Can.mul {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.
 
 ### `Audit.Compiler.Can.pow`
 
-[Prueba](../../Audit/Compiler/Recursion.lean#L89) · [Axiomas](../axiomas.txt#L162) · Parámetros externos 7 · De prueba 1 · Teoremas en el cierre 94
+[Prueba](../../Audit/Compiler/Recursion.lean#L89) · [Axiomas](../axiomas.txt#L162) · Parámetros externos 7 · De prueba 1 · Teoremas en el cierre 96
 
 ```lean
 Audit.Compiler.Can.pow {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -1291,7 +1291,7 @@ Audit.Compiler.Can.pow {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.
 
 ### `Audit.Compiler.Can.evalPoly`
 
-[Prueba](../../Audit/Compiler/Recursion.lean#L95) · [Axiomas](../axiomas.txt#L163) · Parámetros externos 7 · De prueba 1 · Teoremas en el cierre 95
+[Prueba](../../Audit/Compiler/Recursion.lean#L95) · [Axiomas](../axiomas.txt#L163) · Parámetros externos 7 · De prueba 1 · Teoremas en el cierre 97
 
 ```lean
 Audit.Compiler.Can.evalPoly {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -1303,7 +1303,7 @@ Audit.Compiler.Can.evalPoly {α : Type} [Audit.Compiler.Data α] {r : Audit.Comp
 
 ### `Audit.Compiler.Can.eqNat`
 
-[Prueba](../../Audit/Compiler/Recursion.lean#L98) · [Axiomas](../axiomas.txt#L164) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 94
+[Prueba](../../Audit/Compiler/Recursion.lean#L98) · [Axiomas](../axiomas.txt#L164) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 96
 
 ```lean
 Audit.Compiler.Can.eqNat {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -1315,7 +1315,7 @@ Audit.Compiler.Can.eqNat {α : Type} [Audit.Compiler.Data α] {r : Audit.Compile
 
 ### `Audit.Compiler.Can.lt`
 
-[Prueba](../../Audit/Compiler/Recursion.lean#L106) · [Axiomas](../axiomas.txt#L165) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 93
+[Prueba](../../Audit/Compiler/Recursion.lean#L106) · [Axiomas](../axiomas.txt#L165) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 95
 
 ```lean
 Audit.Compiler.Can.lt {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -1327,7 +1327,7 @@ Audit.Compiler.Can.lt {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.R
 
 ### `Audit.Compiler.can_length`
 
-[Prueba](../../Audit/Compiler/Recursion.lean#L114) · [Axiomas](../axiomas.txt#L166) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 87
+[Prueba](../../Audit/Compiler/Recursion.lean#L114) · [Axiomas](../axiomas.txt#L166) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 89
 
 ```lean
 Audit.Compiler.can_length {r : Audit.Compiler.Resource} {O : Audit.Machine.Oracle} :
@@ -1363,7 +1363,7 @@ Audit.Compiler.det_size (M : Audit.Machine.Program) (O : Audit.Machine.Oracle) (
 
 ### `Audit.Compiler.can_det`
 
-[Prueba](../../Audit/Compiler/Simulation.lean#L22) · [Axiomas](../axiomas.txt#L169) · Parámetros externos 5 · De prueba 1 · Teoremas en el cierre 112
+[Prueba](../../Audit/Compiler/Simulation.lean#L22) · [Axiomas](../axiomas.txt#L169) · Parámetros externos 5 · De prueba 1 · Teoremas en el cierre 114
 
 ```lean
 Audit.Compiler.can_det {r : Audit.Compiler.Resource} {O R : Audit.Machine.Oracle}
@@ -1375,7 +1375,7 @@ Audit.Compiler.can_det {r : Audit.Compiler.Resource} {O R : Audit.Machine.Oracle
 
 ### `Audit.Compiler.time_simulation`
 
-[Prueba](../../Audit/Compiler/Simulation.lean#L32) · [Axiomas](../axiomas.txt#L170) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 120
+[Prueba](../../Audit/Compiler/Simulation.lean#L32) · [Axiomas](../axiomas.txt#L170) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 122
 
 ```lean
 Audit.Compiler.time_simulation {r : Audit.Compiler.Resource} {O R : Audit.Machine.Oracle}
@@ -1404,7 +1404,7 @@ Audit.Compiler.halting_trace {O : Audit.Machine.Oracle} {M : Audit.Machine.Progr
 
 ### `Audit.Compiler.space_simulation`
 
-[Prueba](../../Audit/Compiler/Simulation.lean#L55) · [Axiomas](../axiomas.txt#L172) · Parámetros externos 7 · De prueba 2 · Teoremas en el cierre 116
+[Prueba](../../Audit/Compiler/Simulation.lean#L55) · [Axiomas](../axiomas.txt#L172) · Parámetros externos 7 · De prueba 2 · Teoremas en el cierre 118
 
 ```lean
 Audit.Compiler.space_simulation {O R : Audit.Machine.Oracle} {M : Audit.Machine.Program}
@@ -1418,7 +1418,7 @@ Audit.Compiler.space_simulation {O R : Audit.Machine.Oracle} {M : Audit.Machine.
 
 ### `Audit.Compiler.can_oracle_of_space`
 
-[Prueba](../../Audit/Compiler/Simulation.lean#L74) · [Axiomas](../axiomas.txt#L173) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 118
+[Prueba](../../Audit/Compiler/Simulation.lean#L74) · [Axiomas](../axiomas.txt#L173) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 120
 
 ```lean
 Audit.Compiler.can_oracle_of_space {O R : Audit.Machine.Oracle}
@@ -1430,7 +1430,7 @@ Audit.Compiler.can_oracle_of_space {O R : Audit.Machine.Oracle}
 
 ### `Audit.Compiler.can_oracle_of_time`
 
-[Prueba](../../Audit/Compiler/Simulation.lean#L79) · [Axiomas](../axiomas.txt#L174) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 122
+[Prueba](../../Audit/Compiler/Simulation.lean#L79) · [Axiomas](../axiomas.txt#L174) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 124
 
 ```lean
 Audit.Compiler.can_oracle_of_time {O R : Audit.Machine.Oracle}
@@ -1442,7 +1442,7 @@ Audit.Compiler.can_oracle_of_time {O R : Audit.Machine.Oracle}
 
 ### `Audit.Compiler.substitute_space`
 
-[Prueba](../../Audit/Compiler/Simulation.lean#L84) · [Axiomas](../axiomas.txt#L175) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 122
+[Prueba](../../Audit/Compiler/Simulation.lean#L84) · [Axiomas](../axiomas.txt#L175) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 124
 
 ```lean
 Audit.Compiler.substitute_space {O R : Audit.Machine.Oracle}
@@ -1454,7 +1454,7 @@ Audit.Compiler.substitute_space {O R : Audit.Machine.Oracle}
 
 ### `Audit.Compiler.substitute_time`
 
-[Prueba](../../Audit/Compiler/Simulation.lean#L90) · [Axiomas](../axiomas.txt#L176) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 128
+[Prueba](../../Audit/Compiler/Simulation.lean#L90) · [Axiomas](../axiomas.txt#L176) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 130
 
 ```lean
 Audit.Compiler.substitute_time {O R : Audit.Machine.Oracle}
@@ -1466,7 +1466,7 @@ Audit.Compiler.substitute_time {O R : Audit.Machine.Oracle}
 
 ### `Audit.Compiler.oracle_space_eq`
 
-[Prueba](../../Audit/Compiler/Simulation.lean#L95) · [Axiomas](../axiomas.txt#L177) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 129
+[Prueba](../../Audit/Compiler/Simulation.lean#L95) · [Axiomas](../axiomas.txt#L177) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 131
 
 ```lean
 Audit.Compiler.oracle_space_eq {O : Audit.Machine.Oracle}
@@ -1477,7 +1477,7 @@ Audit.Compiler.oracle_space_eq {O : Audit.Machine.Oracle}
 
 ### `Audit.Compiler.oracle_time_eq`
 
-[Prueba](../../Audit/Compiler/Simulation.lean#L101) · [Axiomas](../axiomas.txt#L178) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 135
+[Prueba](../../Audit/Compiler/Simulation.lean#L101) · [Axiomas](../axiomas.txt#L178) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 137
 
 ```lean
 Audit.Compiler.oracle_time_eq {O : Audit.Machine.Oracle} (h : Audit.Machine.P (Audit.Machine.language O)) :
@@ -1488,7 +1488,7 @@ Audit.Compiler.oracle_time_eq {O : Audit.Machine.Oracle} (h : Audit.Machine.P (A
 
 ### `Audit.Compiler.complete_space_collapse`
 
-[Prueba](../../Audit/Compiler/Simulation.lean#L107) · [Axiomas](../axiomas.txt#L179) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 141
+[Prueba](../../Audit/Compiler/Simulation.lean#L107) · [Axiomas](../axiomas.txt#L179) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 143
 
 ```lean
 Audit.Compiler.complete_space_collapse {O : Audit.Machine.Oracle}
@@ -1537,7 +1537,7 @@ Audit.Compiler.Can.config {α : Type} [Audit.Compiler.Data α] {r : Audit.Compil
 
 ### `Audit.Compiler.Can.pc`
 
-[Prueba](../../Audit/Compiler/Step.lean#L27) · [Axiomas](../axiomas.txt#L183) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 56
+[Prueba](../../Audit/Compiler/Step.lean#L27) · [Axiomas](../axiomas.txt#L183) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 58
 
 ```lean
 Audit.Compiler.Can.pc {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -1549,7 +1549,7 @@ Audit.Compiler.Can.pc {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.R
 
 ### `Audit.Compiler.Can.x`
 
-[Prueba](../../Audit/Compiler/Step.lean#L30) · [Axiomas](../axiomas.txt#L184) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 59
+[Prueba](../../Audit/Compiler/Step.lean#L30) · [Axiomas](../axiomas.txt#L184) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 61
 
 ```lean
 Audit.Compiler.Can.x {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -1561,7 +1561,7 @@ Audit.Compiler.Can.x {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Re
 
 ### `Audit.Compiler.Can.y`
 
-[Prueba](../../Audit/Compiler/Step.lean#L33) · [Axiomas](../axiomas.txt#L185) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 59
+[Prueba](../../Audit/Compiler/Step.lean#L33) · [Axiomas](../axiomas.txt#L185) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 61
 
 ```lean
 Audit.Compiler.Can.y {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -1573,7 +1573,7 @@ Audit.Compiler.Can.y {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Re
 
 ### `Audit.Compiler.Can.stopped`
 
-[Prueba](../../Audit/Compiler/Step.lean#L36) · [Axiomas](../axiomas.txt#L186) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 59
+[Prueba](../../Audit/Compiler/Step.lean#L36) · [Axiomas](../axiomas.txt#L186) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 61
 
 ```lean
 Audit.Compiler.Can.stopped {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -1585,7 +1585,7 @@ Audit.Compiler.Can.stopped {α : Type} [Audit.Compiler.Data α] {r : Audit.Compi
 
 ### `Audit.Compiler.Can.result`
 
-[Prueba](../../Audit/Compiler/Step.lean#L39) · [Axiomas](../axiomas.txt#L187) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 46
+[Prueba](../../Audit/Compiler/Step.lean#L39) · [Axiomas](../axiomas.txt#L187) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 48
 
 ```lean
 Audit.Compiler.Can.result {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -1597,7 +1597,7 @@ Audit.Compiler.Can.result {α : Type} [Audit.Compiler.Data α] {r : Audit.Compil
 
 ### `Audit.Compiler.can_running`
 
-[Prueba](../../Audit/Compiler/Step.lean#L42) · [Axiomas](../axiomas.txt#L188) · Parámetros externos 10 · De prueba 3 · Teoremas en el cierre 59
+[Prueba](../../Audit/Compiler/Step.lean#L42) · [Axiomas](../axiomas.txt#L188) · Parámetros externos 10 · De prueba 3 · Teoremas en el cierre 61
 
 ```lean
 Audit.Compiler.can_running {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -1610,7 +1610,7 @@ Audit.Compiler.can_running {α : Type} [Audit.Compiler.Data α] {r : Audit.Compi
 
 ### `Audit.Compiler.can_stopped`
 
-[Prueba](../../Audit/Compiler/Step.lean#L47) · [Axiomas](../axiomas.txt#L189) · Parámetros externos 12 · De prueba 4 · Teoremas en el cierre 59
+[Prueba](../../Audit/Compiler/Step.lean#L47) · [Axiomas](../axiomas.txt#L189) · Parámetros externos 12 · De prueba 4 · Teoremas en el cierre 61
 
 ```lean
 Audit.Compiler.can_stopped {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -1624,7 +1624,7 @@ Audit.Compiler.can_stopped {α : Type} [Audit.Compiler.Data α] {r : Audit.Compi
 
 ### `Audit.Compiler.can_start`
 
-[Prueba](../../Audit/Compiler/Step.lean#L52) · [Axiomas](../axiomas.txt#L190) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 61
+[Prueba](../../Audit/Compiler/Step.lean#L52) · [Axiomas](../axiomas.txt#L190) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 63
 
 ```lean
 Audit.Compiler.can_start {r : Audit.Compiler.Resource} {R : Audit.Machine.Oracle} :
@@ -1635,7 +1635,7 @@ Audit.Compiler.can_start {r : Audit.Compiler.Resource} {R : Audit.Machine.Oracle
 
 ### `Audit.Compiler.can_execute`
 
-[Prueba](../../Audit/Compiler/Step.lean#L54) · [Axiomas](../axiomas.txt#L191) · Parámetros externos 11 · De prueba 3 · Teoremas en el cierre 89
+[Prueba](../../Audit/Compiler/Step.lean#L54) · [Axiomas](../axiomas.txt#L191) · Parámetros externos 11 · De prueba 3 · Teoremas en el cierre 91
 
 ```lean
 Audit.Compiler.can_execute {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -1653,7 +1653,7 @@ Audit.Compiler.can_execute {α : Type} [Audit.Compiler.Data α] {r : Audit.Compi
 
 ### `Audit.Compiler.can_dispatch`
 
-[Prueba](../../Audit/Compiler/Step.lean#L83) · [Axiomas](../axiomas.txt#L192) · Parámetros externos 13 · De prueba 4 · Teoremas en el cierre 94
+[Prueba](../../Audit/Compiler/Step.lean#L83) · [Axiomas](../axiomas.txt#L192) · Parámetros externos 13 · De prueba 4 · Teoremas en el cierre 96
 
 ```lean
 Audit.Compiler.can_dispatch {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -1667,7 +1667,7 @@ Audit.Compiler.can_dispatch {α : Type} [Audit.Compiler.Data α] {r : Audit.Comp
 
 ### `Audit.Compiler.can_step`
 
-[Prueba](../../Audit/Compiler/Step.lean#L94) · [Axiomas](../axiomas.txt#L193) · Parámetros externos 11 · De prueba 3 · Teoremas en el cierre 96
+[Prueba](../../Audit/Compiler/Step.lean#L94) · [Axiomas](../axiomas.txt#L193) · Parámetros externos 11 · De prueba 3 · Teoremas en el cierre 98
 
 ```lean
 Audit.Compiler.can_step {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -1946,7 +1946,7 @@ Audit.Compiler.Tree.exists_value (leaf : Audit.Machine.Word → Bool) (n : Nat) 
 
 ### `Audit.Compiler.Tree.can_active`
 
-[Prueba](../../Audit/Compiler/Tree.lean#L67) · [Axiomas](../axiomas.txt#L215) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 78
+[Prueba](../../Audit/Compiler/Tree.lean#L67) · [Axiomas](../axiomas.txt#L215) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 80
 
 ```lean
 Audit.Compiler.Tree.can_active {α : Type} [Audit.Compiler.Data α] {O : Audit.Machine.Oracle} :
@@ -1957,7 +1957,7 @@ Audit.Compiler.Tree.can_active {α : Type} [Audit.Compiler.Data α] {O : Audit.M
 
 ### `Audit.Compiler.Tree.can_next`
 
-[Prueba](../../Audit/Compiler/Tree.lean#L70) · [Axiomas](../axiomas.txt#L216) · Parámetros externos 5 · De prueba 1 · Teoremas en el cierre 92
+[Prueba](../../Audit/Compiler/Tree.lean#L70) · [Axiomas](../axiomas.txt#L216) · Parámetros externos 5 · De prueba 1 · Teoremas en el cierre 94
 
 ```lean
 Audit.Compiler.Tree.can_next {α : Type} [Audit.Compiler.Data α] {O : Audit.Machine.Oracle}
@@ -2002,7 +2002,7 @@ Audit.Compiler.Tree.traverse {α : Type} [Audit.Compiler.Data α] (test : α × 
 
 ### `Audit.Compiler.Tree.can_value`
 
-[Prueba](../../Audit/Compiler/Tree.lean#L141) · [Axiomas](../axiomas.txt#L219) · Parámetros externos 5 · De prueba 1 · Teoremas en el cierre 98
+[Prueba](../../Audit/Compiler/Tree.lean#L141) · [Axiomas](../axiomas.txt#L219) · Parámetros externos 5 · De prueba 1 · Teoremas en el cierre 100
 
 ```lean
 Audit.Compiler.Tree.can_value {α : Type} [Audit.Compiler.Data α] {O : Audit.Machine.Oracle}
@@ -2017,7 +2017,7 @@ Audit.Compiler.Tree.can_value {α : Type} [Audit.Compiler.Data α] {O : Audit.Ma
 
 ### `Audit.Compiler.Can.length`
 
-[Prueba](../../Audit/Compiler/Words.lean#L9) · [Axiomas](../axiomas.txt#L220) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 88
+[Prueba](../../Audit/Compiler/Words.lean#L9) · [Axiomas](../axiomas.txt#L220) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 90
 
 ```lean
 Audit.Compiler.Can.length {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -2029,7 +2029,7 @@ Audit.Compiler.Can.length {α : Type} [Audit.Compiler.Data α] {r : Audit.Compil
 
 ### `Audit.Compiler.Can.replicate`
 
-[Prueba](../../Audit/Compiler/Words.lean#L12) · [Axiomas](../axiomas.txt#L221) · Parámetros externos 7 · De prueba 1 · Teoremas en el cierre 92
+[Prueba](../../Audit/Compiler/Words.lean#L12) · [Axiomas](../axiomas.txt#L221) · Parámetros externos 7 · De prueba 1 · Teoremas en el cierre 94
 
 ```lean
 Audit.Compiler.Can.replicate {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -2041,7 +2041,7 @@ Audit.Compiler.Can.replicate {α : Type} [Audit.Compiler.Data α] {r : Audit.Com
 
 ### `Audit.Compiler.Can.drop`
 
-[Prueba](../../Audit/Compiler/Words.lean#L20) · [Axiomas](../axiomas.txt#L222) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 92
+[Prueba](../../Audit/Compiler/Words.lean#L20) · [Axiomas](../axiomas.txt#L222) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 94
 
 ```lean
 Audit.Compiler.Can.drop {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -2053,7 +2053,7 @@ Audit.Compiler.Can.drop {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler
 
 ### `Audit.Compiler.Can.atD`
 
-[Prueba](../../Audit/Compiler/Words.lean#L27) · [Axiomas](../axiomas.txt#L223) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 94
+[Prueba](../../Audit/Compiler/Words.lean#L27) · [Axiomas](../axiomas.txt#L223) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 96
 
 ```lean
 Audit.Compiler.Can.atD {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -2078,7 +2078,7 @@ Audit.Compiler.reverse_trace (x y : Audit.Machine.Word) (N : Nat)
 
 ### `Audit.Compiler.can_reverse_append`
 
-[Prueba](../../Audit/Compiler/Words.lean#L46) · [Axiomas](../axiomas.txt#L225) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 87
+[Prueba](../../Audit/Compiler/Words.lean#L46) · [Axiomas](../axiomas.txt#L225) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 89
 
 ```lean
 Audit.Compiler.can_reverse_append {r : Audit.Compiler.Resource} {O : Audit.Machine.Oracle} :
@@ -2089,7 +2089,7 @@ Audit.Compiler.can_reverse_append {r : Audit.Compiler.Resource} {O : Audit.Machi
 
 ### `Audit.Compiler.Can.reverse`
 
-[Prueba](../../Audit/Compiler/Words.lean#L55) · [Axiomas](../axiomas.txt#L226) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 88
+[Prueba](../../Audit/Compiler/Words.lean#L55) · [Axiomas](../axiomas.txt#L226) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 90
 
 ```lean
 Audit.Compiler.Can.reverse {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -2101,7 +2101,7 @@ Audit.Compiler.Can.reverse {α : Type} [Audit.Compiler.Data α] {r : Audit.Compi
 
 ### `Audit.Compiler.Can.append`
 
-[Prueba](../../Audit/Compiler/Words.lean#L59) · [Axiomas](../axiomas.txt#L227) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 89
+[Prueba](../../Audit/Compiler/Words.lean#L59) · [Axiomas](../axiomas.txt#L227) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 91
 
 ```lean
 Audit.Compiler.Can.append {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -2113,7 +2113,7 @@ Audit.Compiler.Can.append {α : Type} [Audit.Compiler.Data α] {r : Audit.Compil
 
 ### `Audit.Compiler.Can.eqBool`
 
-[Prueba](../../Audit/Compiler/Words.lean#L63) · [Axiomas](../axiomas.txt#L228) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 67
+[Prueba](../../Audit/Compiler/Words.lean#L63) · [Axiomas](../axiomas.txt#L228) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 69
 
 ```lean
 Audit.Compiler.Can.eqBool {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -2125,7 +2125,7 @@ Audit.Compiler.Can.eqBool {α : Type} [Audit.Compiler.Data α] {r : Audit.Compil
 
 ### `Audit.Compiler.Can.take`
 
-[Prueba](../../Audit/Compiler/Words.lean#L67) · [Axiomas](../axiomas.txt#L229) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 101
+[Prueba](../../Audit/Compiler/Words.lean#L67) · [Axiomas](../axiomas.txt#L229) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 103
 
 ```lean
 Audit.Compiler.Can.take {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}

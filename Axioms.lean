@@ -1786,3 +1786,34 @@ import Audit
 #print axioms Audit.Verdict.class_invariance_iff
 #print axioms Audit.Verdict.open_obligations
 #print axioms Audit.Verdict.relativized_results
+
+-- Otras declaraciones de teorema con ubicación propia en Lean
+
+-- Audit/Arbitrary.lean
+#print axioms Audit.Arbitrary.Reading.equality
+#print axioms Audit.Arbitrary.Reading.objection
+#print axioms Audit.Arbitrary.Reading.project
+#print axioms Audit.Arbitrary.Reading.correct
+
+-- Audit/Compiler/Bounds.lean
+#print axioms Audit.Compiler.Bound.mono
+#print axioms Audit.Compiler.Bound.poly
+
+-- Audit/Modal/Systems.lean
+#print axioms Audit.Modal.Tarski.assumption
+#print axioms Audit.Modal.Tarski.weakening
+#print axioms Audit.Modal.Tarski.cut
+#print axioms Audit.Modal.System.consequence
+#print axioms Audit.Modal.System.substitution
+#print axioms Audit.Modal.System.extension
+#print axioms Audit.Modal.System.nonexplosive
+
+-- Audit/Reduction/Method.lean
+#print axioms Audit.Reduction.CommonFacts.representation
+#print axioms Audit.Reduction.CommonFacts.enumeration
+#print axioms Audit.Reduction.CommonFacts.query
+#print axioms Audit.Reduction.CommonFacts.simulation
+#print axioms Audit.Reduction.CommonFacts.lower
+#print axioms Audit.Reduction.CommonFacts.upper
+#print axioms Audit.Reduction.CommonFacts.guess
+#print axioms Audit.Reduction.unary_change.zero_unary_false

@@ -101,7 +101,7 @@ lake env lean Axioms.lean
 bash scripts/verify.sh
 ```
 
-The last command compares the recorded outputs, checks both explorers, inspects every project declaration and replays the library with `leanchecker`. Each of the 1,511 named theorems has a [signature, source link, proof references and axiom report](docs/Indice.md). The [dependency audit](docs/Dependencias.md) checks that the core modal derivation uses no machine definitions and that the designated machine proofs use no modal syntax. Only `propext`, `Classical.choice` and `Quot.sound` occur as axiom dependencies. There are no project axioms or incomplete proofs.
+The last command compares the recorded outputs, checks both explorers, inspects every project declaration and replays the library with `leanchecker`. The [index](docs/Indice.md) covers all 1,532 theorem declarations with a source location in Lean. These comprise 1,511 explicit theorems, [20 proof-field projections and one local lemma](docs/firmas/Complementos.md). Each entry has a signature, source link, proof references and an individual `#print axioms` report. The environment check covers all 5,673 project declarations, including generated auxiliaries. The [dependency audit](docs/Dependencias.md) checks that the core modal derivation uses no machine definitions and that the designated machine proofs use no modal syntax. Only `propext`, `Classical.choice` and `Quot.sound` occur as axiom dependencies. There are no project axioms or incomplete proofs.
 
 ```lean
 import Audit
@@ -126,5 +126,5 @@ import Audit
 - [Three readings of equivalence](docs/Equivalencia.md) and [transfer to the empty oracle](docs/Transferencia.md)
 - [Article audit](docs/Auditoria.md) and [modal semantics](docs/Modal.md)
 - [Machine model and reductions](docs/Modelo.md)
-- [Verification and trust boundary](docs/Verificacion.md)
+- [Verification and trust boundary](docs/Verificacion.md) and [recovery checkpoints](docs/Continuacion.md)
 - [Theorem index](docs/Indice.md), [recorded examples](docs/ejemplos.txt) and [kernel report](docs/lake-check.json)

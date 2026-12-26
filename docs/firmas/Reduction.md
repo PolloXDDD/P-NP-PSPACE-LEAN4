@@ -19,7 +19,7 @@ Sin citas directas a otros teoremas del inventario.
 
 ### `Audit.Reduction.Barrier.actual_mixed`
 
-[Prueba](../../Audit/Reduction/Barrier.lean#L24) · [Axiomas](../axiomas.txt#L828) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 397
+[Prueba](../../Audit/Reduction/Barrier.lean#L24) · [Axiomas](../axiomas.txt#L828) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 399
 
 ```lean
 Audit.Reduction.Barrier.actual_mixed (c : Audit.Argument.Comparison) :
@@ -56,7 +56,7 @@ Sin citas directas a otros teoremas del inventario.
 
 ### `Audit.Reduction.Barrier.actual`
 
-[Prueba](../../Audit/Reduction/Barrier.lean#L47) · [Axiomas](../axiomas.txt#L831) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 402
+[Prueba](../../Audit/Reduction/Barrier.lean#L47) · [Axiomas](../axiomas.txt#L831) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 404
 
 ```lean
 Audit.Reduction.Barrier.actual (c : Audit.Argument.Comparison) (O : Audit.Machine.Oracle) :
@@ -306,7 +306,7 @@ Audit.Reduction.Denial.modality : Audit.Modal.DistinguishesPossibility Audit.Red
 
 ### `Audit.Reduction.Denial.not_sound`
 
-[Prueba](../../Audit/Reduction/Denial.lean#L68) · [Axiomas](../axiomas.txt#L852) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 405
+[Prueba](../../Audit/Reduction/Denial.lean#L68) · [Axiomas](../axiomas.txt#L852) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 407
 
 ```lean
 Audit.Reduction.Denial.not_sound :
@@ -317,7 +317,7 @@ Audit.Reduction.Denial.not_sound :
 
 ### `Audit.Reduction.Denial.audit`
 
-[Prueba](../../Audit/Reduction/Denial.lean#L74) · [Axiomas](../axiomas.txt#L853) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 435
+[Prueba](../../Audit/Reduction/Denial.lean#L74) · [Axiomas](../axiomas.txt#L853) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 439
 
 ```lean
 Audit.Reduction.Denial.audit :
@@ -337,7 +337,7 @@ Audit.Reduction.Denial.audit :
                   ¬Audit.Modal.SoundIn Audit.Reduction.Denial.consequence Audit.Article.concrete
 ```
 
-**Citas directas** [`Modal.holds_conj`](General.md#auditmodalholds_conj) · [`Reduction.Denial.modality`](Reduction.md#auditreductiondenialmodality) · [`Reduction.Denial.no_A_transfer`](Reduction.md#auditreductiondenialno_a_transfer) · [`Reduction.Denial.no_B_transfer`](Reduction.md#auditreductiondenialno_b_transfer) · [`Reduction.Denial.not_sound`](Reduction.md#auditreductiondenialnot_sound) · [`Reduction.Denial.system`](Reduction.md#auditreductiondenialsystem) · [`Reduction.Denial.with_barrier`](Reduction.md#auditreductiondenialwith_barrier) · [`Reduction.Denial.without_barrier`](Reduction.md#auditreductiondenialwithout_barrier)
+**Citas directas** [`Modal.System.consequence`](Complementos.md#auditmodalsystemconsequence) · [`Modal.Tarski.weakening`](Complementos.md#auditmodaltarskiweakening) · [`Modal.holds_conj`](General.md#auditmodalholds_conj) · [`Reduction.Denial.modality`](Reduction.md#auditreductiondenialmodality) · [`Reduction.Denial.no_A_transfer`](Reduction.md#auditreductiondenialno_a_transfer) · [`Reduction.Denial.no_B_transfer`](Reduction.md#auditreductiondenialno_b_transfer) · [`Reduction.Denial.not_sound`](Reduction.md#auditreductiondenialnot_sound) · [`Reduction.Denial.system`](Reduction.md#auditreductiondenialsystem) · [`Reduction.Denial.with_barrier`](Reduction.md#auditreductiondenialwith_barrier) · [`Reduction.Denial.without_barrier`](Reduction.md#auditreductiondenialwithout_barrier)
 
 ## [Audit/Reduction/Derivation.lean](../../Audit/Reduction/Derivation.lean)
 
@@ -435,7 +435,7 @@ Audit.Reduction.Inbox.no_explosion_after_delivery :
 
 ### `Audit.Reduction.Inbox.delivery_price`
 
-[Prueba](../../Audit/Reduction/Derivation.lean#L92) · [Axiomas](../axiomas.txt#L859) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 401
+[Prueba](../../Audit/Reduction/Derivation.lean#L92) · [Axiomas](../axiomas.txt#L859) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 403
 
 ```lean
 Audit.Reduction.Inbox.delivery_price (c : Audit.Argument.Comparison) :
@@ -451,7 +451,7 @@ Audit.Reduction.Inbox.delivery_price (c : Audit.Argument.Comparison) :
 
 ### `Audit.Reduction.Inbox.no_concrete_delivery`
 
-[Prueba](../../Audit/Reduction/Derivation.lean#L100) · [Axiomas](../axiomas.txt#L860) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 402
+[Prueba](../../Audit/Reduction/Derivation.lean#L100) · [Axiomas](../axiomas.txt#L860) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 404
 
 ```lean
 Audit.Reduction.Inbox.no_concrete_delivery : ¬Audit.Reduction.Inbox.Delivery Audit.Article.concrete
@@ -549,7 +549,7 @@ Audit.Reduction.Equivalence.base_spec {α : Type} (Γ : List (Audit.Modal.Formul
 
 ### `Audit.Reduction.Equivalence.context_iff`
 
-[Prueba](../../Audit/Reduction/Equivalence.lean#L25) · [Axiomas](../axiomas.txt#L868) · Parámetros externos 7 · De prueba 2 · Teoremas en el cierre 0
+[Prueba](../../Audit/Reduction/Equivalence.lean#L25) · [Axiomas](../axiomas.txt#L868) · Parámetros externos 7 · De prueba 2 · Teoremas en el cierre 3
 
 ```lean
 Audit.Reduction.Equivalence.context_iff {α : Type} {R : Audit.Modal.Relation α}
@@ -557,11 +557,11 @@ Audit.Reduction.Equivalence.context_iff {α : Type} {R : Audit.Modal.Relation α
   Audit.Reduction.Equivalence.Exchange R Γ p q ↔ R Γ q
 ```
 
-Sin citas directas a otros teoremas del inventario.
+**Citas directas** [`Modal.Tarski.assumption`](Complementos.md#auditmodaltarskiassumption) · [`Modal.Tarski.cut`](Complementos.md#auditmodaltarskicut) · [`Modal.Tarski.weakening`](Complementos.md#auditmodaltarskiweakening)
 
 ### `Audit.Reduction.Equivalence.article_iff`
 
-[Prueba](../../Audit/Reduction/Equivalence.lean#L37) · [Axiomas](../axiomas.txt#L869) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 4
+[Prueba](../../Audit/Reduction/Equivalence.lean#L37) · [Axiomas](../axiomas.txt#L869) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 9
 
 ```lean
 Audit.Reduction.Equivalence.article_iff {S : Audit.Modal.Relation Audit.Argument.Comparison}
@@ -573,7 +573,7 @@ Audit.Reduction.Equivalence.article_iff {S : Audit.Modal.Relation Audit.Argument
     S Audit.Argument.premises Audit.Argument.goal
 ```
 
-**Citas directas** [`Argument.choose_equality`](General.md#auditargumentchoose_equality) · [`Existence.steps_iff`](General.md#auditexistencesteps_iff) · [`Reduction.Equivalence.context_iff`](Reduction.md#auditreductionequivalencecontext_iff)
+**Citas directas** [`Argument.choose_equality`](General.md#auditargumentchoose_equality) · [`Existence.steps_iff`](General.md#auditexistencesteps_iff) · [`Modal.System.consequence`](Complementos.md#auditmodalsystemconsequence) · [`Modal.System.extension`](Complementos.md#auditmodalsystemextension) · [`Reduction.Equivalence.context_iff`](Reduction.md#auditreductionequivalencecontext_iff)
 
 ### `Audit.Reduction.Equivalence.reports_direction`
 
@@ -591,7 +591,7 @@ Audit.Reduction.Equivalence.reports_direction (c : Audit.Argument.Comparison) :
 
 ### `Audit.Reduction.Equivalence.context_matters`
 
-[Prueba](../../Audit/Reduction/Equivalence.lean#L56) · [Axiomas](../axiomas.txt#L871) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 489
+[Prueba](../../Audit/Reduction/Equivalence.lean#L56) · [Axiomas](../axiomas.txt#L871) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 496
 
 ```lean
 Audit.Reduction.Equivalence.context_matters (c : Audit.Argument.Comparison) :
@@ -683,7 +683,7 @@ Audit.Reduction.Equivalence.every_named (i j : Audit.Modal.World) (p : Audit.Arg
 
 ### `Audit.Reduction.Equivalence.material_without_transfer`
 
-[Prueba](../../Audit/Reduction/Equivalence.lean#L111) · [Axiomas](../axiomas.txt#L878) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 82
+[Prueba](../../Audit/Reduction/Equivalence.lean#L111) · [Axiomas](../axiomas.txt#L878) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 87
 
 ```lean
 Audit.Reduction.Equivalence.material_without_transfer (c : Audit.Argument.Comparison) :
@@ -698,7 +698,7 @@ Audit.Reduction.Equivalence.material_without_transfer (c : Audit.Argument.Compar
             (Audit.Argument.equality Audit.Modal.World.ordinary c)
 ```
 
-**Citas directas** [`Argument.choose_equality`](General.md#auditargumentchoose_equality) · [`Reduction.Denial.adequacy`](Reduction.md#auditreductiondenialadequacy) · [`Reduction.Denial.calculus_eq`](Reduction.md#auditreductiondenialcalculus_eq) · [`Reduction.Denial.no_A_transfer`](Reduction.md#auditreductiondenialno_a_transfer) · [`Reduction.Denial.system`](Reduction.md#auditreductiondenialsystem) · [`Reduction.Equivalence.context_iff`](Reduction.md#auditreductionequivalencecontext_iff) · [`Reduction.Equivalence.every_named`](Reduction.md#auditreductionequivalenceevery_named)
+**Citas directas** [`Argument.choose_equality`](General.md#auditargumentchoose_equality) · [`Modal.System.consequence`](Complementos.md#auditmodalsystemconsequence) · [`Modal.System.extension`](Complementos.md#auditmodalsystemextension) · [`Reduction.Denial.adequacy`](Reduction.md#auditreductiondenialadequacy) · [`Reduction.Denial.calculus_eq`](Reduction.md#auditreductiondenialcalculus_eq) · [`Reduction.Denial.no_A_transfer`](Reduction.md#auditreductiondenialno_a_transfer) · [`Reduction.Denial.system`](Reduction.md#auditreductiondenialsystem) · [`Reduction.Equivalence.context_iff`](Reduction.md#auditreductionequivalencecontext_iff) · [`Reduction.Equivalence.every_named`](Reduction.md#auditreductionequivalenceevery_named)
 
 ### `Audit.Reduction.Equivalence.exchange_without_material`
 
@@ -717,7 +717,7 @@ Audit.Reduction.Equivalence.exchange_without_material (i j : Audit.Modal.World)
 
 ### `Audit.Reduction.Equivalence.independent_readings`
 
-[Prueba](../../Audit/Reduction/Equivalence.lean#L137) · [Axiomas](../axiomas.txt#L880) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 101
+[Prueba](../../Audit/Reduction/Equivalence.lean#L137) · [Axiomas](../axiomas.txt#L880) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 106
 
 ```lean
 Audit.Reduction.Equivalence.independent_readings (c : Audit.Argument.Comparison) :
@@ -733,11 +733,11 @@ Audit.Reduction.Equivalence.independent_readings (c : Audit.Argument.Comparison)
           Audit.Reduction.Equivalence.Exchange S [] a z ∧ ¬S [] (Audit.Modal.bicond a z)
 ```
 
-**Citas directas** [`Argument.triangle_universal`](General.md#auditargumenttriangle_universal) · [`Modal.Pool.generated_iff`](Modal.md#auditmodalpoolgenerated_iff) · [`Modal.Pool.genuinely_modal`](Modal.md#auditmodalpoolgenuinely_modal) · [`Modal.Pool.is_system`](Modal.md#auditmodalpoolis_system) · [`Modal.Pool.transfer`](Modal.md#auditmodalpooltransfer) · [`Modal.models_nil`](General.md#auditmodalmodels_nil) · [`Reduction.Denial.calculus_eq`](Reduction.md#auditreductiondenialcalculus_eq) · [`Reduction.Denial.modality`](Reduction.md#auditreductiondenialmodality) · [`Reduction.Denial.system`](Reduction.md#auditreductiondenialsystem) · [`Reduction.Equivalence.material_without_transfer`](Reduction.md#auditreductionequivalencematerial_without_transfer)
+**Citas directas** [`Argument.triangle_universal`](General.md#auditargumenttriangle_universal) · [`Modal.Pool.generated_iff`](Modal.md#auditmodalpoolgenerated_iff) · [`Modal.Pool.genuinely_modal`](Modal.md#auditmodalpoolgenuinely_modal) · [`Modal.Pool.is_system`](Modal.md#auditmodalpoolis_system) · [`Modal.Pool.transfer`](Modal.md#auditmodalpooltransfer) · [`Modal.System.consequence`](Complementos.md#auditmodalsystemconsequence) · [`Modal.Tarski.cut`](Complementos.md#auditmodaltarskicut) · [`Modal.models_nil`](General.md#auditmodalmodels_nil) · [`Reduction.Denial.calculus_eq`](Reduction.md#auditreductiondenialcalculus_eq) · [`Reduction.Denial.modality`](Reduction.md#auditreductiondenialmodality) · [`Reduction.Denial.system`](Reduction.md#auditreductiondenialsystem) · [`Reduction.Equivalence.material_without_transfer`](Reduction.md#auditreductionequivalencematerial_without_transfer)
 
 ### `Audit.Reduction.Equivalence.return_objection`
 
-[Prueba](../../Audit/Reduction/Equivalence.lean#L162) · [Axiomas](../axiomas.txt#L881) · Parámetros externos 4 · De prueba 3 · Teoremas en el cierre 0
+[Prueba](../../Audit/Reduction/Equivalence.lean#L162) · [Axiomas](../axiomas.txt#L881) · Parámetros externos 4 · De prueba 3 · Teoremas en el cierre 3
 
 ```lean
 Audit.Reduction.Equivalence.return_objection {S : Audit.Modal.Relation Audit.Argument.Comparison}
@@ -752,7 +752,7 @@ Audit.Reduction.Equivalence.return_objection {S : Audit.Modal.Relation Audit.Arg
   S Audit.Argument.premises (Audit.Argument.separation Audit.Modal.World.A Audit.Argument.Comparison.np)
 ```
 
-Sin citas directas a otros teoremas del inventario.
+**Citas directas** [`Modal.System.consequence`](Complementos.md#auditmodalsystemconsequence) · [`Modal.System.extension`](Complementos.md#auditmodalsystemextension) · [`Modal.Tarski.cut`](Complementos.md#auditmodaltarskicut)
 
 ## [Audit/Reduction/Experiment.lean](../../Audit/Reduction/Experiment.lean)
 
@@ -1012,7 +1012,7 @@ Audit.Reduction.Experiment.absence_checked (m : Audit.Reduction.Experiment.Mode)
 
 ### `Audit.Reduction.Experiment.modality_checked`
 
-[Prueba](../../Audit/Reduction/Experiment.lean#L322) · [Axiomas](../axiomas.txt#L901) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 525
+[Prueba](../../Audit/Reduction/Experiment.lean#L322) · [Axiomas](../axiomas.txt#L901) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 530
 
 ```lean
 Audit.Reduction.Experiment.modality_checked (m : Audit.Reduction.Experiment.Mode) :
@@ -1208,7 +1208,7 @@ Audit.Reduction.Identification.extends_inbox {Γ : List Audit.Argument.Statement
 
 ### `Audit.Reduction.Identification.exchange`
 
-[Prueba](../../Audit/Reduction/Identification.lean#L165) · [Axiomas](../axiomas.txt#L917) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 69
+[Prueba](../../Audit/Reduction/Identification.lean#L165) · [Axiomas](../axiomas.txt#L917) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 71
 
 ```lean
 Audit.Reduction.Identification.exchange (p : Audit.Argument.Statement) :
@@ -1216,11 +1216,11 @@ Audit.Reduction.Identification.exchange (p : Audit.Argument.Statement) :
     (Audit.Modal.Formula.atW Audit.Modal.World.A p) (Audit.Modal.Formula.atW Audit.Modal.World.ordinary p)
 ```
 
-**Citas directas** [`Reduction.Identification.system`](Reduction.md#auditreductionidentificationsystem)
+**Citas directas** [`Modal.System.consequence`](Complementos.md#auditmodalsystemconsequence) · [`Modal.Tarski.assumption`](Complementos.md#auditmodaltarskiassumption) · [`Reduction.Identification.system`](Reduction.md#auditreductionidentificationsystem)
 
 ### `Audit.Reduction.Identification.objection_at_A`
 
-[Prueba](../../Audit/Reduction/Identification.lean#L171) · [Axiomas](../axiomas.txt#L918) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 79
+[Prueba](../../Audit/Reduction/Identification.lean#L171) · [Axiomas](../axiomas.txt#L918) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 83
 
 ```lean
 Audit.Reduction.Identification.objection_at_A :
@@ -1232,7 +1232,7 @@ Audit.Reduction.Identification.objection_at_A :
 
 ### `Audit.Reduction.Identification.strict_extension`
 
-[Prueba](../../Audit/Reduction/Identification.lean#L174) · [Axiomas](../axiomas.txt#L919) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 86
+[Prueba](../../Audit/Reduction/Identification.lean#L174) · [Axiomas](../axiomas.txt#L919) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 90
 
 ```lean
 Audit.Reduction.Identification.strict_extension :
@@ -1262,7 +1262,7 @@ Audit.Reduction.Identification.not_explosive :
 
 ### `Audit.Reduction.Identification.cost`
 
-[Prueba](../../Audit/Reduction/Identification.lean#L191) · [Axiomas](../axiomas.txt#L921) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 489
+[Prueba](../../Audit/Reduction/Identification.lean#L191) · [Axiomas](../axiomas.txt#L921) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 495
 
 ```lean
 Audit.Reduction.Identification.cost :
@@ -1274,7 +1274,7 @@ Audit.Reduction.Identification.cost :
 
 ### `Audit.Reduction.Identification.audit`
 
-[Prueba](../../Audit/Reduction/Identification.lean#L197) · [Axiomas](../axiomas.txt#L922) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 511
+[Prueba](../../Audit/Reduction/Identification.lean#L197) · [Axiomas](../axiomas.txt#L922) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 517
 
 ```lean
 Audit.Reduction.Identification.audit :
@@ -1478,7 +1478,7 @@ Audit.Reduction.Global.positive_result :
 
 ### `Audit.Reduction.Global.negative_result`
 
-[Prueba](../../Audit/Reduction/Invariant.lean#L153) · [Axiomas](../axiomas.txt#L938) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 55
+[Prueba](../../Audit/Reduction/Invariant.lean#L153) · [Axiomas](../axiomas.txt#L938) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 57
 
 ```lean
 Audit.Reduction.Global.negative_result :
@@ -1486,7 +1486,7 @@ Audit.Reduction.Global.negative_result :
     (Audit.Argument.separation Audit.Modal.World.ordinary Audit.Argument.Comparison.np)
 ```
 
-**Citas directas** [`Reduction.Global.system`](Reduction.md#auditreductionglobalsystem) · [`Reduction.Global.transfer_B`](Reduction.md#auditreductionglobaltransfer_b)
+**Citas directas** [`Modal.System.consequence`](Complementos.md#auditmodalsystemconsequence) · [`Modal.Tarski.weakening`](Complementos.md#auditmodaltarskiweakening) · [`Reduction.Global.system`](Reduction.md#auditreductionglobalsystem) · [`Reduction.Global.transfer_B`](Reduction.md#auditreductionglobaltransfer_b)
 
 ### `Audit.Reduction.Global.article_nontrivial`
 
@@ -1502,7 +1502,7 @@ Audit.Reduction.Global.article_nontrivial :
 
 ### `Audit.Reduction.Global.not_sound_for_machines`
 
-[Prueba](../../Audit/Reduction/Invariant.lean#L165) · [Axiomas](../axiomas.txt#L940) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 442
+[Prueba](../../Audit/Reduction/Invariant.lean#L165) · [Axiomas](../axiomas.txt#L940) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 444
 
 ```lean
 Audit.Reduction.Global.not_sound_for_machines :
@@ -1513,7 +1513,7 @@ Audit.Reduction.Global.not_sound_for_machines :
 
 ### `Audit.Reduction.Global.hypothetical_reduction`
 
-[Prueba](../../Audit/Reduction/Invariant.lean#L170) · [Axiomas](../axiomas.txt#L941) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 459
+[Prueba](../../Audit/Reduction/Invariant.lean#L170) · [Axiomas](../axiomas.txt#L941) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 463
 
 ```lean
 Audit.Reduction.Global.hypothetical_reduction :
@@ -1533,7 +1533,7 @@ Audit.Reduction.Global.hypothetical_reduction :
 
 ### `Audit.Reduction.reports_with_sources`
 
-[Prueba](../../Audit/Reduction/Main.lean#L21) · [Axiomas](../axiomas.txt#L942) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 496
+[Prueba](../../Audit/Reduction/Main.lean#L21) · [Axiomas](../axiomas.txt#L942) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 501
 
 ```lean
 Audit.Reduction.reports_with_sources :
@@ -1557,7 +1557,7 @@ Audit.Reduction.reports_with_sources :
 
 ### `Audit.Reduction.explicit_report`
 
-[Prueba](../../Audit/Reduction/Main.lean#L39) · [Axiomas](../axiomas.txt#L943) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 484
+[Prueba](../../Audit/Reduction/Main.lean#L39) · [Axiomas](../axiomas.txt#L943) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 489
 
 ```lean
 Audit.Reduction.explicit_report :
@@ -1580,7 +1580,7 @@ Audit.Reduction.explicit_report :
 
 ### `Audit.Reduction.equivalence_audit`
 
-[Prueba](../../Audit/Reduction/Main.lean#L57) · [Axiomas](../axiomas.txt#L944) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 550
+[Prueba](../../Audit/Reduction/Main.lean#L57) · [Axiomas](../axiomas.txt#L944) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 557
 
 ```lean
 Audit.Reduction.equivalence_audit :
@@ -1612,7 +1612,7 @@ Audit.Reduction.equivalence_audit :
 
 ### `Audit.Reduction.main_reduction`
 
-[Prueba](../../Audit/Reduction/Main.lean#L74) · [Axiomas](../axiomas.txt#L945) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 491
+[Prueba](../../Audit/Reduction/Main.lean#L74) · [Axiomas](../axiomas.txt#L945) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 495
 
 ```lean
 Audit.Reduction.main_reduction :
@@ -1642,7 +1642,7 @@ Audit.Reduction.main_reduction :
 
 ### `Audit.Reduction.erasure_tasks`
 
-[Prueba](../../Audit/Reduction/Main.lean#L91) · [Axiomas](../axiomas.txt#L946) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 538
+[Prueba](../../Audit/Reduction/Main.lean#L91) · [Axiomas](../axiomas.txt#L946) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 540
 
 ```lean
 Audit.Reduction.erasure_tasks :
@@ -1673,7 +1673,7 @@ Audit.Reduction.erasure_tasks :
 
 ### `Audit.Reduction.simulation_audit`
 
-[Prueba](../../Audit/Reduction/Main.lean#L104) · [Axiomas](../axiomas.txt#L947) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 531
+[Prueba](../../Audit/Reduction/Main.lean#L104) · [Axiomas](../axiomas.txt#L947) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 533
 
 ```lean
 Audit.Reduction.simulation_audit :
@@ -1694,7 +1694,7 @@ Audit.Reduction.simulation_audit :
 
 ### `Audit.Reduction.absence_audit`
 
-[Prueba](../../Audit/Reduction/Main.lean#L116) · [Axiomas](../axiomas.txt#L948) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 514
+[Prueba](../../Audit/Reduction/Main.lean#L116) · [Axiomas](../axiomas.txt#L948) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 520
 
 ```lean
 Audit.Reduction.absence_audit :
@@ -1728,7 +1728,7 @@ Audit.Reduction.absence_audit :
 
 ### `Audit.Reduction.positive_controls`
 
-[Prueba](../../Audit/Reduction/Main.lean#L135) · [Axiomas](../axiomas.txt#L949) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 352
+[Prueba](../../Audit/Reduction/Main.lean#L135) · [Axiomas](../axiomas.txt#L949) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 354
 
 ```lean
 Audit.Reduction.positive_controls :
@@ -1856,7 +1856,7 @@ Audit.Reduction.Maps.maps_iff_law (c : Audit.Argument.Comparison) :
 
 ### `Audit.Reduction.Maps.direction`
 
-[Prueba](../../Audit/Reduction/Maps.lean#L107) · [Axiomas](../axiomas.txt#L959) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 406
+[Prueba](../../Audit/Reduction/Maps.lean#L107) · [Axiomas](../axiomas.txt#L959) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 408
 
 ```lean
 Audit.Reduction.Maps.direction (c : Audit.Argument.Comparison) :
@@ -1873,7 +1873,7 @@ Audit.Reduction.Maps.direction (c : Audit.Argument.Comparison) :
 
 ### `Audit.Reduction.Maps.no_two_way`
 
-[Prueba](../../Audit/Reduction/Maps.lean#L119) · [Axiomas](../axiomas.txt#L960) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 413
+[Prueba](../../Audit/Reduction/Maps.lean#L119) · [Axiomas](../axiomas.txt#L960) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 415
 
 ```lean
 Audit.Reduction.Maps.no_two_way (c : Audit.Argument.Comparison) :
@@ -1886,7 +1886,7 @@ Audit.Reduction.Maps.no_two_way (c : Audit.Argument.Comparison) :
 
 ### `Audit.Reduction.Maps.map_vs_program`
 
-[Prueba](../../Audit/Reduction/Maps.lean#L127) · [Axiomas](../axiomas.txt#L961) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 528
+[Prueba](../../Audit/Reduction/Maps.lean#L127) · [Axiomas](../axiomas.txt#L961) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 530
 
 ```lean
 Audit.Reduction.Maps.map_vs_program :
@@ -1905,7 +1905,7 @@ Audit.Reduction.Maps.map_vs_program :
 
 ### `Audit.Reduction.common_facts`
 
-[Prueba](../../Audit/Reduction/Method.lean#L24) · [Axiomas](../axiomas.txt#L962) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 231
+[Prueba](../../Audit/Reduction/Method.lean#L24) · [Axiomas](../axiomas.txt#L962) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 233
 
 ```lean
 Audit.Reduction.common_facts : ∃ D q, ∀ (O : Audit.Machine.Oracle), Audit.Reduction.CommonFacts D q O
@@ -1926,7 +1926,7 @@ Sin citas directas a otros teoremas del inventario.
 
 ### `Audit.Reduction.uniform_inclusions`
 
-[Prueba](../../Audit/Reduction/Method.lean#L36) · [Axiomas](../axiomas.txt#L964) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 156
+[Prueba](../../Audit/Reduction/Method.lean#L36) · [Axiomas](../axiomas.txt#L964) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 158
 
 ```lean
 Audit.Reduction.uniform_inclusions (O : Audit.Machine.Oracle) :
@@ -1938,7 +1938,7 @@ Audit.Reduction.uniform_inclusions (O : Audit.Machine.Oracle) :
 
 ### `Audit.Reduction.no_uniform_polarity`
 
-[Prueba](../../Audit/Reduction/Method.lean#L40) · [Axiomas](../axiomas.txt#L965) · Parámetros externos 4 · De prueba 2 · Teoremas en el cierre 397
+[Prueba](../../Audit/Reduction/Method.lean#L40) · [Axiomas](../axiomas.txt#L965) · Parámetros externos 4 · De prueba 2 · Teoremas en el cierre 399
 
 ```lean
 Audit.Reduction.no_uniform_polarity {H : Audit.Machine.Oracle → Prop} (ha : H Audit.QBF.A)
@@ -1951,7 +1951,7 @@ Audit.Reduction.no_uniform_polarity {H : Audit.Machine.Oracle → Prop} (ha : H 
 
 ### `Audit.Reduction.common_facts_insufficient`
 
-[Prueba](../../Audit/Reduction/Method.lean#L44) · [Axiomas](../axiomas.txt#L966) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 460
+[Prueba](../../Audit/Reduction/Method.lean#L44) · [Axiomas](../axiomas.txt#L966) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 462
 
 ```lean
 Audit.Reduction.common_facts_insufficient :
@@ -1967,7 +1967,7 @@ Audit.Reduction.common_facts_insufficient :
 
 ### `Audit.Reduction.common_facts_distinguishable`
 
-[Prueba](../../Audit/Reduction/Method.lean#L53) · [Axiomas](../axiomas.txt#L967) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 233
+[Prueba](../../Audit/Reduction/Method.lean#L53) · [Axiomas](../axiomas.txt#L967) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 235
 
 ```lean
 Audit.Reduction.common_facts_distinguishable :
@@ -2004,7 +2004,7 @@ Sin citas directas a otros teoremas del inventario.
 
 ### `Audit.Reduction.unary_zero_in_P`
 
-[Prueba](../../Audit/Reduction/Method.lean#L76) · [Axiomas](../axiomas.txt#L970) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 43
+[Prueba](../../Audit/Reduction/Method.lean#L76) · [Axiomas](../axiomas.txt#L970) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 45
 
 ```lean
 Audit.Reduction.unary_zero_in_P : Audit.Machine.P (Audit.Reduction.U Audit.Machine.empty)
@@ -2014,7 +2014,7 @@ Audit.Reduction.unary_zero_in_P : Audit.Machine.P (Audit.Reduction.U Audit.Machi
 
 ### `Audit.Reduction.unary_change`
 
-[Prueba](../../Audit/Reduction/Method.lean#L81) · [Axiomas](../axiomas.txt#L971) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 88
+[Prueba](../../Audit/Reduction/Method.lean#L81) · [Axiomas](../axiomas.txt#L971) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 91
 
 ```lean
 Audit.Reduction.unary_change :
@@ -2024,11 +2024,11 @@ Audit.Reduction.unary_change :
         Audit.Machine.NPWith Audit.Separation.B (Audit.Reduction.U Audit.Separation.B)
 ```
 
-**Citas directas** [`Reduction.unary_empty`](Reduction.md#auditreductionunary_empty) · [`Reduction.unary_in_NP`](Reduction.md#auditreductionunary_in_np) · [`Reduction.unary_not_in_P`](Reduction.md#auditreductionunary_not_in_p) · [`Reduction.unary_zero_in_P`](Reduction.md#auditreductionunary_zero_in_p) · [`Separation.B_nil`](Separation.md#auditseparationb_nil)
+**Citas directas** [`Reduction.unary_change.zero_unary_false`](Complementos.md#auditreductionunary_changezero_unary_false) · [`Reduction.unary_empty`](Reduction.md#auditreductionunary_empty) · [`Reduction.unary_in_NP`](Reduction.md#auditreductionunary_in_np) · [`Reduction.unary_not_in_P`](Reduction.md#auditreductionunary_not_in_p) · [`Reduction.unary_zero_in_P`](Reduction.md#auditreductionunary_zero_in_p) · [`Separation.B_nil`](Separation.md#auditseparationb_nil)
 
 ### `Audit.Reduction.if_B_is_easy`
 
-[Prueba](../../Audit/Reduction/Method.lean#L88) · [Axiomas](../axiomas.txt#L972) · Parámetros externos 1 · De prueba 1 · Teoremas en el cierre 249
+[Prueba](../../Audit/Reduction/Method.lean#L88) · [Axiomas](../axiomas.txt#L972) · Parámetros externos 1 · De prueba 1 · Teoremas en el cierre 251
 
 ```lean
 Audit.Reduction.if_B_is_easy :
@@ -2200,7 +2200,7 @@ Audit.Reduction.object_countermodels (c : Audit.Argument.Comparison) :
 
 ### `Audit.Reduction.no_concrete_box_support`
 
-[Prueba](../../Audit/Reduction/Polarity.lean#L129) · [Axiomas](../axiomas.txt#L985) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 405
+[Prueba](../../Audit/Reduction/Polarity.lean#L129) · [Axiomas](../axiomas.txt#L985) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 407
 
 ```lean
 Audit.Reduction.no_concrete_box_support : ¬Audit.Reduction.BoxSupport Audit.Article.concrete
@@ -2210,7 +2210,7 @@ Audit.Reduction.no_concrete_box_support : ¬Audit.Reduction.BoxSupport Audit.Art
 
 ### `Audit.Reduction.no_concrete_box_value`
 
-[Prueba](../../Audit/Reduction/Polarity.lean#L135) · [Axiomas](../axiomas.txt#L986) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 406
+[Prueba](../../Audit/Reduction/Polarity.lean#L135) · [Axiomas](../axiomas.txt#L986) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 408
 
 ```lean
 Audit.Reduction.no_concrete_box_value : ¬Audit.Reduction.BoxValue Audit.Article.concrete
@@ -2233,7 +2233,7 @@ Audit.Reduction.unaryTest_spec (x : Audit.Machine.Word) :
 
 ### `Audit.Reduction.can_unaryTest`
 
-[Prueba](../../Audit/Reduction/PositiveQuery.lean#L18) · [Axiomas](../axiomas.txt#L988) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 119
+[Prueba](../../Audit/Reduction/PositiveQuery.lean#L18) · [Axiomas](../axiomas.txt#L988) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 121
 
 ```lean
 Audit.Reduction.can_unaryTest (O : Audit.Machine.Oracle) :
@@ -2244,7 +2244,7 @@ Audit.Reduction.can_unaryTest (O : Audit.Machine.Oracle) :
 
 ### `Audit.Reduction.can_nested`
 
-[Prueba](../../Audit/Reduction/PositiveQuery.lean#L25) · [Axiomas](../axiomas.txt#L989) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 128
+[Prueba](../../Audit/Reduction/PositiveQuery.lean#L25) · [Axiomas](../axiomas.txt#L989) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 130
 
 ```lean
 Audit.Reduction.can_nested {O : Audit.Machine.Oracle} {v : Audit.Machine.Word × Audit.Machine.Word → Bool}
@@ -2270,7 +2270,7 @@ Audit.Reduction.nested_spec {R : Audit.Machine.Oracle} {p : Audit.Machine.Poly}
 
 ### `Audit.Reduction.positive_query`
 
-[Prueba](../../Audit/Reduction/PositiveQuery.lean#L49) · [Axiomas](../axiomas.txt#L991) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 193
+[Prueba](../../Audit/Reduction/PositiveQuery.lean#L49) · [Axiomas](../axiomas.txt#L991) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 195
 
 ```lean
 Audit.Reduction.positive_query {R O : Audit.Machine.Oracle}
@@ -2281,7 +2281,7 @@ Audit.Reduction.positive_query {R O : Audit.Machine.Oracle}
 
 ### `Audit.Reduction.easier_bridge`
 
-[Prueba](../../Audit/Reduction/PositiveQuery.lean#L55) · [Axiomas](../axiomas.txt#L992) · Parámetros externos 1 · De prueba 1 · Teoremas en el cierre 236
+[Prueba](../../Audit/Reduction/PositiveQuery.lean#L55) · [Axiomas](../axiomas.txt#L992) · Parámetros externos 1 · De prueba 1 · Teoremas en el cierre 238
 
 ```lean
 Audit.Reduction.easier_bridge :
@@ -2293,7 +2293,7 @@ Audit.Reduction.easier_bridge :
 
 ### `Audit.Reduction.collapse_cost`
 
-[Prueba](../../Audit/Reduction/PositiveQuery.lean#L58) · [Axiomas](../axiomas.txt#L993) · Parámetros externos 1 · De prueba 1 · Teoremas en el cierre 237
+[Prueba](../../Audit/Reduction/PositiveQuery.lean#L58) · [Axiomas](../axiomas.txt#L993) · Parámetros externos 1 · De prueba 1 · Teoremas en el cierre 239
 
 ```lean
 Audit.Reduction.collapse_cost :
@@ -2627,7 +2627,7 @@ Audit.Reduction.machine_countermodel :
 
 ### `Audit.Reduction.B_reduction`
 
-[Prueba](../../Audit/Reduction/Quantifiers.lean#L99) · [Axiomas](../axiomas.txt#L1020) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 197
+[Prueba](../../Audit/Reduction/Quantifiers.lean#L99) · [Axiomas](../axiomas.txt#L1020) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 199
 
 ```lean
 Audit.Reduction.B_reduction (c : Audit.Argument.Comparison) :
@@ -2638,7 +2638,7 @@ Audit.Reduction.B_reduction (c : Audit.Argument.Comparison) :
 
 ### `Audit.Reduction.A_reduction`
 
-[Prueba](../../Audit/Reduction/Quantifiers.lean#L104) · [Axiomas](../axiomas.txt#L1021) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 360
+[Prueba](../../Audit/Reduction/Quantifiers.lean#L104) · [Axiomas](../axiomas.txt#L1021) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 362
 
 ```lean
 Audit.Reduction.A_reduction (c : Audit.Argument.Comparison) :
@@ -2649,7 +2649,7 @@ Audit.Reduction.A_reduction (c : Audit.Argument.Comparison) :
 
 ### `Audit.Reduction.universal_results_fail`
 
-[Prueba](../../Audit/Reduction/Quantifiers.lean#L108) · [Axiomas](../axiomas.txt#L1022) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 397
+[Prueba](../../Audit/Reduction/Quantifiers.lean#L108) · [Axiomas](../axiomas.txt#L1022) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 399
 
 ```lean
 Audit.Reduction.universal_results_fail (c : Audit.Argument.Comparison) :
@@ -2661,7 +2661,7 @@ Audit.Reduction.universal_results_fail (c : Audit.Argument.Comparison) :
 
 ### `Audit.Reduction.equality_law_iff`
 
-[Prueba](../../Audit/Reduction/Quantifiers.lean#L114) · [Axiomas](../axiomas.txt#L1023) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 198
+[Prueba](../../Audit/Reduction/Quantifiers.lean#L114) · [Axiomas](../axiomas.txt#L1023) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 200
 
 ```lean
 Audit.Reduction.equality_law_iff (c : Audit.Argument.Comparison) :
@@ -2672,7 +2672,7 @@ Audit.Reduction.equality_law_iff (c : Audit.Argument.Comparison) :
 
 ### `Audit.Reduction.separation_law_iff`
 
-[Prueba](../../Audit/Reduction/Quantifiers.lean#L118) · [Axiomas](../axiomas.txt#L1024) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 361
+[Prueba](../../Audit/Reduction/Quantifiers.lean#L118) · [Axiomas](../axiomas.txt#L1024) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 363
 
 ```lean
 Audit.Reduction.separation_law_iff (c : Audit.Argument.Comparison) :
@@ -2683,7 +2683,7 @@ Audit.Reduction.separation_law_iff (c : Audit.Argument.Comparison) :
 
 ### `Audit.Reduction.absolute_impossible`
 
-[Prueba](../../Audit/Reduction/Quantifiers.lean#L123) · [Axiomas](../axiomas.txt#L1025) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 398
+[Prueba](../../Audit/Reduction/Quantifiers.lean#L123) · [Axiomas](../axiomas.txt#L1025) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 400
 
 ```lean
 Audit.Reduction.absolute_impossible (c : Audit.Argument.Comparison) : ¬Audit.Reduction.AbsoluteLaw c
@@ -2693,7 +2693,7 @@ Audit.Reduction.absolute_impossible (c : Audit.Argument.Comparison) : ¬Audit.Re
 
 ### `Audit.Reduction.incompatible_laws`
 
-[Prueba](../../Audit/Reduction/Quantifiers.lean#L126) · [Axiomas](../axiomas.txt#L1026) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 401
+[Prueba](../../Audit/Reduction/Quantifiers.lean#L126) · [Axiomas](../axiomas.txt#L1026) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 403
 
 ```lean
 Audit.Reduction.incompatible_laws (c : Audit.Argument.Comparison) :
@@ -2704,7 +2704,7 @@ Audit.Reduction.incompatible_laws (c : Audit.Argument.Comparison) :
 
 ### `Audit.Reduction.written_step_iff`
 
-[Prueba](../../Audit/Reduction/Quantifiers.lean#L131) · [Axiomas](../axiomas.txt#L1027) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 400
+[Prueba](../../Audit/Reduction/Quantifiers.lean#L131) · [Axiomas](../axiomas.txt#L1027) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 402
 
 ```lean
 Audit.Reduction.written_step_iff (c : Audit.Argument.Comparison) :
@@ -2717,7 +2717,7 @@ Audit.Reduction.written_step_iff (c : Audit.Argument.Comparison) :
 
 ### `Audit.Reduction.np_laws`
 
-[Prueba](../../Audit/Reduction/Quantifiers.lean#L136) · [Axiomas](../axiomas.txt#L1028) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 405
+[Prueba](../../Audit/Reduction/Quantifiers.lean#L136) · [Axiomas](../axiomas.txt#L1028) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 407
 
 ```lean
 Audit.Reduction.np_laws :
@@ -2735,7 +2735,7 @@ Audit.Reduction.np_laws :
 
 ### `Audit.Reduction.space_laws`
 
-[Prueba](../../Audit/Reduction/Quantifiers.lean#L142) · [Axiomas](../axiomas.txt#L1029) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 405
+[Prueba](../../Audit/Reduction/Quantifiers.lean#L142) · [Axiomas](../axiomas.txt#L1029) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 407
 
 ```lean
 Audit.Reduction.space_laws :
@@ -2855,7 +2855,7 @@ Audit.Reduction.Inbox.no_uniform_forward :
 
 ### `Audit.Reduction.Inbox.audit`
 
-[Prueba](../../Audit/Reduction/Reception.lean#L103) · [Axiomas](../axiomas.txt#L1039) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 438
+[Prueba](../../Audit/Reduction/Reception.lean#L103) · [Axiomas](../axiomas.txt#L1039) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 443
 
 ```lean
 Audit.Reduction.Inbox.audit :
@@ -3106,7 +3106,7 @@ Audit.Reduction.Sources.disjunction_only :
 
 ### `Audit.Reduction.Sources.actual_reports`
 
-[Prueba](../../Audit/Reduction/Sources.lean#L86) · [Axiomas](../axiomas.txt#L1055) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 463
+[Prueba](../../Audit/Reduction/Sources.lean#L86) · [Axiomas](../axiomas.txt#L1055) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 465
 
 ```lean
 Audit.Reduction.Sources.actual_reports (c : Audit.Argument.Comparison) (O : Audit.Machine.Oracle) :
@@ -3125,7 +3125,7 @@ Audit.Reduction.Sources.actual_reports (c : Audit.Argument.Comparison) (O : Audi
 
 ### `Audit.Reduction.Sources.reception_alone`
 
-[Prueba](../../Audit/Reduction/Sources.lean#L104) · [Axiomas](../axiomas.txt#L1056) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 468
+[Prueba](../../Audit/Reduction/Sources.lean#L104) · [Axiomas](../axiomas.txt#L1056) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 470
 
 ```lean
 Audit.Reduction.Sources.reception_alone :
@@ -3419,7 +3419,7 @@ Audit.Reduction.Unknown.from_B :
 
 ### `Audit.Reduction.Unknown.right_iff`
 
-[Prueba](../../Audit/Reduction/Unknown.lean#L22) · [Axiomas](../axiomas.txt#L1079) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 425
+[Prueba](../../Audit/Reduction/Unknown.lean#L22) · [Axiomas](../axiomas.txt#L1079) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 427
 
 ```lean
 Audit.Reduction.Unknown.right_iff :
@@ -3431,7 +3431,7 @@ Audit.Reduction.Unknown.right_iff :
 
 ### `Audit.Reduction.Unknown.modal_iff`
 
-[Prueba](../../Audit/Reduction/Unknown.lean#L37) · [Axiomas](../axiomas.txt#L1080) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 440
+[Prueba](../../Audit/Reduction/Unknown.lean#L37) · [Axiomas](../axiomas.txt#L1080) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 442
 
 ```lean
 Audit.Reduction.Unknown.modal_iff :
@@ -3448,18 +3448,18 @@ Audit.Reduction.Unknown.modal_iff :
 
 ### `Audit.Reduction.Unknown.unknown_negative_iff`
 
-[Prueba](../../Audit/Reduction/Unknown.lean#L59) · [Axiomas](../axiomas.txt#L1081) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 445
+[Prueba](../../Audit/Reduction/Unknown.lean#L59) · [Axiomas](../axiomas.txt#L1081) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 451
 
 ```lean
 Audit.Reduction.Unknown.unknown_negative_iff.{u} :
   Audit.Reduction.Unknown.ExistsNegative ↔ Audit.Machine.P ≠ Audit.Machine.NP
 ```
 
-**Citas directas** [`Arbitrary.designated_context`](General.md#auditarbitrarydesignated_context) · [`Arbitrary.instance_nonexplosive`](General.md#auditarbitraryinstance_nonexplosive) · [`Arbitrary.instance_reading`](General.md#auditarbitraryinstance_reading) · [`Reduction.Unknown.modal_iff`](Reduction.md#auditreductionunknownmodal_iff)
+**Citas directas** [`Arbitrary.Reading.correct`](Complementos.md#auditarbitraryreadingcorrect) · [`Arbitrary.designated_context`](General.md#auditarbitrarydesignated_context) · [`Arbitrary.instance_nonexplosive`](General.md#auditarbitraryinstance_nonexplosive) · [`Arbitrary.instance_reading`](General.md#auditarbitraryinstance_reading) · [`Modal.System.nonexplosive`](Complementos.md#auditmodalsystemnonexplosive) · [`Reduction.Unknown.modal_iff`](Reduction.md#auditreductionunknownmodal_iff)
 
 ### `Audit.Reduction.Unknown.unknown_bare`
 
-[Prueba](../../Audit/Reduction/Unknown.lean#L68) · [Axiomas](../axiomas.txt#L1082) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 477
+[Prueba](../../Audit/Reduction/Unknown.lean#L68) · [Axiomas](../axiomas.txt#L1082) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 483
 
 ```lean
 Audit.Reduction.Unknown.unknown_bare.{u} :
@@ -3469,11 +3469,11 @@ Audit.Reduction.Unknown.unknown_bare.{u} :
         S.derives (Audit.Arbitrary.context S) (Audit.Reduction.Unknown.objection S)
 ```
 
-**Citas directas** [`Arbitrary.instance_nonexplosive`](General.md#auditarbitraryinstance_nonexplosive) · [`Reduction.Inbox.audit`](Reduction.md#auditreductioninboxaudit) · [`Reduction.Inbox.calculus_eq`](Reduction.md#auditreductioninboxcalculus_eq)
+**Citas directas** [`Arbitrary.instance_nonexplosive`](General.md#auditarbitraryinstance_nonexplosive) · [`Modal.System.nonexplosive`](Complementos.md#auditmodalsystemnonexplosive) · [`Reduction.Inbox.audit`](Reduction.md#auditreductioninboxaudit) · [`Reduction.Inbox.calculus_eq`](Reduction.md#auditreductioninboxcalculus_eq)
 
 ### `Audit.Reduction.Unknown.no_pair`
 
-[Prueba](../../Audit/Reduction/Unknown.lean#L78) · [Axiomas](../axiomas.txt#L1083) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 458
+[Prueba](../../Audit/Reduction/Unknown.lean#L78) · [Axiomas](../axiomas.txt#L1083) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 469
 
 ```lean
 Audit.Reduction.Unknown.no_pair.{u} :
@@ -3630,7 +3630,7 @@ Audit.Reduction.Variant.no_general_transfer :
 
 ### `Audit.Reduction.Variant.alternative`
 
-[Prueba](../../Audit/Reduction/Variant.lean#L135) · [Axiomas](../axiomas.txt#L1096) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 404
+[Prueba](../../Audit/Reduction/Variant.lean#L135) · [Axiomas](../axiomas.txt#L1096) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 406
 
 ```lean
 Audit.Reduction.Variant.alternative :
@@ -3691,7 +3691,7 @@ Audit.Reduction.unary_remaining :
 
 ### `Audit.Reduction.unary_fixed_language`
 
-[Prueba](../../Audit/Reduction/Witness.lean#L28) · [Axiomas](../axiomas.txt#L1101) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 251
+[Prueba](../../Audit/Reduction/Witness.lean#L28) · [Axiomas](../axiomas.txt#L1101) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 253
 
 ```lean
 Audit.Reduction.unary_fixed_language (k : Nat) :
@@ -3775,7 +3775,7 @@ Audit.Reduction.original_not_robust (p : Audit.Machine.Poly) :
 
 ### `Audit.Reduction.fixed_vs_replaced`
 
-[Prueba](../../Audit/Reduction/Witness.lean#L56) · [Axiomas](../axiomas.txt#L1107) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 100
+[Prueba](../../Audit/Reduction/Witness.lean#L56) · [Axiomas](../axiomas.txt#L1107) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 103
 
 ```lean
 Audit.Reduction.fixed_vs_replaced :

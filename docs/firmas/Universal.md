@@ -41,7 +41,7 @@ Audit.Universal.result_config (c : Audit.Machine.Config) :
 
 ### `Audit.Universal.can_resultBit`
 
-[Prueba](../../Audit/Universal/Change.lean#L42) · [Axiomas](../axiomas.txt#L1432) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 99
+[Prueba](../../Audit/Universal/Change.lean#L42) · [Axiomas](../axiomas.txt#L1432) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 101
 
 ```lean
 Audit.Universal.can_resultBit (R : Audit.Machine.Oracle) :
@@ -52,7 +52,7 @@ Audit.Universal.can_resultBit (R : Audit.Machine.Oracle) :
 
 ### `Audit.Universal.can_probe`
 
-[Prueba](../../Audit/Universal/Change.lean#L47) · [Axiomas](../axiomas.txt#L1433) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 62
+[Prueba](../../Audit/Universal/Change.lean#L47) · [Axiomas](../axiomas.txt#L1433) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 64
 
 ```lean
 Audit.Universal.can_probe (R : Audit.Machine.Oracle) :
@@ -76,7 +76,7 @@ Audit.Universal.Simulates.unique {O R S : Audit.Machine.Oracle} {D : Audit.Machi
 
 ### `Audit.Universal.Simulates.needs`
 
-[Prueba](../../Audit/Universal/Change.lean#L59) · [Axiomas](../axiomas.txt#L1435) · Parámetros externos 5 · De prueba 1 · Teoremas en el cierre 142
+[Prueba](../../Audit/Universal/Change.lean#L59) · [Axiomas](../axiomas.txt#L1435) · Parámetros externos 5 · De prueba 1 · Teoremas en el cierre 144
 
 ```lean
 Audit.Universal.Simulates.needs {O R : Audit.Machine.Oracle} {D : Audit.Machine.Program}
@@ -88,7 +88,7 @@ Audit.Universal.Simulates.needs {O R : Audit.Machine.Oracle} {D : Audit.Machine.
 
 ### `Audit.Universal.Simulates.change`
 
-[Prueba](../../Audit/Universal/Change.lean#L70) · [Axiomas](../axiomas.txt#L1436) · Parámetros externos 7 · De prueba 2 · Teoremas en el cierre 126
+[Prueba](../../Audit/Universal/Change.lean#L70) · [Axiomas](../axiomas.txt#L1436) · Parámetros externos 7 · De prueba 2 · Teoremas en el cierre 128
 
 ```lean
 Audit.Universal.Simulates.change {O R S : Audit.Machine.Oracle} {D : Audit.Machine.Program}
@@ -100,7 +100,7 @@ Audit.Universal.Simulates.change {O R S : Audit.Machine.Oracle} {D : Audit.Machi
 
 ### `Audit.Universal.simulator_iff`
 
-[Prueba](../../Audit/Universal/Change.lean#L81) · [Axiomas](../axiomas.txt#L1437) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 199
+[Prueba](../../Audit/Universal/Change.lean#L81) · [Axiomas](../axiomas.txt#L1437) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 201
 
 ```lean
 Audit.Universal.simulator_iff (O R : Audit.Machine.Oracle) :
@@ -123,7 +123,7 @@ Audit.Universal.Simulates.erase {O : Audit.Machine.Oracle} {D : Audit.Machine.Pr
 
 ### `Audit.Universal.query_free_iff`
 
-[Prueba](../../Audit/Universal/Change.lean#L95) · [Axiomas](../axiomas.txt#L1439) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 205
+[Prueba](../../Audit/Universal/Change.lean#L95) · [Axiomas](../axiomas.txt#L1439) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 207
 
 ```lean
 Audit.Universal.query_free_iff (O : Audit.Machine.Oracle) :
@@ -135,7 +135,7 @@ Audit.Universal.query_free_iff (O : Audit.Machine.Oracle) :
 
 ### `Audit.Universal.simulator_A_iff`
 
-[Prueba](../../Audit/Universal/Change.lean#L104) · [Axiomas](../axiomas.txt#L1440) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 427
+[Prueba](../../Audit/Universal/Change.lean#L104) · [Axiomas](../axiomas.txt#L1440) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 429
 
 ```lean
 Audit.Universal.simulator_A_iff :
@@ -159,7 +159,7 @@ Audit.Universal.fixed_simulator_iff {D : Audit.Machine.Program} {p : Audit.Machi
 
 ### `Audit.Universal.shared_simulation_opposite_classes`
 
-[Prueba](../../Audit/Universal/Change.lean#L114) · [Axiomas](../axiomas.txt#L1442) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 454
+[Prueba](../../Audit/Universal/Change.lean#L114) · [Axiomas](../axiomas.txt#L1442) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 456
 
 ```lean
 Audit.Universal.shared_simulation_opposite_classes :
@@ -458,7 +458,7 @@ Audit.Universal.pure_exec {r : Audit.Compiler.Resource} {c : Audit.Compiler.Cmd}
 
 ### `Audit.Universal.can_first`
 
-[Prueba](../../Audit/Universal/Read.lean#L9) · [Axiomas](../axiomas.txt#L1467) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 92
+[Prueba](../../Audit/Universal/Read.lean#L9) · [Axiomas](../axiomas.txt#L1467) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 94
 
 ```lean
 Audit.Universal.can_first :
@@ -469,7 +469,7 @@ Audit.Universal.can_first :
 
 ### `Audit.Universal.can_rest`
 
-[Prueba](../../Audit/Universal/Read.lean#L10) · [Axiomas](../axiomas.txt#L1468) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 89
+[Prueba](../../Audit/Universal/Read.lean#L10) · [Axiomas](../axiomas.txt#L1468) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 91
 
 ```lean
 Audit.Universal.can_rest :
@@ -480,7 +480,7 @@ Audit.Universal.can_rest :
 
 ### `Audit.Universal.can_readRow`
 
-[Prueba](../../Audit/Universal/Read.lean#L12) · [Axiomas](../axiomas.txt#L1469) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 100
+[Prueba](../../Audit/Universal/Read.lean#L12) · [Axiomas](../axiomas.txt#L1469) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 102
 
 ```lean
 Audit.Universal.can_readRow :
@@ -491,7 +491,7 @@ Audit.Universal.can_readRow :
 
 ### `Audit.Universal.can_scan`
 
-[Prueba](../../Audit/Universal/Read.lean#L20) · [Axiomas](../axiomas.txt#L1470) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 100
+[Prueba](../../Audit/Universal/Read.lean#L20) · [Axiomas](../axiomas.txt#L1470) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 102
 
 ```lean
 Audit.Universal.can_scan :
@@ -503,7 +503,7 @@ Audit.Universal.can_scan :
 
 ### `Audit.Universal.can_lookup`
 
-[Prueba](../../Audit/Universal/Read.lean#L25) · [Axiomas](../axiomas.txt#L1471) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 108
+[Prueba](../../Audit/Universal/Read.lean#L25) · [Axiomas](../axiomas.txt#L1471) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 110
 
 ```lean
 Audit.Universal.can_lookup :
@@ -515,7 +515,7 @@ Audit.Universal.can_lookup :
 
 ### `Audit.Universal.can_needs`
 
-[Prueba](../../Audit/Universal/Read.lean#L39) · [Axiomas](../axiomas.txt#L1472) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 98
+[Prueba](../../Audit/Universal/Read.lean#L39) · [Axiomas](../axiomas.txt#L1472) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 100
 
 ```lean
 Audit.Universal.can_needs :
@@ -526,7 +526,7 @@ Audit.Universal.can_needs :
 
 ### `Audit.Universal.uniform_request`
 
-[Prueba](../../Audit/Universal/Read.lean#L43) · [Axiomas](../axiomas.txt#L1473) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 114
+[Prueba](../../Audit/Universal/Read.lean#L43) · [Axiomas](../axiomas.txt#L1473) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 116
 
 ```lean
 Audit.Universal.uniform_request : Audit.Universal.Uniform Audit.Universal.request
@@ -547,7 +547,7 @@ Sin citas directas a otros teoremas del inventario.
 
 ### `Audit.Universal.can_update`
 
-[Prueba](../../Audit/Universal/Read.lean#L71) · [Axiomas](../axiomas.txt#L1475) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 105
+[Prueba](../../Audit/Universal/Read.lean#L71) · [Axiomas](../axiomas.txt#L1475) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 107
 
 ```lean
 Audit.Universal.can_update :
@@ -559,7 +559,7 @@ Audit.Universal.can_update :
 
 ### `Audit.Universal.uniform_dispatch`
 
-[Prueba](../../Audit/Universal/Read.lean#L94) · [Axiomas](../axiomas.txt#L1476) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 125
+[Prueba](../../Audit/Universal/Read.lean#L94) · [Axiomas](../axiomas.txt#L1476) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 127
 
 ```lean
 Audit.Universal.uniform_dispatch : Audit.Universal.Uniform Audit.Universal.dispatch
@@ -584,7 +584,7 @@ Audit.Universal.dispatch_step (O : Audit.Machine.Oracle) (M : Audit.Machine.Prog
 
 ### `Audit.Universal.can_instruction`
 
-[Prueba](../../Audit/Universal/Run.lean#L21) · [Axiomas](../axiomas.txt#L1478) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 113
+[Prueba](../../Audit/Universal/Run.lean#L21) · [Axiomas](../axiomas.txt#L1478) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 115
 
 ```lean
 Audit.Universal.can_instruction :
@@ -595,7 +595,7 @@ Audit.Universal.can_instruction :
 
 ### `Audit.Universal.uniform_tick`
 
-[Prueba](../../Audit/Universal/Run.lean#L25) · [Axiomas](../axiomas.txt#L1479) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 143
+[Prueba](../../Audit/Universal/Run.lean#L25) · [Axiomas](../axiomas.txt#L1479) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 145
 
 ```lean
 Audit.Universal.uniform_tick : Audit.Universal.Uniform Audit.Universal.tick
@@ -627,7 +627,7 @@ Audit.Universal.snapshot_width (O : Audit.Machine.Oracle) (a : Audit.Universal.J
 
 ### `Audit.Universal.can_init`
 
-[Prueba](../../Audit/Universal/Run.lean#L47) · [Axiomas](../axiomas.txt#L1482) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 72
+[Prueba](../../Audit/Universal/Run.lean#L47) · [Axiomas](../axiomas.txt#L1482) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 74
 
 ```lean
 Audit.Universal.can_init :
@@ -638,7 +638,7 @@ Audit.Universal.can_init :
 
 ### `Audit.Universal.uniform_advance`
 
-[Prueba](../../Audit/Universal/Run.lean#L50) · [Axiomas](../axiomas.txt#L1483) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 144
+[Prueba](../../Audit/Universal/Run.lean#L50) · [Axiomas](../axiomas.txt#L1483) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 146
 
 ```lean
 Audit.Universal.uniform_advance :
@@ -649,7 +649,7 @@ Audit.Universal.uniform_advance :
 
 ### `Audit.Universal.uniform_finish`
 
-[Prueba](../../Audit/Universal/Run.lean#L56) · [Axiomas](../axiomas.txt#L1484) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 167
+[Prueba](../../Audit/Universal/Run.lean#L56) · [Axiomas](../axiomas.txt#L1484) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 169
 
 ```lean
 Audit.Universal.uniform_finish : Audit.Universal.Uniform Audit.Universal.finish
@@ -659,7 +659,7 @@ Audit.Universal.uniform_finish : Audit.Universal.Uniform Audit.Universal.finish
 
 ### `Audit.Universal.uniform_snapshot`
 
-[Prueba](../../Audit/Universal/Run.lean#L68) · [Axiomas](../axiomas.txt#L1485) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 168
+[Prueba](../../Audit/Universal/Run.lean#L68) · [Axiomas](../axiomas.txt#L1485) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 170
 
 ```lean
 Audit.Universal.uniform_snapshot : Audit.Universal.Uniform fun O z => Audit.Universal.snapshot O z.fst z.snd
@@ -669,7 +669,7 @@ Audit.Universal.uniform_snapshot : Audit.Universal.Uniform fun O z => Audit.Univ
 
 ### `Audit.Universal.realize`
 
-[Prueba](../../Audit/Universal/Run.lean#L73) · [Axiomas](../axiomas.txt#L1486) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 11
+[Prueba](../../Audit/Universal/Run.lean#L73) · [Axiomas](../axiomas.txt#L1486) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 13
 
 ```lean
 Audit.Universal.realize (c : Audit.Compiler.Cmd) (b : Audit.Compiler.Bound) :
@@ -681,11 +681,11 @@ Audit.Universal.realize (c : Audit.Compiler.Cmd) (b : Audit.Compiler.Bound) :
         Audit.Machine.Halts y ∧ y.x = Audit.Compiler.Data.bits v
 ```
 
-**Citas directas** [`Compiler.At.head`](Compiler.md#auditcompilerathead) · [`Compiler.At.left`](Compiler.md#auditcompileratleft) · [`Compiler.At.right_emit`](Compiler.md#auditcompileratright_emit) · [`Compiler.at_self`](Compiler.md#auditcompilerat_self) · [`Machine.run_stable`](General.md#auditmachinerun_stable) · [`Machine.run_succ`](General.md#auditmachinerun_succ)
+**Citas directas** [`Compiler.At.head`](Compiler.md#auditcompilerathead) · [`Compiler.At.left`](Compiler.md#auditcompileratleft) · [`Compiler.At.right_emit`](Compiler.md#auditcompileratright_emit) · [`Compiler.Bound.poly`](Complementos.md#auditcompilerboundpoly) · [`Compiler.at_self`](Compiler.md#auditcompilerat_self) · [`Machine.run_stable`](General.md#auditmachinerun_stable) · [`Machine.run_succ`](General.md#auditmachinerun_succ)
 
 ### `Audit.Universal.transducer`
 
-[Prueba](../../Audit/Universal/Run.lean#L101) · [Axiomas](../axiomas.txt#L1487) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 12
+[Prueba](../../Audit/Universal/Run.lean#L101) · [Axiomas](../axiomas.txt#L1487) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 14
 
 ```lean
 Audit.Universal.transducer {α β : Type} [Audit.Compiler.Data α] [Audit.Compiler.Data β]
@@ -713,7 +713,7 @@ Audit.Universal.input_size (M : Audit.Machine.Program) (x : Audit.Machine.Word) 
 
 ### `Audit.Universal.universal_simulator`
 
-[Prueba](../../Audit/Universal/Run.lean#L123) · [Axiomas](../axiomas.txt#L1489) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 176
+[Prueba](../../Audit/Universal/Run.lean#L123) · [Axiomas](../axiomas.txt#L1489) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 178
 
 ```lean
 Audit.Universal.universal_simulator : ∃ D p, ∀ (O : Audit.Machine.Oracle), Audit.Universal.Simulates D p O O
@@ -737,7 +737,7 @@ Audit.Universal.lift {α β : Type} [Audit.Compiler.Data α] [Audit.Compiler.Dat
 
 ### `Audit.Universal.query`
 
-[Prueba](../../Audit/Universal/Uniform.lean#L20) · [Axiomas](../axiomas.txt#L1491) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 31
+[Prueba](../../Audit/Universal/Uniform.lean#L20) · [Axiomas](../axiomas.txt#L1491) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 33
 
 ```lean
 Audit.Universal.query : Audit.Universal.Uniform fun O w => O w
@@ -747,7 +747,7 @@ Audit.Universal.query : Audit.Universal.Uniform fun O w => O w
 
 ### `Audit.Universal.Uniform.comp`
 
-[Prueba](../../Audit/Universal/Uniform.lean#L28) · [Axiomas](../axiomas.txt#L1492) · Parámetros externos 10 · De prueba 2 · Teoremas en el cierre 20
+[Prueba](../../Audit/Universal/Uniform.lean#L28) · [Axiomas](../axiomas.txt#L1492) · Parámetros externos 10 · De prueba 2 · Teoremas en el cierre 22
 
 ```lean
 Audit.Universal.Uniform.comp {α β γ : Type} [Audit.Compiler.Data α] [Audit.Compiler.Data β]
@@ -756,11 +756,11 @@ Audit.Universal.Uniform.comp {α β γ : Type} [Audit.Compiler.Data α] [Audit.C
   Audit.Universal.Uniform fun O x => g O (f O x)
 ```
 
-**Citas directas** [`Compiler.Works.output`](Compiler.md#auditcompilerworksoutput) · [`Compiler.Works.seq`](Compiler.md#auditcompilerworksseq) · [`Compiler.Works.weaken`](Compiler.md#auditcompilerworksweaken)
+**Citas directas** [`Compiler.Bound.mono`](Complementos.md#auditcompilerboundmono) · [`Compiler.Works.output`](Compiler.md#auditcompilerworksoutput) · [`Compiler.Works.seq`](Compiler.md#auditcompilerworksseq) · [`Compiler.Works.weaken`](Compiler.md#auditcompilerworksweaken)
 
 ### `Audit.Universal.Uniform.map`
 
-[Prueba](../../Audit/Universal/Uniform.lean#L35) · [Axiomas](../axiomas.txt#L1493) · Parámetros externos 10 · De prueba 2 · Teoremas en el cierre 30
+[Prueba](../../Audit/Universal/Uniform.lean#L35) · [Axiomas](../axiomas.txt#L1493) · Parámetros externos 10 · De prueba 2 · Teoremas en el cierre 32
 
 ```lean
 Audit.Universal.Uniform.map {α β γ : Type} [Audit.Compiler.Data α] [Audit.Compiler.Data β]
@@ -773,7 +773,7 @@ Audit.Universal.Uniform.map {α β γ : Type} [Audit.Compiler.Data α] [Audit.Co
 
 ### `Audit.Universal.Uniform.pre`
 
-[Prueba](../../Audit/Universal/Uniform.lean#L39) · [Axiomas](../axiomas.txt#L1494) · Parámetros externos 10 · De prueba 2 · Teoremas en el cierre 30
+[Prueba](../../Audit/Universal/Uniform.lean#L39) · [Axiomas](../axiomas.txt#L1494) · Parámetros externos 10 · De prueba 2 · Teoremas en el cierre 32
 
 ```lean
 Audit.Universal.Uniform.pre {α β γ : Type} [Audit.Compiler.Data α] [Audit.Compiler.Data β]
@@ -786,7 +786,7 @@ Audit.Universal.Uniform.pre {α β γ : Type} [Audit.Compiler.Data α] [Audit.Co
 
 ### `Audit.Universal.Uniform.pair`
 
-[Prueba](../../Audit/Universal/Uniform.lean#L43) · [Axiomas](../axiomas.txt#L1495) · Parámetros externos 10 · De prueba 2 · Teoremas en el cierre 51
+[Prueba](../../Audit/Universal/Uniform.lean#L43) · [Axiomas](../axiomas.txt#L1495) · Parámetros externos 10 · De prueba 2 · Teoremas en el cierre 53
 
 ```lean
 Audit.Universal.Uniform.pair {α β γ : Type} [Audit.Compiler.Data α] [Audit.Compiler.Data β]
@@ -795,11 +795,11 @@ Audit.Universal.Uniform.pair {α β γ : Type} [Audit.Compiler.Data α] [Audit.C
   Audit.Universal.Uniform fun O a => (f O a, g O a)
 ```
 
-**Citas directas** [`Compiler.Works.output`](Compiler.md#auditcompilerworksoutput) · [`Compiler.Works.pair`](Compiler.md#auditcompilerworkspair) · [`Compiler.Works.weaken`](Compiler.md#auditcompilerworksweaken)
+**Citas directas** [`Compiler.Bound.mono`](Complementos.md#auditcompilerboundmono) · [`Compiler.Works.output`](Compiler.md#auditcompilerworksoutput) · [`Compiler.Works.pair`](Compiler.md#auditcompilerworkspair) · [`Compiler.Works.weaken`](Compiler.md#auditcompilerworksweaken)
 
 ### `Audit.Universal.select`
 
-[Prueba](../../Audit/Universal/Uniform.lean#L60) · [Axiomas](../axiomas.txt#L1496) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 27
+[Prueba](../../Audit/Universal/Uniform.lean#L60) · [Axiomas](../axiomas.txt#L1496) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 29
 
 ```lean
 Audit.Universal.select {α β : Type} [Audit.Compiler.Data α] [Audit.Compiler.Data β]
@@ -807,11 +807,11 @@ Audit.Universal.select {α β : Type} [Audit.Compiler.Data α] [Audit.Compiler.D
   Audit.Universal.Uniform fun O z => if z.fst = Bool.true then f O z.snd else g O z.snd
 ```
 
-**Citas directas** [`Compiler.Exec.weaken`](Compiler.md#auditcompilerexecweaken) · [`Compiler.Works.weaken`](Compiler.md#auditcompilerworksweaken) · [`Compiler.select_exec`](Compiler.md#auditcompilerselect_exec) · [`Compiler.width_pair`](Compiler.md#auditcompilerwidth_pair)
+**Citas directas** [`Compiler.Bound.mono`](Complementos.md#auditcompilerboundmono) · [`Compiler.Exec.weaken`](Compiler.md#auditcompilerexecweaken) · [`Compiler.Works.weaken`](Compiler.md#auditcompilerworksweaken) · [`Compiler.select_exec`](Compiler.md#auditcompilerselect_exec) · [`Compiler.width_pair`](Compiler.md#auditcompilerwidth_pair)
 
 ### `Audit.Universal.conditional`
 
-[Prueba](../../Audit/Universal/Uniform.lean#L76) · [Axiomas](../axiomas.txt#L1497) · Parámetros externos 10 · De prueba 3 · Teoremas en el cierre 71
+[Prueba](../../Audit/Universal/Uniform.lean#L76) · [Axiomas](../axiomas.txt#L1497) · Parámetros externos 10 · De prueba 3 · Teoremas en el cierre 73
 
 ```lean
 Audit.Universal.conditional {α β : Type} [Audit.Compiler.Data α] [Audit.Compiler.Data β] {test : α → Bool}
@@ -825,7 +825,7 @@ Audit.Universal.conditional {α β : Type} [Audit.Compiler.Data α] [Audit.Compi
 
 ### `Audit.Universal.iterate`
 
-[Prueba](../../Audit/Universal/Uniform.lean#L81) · [Axiomas](../axiomas.txt#L1498) · Parámetros externos 14 · De prueba 4 · Teoremas en el cierre 78
+[Prueba](../../Audit/Universal/Uniform.lean#L81) · [Axiomas](../axiomas.txt#L1498) · Parámetros externos 14 · De prueba 4 · Teoremas en el cierre 80
 
 ```lean
 Audit.Universal.iterate {α β : Type} [Audit.Compiler.Data α] [Audit.Compiler.Data β] {init : α → β}

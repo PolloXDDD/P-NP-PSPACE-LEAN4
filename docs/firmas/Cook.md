@@ -54,7 +54,7 @@ Audit.Cook.parse_trace (w : Audit.Machine.Word) (i N : Nat) (h : Audit.Compiler.
 
 ### `Audit.Cook.can_parse`
 
-[Prueba](../../Audit/Cook/Complete.lean#L55) · [Axiomas](../axiomas.txt#L234) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 89
+[Prueba](../../Audit/Cook/Complete.lean#L55) · [Axiomas](../axiomas.txt#L234) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 91
 
 ```lean
 Audit.Cook.can_parse :
@@ -65,7 +65,7 @@ Audit.Cook.can_parse :
 
 ### `Audit.Cook.can_verify`
 
-[Prueba](../../Audit/Cook/Complete.lean#L67) · [Axiomas](../axiomas.txt#L235) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 142
+[Prueba](../../Audit/Cook/Complete.lean#L67) · [Axiomas](../axiomas.txt#L235) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 144
 
 ```lean
 Audit.Cook.can_verify :
@@ -87,7 +87,7 @@ Audit.Cook.verify_spec (x : Audit.Machine.Word) :
 
 ### `Audit.Cook.sat_in_NP`
 
-[Prueba](../../Audit/Cook/Complete.lean#L104) · [Axiomas](../axiomas.txt#L237) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 171
+[Prueba](../../Audit/Cook/Complete.lean#L104) · [Axiomas](../axiomas.txt#L237) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 173
 
 ```lean
 Audit.Cook.sat_in_NP : Audit.Machine.NP Audit.QBF.SAT
@@ -97,7 +97,7 @@ Audit.Cook.sat_in_NP : Audit.Machine.NP Audit.QBF.SAT
 
 ### `Audit.Cook.sat_complete`
 
-[Prueba](../../Audit/Cook/Complete.lean#L106) · [Axiomas](../axiomas.txt#L238) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 290
+[Prueba](../../Audit/Cook/Complete.lean#L106) · [Axiomas](../axiomas.txt#L238) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 292
 
 ```lean
 Audit.Cook.sat_complete : Audit.Machine.CompleteFor Audit.Machine.NP Audit.QBF.SAT
@@ -107,7 +107,7 @@ Audit.Cook.sat_complete : Audit.Machine.CompleteFor Audit.Machine.NP Audit.QBF.S
 
 ### `Audit.Cook.hard_to_P`
 
-[Prueba](../../Audit/Cook/Complete.lean#L108) · [Axiomas](../axiomas.txt#L239) · Parámetros externos 4 · De prueba 2 · Teoremas en el cierre 143
+[Prueba](../../Audit/Cook/Complete.lean#L108) · [Axiomas](../axiomas.txt#L239) · Parámetros externos 4 · De prueba 2 · Teoremas en el cierre 145
 
 ```lean
 Audit.Cook.hard_to_P {C : Audit.Machine.Class} {K : Audit.Machine.Language} (h : Audit.Machine.HardFor C K)
@@ -118,7 +118,7 @@ Audit.Cook.hard_to_P {C : Audit.Machine.Class} {K : Audit.Machine.Language} (h :
 
 ### `Audit.Cook.ordinary_iff_sat`
 
-[Prueba](../../Audit/Cook/Complete.lean#L117) · [Axiomas](../axiomas.txt#L240) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 349
+[Prueba](../../Audit/Cook/Complete.lean#L117) · [Axiomas](../axiomas.txt#L240) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 351
 
 ```lean
 Audit.Cook.ordinary_iff_sat : Audit.Machine.P = Audit.Machine.NP ↔ Audit.Machine.P Audit.QBF.SAT
@@ -177,7 +177,7 @@ Sin citas directas a otros teoremas del inventario.
 
 ### `Audit.Cook.can_splitWord`
 
-[Prueba](../../Audit/Cook/Guess.lean#L59) · [Axiomas](../axiomas.txt#L245) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 91
+[Prueba](../../Audit/Cook/Guess.lean#L59) · [Axiomas](../axiomas.txt#L245) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 93
 
 ```lean
 Audit.Cook.can_splitWord {O : Audit.Machine.Oracle} :
@@ -264,7 +264,7 @@ Audit.Cook.after_guess (O : Audit.Machine.Oracle) (D : Audit.Machine.Program) (r
 
 ### `Audit.Cook.build_row`
 
-[Prueba](../../Audit/Cook/Hard.lean#L10) · [Axiomas](../axiomas.txt#L252) · Parámetros externos 7 · De prueba 2 · Teoremas en el cierre 95
+[Prueba](../../Audit/Cook/Hard.lean#L10) · [Axiomas](../axiomas.txt#L252) · Parámetros externos 7 · De prueba 2 · Teoremas en el cierre 97
 
 ```lean
 Audit.Cook.build_row {α : Type} [Audit.Compiler.Data α] {n t : α → Nat} (M : Audit.Machine.Program)
@@ -276,7 +276,7 @@ Audit.Cook.build_row {α : Type} [Audit.Compiler.Data α] {n t : α → Nat} (M 
 
 ### `Audit.Cook.build_eitherStep`
 
-[Prueba](../../Audit/Cook/Hard.lean#L13) · [Axiomas](../axiomas.txt#L253) · Parámetros externos 7 · De prueba 2 · Teoremas en el cierre 133
+[Prueba](../../Audit/Cook/Hard.lean#L13) · [Axiomas](../axiomas.txt#L253) · Parámetros externos 7 · De prueba 2 · Teoremas en el cierre 135
 
 ```lean
 Audit.Cook.build_eitherStep {α : Type} [Audit.Compiler.Data α] {n t : α → Nat} (M : Audit.Machine.Program)
@@ -289,7 +289,7 @@ Audit.Cook.build_eitherStep {α : Type} [Audit.Compiler.Data α] {n t : α → N
 
 ### `Audit.Cook.build_tableau`
 
-[Prueba](../../Audit/Cook/Hard.lean#L19) · [Axiomas](../axiomas.txt#L254) · Parámetros externos 9 · De prueba 3 · Teoremas en el cierre 142
+[Prueba](../../Audit/Cook/Hard.lean#L19) · [Axiomas](../axiomas.txt#L254) · Parámetros externos 9 · De prueba 3 · Teoremas en el cierre 144
 
 ```lean
 Audit.Cook.build_tableau {α : Type} [Audit.Compiler.Data α] {n t : α → Nat} {x : α → Audit.Machine.Word}
@@ -301,7 +301,7 @@ Audit.Cook.build_tableau {α : Type} [Audit.Compiler.Data α] {n t : α → Nat}
 
 ### `Audit.Cook.build_formula`
 
-[Prueba](../../Audit/Cook/Hard.lean#L30) · [Axiomas](../axiomas.txt#L255) · Parámetros externos 9 · De prueba 3 · Teoremas en el cierre 143
+[Prueba](../../Audit/Cook/Hard.lean#L30) · [Axiomas](../axiomas.txt#L255) · Parámetros externos 9 · De prueba 3 · Teoremas en el cierre 145
 
 ```lean
 Audit.Cook.build_formula {α : Type} [Audit.Compiler.Data α] {n t : α → Nat} {x : α → Audit.Machine.Word}
@@ -313,7 +313,7 @@ Audit.Cook.build_formula {α : Type} [Audit.Compiler.Data α] {n t : α → Nat}
 
 ### `Audit.Cook.build_sat`
 
-[Prueba](../../Audit/Cook/Hard.lean#L34) · [Axiomas](../axiomas.txt#L256) · Parámetros externos 6 · De prueba 2 · Teoremas en el cierre 99
+[Prueba](../../Audit/Cook/Hard.lean#L34) · [Axiomas](../axiomas.txt#L256) · Parámetros externos 6 · De prueba 2 · Teoremas en el cierre 101
 
 ```lean
 Audit.Cook.build_sat {α : Type} [Audit.Compiler.Data α] {n : α → Nat} {m : α → Audit.QBF.Matrix}
@@ -325,7 +325,7 @@ Audit.Cook.build_sat {α : Type} [Audit.Compiler.Data α] {n : α → Nat} {m : 
 
 ### `Audit.Cook.build_reduction`
 
-[Prueba](../../Audit/Cook/Hard.lean#L44) · [Axiomas](../axiomas.txt#L257) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 147
+[Prueba](../../Audit/Cook/Hard.lean#L44) · [Axiomas](../axiomas.txt#L257) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 149
 
 ```lean
 Audit.Cook.build_reduction (M : Audit.Machine.Program) (p : Audit.Machine.Poly) :
@@ -336,7 +336,7 @@ Audit.Cook.build_reduction (M : Audit.Machine.Program) (p : Audit.Machine.Poly) 
 
 ### `Audit.Cook.sat_hard`
 
-[Prueba](../../Audit/Cook/Hard.lean#L49) · [Axiomas](../axiomas.txt#L258) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 224
+[Prueba](../../Audit/Cook/Hard.lean#L49) · [Axiomas](../axiomas.txt#L258) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 226
 
 ```lean
 Audit.Cook.sat_hard : Audit.Machine.HardFor Audit.Machine.NP Audit.QBF.SAT
@@ -643,7 +643,7 @@ Audit.Cook.guess_verify {O : Audit.Machine.Oracle} {c : Audit.Compiler.Cmd}
 
 ### `Audit.Cook.certificate_NP`
 
-[Prueba](../../Audit/Cook/Verifier.lean#L117) · [Axiomas](../axiomas.txt#L282) · Parámetros externos 5 · De prueba 2 · Teoremas en el cierre 114
+[Prueba](../../Audit/Cook/Verifier.lean#L117) · [Axiomas](../axiomas.txt#L282) · Parámetros externos 5 · De prueba 2 · Teoremas en el cierre 116
 
 ```lean
 Audit.Cook.certificate_NP {O : Audit.Machine.Oracle} {L : Audit.Machine.Language}
@@ -653,4 +653,4 @@ Audit.Cook.certificate_NP {O : Audit.Machine.Oracle} {L : Audit.Machine.Language
   Audit.Machine.NPWith O L
 ```
 
-**Citas directas** [`Compiler.Can.comp`](Compiler.md#auditcompilercancomp) · [`Cook.can_splitWord`](Cook.md#auditcookcan_splitword) · [`Cook.choices_cover`](Cook.md#auditcookchoices_cover) · [`Cook.choices_length`](Cook.md#auditcookchoices_length) · [`Cook.guess_verify`](Cook.md#auditcookguess_verify)
+**Citas directas** [`Compiler.Bound.poly`](Complementos.md#auditcompilerboundpoly) · [`Compiler.Can.comp`](Compiler.md#auditcompilercancomp) · [`Cook.can_splitWord`](Cook.md#auditcookcan_splitword) · [`Cook.choices_cover`](Cook.md#auditcookchoices_cover) · [`Cook.choices_length`](Cook.md#auditcookchoices_length) · [`Cook.guess_verify`](Cook.md#auditcookguess_verify)

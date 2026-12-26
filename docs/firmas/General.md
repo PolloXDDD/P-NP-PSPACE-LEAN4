@@ -8,18 +8,18 @@ El bloque de Lean muestra el tipo elaborado. La lista de citas directas recoge l
 
 ### `Audit.Arbitrary.designated_context`
 
-[Prueba](../../Audit/Arbitrary.lean#L41) · [Axiomas](../axiomas.txt#L1) · Parámetros externos 6 · De prueba 2 · Teoremas en el cierre 397
+[Prueba](../../Audit/Arbitrary.lean#L41) · [Axiomas](../axiomas.txt#L1) · Parámetros externos 6 · De prueba 2 · Teoremas en el cierre 401
 
 ```lean
 Audit.Arbitrary.designated_context.{u} {L : Type u} {S : Audit.Arbitrary.Language L} {d : L → Prop}
   (h : Audit.Arbitrary.Reading S d) (q : L) : q ∈ Audit.Arbitrary.context S → d q
 ```
 
-**Citas directas** [`Results.negative_B`](General.md#auditresultsnegative_b) · [`Results.positive_A`](General.md#auditresultspositive_a)
+**Citas directas** [`Arbitrary.Reading.equality`](Complementos.md#auditarbitraryreadingequality) · [`Arbitrary.Reading.objection`](Complementos.md#auditarbitraryreadingobjection) · [`Results.negative_B`](General.md#auditresultsnegative_b) · [`Results.positive_A`](General.md#auditresultspositive_a)
 
 ### `Audit.Arbitrary.sound_result`
 
-[Prueba](../../Audit/Arbitrary.lean#L49) · [Axiomas](../axiomas.txt#L2) · Parámetros externos 5 · De prueba 2 · Teoremas en el cierre 398
+[Prueba](../../Audit/Arbitrary.lean#L49) · [Axiomas](../axiomas.txt#L2) · Parámetros externos 5 · De prueba 2 · Teoremas en el cierre 404
 
 ```lean
 Audit.Arbitrary.sound_result.{u} {L : Type u} {S : Audit.Arbitrary.Language L} {d : L → Prop}
@@ -28,7 +28,7 @@ Audit.Arbitrary.sound_result.{u} {L : Type u} {S : Audit.Arbitrary.Language L} {
   Audit.Article.ordinaryConclusion
 ```
 
-**Citas directas** [`Arbitrary.designated_context`](General.md#auditarbitrarydesignated_context)
+**Citas directas** [`Arbitrary.Reading.correct`](Complementos.md#auditarbitraryreadingcorrect) · [`Arbitrary.Reading.equality`](Complementos.md#auditarbitraryreadingequality) · [`Arbitrary.Reading.project`](Complementos.md#auditarbitraryreadingproject) · [`Arbitrary.designated_context`](General.md#auditarbitrarydesignated_context)
 
 ### `Audit.Arbitrary.instance_nonexplosive`
 
@@ -43,7 +43,7 @@ Sin citas directas a otros teoremas del inventario.
 
 ### `Audit.Arbitrary.unknown_exists`
 
-[Prueba](../../Audit/Arbitrary.lean#L74) · [Axiomas](../axiomas.txt#L4) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 32
+[Prueba](../../Audit/Arbitrary.lean#L74) · [Axiomas](../axiomas.txt#L4) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 37
 
 ```lean
 Audit.Arbitrary.unknown_exists.{u} : Audit.Arbitrary.ExistsBare
@@ -65,7 +65,7 @@ Sin citas directas a otros teoremas del inventario.
 
 ### `Audit.Arbitrary.unknown_iff`
 
-[Prueba](../../Audit/Arbitrary.lean#L90) · [Axiomas](../axiomas.txt#L6) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 451
+[Prueba](../../Audit/Arbitrary.lean#L90) · [Axiomas](../axiomas.txt#L6) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 462
 
 ```lean
 Audit.Arbitrary.unknown_iff.{u} : Audit.Arbitrary.ExistsFaithful ↔ Audit.Article.ordinaryConclusion
@@ -75,7 +75,7 @@ Audit.Arbitrary.unknown_iff.{u} : Audit.Arbitrary.ExistsFaithful ↔ Audit.Artic
 
 ### `Audit.Arbitrary.unknown_iff_tqbf`
 
-[Prueba](../../Audit/Arbitrary.lean#L98) · [Axiomas](../axiomas.txt#L7) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 464
+[Prueba](../../Audit/Arbitrary.lean#L98) · [Axiomas](../axiomas.txt#L7) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 475
 
 ```lean
 Audit.Arbitrary.unknown_iff_tqbf.{u} : Audit.Arbitrary.ExistsFaithful ↔ Audit.Machine.P Audit.QBF.TQBF
@@ -969,7 +969,7 @@ Audit.Executable.no_leaf_clock :
 
 ### `Audit.Existence.steps_iff`
 
-[Prueba](../../Audit/Existence.lean#L30) · [Axiomas](../axiomas.txt#L304) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 1
+[Prueba](../../Audit/Existence.lean#L30) · [Axiomas](../axiomas.txt#L304) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 4
 
 ```lean
 Audit.Existence.steps_iff {R : Audit.Existence.Logic} (h : Audit.Modal.System R) :
@@ -978,11 +978,11 @@ Audit.Existence.steps_iff {R : Audit.Existence.Logic} (h : Audit.Modal.System R)
       R Audit.Argument.premises (Audit.Argument.equality Audit.Modal.World.ordinary c)
 ```
 
-**Citas directas** [`Modal.holds_conj`](General.md#auditmodalholds_conj)
+**Citas directas** [`Modal.System.consequence`](Complementos.md#auditmodalsystemconsequence) · [`Modal.System.extension`](Complementos.md#auditmodalsystemextension) · [`Modal.Tarski.cut`](Complementos.md#auditmodaltarskicut) · [`Modal.holds_conj`](General.md#auditmodalholds_conj)
 
 ### `Audit.Existence.combined_derivation`
 
-[Prueba](../../Audit/Existence.lean#L55) · [Axiomas](../axiomas.txt#L305) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 26
+[Prueba](../../Audit/Existence.lean#L55) · [Axiomas](../axiomas.txt#L305) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 30
 
 ```lean
 Audit.Existence.combined_derivation {g : Audit.Modal.Pool.Grouping}
@@ -994,7 +994,7 @@ Audit.Existence.combined_derivation {g : Audit.Modal.Pool.Grouping}
 
 ### `Audit.Existence.positive_witness`
 
-[Prueba](../../Audit/Existence.lean#L64) · [Axiomas](../axiomas.txt#L306) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 29
+[Prueba](../../Audit/Existence.lean#L64) · [Axiomas](../axiomas.txt#L306) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 33
 
 ```lean
 Audit.Existence.positive_witness :
@@ -1011,17 +1011,17 @@ Audit.Existence.positive_witness :
 
 ### `Audit.Existence.some_system`
 
-[Prueba](../../Audit/Existence.lean#L75) · [Axiomas](../axiomas.txt#L307) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 30
+[Prueba](../../Audit/Existence.lean#L75) · [Axiomas](../axiomas.txt#L307) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 35
 
 ```lean
 Audit.Existence.some_system : Audit.Existence.SomeSystem
 ```
 
-**Citas directas** [`Existence.positive_witness`](General.md#auditexistencepositive_witness)
+**Citas directas** [`Existence.positive_witness`](General.md#auditexistencepositive_witness) · [`Modal.System.nonexplosive`](Complementos.md#auditmodalsystemnonexplosive)
 
 ### `Audit.Existence.negative_witness`
 
-[Prueba](../../Audit/Existence.lean#L81) · [Axiomas](../axiomas.txt#L308) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 415
+[Prueba](../../Audit/Existence.lean#L81) · [Axiomas](../axiomas.txt#L308) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 417
 
 ```lean
 Audit.Existence.negative_witness :
@@ -1035,7 +1035,7 @@ Audit.Existence.negative_witness :
 
 ### `Audit.Existence.all_sources_unsound`
 
-[Prueba](../../Audit/Existence.lean#L90) · [Axiomas](../axiomas.txt#L309) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 406
+[Prueba](../../Audit/Existence.lean#L90) · [Axiomas](../axiomas.txt#L309) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 408
 
 ```lean
 Audit.Existence.all_sources_unsound :
@@ -1046,7 +1046,7 @@ Audit.Existence.all_sources_unsound :
 
 ### `Audit.Existence.no_faithful_all_names`
 
-[Prueba](../../Audit/Existence.lean#L96) · [Axiomas](../axiomas.txt#L310) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 397
+[Prueba](../../Audit/Existence.lean#L96) · [Axiomas](../axiomas.txt#L310) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 399
 
 ```lean
 Audit.Existence.no_faithful_all_names :
@@ -1057,7 +1057,7 @@ Audit.Existence.no_faithful_all_names :
 
 ### `Audit.Existence.sound_derivation`
 
-[Prueba](../../Audit/Existence.lean#L103) · [Axiomas](../axiomas.txt#L311) · Parámetros externos 3 · De prueba 2 · Teoremas en el cierre 403
+[Prueba](../../Audit/Existence.lean#L103) · [Axiomas](../axiomas.txt#L311) · Parámetros externos 3 · De prueba 2 · Teoremas en el cierre 405
 
 ```lean
 Audit.Existence.sound_derivation {R : Audit.Existence.Logic} (hs : Audit.Existence.Faithful R)
@@ -1084,7 +1084,7 @@ Audit.Existence.faithful_pool_iff (g : Audit.Modal.Pool.Grouping) :
 
 ### `Audit.Existence.left_iff`
 
-[Prueba](../../Audit/Existence.lean#L125) · [Axiomas](../axiomas.txt#L313) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 440
+[Prueba](../../Audit/Existence.lean#L125) · [Axiomas](../axiomas.txt#L313) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 446
 
 ```lean
 Audit.Existence.left_iff :
@@ -1096,7 +1096,7 @@ Audit.Existence.left_iff :
 
 ### `Audit.Existence.faithful_existence_iff`
 
-[Prueba](../../Audit/Existence.lean#L141) · [Axiomas](../axiomas.txt#L314) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 443
+[Prueba](../../Audit/Existence.lean#L141) · [Axiomas](../axiomas.txt#L314) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 449
 
 ```lean
 Audit.Existence.faithful_existence_iff :
@@ -1107,7 +1107,7 @@ Audit.Existence.faithful_existence_iff :
 
 ### `Audit.Existence.minimal_faithful_iff`
 
-[Prueba](../../Audit/Existence.lean#L149) · [Axiomas](../axiomas.txt#L315) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 444
+[Prueba](../../Audit/Existence.lean#L149) · [Axiomas](../axiomas.txt#L315) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 451
 
 ```lean
 Audit.Existence.minimal_faithful_iff :
@@ -1115,11 +1115,11 @@ Audit.Existence.minimal_faithful_iff :
     Audit.Article.ordinaryConclusion
 ```
 
-**Citas directas** [`Existence.faithful_existence_iff`](General.md#auditexistencefaithful_existence_iff) · [`Existence.sound_derivation`](General.md#auditexistencesound_derivation)
+**Citas directas** [`Existence.faithful_existence_iff`](General.md#auditexistencefaithful_existence_iff) · [`Existence.sound_derivation`](General.md#auditexistencesound_derivation) · [`Modal.System.nonexplosive`](Complementos.md#auditmodalsystemnonexplosive)
 
 ### `Audit.Existence.faithful_iff_tqbf`
 
-[Prueba](../../Audit/Existence.lean#L158) · [Axiomas](../axiomas.txt#L316) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 456
+[Prueba](../../Audit/Existence.lean#L158) · [Axiomas](../axiomas.txt#L316) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 462
 
 ```lean
 Audit.Existence.faithful_iff_tqbf : Audit.Existence.SomeFaithfulSystem ↔ Audit.Machine.P Audit.QBF.TQBF
@@ -1556,7 +1556,7 @@ Audit.Operational.substitution_obstruction {S : Audit.Modal.Relation Audit.Opera
 
 ### `Audit.Operational.no_structural_extension`
 
-[Prueba](../../Audit/Operational.lean#L95) · [Axiomas](../axiomas.txt#L728) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 39
+[Prueba](../../Audit/Operational.lean#L95) · [Axiomas](../axiomas.txt#L728) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 42
 
 ```lean
 Audit.Operational.no_structural_extension :
@@ -1567,7 +1567,7 @@ Audit.Operational.no_structural_extension :
 
 ### `Audit.Operational.single_step_price`
 
-[Prueba](../../Audit/Operational.lean#L103) · [Axiomas](../axiomas.txt#L729) · Parámetros externos 5 · De prueba 3 · Teoremas en el cierre 399
+[Prueba](../../Audit/Operational.lean#L103) · [Axiomas](../axiomas.txt#L729) · Parámetros externos 5 · De prueba 3 · Teoremas en el cierre 401
 
 ```lean
 Audit.Operational.single_step_price {R : Audit.Existence.Logic} (hs : Audit.Modal.Substitution R)
@@ -1592,7 +1592,7 @@ Audit.OracleWorlds.distinct : Audit.Modal.Pool.Distinct Audit.Article.concrete.t
 
 ### `Audit.OracleWorlds.consistent_premises`
 
-[Prueba](../../Audit/OracleWorlds.lean#L14) · [Axiomas](../axiomas.txt#L731) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 404
+[Prueba](../../Audit/OracleWorlds.lean#L14) · [Axiomas](../axiomas.txt#L731) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 406
 
 ```lean
 Audit.OracleWorlds.consistent_premises :
@@ -1606,7 +1606,7 @@ Audit.OracleWorlds.consistent_premises :
 
 ### `Audit.OracleWorlds.two_possibilities`
 
-[Prueba](../../Audit/OracleWorlds.lean#L19) · [Axiomas](../axiomas.txt#L732) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 398
+[Prueba](../../Audit/OracleWorlds.lean#L19) · [Axiomas](../axiomas.txt#L732) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 400
 
 ```lean
 Audit.OracleWorlds.two_possibilities (c : Audit.Argument.Comparison) (O : Audit.Machine.Oracle) :
@@ -1618,7 +1618,7 @@ Audit.OracleWorlds.two_possibilities (c : Audit.Argument.Comparison) (O : Audit.
 
 ### `Audit.OracleWorlds.neither_necessary`
 
-[Prueba](../../Audit/OracleWorlds.lean#L23) · [Axiomas](../axiomas.txt#L733) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 397
+[Prueba](../../Audit/OracleWorlds.lean#L23) · [Axiomas](../axiomas.txt#L733) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 399
 
 ```lean
 Audit.OracleWorlds.neither_necessary (c : Audit.Argument.Comparison) (O : Audit.Machine.Oracle) :
@@ -1641,7 +1641,7 @@ Audit.OracleWorlds.not_a_possible_contradiction (p : Audit.Argument.Statement) (
 
 ### `Audit.OracleWorlds.modal_profile`
 
-[Prueba](../../Audit/OracleWorlds.lean#L35) · [Axiomas](../axiomas.txt#L735) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 406
+[Prueba](../../Audit/OracleWorlds.lean#L35) · [Axiomas](../axiomas.txt#L735) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 408
 
 ```lean
 Audit.OracleWorlds.modal_profile (c : Audit.Argument.Comparison) (O : Audit.Machine.Oracle) :
@@ -1657,7 +1657,7 @@ Audit.OracleWorlds.modal_profile (c : Audit.Argument.Comparison) (O : Audit.Mach
 
 ### `Audit.OracleWorlds.no_oracle_invariance`
 
-[Prueba](../../Audit/OracleWorlds.lean#L44) · [Axiomas](../axiomas.txt#L736) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 397
+[Prueba](../../Audit/OracleWorlds.lean#L44) · [Axiomas](../axiomas.txt#L736) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 399
 
 ```lean
 Audit.OracleWorlds.no_oracle_invariance (c : Audit.Argument.Comparison) (O : Audit.Machine.Oracle) :
@@ -1670,7 +1670,7 @@ Audit.OracleWorlds.no_oracle_invariance (c : Audit.Argument.Comparison) (O : Aud
 
 ### `Audit.OracleWorlds.modal_step_iff`
 
-[Prueba](../../Audit/OracleWorlds.lean#L48) · [Axiomas](../axiomas.txt#L737) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 399
+[Prueba](../../Audit/OracleWorlds.lean#L48) · [Axiomas](../axiomas.txt#L737) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 401
 
 ```lean
 Audit.OracleWorlds.modal_step_iff (c : Audit.Argument.Comparison) :
@@ -1694,7 +1694,7 @@ Audit.OracleWorlds.combined_generated :
 
 ### `Audit.OracleWorlds.combined_both`
 
-[Prueba](../../Audit/OracleWorlds.lean#L61) · [Axiomas](../axiomas.txt#L739) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 399
+[Prueba](../../Audit/OracleWorlds.lean#L61) · [Axiomas](../axiomas.txt#L739) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 401
 
 ```lean
 Audit.OracleWorlds.combined_both (i : Audit.Modal.World) (c : Audit.Argument.Comparison) :
@@ -1706,7 +1706,7 @@ Audit.OracleWorlds.combined_both (i : Audit.Modal.World) (c : Audit.Argument.Com
 
 ### `Audit.OracleWorlds.designation_is_not_a_decider`
 
-[Prueba](../../Audit/OracleWorlds.lean#L67) · [Axiomas](../axiomas.txt#L740) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 403
+[Prueba](../../Audit/OracleWorlds.lean#L67) · [Axiomas](../axiomas.txt#L740) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 405
 
 ```lean
 Audit.OracleWorlds.designation_is_not_a_decider :
@@ -1739,7 +1739,7 @@ Audit.Positive.positive_necessity {W : Type} {M : Audit.Modal.Model W Audit.Argu
 
 ### `Audit.Positive.contested_premises`
 
-[Prueba](../../Audit/Positive.lean#L41) · [Axiomas](../axiomas.txt#L742) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 361
+[Prueba](../../Audit/Positive.lean#L41) · [Axiomas](../axiomas.txt#L742) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 363
 
 ```lean
 Audit.Positive.contested_premises (w : Audit.Machine.Oracle) :
@@ -1750,7 +1750,7 @@ Audit.Positive.contested_premises (w : Audit.Machine.Oracle) :
 
 ### `Audit.Positive.contested_both`
 
-[Prueba](../../Audit/Positive.lean#L45) · [Axiomas](../axiomas.txt#L743) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 359
+[Prueba](../../Audit/Positive.lean#L45) · [Axiomas](../axiomas.txt#L743) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 361
 
 ```lean
 Audit.Positive.contested_both (c : Audit.Argument.Comparison) :
@@ -1772,17 +1772,17 @@ Sin citas directas a otros teoremas del inventario.
 
 ### `Audit.Positive.glut_to_positive`
 
-[Prueba](../../Audit/Positive.lean#L51) · [Axiomas](../axiomas.txt#L745) · Parámetros externos 1 · De prueba 1 · Teoremas en el cierre 0
+[Prueba](../../Audit/Positive.lean#L51) · [Axiomas](../axiomas.txt#L745) · Parámetros externos 1 · De prueba 1 · Teoremas en el cierre 1
 
 ```lean
 Audit.Positive.glut_to_positive : Audit.Positive.GlutWitness → Audit.Positive.PositiveWitness
 ```
 
-Sin citas directas a otros teoremas del inventario.
+**Citas directas** [`Modal.System.nonexplosive`](Complementos.md#auditmodalsystemnonexplosive)
 
 ### `Audit.Positive.glut_iff`
 
-[Prueba](../../Audit/Positive.lean#L59) · [Axiomas](../axiomas.txt#L746) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 447
+[Prueba](../../Audit/Positive.lean#L59) · [Axiomas](../axiomas.txt#L746) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 454
 
 ```lean
 Audit.Positive.glut_iff : Audit.Positive.GlutWitness ↔ Audit.Article.ordinaryConclusion
@@ -1792,7 +1792,7 @@ Audit.Positive.glut_iff : Audit.Positive.GlutWitness ↔ Audit.Article.ordinaryC
 
 ### `Audit.Positive.positive_iff`
 
-[Prueba](../../Audit/Positive.lean#L73) · [Axiomas](../axiomas.txt#L747) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 448
+[Prueba](../../Audit/Positive.lean#L73) · [Axiomas](../axiomas.txt#L747) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 455
 
 ```lean
 Audit.Positive.positive_iff : Audit.Positive.PositiveWitness ↔ Audit.Article.ordinaryConclusion
@@ -1802,7 +1802,7 @@ Audit.Positive.positive_iff : Audit.Positive.PositiveWitness ↔ Audit.Article.o
 
 ### `Audit.Positive.combined_fails_positive`
 
-[Prueba](../../Audit/Positive.lean#L80) · [Axiomas](../axiomas.txt#L748) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 400
+[Prueba](../../Audit/Positive.lean#L80) · [Axiomas](../axiomas.txt#L748) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 402
 
 ```lean
 Audit.Positive.combined_fails_positive : ¬Audit.Positive.Reflects Audit.OracleWorlds.combined
@@ -2086,7 +2086,7 @@ Audit.Reception.keeps_sources (c : Audit.Argument.Comparison) :
 
 ### `Audit.Reception.received_both`
 
-[Prueba](../../Audit/Reception.lean#L21) · [Axiomas](../axiomas.txt#L818) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 401
+[Prueba](../../Audit/Reception.lean#L21) · [Axiomas](../axiomas.txt#L818) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 403
 
 ```lean
 Audit.Reception.received_both (c : Audit.Argument.Comparison) :
@@ -2097,7 +2097,7 @@ Audit.Reception.received_both (c : Audit.Argument.Comparison) :
 
 ### `Audit.Reception.sources`
 
-[Prueba](../../Audit/Reception.lean#L28) · [Axiomas](../axiomas.txt#L819) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 404
+[Prueba](../../Audit/Reception.lean#L28) · [Axiomas](../axiomas.txt#L819) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 406
 
 ```lean
 Audit.Reception.sources (c : Audit.Argument.Comparison) :
@@ -2111,7 +2111,7 @@ Audit.Reception.sources (c : Audit.Argument.Comparison) :
 
 ### `Audit.Reception.premises_received`
 
-[Prueba](../../Audit/Reception.lean#L34) · [Axiomas](../axiomas.txt#L820) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 407
+[Prueba](../../Audit/Reception.lean#L34) · [Axiomas](../axiomas.txt#L820) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 409
 
 ```lean
 Audit.Reception.premises_received (w : Audit.Machine.Oracle) :
@@ -2122,7 +2122,7 @@ Audit.Reception.premises_received (w : Audit.Machine.Oracle) :
 
 ### `Audit.Reception.article_received`
 
-[Prueba](../../Audit/Reception.lean#L38) · [Axiomas](../axiomas.txt#L821) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 21
+[Prueba](../../Audit/Reception.lean#L38) · [Axiomas](../axiomas.txt#L821) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 24
 
 ```lean
 Audit.Reception.article_received : Audit.Existence.DerivesArticle Audit.Modal.Reports.consequence
@@ -2144,7 +2144,7 @@ Audit.Reception.objection_received :
 
 ### `Audit.Reception.neither_source_replaced`
 
-[Prueba](../../Audit/Reception.lean#L47) · [Axiomas](../axiomas.txt#L823) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 416
+[Prueba](../../Audit/Reception.lean#L47) · [Axiomas](../axiomas.txt#L823) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 418
 
 ```lean
 Audit.Reception.neither_source_replaced :
@@ -2160,7 +2160,7 @@ Audit.Reception.neither_source_replaced :
 
 ### `Audit.Reception.no_faithfulness`
 
-[Prueba](../../Audit/Reception.lean#L62) · [Axiomas](../axiomas.txt#L824) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 424
+[Prueba](../../Audit/Reception.lean#L62) · [Axiomas](../axiomas.txt#L824) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 429
 
 ```lean
 Audit.Reception.no_faithfulness : ¬Audit.Existence.Faithful Audit.Modal.Reports.consequence
@@ -2170,7 +2170,7 @@ Audit.Reception.no_faithfulness : ¬Audit.Existence.Faithful Audit.Modal.Reports
 
 ### `Audit.Reception.positive_price`
 
-[Prueba](../../Audit/Reception.lean#L66) · [Axiomas](../axiomas.txt#L825) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 434
+[Prueba](../../Audit/Reception.lean#L66) · [Axiomas](../axiomas.txt#L825) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 439
 
 ```lean
 Audit.Reception.positive_price :
@@ -2181,7 +2181,7 @@ Audit.Reception.positive_price :
 
 ### `Audit.Reception.directed_witness`
 
-[Prueba](../../Audit/Reception.lean#L81) · [Axiomas](../axiomas.txt#L826) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 447
+[Prueba](../../Audit/Reception.lean#L81) · [Axiomas](../axiomas.txt#L826) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 452
 
 ```lean
 Audit.Reception.directed_witness :
@@ -2305,7 +2305,7 @@ Audit.Machine.complete_lower {O : Audit.Machine.Oracle}
 
 ### `Audit.Results.tqbf_hard`
 
-[Prueba](../../Audit/Results.lean#L13) · [Axiomas](../axiomas.txt#L1116) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 251
+[Prueba](../../Audit/Results.lean#L13) · [Axiomas](../axiomas.txt#L1116) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 253
 
 ```lean
 Audit.Results.tqbf_hard : Audit.Machine.HardFor Audit.Machine.PSPACE Audit.QBF.TQBF
@@ -2315,7 +2315,7 @@ Audit.Results.tqbf_hard : Audit.Machine.HardFor Audit.Machine.PSPACE Audit.QBF.T
 
 ### `Audit.Results.tqbf_complete`
 
-[Prueba](../../Audit/Results.lean#L17) · [Axiomas](../axiomas.txt#L1117) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 308
+[Prueba](../../Audit/Results.lean#L17) · [Axiomas](../axiomas.txt#L1117) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 310
 
 ```lean
 Audit.Results.tqbf_complete : Audit.Machine.CompleteFor Audit.Machine.PSPACE Audit.QBF.TQBF
@@ -2325,7 +2325,7 @@ Audit.Results.tqbf_complete : Audit.Machine.CompleteFor Audit.Machine.PSPACE Aud
 
 ### `Audit.Results.A_complete`
 
-[Prueba](../../Audit/Results.lean#L19) · [Axiomas](../axiomas.txt#L1118) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 311
+[Prueba](../../Audit/Results.lean#L19) · [Axiomas](../axiomas.txt#L1118) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 313
 
 ```lean
 Audit.Results.A_complete :
@@ -2336,7 +2336,7 @@ Audit.Results.A_complete :
 
 ### `Audit.Results.hardness_direction`
 
-[Prueba](../../Audit/Results.lean#L23) · [Axiomas](../axiomas.txt#L1119) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 320
+[Prueba](../../Audit/Results.lean#L23) · [Axiomas](../axiomas.txt#L1119) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 322
 
 ```lean
 Audit.Results.hardness_direction :
@@ -2347,7 +2347,7 @@ Audit.Results.hardness_direction :
 
 ### `Audit.Results.A_collapse`
 
-[Prueba](../../Audit/Results.lean#L26) · [Axiomas](../axiomas.txt#L1120) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 357
+[Prueba](../../Audit/Results.lean#L26) · [Axiomas](../axiomas.txt#L1120) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 359
 
 ```lean
 Audit.Results.A_collapse :
@@ -2359,7 +2359,7 @@ Audit.Results.A_collapse :
 
 ### `Audit.Results.A_chain`
 
-[Prueba](../../Audit/Results.lean#L29) · [Axiomas](../axiomas.txt#L1121) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 359
+[Prueba](../../Audit/Results.lean#L29) · [Axiomas](../axiomas.txt#L1121) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 361
 
 ```lean
 Audit.Results.A_chain :
@@ -2372,7 +2372,7 @@ Audit.Results.A_chain :
 
 ### `Audit.Results.relativized_barrier`
 
-[Prueba](../../Audit/Results.lean#L32) · [Axiomas](../axiomas.txt#L1122) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 394
+[Prueba](../../Audit/Results.lean#L32) · [Axiomas](../axiomas.txt#L1122) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 396
 
 ```lean
 Audit.Results.relativized_barrier :
@@ -2384,7 +2384,7 @@ Audit.Results.relativized_barrier :
 
 ### `Audit.Results.B_space_separates`
 
-[Prueba](../../Audit/Results.lean#L35) · [Axiomas](../axiomas.txt#L1123) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 194
+[Prueba](../../Audit/Results.lean#L35) · [Axiomas](../axiomas.txt#L1123) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 196
 
 ```lean
 Audit.Results.B_space_separates :
@@ -2395,7 +2395,7 @@ Audit.Results.B_space_separates :
 
 ### `Audit.Results.all_premises`
 
-[Prueba](../../Audit/Results.lean#L39) · [Axiomas](../axiomas.txt#L1124) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 400
+[Prueba](../../Audit/Results.lean#L39) · [Axiomas](../axiomas.txt#L1124) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 402
 
 ```lean
 Audit.Results.all_premises (O : Audit.Machine.Oracle) :
@@ -2406,7 +2406,7 @@ Audit.Results.all_premises (O : Audit.Machine.Oracle) :
 
 ### `Audit.Results.canonical_barrier`
 
-[Prueba](../../Audit/Results.lean#L41) · [Axiomas](../axiomas.txt#L1125) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 400
+[Prueba](../../Audit/Results.lean#L41) · [Axiomas](../axiomas.txt#L1125) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 402
 
 ```lean
 Audit.Results.canonical_barrier (O : Audit.Machine.Oracle) :
@@ -2417,7 +2417,7 @@ Audit.Results.canonical_barrier (O : Audit.Machine.Oracle) :
 
 ### `Audit.Results.positive_A`
 
-[Prueba](../../Audit/Results.lean#L43) · [Axiomas](../axiomas.txt#L1126) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 358
+[Prueba](../../Audit/Results.lean#L43) · [Axiomas](../axiomas.txt#L1126) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 360
 
 ```lean
 Audit.Results.positive_A (c : Audit.Argument.Comparison) : Audit.Article.comparisonAt Audit.QBF.A c
@@ -2427,7 +2427,7 @@ Audit.Results.positive_A (c : Audit.Argument.Comparison) : Audit.Article.compari
 
 ### `Audit.Results.negative_B`
 
-[Prueba](../../Audit/Results.lean#L48) · [Axiomas](../axiomas.txt#L1127) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 195
+[Prueba](../../Audit/Results.lean#L48) · [Axiomas](../axiomas.txt#L1127) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 197
 
 ```lean
 Audit.Results.negative_B (c : Audit.Argument.Comparison) : ¬Audit.Article.comparisonAt Audit.Separation.B c
@@ -2437,7 +2437,7 @@ Audit.Results.negative_B (c : Audit.Argument.Comparison) : ¬Audit.Article.compa
 
 ### `Audit.Results.no_uniform_transfer`
 
-[Prueba](../../Audit/Results.lean#L55) · [Axiomas](../axiomas.txt#L1128) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 397
+[Prueba](../../Audit/Results.lean#L55) · [Axiomas](../axiomas.txt#L1128) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 399
 
 ```lean
 Audit.Results.no_uniform_transfer (c : Audit.Argument.Comparison) : ¬Audit.Article.uniformTransfer c
@@ -2447,7 +2447,7 @@ Audit.Results.no_uniform_transfer (c : Audit.Argument.Comparison) : ¬Audit.Arti
 
 ### `Audit.Results.fixed_bridge_iff`
 
-[Prueba](../../Audit/Results.lean#L60) · [Axiomas](../axiomas.txt#L1129) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 359
+[Prueba](../../Audit/Results.lean#L60) · [Axiomas](../axiomas.txt#L1129) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 361
 
 ```lean
 Audit.Results.fixed_bridge_iff (c : Audit.Argument.Comparison) :
@@ -2458,7 +2458,7 @@ Audit.Results.fixed_bridge_iff (c : Audit.Argument.Comparison) :
 
 ### `Audit.Results.np_bridge_iff`
 
-[Prueba](../../Audit/Results.lean#L64) · [Axiomas](../axiomas.txt#L1130) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 360
+[Prueba](../../Audit/Results.lean#L64) · [Axiomas](../axiomas.txt#L1130) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 362
 
 ```lean
 Audit.Results.np_bridge_iff :
@@ -2469,7 +2469,7 @@ Audit.Results.np_bridge_iff :
 
 ### `Audit.Results.space_bridge_iff`
 
-[Prueba](../../Audit/Results.lean#L66) · [Axiomas](../axiomas.txt#L1131) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 360
+[Prueba](../../Audit/Results.lean#L66) · [Axiomas](../axiomas.txt#L1131) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 362
 
 ```lean
 Audit.Results.space_bridge_iff :
@@ -2480,7 +2480,7 @@ Audit.Results.space_bridge_iff :
 
 ### `Audit.Results.simulation_iff`
 
-[Prueba](../../Audit/Results.lean#L74) · [Axiomas](../axiomas.txt#L1132) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 137
+[Prueba](../../Audit/Results.lean#L74) · [Axiomas](../axiomas.txt#L1132) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 139
 
 ```lean
 Audit.Results.simulation_iff {O : Audit.Machine.Oracle} :
@@ -2491,7 +2491,7 @@ Audit.Results.simulation_iff {O : Audit.Machine.Oracle} :
 
 ### `Audit.Results.ordinary_iff_tqbf`
 
-[Prueba](../../Audit/Results.lean#L82) · [Axiomas](../axiomas.txt#L1133) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 369
+[Prueba](../../Audit/Results.lean#L82) · [Axiomas](../axiomas.txt#L1133) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 371
 
 ```lean
 Audit.Results.ordinary_iff_tqbf : Audit.Article.ordinaryConclusion ↔ Audit.Machine.P Audit.QBF.TQBF
@@ -2501,7 +2501,7 @@ Audit.Results.ordinary_iff_tqbf : Audit.Article.ordinaryConclusion ↔ Audit.Mac
 
 ### `Audit.Results.simulation_A_iff`
 
-[Prueba](../../Audit/Results.lean#L92) · [Axiomas](../axiomas.txt#L1134) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 374
+[Prueba](../../Audit/Results.lean#L92) · [Axiomas](../axiomas.txt#L1134) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 376
 
 ```lean
 Audit.Results.simulation_A_iff :
@@ -2512,7 +2512,7 @@ Audit.Results.simulation_A_iff :
 
 ### `Audit.Results.concrete_goals_iff`
 
-[Prueba](../../Audit/Results.lean#L95) · [Axiomas](../axiomas.txt#L1135) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 373
+[Prueba](../../Audit/Results.lean#L95) · [Axiomas](../axiomas.txt#L1135) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 375
 
 ```lean
 Audit.Results.concrete_goals_iff (O : Audit.Machine.Oracle) :
@@ -2828,7 +2828,7 @@ Audit.Machine.sameAcceptance_iff (O : Audit.Machine.Oracle) :
 
 ### `Audit.Verdict.modal_audit`
 
-[Prueba](../../Audit/Verdict.lean#L24) · [Axiomas](../axiomas.txt#L1499) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 524
+[Prueba](../../Audit/Verdict.lean#L24) · [Axiomas](../axiomas.txt#L1499) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 535
 
 ```lean
 Audit.Verdict.modal_audit :
@@ -2845,11 +2845,11 @@ Audit.Verdict.modal_audit :
                   Audit.Machine.P = Audit.Machine.NP ∧ Audit.Machine.P = Audit.Machine.PSPACE)
 ```
 
-**Citas directas** [`Arbitrary.unknown_exists`](General.md#auditarbitraryunknown_exists) · [`Arbitrary.unknown_iff`](General.md#auditarbitraryunknown_iff) · [`Argument.joint_conclusion_fails`](General.md#auditargumentjoint_conclusion_fails) · [`Modal.Reports.syntactic_witness`](Logic.md#auditmodalreportssyntactic_witness) · [`Modal.adequacy`](Logic.md#auditmodaladequacy)
+**Citas directas** [`Arbitrary.unknown_exists`](General.md#auditarbitraryunknown_exists) · [`Arbitrary.unknown_iff`](General.md#auditarbitraryunknown_iff) · [`Argument.joint_conclusion_fails`](General.md#auditargumentjoint_conclusion_fails) · [`Modal.Reports.syntactic_witness`](Logic.md#auditmodalreportssyntactic_witness) · [`Modal.System.nonexplosive`](Complementos.md#auditmodalsystemnonexplosive) · [`Modal.adequacy`](Logic.md#auditmodaladequacy)
 
 ### `Audit.Verdict.consistent_premises`
 
-[Prueba](../../Audit/Verdict.lean#L39) · [Axiomas](../axiomas.txt#L1500) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 410
+[Prueba](../../Audit/Verdict.lean#L39) · [Axiomas](../axiomas.txt#L1500) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 412
 
 ```lean
 Audit.Verdict.consistent_premises :
@@ -2866,7 +2866,7 @@ Audit.Verdict.consistent_premises :
 
 ### `Audit.Verdict.existential_audit`
 
-[Prueba](../../Audit/Verdict.lean#L48) · [Axiomas](../axiomas.txt#L1501) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 476
+[Prueba](../../Audit/Verdict.lean#L48) · [Axiomas](../axiomas.txt#L1501) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 483
 
 ```lean
 Audit.Verdict.existential_audit :
@@ -2884,7 +2884,7 @@ Audit.Verdict.existential_audit :
 
 ### `Audit.Verdict.designation_is_not_a_decider`
 
-[Prueba](../../Audit/Verdict.lean#L59) · [Axiomas](../axiomas.txt#L1502) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 404
+[Prueba](../../Audit/Verdict.lean#L59) · [Axiomas](../axiomas.txt#L1502) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 406
 
 ```lean
 Audit.Verdict.designation_is_not_a_decider :
@@ -2902,7 +2902,7 @@ Audit.Verdict.designation_is_not_a_decider :
 
 ### `Audit.Verdict.inference`
 
-[Prueba](../../Audit/Verdict.lean#L67) · [Axiomas](../axiomas.txt#L1503) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 441
+[Prueba](../../Audit/Verdict.lean#L67) · [Axiomas](../axiomas.txt#L1503) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 443
 
 ```lean
 Audit.Verdict.inference (c : Audit.Argument.Comparison) :
@@ -2949,7 +2949,7 @@ Audit.Verdict.implementation_iff_sat :
 
 ### `Audit.Verdict.implementation_iff_np`
 
-[Prueba](../../Audit/Verdict.lean#L111) · [Axiomas](../axiomas.txt#L1507) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 364
+[Prueba](../../Audit/Verdict.lean#L111) · [Axiomas](../axiomas.txt#L1507) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 366
 
 ```lean
 Audit.Verdict.implementation_iff_np :
@@ -2960,7 +2960,7 @@ Audit.Verdict.implementation_iff_np :
 
 ### `Audit.Verdict.oracle_algorithm`
 
-[Prueba](../../Audit/Verdict.lean#L116) · [Axiomas](../axiomas.txt#L1508) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 375
+[Prueba](../../Audit/Verdict.lean#L116) · [Axiomas](../axiomas.txt#L1508) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 377
 
 ```lean
 Audit.Verdict.oracle_algorithm :
@@ -2975,7 +2975,7 @@ Audit.Verdict.oracle_algorithm :
 
 ### `Audit.Verdict.class_invariance_iff`
 
-[Prueba](../../Audit/Verdict.lean#L123) · [Axiomas](../axiomas.txt#L1509) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 359
+[Prueba](../../Audit/Verdict.lean#L123) · [Axiomas](../axiomas.txt#L1509) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 361
 
 ```lean
 Audit.Verdict.class_invariance_iff :
@@ -2989,7 +2989,7 @@ Audit.Verdict.class_invariance_iff :
 
 ### `Audit.Verdict.open_obligations`
 
-[Prueba](../../Audit/Verdict.lean#L134) · [Axiomas](../axiomas.txt#L1510) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 434
+[Prueba](../../Audit/Verdict.lean#L134) · [Axiomas](../axiomas.txt#L1510) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 436
 
 ```lean
 Audit.Verdict.open_obligations :
@@ -3005,7 +3005,7 @@ Audit.Verdict.open_obligations :
 
 ### `Audit.Verdict.relativized_results`
 
-[Prueba](../../Audit/Verdict.lean#L144) · [Axiomas](../axiomas.txt#L1511) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 454
+[Prueba](../../Audit/Verdict.lean#L144) · [Axiomas](../axiomas.txt#L1511) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 456
 
 ```lean
 Audit.Verdict.relativized_results :

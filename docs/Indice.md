@@ -1,6 +1,8 @@
 # Índice de teoremas
 
-Cada uno de los 1511 nombres enlaza con su declaración. Las columnas siguientes llevan al tipo con sus dependencias y al informe de axiomas.
+Cada uno de los 1532 nombres enlaza con su declaración. Las columnas siguientes llevan al tipo con sus dependencias y al informe de axiomas.
+
+Las primeras entradas corresponden a los enunciados con `theorem` o `lemma`. Las [declaraciones complementarias](firmas/Complementos.md) incluyen las proyecciones de prueba y los resultados locales que Lean registra con ubicación propia.
 
 **P** equivale a `propext` | **C** equivale a `Classical.choice` | **Q** equivale a `Quot.sound` | **∅** indica que no usa axiomas.
 
@@ -2201,3 +2203,44 @@ Cada uno de los 1511 nombres enlaza con su declaración. Las columnas siguientes
 | [`Audit.Verdict.class_invariance_iff`](../Audit/Verdict.lean#L123) | [Firma](firmas/General.md#auditverdictclass_invariance_iff) | [P C Q](axiomas.txt#L1509) |
 | [`Audit.Verdict.open_obligations`](../Audit/Verdict.lean#L134) | [Firma](firmas/General.md#auditverdictopen_obligations) | [P C Q](axiomas.txt#L1510) |
 | [`Audit.Verdict.relativized_results`](../Audit/Verdict.lean#L144) | [Firma](firmas/General.md#auditverdictrelativized_results) | [P C Q](axiomas.txt#L1511) |
+
+## Declaraciones complementarias de [Audit/Arbitrary.lean](../Audit/Arbitrary.lean)
+
+| Teorema | Alcance | Axiomas |
+| --- | --- | --- |
+| [`Audit.Arbitrary.Reading.equality`](../Audit/Arbitrary.lean#L33) | [Firma](firmas/Complementos.md#auditarbitraryreadingequality) | [P C Q](axiomas.txt#L1512) |
+| [`Audit.Arbitrary.Reading.objection`](../Audit/Arbitrary.lean#L34) | [Firma](firmas/Complementos.md#auditarbitraryreadingobjection) | [P C Q](axiomas.txt#L1513) |
+| [`Audit.Arbitrary.Reading.project`](../Audit/Arbitrary.lean#L35) | [Firma](firmas/Complementos.md#auditarbitraryreadingproject) | [P C Q](axiomas.txt#L1514) |
+| [`Audit.Arbitrary.Reading.correct`](../Audit/Arbitrary.lean#L36) | [Firma](firmas/Complementos.md#auditarbitraryreadingcorrect) | [P C Q](axiomas.txt#L1515) |
+
+## Declaraciones complementarias de [Audit/Compiler/Bounds.lean](../Audit/Compiler/Bounds.lean)
+
+| Teorema | Alcance | Axiomas |
+| --- | --- | --- |
+| [`Audit.Compiler.Bound.mono`](../Audit/Compiler/Bounds.lean#L41) | [Firma](firmas/Complementos.md#auditcompilerboundmono) | [∅](axiomas.txt#L1516) |
+| [`Audit.Compiler.Bound.poly`](../Audit/Compiler/Bounds.lean#L42) | [Firma](firmas/Complementos.md#auditcompilerboundpoly) | [∅](axiomas.txt#L1517) |
+
+## Declaraciones complementarias de [Audit/Modal/Systems.lean](../Audit/Modal/Systems.lean)
+
+| Teorema | Alcance | Axiomas |
+| --- | --- | --- |
+| [`Audit.Modal.Tarski.assumption`](../Audit/Modal/Systems.lean#L22) | [Firma](firmas/Complementos.md#auditmodaltarskiassumption) | [∅](axiomas.txt#L1518) |
+| [`Audit.Modal.Tarski.weakening`](../Audit/Modal/Systems.lean#L23) | [Firma](firmas/Complementos.md#auditmodaltarskiweakening) | [∅](axiomas.txt#L1519) |
+| [`Audit.Modal.Tarski.cut`](../Audit/Modal/Systems.lean#L24) | [Firma](firmas/Complementos.md#auditmodaltarskicut) | [∅](axiomas.txt#L1520) |
+| [`Audit.Modal.System.consequence`](../Audit/Modal/Systems.lean#L28) | [Firma](firmas/Complementos.md#auditmodalsystemconsequence) | [∅](axiomas.txt#L1521) |
+| [`Audit.Modal.System.substitution`](../Audit/Modal/Systems.lean#L29) | [Firma](firmas/Complementos.md#auditmodalsystemsubstitution) | [∅](axiomas.txt#L1522) |
+| [`Audit.Modal.System.extension`](../Audit/Modal/Systems.lean#L30) | [Firma](firmas/Complementos.md#auditmodalsystemextension) | [∅](axiomas.txt#L1523) |
+| [`Audit.Modal.System.nonexplosive`](../Audit/Modal/Systems.lean#L31) | [Firma](firmas/Complementos.md#auditmodalsystemnonexplosive) | [∅](axiomas.txt#L1524) |
+
+## Declaraciones complementarias de [Audit/Reduction/Method.lean](../Audit/Reduction/Method.lean)
+
+| Teorema | Alcance | Axiomas |
+| --- | --- | --- |
+| [`Audit.Reduction.CommonFacts.representation`](../Audit/Reduction/Method.lean#L16) | [Firma](firmas/Complementos.md#auditreductioncommonfactsrepresentation) | [P C](axiomas.txt#L1525) |
+| [`Audit.Reduction.CommonFacts.enumeration`](../Audit/Reduction/Method.lean#L17) | [Firma](firmas/Complementos.md#auditreductioncommonfactsenumeration) | [P C](axiomas.txt#L1526) |
+| [`Audit.Reduction.CommonFacts.query`](../Audit/Reduction/Method.lean#L18) | [Firma](firmas/Complementos.md#auditreductioncommonfactsquery) | [P C](axiomas.txt#L1527) |
+| [`Audit.Reduction.CommonFacts.simulation`](../Audit/Reduction/Method.lean#L19) | [Firma](firmas/Complementos.md#auditreductioncommonfactssimulation) | [P C](axiomas.txt#L1528) |
+| [`Audit.Reduction.CommonFacts.lower`](../Audit/Reduction/Method.lean#L20) | [Firma](firmas/Complementos.md#auditreductioncommonfactslower) | [P C](axiomas.txt#L1529) |
+| [`Audit.Reduction.CommonFacts.upper`](../Audit/Reduction/Method.lean#L21) | [Firma](firmas/Complementos.md#auditreductioncommonfactsupper) | [P C](axiomas.txt#L1530) |
+| [`Audit.Reduction.CommonFacts.guess`](../Audit/Reduction/Method.lean#L22) | [Firma](firmas/Complementos.md#auditreductioncommonfactsguess) | [P C](axiomas.txt#L1531) |
+| [`Audit.Reduction.unary_change.zero_unary_false`](../Audit/Reduction/Method.lean#L86) | [Firma](firmas/Complementos.md#auditreductionunary_changezero_unary_false) | [P Q](axiomas.txt#L1532) |

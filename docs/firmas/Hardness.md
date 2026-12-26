@@ -433,7 +433,7 @@ Audit.Hardness.conj_width (p q : Audit.QBF.Matrix) :
 
 ### `Audit.Hardness.build_var`
 
-[Prueba](../../Audit/Hardness/Build.lean#L41) · [Axiomas](../axiomas.txt#L393) · Parámetros externos 4 · De prueba 1 · Teoremas en el cierre 100
+[Prueba](../../Audit/Hardness/Build.lean#L41) · [Axiomas](../axiomas.txt#L393) · Parámetros externos 4 · De prueba 1 · Teoremas en el cierre 102
 
 ```lean
 Audit.Hardness.build_var {α : Type} [Audit.Compiler.Data α] {i : α → Nat} (hi : Audit.Hardness.Builds i) :
@@ -444,7 +444,7 @@ Audit.Hardness.build_var {α : Type} [Audit.Compiler.Data α] {i : α → Nat} (
 
 ### `Audit.Hardness.build_literal`
 
-[Prueba](../../Audit/Hardness/Build.lean#L48) · [Axiomas](../axiomas.txt#L394) · Parámetros externos 4 · De prueba 1 · Teoremas en el cierre 66
+[Prueba](../../Audit/Hardness/Build.lean#L48) · [Axiomas](../axiomas.txt#L394) · Parámetros externos 4 · De prueba 1 · Teoremas en el cierre 68
 
 ```lean
 Audit.Hardness.build_literal {α : Type} [Audit.Compiler.Data α] {b : α → Bool}
@@ -455,7 +455,7 @@ Audit.Hardness.build_literal {α : Type} [Audit.Compiler.Data α] {b : α → Bo
 
 ### `Audit.Hardness.build_neg`
 
-[Prueba](../../Audit/Hardness/Build.lean#L52) · [Axiomas](../axiomas.txt#L395) · Parámetros externos 4 · De prueba 1 · Teoremas en el cierre 34
+[Prueba](../../Audit/Hardness/Build.lean#L52) · [Axiomas](../axiomas.txt#L395) · Parámetros externos 4 · De prueba 1 · Teoremas en el cierre 36
 
 ```lean
 Audit.Hardness.build_neg {α : Type} [Audit.Compiler.Data α] {f : α → Audit.QBF.Matrix}
@@ -466,7 +466,7 @@ Audit.Hardness.build_neg {α : Type} [Audit.Compiler.Data α] {f : α → Audit.
 
 ### `Audit.Hardness.build_conj`
 
-[Prueba](../../Audit/Hardness/Build.lean#L55) · [Axiomas](../axiomas.txt#L396) · Parámetros externos 6 · De prueba 2 · Teoremas en el cierre 93
+[Prueba](../../Audit/Hardness/Build.lean#L55) · [Axiomas](../axiomas.txt#L396) · Parámetros externos 6 · De prueba 2 · Teoremas en el cierre 95
 
 ```lean
 Audit.Hardness.build_conj {α : Type} [Audit.Compiler.Data α] {f g : α → Audit.QBF.Matrix}
@@ -478,7 +478,7 @@ Audit.Hardness.build_conj {α : Type} [Audit.Compiler.Data α] {f g : α → Aud
 
 ### `Audit.Hardness.build_disj`
 
-[Prueba](../../Audit/Hardness/Build.lean#L63) · [Axiomas](../axiomas.txt#L397) · Parámetros externos 6 · De prueba 2 · Teoremas en el cierre 93
+[Prueba](../../Audit/Hardness/Build.lean#L63) · [Axiomas](../axiomas.txt#L397) · Parámetros externos 6 · De prueba 2 · Teoremas en el cierre 95
 
 ```lean
 Audit.Hardness.build_disj {α : Type} [Audit.Compiler.Data α] {f g : α → Audit.QBF.Matrix}
@@ -490,7 +490,7 @@ Audit.Hardness.build_disj {α : Type} [Audit.Compiler.Data α] {f g : α → Aud
 
 ### `Audit.Hardness.build_equalBit`
 
-[Prueba](../../Audit/Hardness/Build.lean#L71) · [Axiomas](../axiomas.txt#L398) · Parámetros externos 6 · De prueba 2 · Teoremas en el cierre 96
+[Prueba](../../Audit/Hardness/Build.lean#L71) · [Axiomas](../axiomas.txt#L398) · Parámetros externos 6 · De prueba 2 · Teoremas en el cierre 98
 
 ```lean
 Audit.Hardness.build_equalBit {α : Type} [Audit.Compiler.Data α] {f g : α → Audit.QBF.Matrix}
@@ -502,7 +502,7 @@ Audit.Hardness.build_equalBit {α : Type} [Audit.Compiler.Data α] {f g : α →
 
 ### `Audit.Hardness.build_mux`
 
-[Prueba](../../Audit/Hardness/Build.lean#L75) · [Axiomas](../axiomas.txt#L399) · Parámetros externos 8 · De prueba 3 · Teoremas en el cierre 96
+[Prueba](../../Audit/Hardness/Build.lean#L75) · [Axiomas](../axiomas.txt#L399) · Parámetros externos 8 · De prueba 3 · Teoremas en el cierre 98
 
 ```lean
 Audit.Hardness.build_mux {α : Type} [Audit.Compiler.Data α] {f g t : α → Audit.QBF.Matrix}
@@ -526,7 +526,7 @@ Audit.Hardness.chain_width {f : Nat → Audit.QBF.Matrix} (p : Audit.QBF.Matrix)
 
 ### `Audit.Hardness.build_chain`
 
-[Prueba](../../Audit/Hardness/Build.lean#L94) · [Axiomas](../axiomas.txt#L401) · Parámetros externos 8 · De prueba 3 · Teoremas en el cierre 104
+[Prueba](../../Audit/Hardness/Build.lean#L94) · [Axiomas](../axiomas.txt#L401) · Parámetros externos 8 · De prueba 3 · Teoremas en el cierre 106
 
 ```lean
 Audit.Hardness.build_chain {α : Type} [Audit.Compiler.Data α] {f : α × Nat → Audit.QBF.Matrix}
@@ -535,11 +535,11 @@ Audit.Hardness.build_chain {α : Type} [Audit.Compiler.Data α] {f : α × Nat �
   Audit.Hardness.Builds fun a => Audit.Hardness.chain (fun i => f (a, i)) (p a) (n a)
 ```
 
-**Citas directas** [`Compiler.Can.comp`](Compiler.md#auditcompilercancomp) · [`Compiler.Can.fst`](Compiler.md#auditcompilercanfst) · [`Compiler.Can.output`](Compiler.md#auditcompilercanoutput) · [`Compiler.Can.pair`](Compiler.md#auditcompilercanpair) · [`Compiler.Can.snd`](Compiler.md#auditcompilercansnd) · [`Compiler.can_fst`](Compiler.md#auditcompilercan_fst) · [`Compiler.can_id`](Compiler.md#auditcompilercan_id) · [`Compiler.can_recurse`](Compiler.md#auditcompilercan_recurse) · [`Compiler.can_snd`](Compiler.md#auditcompilercan_snd) · [`Compiler.width_nat`](Compiler.md#auditcompilerwidth_nat) · [`Compiler.width_pair`](Compiler.md#auditcompilerwidth_pair) · [`Hardness.build_conj`](Hardness.md#audithardnessbuild_conj) · [`Hardness.chain_width`](Hardness.md#audithardnesschain_width)
+**Citas directas** [`Compiler.Bound.mono`](Complementos.md#auditcompilerboundmono) · [`Compiler.Can.comp`](Compiler.md#auditcompilercancomp) · [`Compiler.Can.fst`](Compiler.md#auditcompilercanfst) · [`Compiler.Can.output`](Compiler.md#auditcompilercanoutput) · [`Compiler.Can.pair`](Compiler.md#auditcompilercanpair) · [`Compiler.Can.snd`](Compiler.md#auditcompilercansnd) · [`Compiler.can_fst`](Compiler.md#auditcompilercan_fst) · [`Compiler.can_id`](Compiler.md#auditcompilercan_id) · [`Compiler.can_recurse`](Compiler.md#auditcompilercan_recurse) · [`Compiler.can_snd`](Compiler.md#auditcompilercan_snd) · [`Compiler.width_nat`](Compiler.md#auditcompilerwidth_nat) · [`Compiler.width_pair`](Compiler.md#auditcompilerwidth_pair) · [`Hardness.build_conj`](Hardness.md#audithardnessbuild_conj) · [`Hardness.chain_width`](Hardness.md#audithardnesschain_width)
 
 ### `Audit.Hardness.build_every`
 
-[Prueba](../../Audit/Hardness/Build.lean#L118) · [Axiomas](../axiomas.txt#L402) · Parámetros externos 6 · De prueba 2 · Teoremas en el cierre 105
+[Prueba](../../Audit/Hardness/Build.lean#L118) · [Axiomas](../axiomas.txt#L402) · Parámetros externos 6 · De prueba 2 · Teoremas en el cierre 107
 
 ```lean
 Audit.Hardness.build_every {α : Type} [Audit.Compiler.Data α] {f : α × Nat → Audit.QBF.Matrix} {n : α → Nat}
@@ -553,7 +553,7 @@ Audit.Hardness.build_every {α : Type} [Audit.Compiler.Data α] {f : α × Nat �
 
 ### `Audit.Hardness.build_link`
 
-[Prueba](../../Audit/Hardness/BuildReach.lean#L12) · [Axiomas](../axiomas.txt#L403) · Parámetros externos 6 · De prueba 2 · Teoremas en el cierre 116
+[Prueba](../../Audit/Hardness/BuildReach.lean#L12) · [Axiomas](../axiomas.txt#L403) · Parámetros externos 6 · De prueba 2 · Teoremas en el cierre 118
 
 ```lean
 Audit.Hardness.build_link {α : Type} [Audit.Compiler.Data α] {n s : α → Nat} (hn : Audit.Hardness.Builds n)
@@ -586,7 +586,7 @@ Audit.Hardness.bottomUp_eq (M : Audit.Machine.Program) (n k j : Nat) (h : j ≤ 
 
 ### `Audit.Hardness.build_reach`
 
-[Prueba](../../Audit/Hardness/BuildReach.lean#L44) · [Axiomas](../axiomas.txt#L406) · Parámetros externos 7 · De prueba 2 · Teoremas en el cierre 135
+[Prueba](../../Audit/Hardness/BuildReach.lean#L44) · [Axiomas](../axiomas.txt#L406) · Parámetros externos 7 · De prueba 2 · Teoremas en el cierre 137
 
 ```lean
 Audit.Hardness.build_reach {α : Type} [Audit.Compiler.Data α] {n k : α → Nat} (M : Audit.Machine.Program)
@@ -598,7 +598,7 @@ Audit.Hardness.build_reach {α : Type} [Audit.Compiler.Data α] {n k : α → Na
 
 ### `Audit.Hardness.build_tab`
 
-[Prueba](../../Audit/Hardness/BuildReach.lean#L58) · [Axiomas](../axiomas.txt#L407) · Parámetros externos 6 · De prueba 2 · Teoremas en el cierre 99
+[Prueba](../../Audit/Hardness/BuildReach.lean#L58) · [Axiomas](../axiomas.txt#L407) · Parámetros externos 6 · De prueba 2 · Teoremas en el cierre 101
 
 ```lean
 Audit.Hardness.build_tab {α : Type} [Audit.Compiler.Data α] {n : α → Nat} {f : α × Nat → Bool}
@@ -610,7 +610,7 @@ Audit.Hardness.build_tab {α : Type} [Audit.Compiler.Data α] {n : α → Nat} {
 
 ### `Audit.Hardness.build_stack`
 
-[Prueba](../../Audit/Hardness/BuildReach.lean#L70) · [Axiomas](../axiomas.txt#L408) · Parámetros externos 6 · De prueba 2 · Teoremas en el cierre 106
+[Prueba](../../Audit/Hardness/BuildReach.lean#L70) · [Axiomas](../axiomas.txt#L408) · Parámetros externos 6 · De prueba 2 · Teoremas en el cierre 108
 
 ```lean
 Audit.Hardness.build_stack {α : Type} [Audit.Compiler.Data α] {n : α → Nat} {f : α → Audit.Machine.Word}
@@ -622,7 +622,7 @@ Audit.Hardness.build_stack {α : Type} [Audit.Compiler.Data α] {n : α → Nat}
 
 ### `Audit.Hardness.build_start`
 
-[Prueba](../../Audit/Hardness/BuildReach.lean#L75) · [Axiomas](../axiomas.txt#L409) · Parámetros externos 7 · De prueba 2 · Teoremas en el cierre 107
+[Prueba](../../Audit/Hardness/BuildReach.lean#L75) · [Axiomas](../axiomas.txt#L409) · Parámetros externos 7 · De prueba 2 · Teoremas en el cierre 109
 
 ```lean
 Audit.Hardness.build_start {α : Type} [Audit.Compiler.Data α] {n : α → Nat} (M : Audit.Machine.Program)
@@ -634,7 +634,7 @@ Audit.Hardness.build_start {α : Type} [Audit.Compiler.Data α] {n : α → Nat}
 
 ### `Audit.Hardness.build_matrix`
 
-[Prueba](../../Audit/Hardness/BuildReach.lean#L80) · [Axiomas](../axiomas.txt#L410) · Parámetros externos 9 · De prueba 3 · Teoremas en el cierre 144
+[Prueba](../../Audit/Hardness/BuildReach.lean#L80) · [Axiomas](../axiomas.txt#L410) · Parámetros externos 9 · De prueba 3 · Teoremas en el cierre 146
 
 ```lean
 Audit.Hardness.build_matrix {α : Type} [Audit.Compiler.Data α] {n k : α → Nat} (M : Audit.Machine.Program)
@@ -646,7 +646,7 @@ Audit.Hardness.build_matrix {α : Type} [Audit.Compiler.Data α] {n k : α → N
 
 ### `Audit.Hardness.build_rounds`
 
-[Prueba](../../Audit/Hardness/BuildReach.lean#L89) · [Axiomas](../axiomas.txt#L411) · Parámetros externos 6 · De prueba 2 · Teoremas en el cierre 102
+[Prueba](../../Audit/Hardness/BuildReach.lean#L89) · [Axiomas](../axiomas.txt#L411) · Parámetros externos 6 · De prueba 2 · Teoremas en el cierre 104
 
 ```lean
 Audit.Hardness.build_rounds {α : Type} [Audit.Compiler.Data α] {n k : α → Nat}
@@ -658,7 +658,7 @@ Audit.Hardness.build_rounds {α : Type} [Audit.Compiler.Data α] {n k : α → N
 
 ### `Audit.Hardness.build_quantifiers`
 
-[Prueba](../../Audit/Hardness/BuildReach.lean#L111) · [Axiomas](../axiomas.txt#L412) · Parámetros externos 6 · De prueba 2 · Teoremas en el cierre 103
+[Prueba](../../Audit/Hardness/BuildReach.lean#L111) · [Axiomas](../axiomas.txt#L412) · Parámetros externos 6 · De prueba 2 · Teoremas en el cierre 105
 
 ```lean
 Audit.Hardness.build_quantifiers {α : Type} [Audit.Compiler.Data α] {n k : α → Nat}
@@ -670,7 +670,7 @@ Audit.Hardness.build_quantifiers {α : Type} [Audit.Compiler.Data α] {n k : α 
 
 ### `Audit.Hardness.build_instance`
 
-[Prueba](../../Audit/Hardness/BuildReach.lean#L117) · [Axiomas](../axiomas.txt#L413) · Parámetros externos 9 · De prueba 3 · Teoremas en el cierre 150
+[Prueba](../../Audit/Hardness/BuildReach.lean#L117) · [Axiomas](../axiomas.txt#L413) · Parámetros externos 9 · De prueba 3 · Teoremas en el cierre 152
 
 ```lean
 Audit.Hardness.build_instance {α : Type} [Audit.Compiler.Data α] {n k : α → Nat} (M : Audit.Machine.Program)
@@ -683,7 +683,7 @@ Audit.Hardness.build_instance {α : Type} [Audit.Compiler.Data α] {n k : α →
 
 ### `Audit.Hardness.build_reduce`
 
-[Prueba](../../Audit/Hardness/BuildReach.lean#L126) · [Axiomas](../axiomas.txt#L414) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 153
+[Prueba](../../Audit/Hardness/BuildReach.lean#L126) · [Axiomas](../axiomas.txt#L414) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 155
 
 ```lean
 Audit.Hardness.build_reduce (M : Audit.Machine.Program) (p : Audit.Machine.Poly) :
@@ -696,7 +696,7 @@ Audit.Hardness.build_reduce (M : Audit.Machine.Program) (p : Audit.Machine.Poly)
 
 ### `Audit.Hardness.build_assign`
 
-[Prueba](../../Audit/Hardness/BuildStep.lean#L11) · [Axiomas](../axiomas.txt#L415) · Parámetros externos 8 · De prueba 3 · Teoremas en el cierre 113
+[Prueba](../../Audit/Hardness/BuildStep.lean#L11) · [Axiomas](../axiomas.txt#L415) · Parámetros externos 8 · De prueba 3 · Teoremas en el cierre 115
 
 ```lean
 Audit.Hardness.build_assign {α : Type} [Audit.Compiler.Data α] {n t : α → Nat}
@@ -709,7 +709,7 @@ Audit.Hardness.build_assign {α : Type} [Audit.Compiler.Data α] {n t : α → N
 
 ### `Audit.Hardness.build_copy`
 
-[Prueba](../../Audit/Hardness/BuildStep.lean#L15) · [Axiomas](../axiomas.txt#L416) · Parámetros externos 8 · De prueba 3 · Teoremas en el cierre 114
+[Prueba](../../Audit/Hardness/BuildStep.lean#L15) · [Axiomas](../axiomas.txt#L416) · Parámetros externos 8 · De prueba 3 · Teoremas en el cierre 116
 
 ```lean
 Audit.Hardness.build_copy {α : Type} [Audit.Compiler.Data α] {n s t : α → Nat}
@@ -721,7 +721,7 @@ Audit.Hardness.build_copy {α : Type} [Audit.Compiler.Data α] {n s t : α → N
 
 ### `Audit.Hardness.build_setBits`
 
-[Prueba](../../Audit/Hardness/BuildStep.lean#L19) · [Axiomas](../axiomas.txt#L417) · Parámetros externos 8 · De prueba 3 · Teoremas en el cierre 115
+[Prueba](../../Audit/Hardness/BuildStep.lean#L19) · [Axiomas](../axiomas.txt#L417) · Parámetros externos 8 · De prueba 3 · Teoremas en el cierre 117
 
 ```lean
 Audit.Hardness.build_setBits {α : Type} [Audit.Compiler.Data α] {n t : α → Nat} {f : α × Nat → Bool}
@@ -733,7 +733,7 @@ Audit.Hardness.build_setBits {α : Type} [Audit.Compiler.Data α] {n t : α → 
 
 ### `Audit.Hardness.build_shift`
 
-[Prueba](../../Audit/Hardness/BuildStep.lean#L23) · [Axiomas](../axiomas.txt#L418) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 104
+[Prueba](../../Audit/Hardness/BuildStep.lean#L23) · [Axiomas](../axiomas.txt#L418) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 106
 
 ```lean
 Audit.Hardness.build_shift {α : Type} [Audit.Compiler.Data α] {n s : α → Nat} (act : Audit.Hardness.Action)
@@ -745,7 +745,7 @@ Audit.Hardness.build_shift {α : Type} [Audit.Compiler.Data α] {n s : α → Na
 
 ### `Audit.Hardness.build_action`
 
-[Prueba](../../Audit/Hardness/BuildStep.lean#L36) · [Axiomas](../axiomas.txt#L419) · Parámetros externos 9 · De prueba 3 · Teoremas en el cierre 117
+[Prueba](../../Audit/Hardness/BuildStep.lean#L36) · [Axiomas](../axiomas.txt#L419) · Parámetros externos 9 · De prueba 3 · Teoremas en el cierre 119
 
 ```lean
 Audit.Hardness.build_action {α : Type} [Audit.Compiler.Data α] {n s t : α → Nat}
@@ -758,7 +758,7 @@ Audit.Hardness.build_action {α : Type} [Audit.Compiler.Data α] {n s t : α →
 
 ### `Audit.Hardness.build_control`
 
-[Prueba](../../Audit/Hardness/BuildStep.lean#L41) · [Axiomas](../axiomas.txt#L420) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 95
+[Prueba](../../Audit/Hardness/BuildStep.lean#L41) · [Axiomas](../axiomas.txt#L420) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 97
 
 ```lean
 Audit.Hardness.build_control (pc : Nat) (out : Option Bool) :
@@ -769,7 +769,7 @@ Audit.Hardness.build_control (pc : Nat) (out : Option Bool) :
 
 ### `Audit.Hardness.build_update`
 
-[Prueba](../../Audit/Hardness/BuildStep.lean#L50) · [Axiomas](../axiomas.txt#L421) · Parámetros externos 13 · De prueba 3 · Teoremas en el cierre 123
+[Prueba](../../Audit/Hardness/BuildStep.lean#L50) · [Axiomas](../axiomas.txt#L421) · Parámetros externos 13 · De prueba 3 · Teoremas en el cierre 125
 
 ```lean
 Audit.Hardness.build_update {α : Type} [Audit.Compiler.Data α] {n s t : α → Nat} (M : Audit.Machine.Program)
@@ -782,7 +782,7 @@ Audit.Hardness.build_update {α : Type} [Audit.Compiler.Data α] {n s t : α →
 
 ### `Audit.Hardness.build_pop`
 
-[Prueba](../../Audit/Hardness/BuildStep.lean#L60) · [Axiomas](../axiomas.txt#L422) · Parámetros externos 12 · De prueba 5 · Teoremas en el cierre 108
+[Prueba](../../Audit/Hardness/BuildStep.lean#L60) · [Axiomas](../axiomas.txt#L422) · Parámetros externos 12 · De prueba 5 · Teoremas en el cierre 110
 
 ```lean
 Audit.Hardness.build_pop {α : Type} [Audit.Compiler.Data α] {n s : α → Nat} {a b d : α → Audit.QBF.Matrix}
@@ -795,7 +795,7 @@ Audit.Hardness.build_pop {α : Type} [Audit.Compiler.Data α] {n s : α → Nat}
 
 ### `Audit.Hardness.build_instruction`
 
-[Prueba](../../Audit/Hardness/BuildStep.lean#L65) · [Axiomas](../axiomas.txt#L423) · Parámetros externos 11 · De prueba 3 · Teoremas en el cierre 126
+[Prueba](../../Audit/Hardness/BuildStep.lean#L65) · [Axiomas](../axiomas.txt#L423) · Parámetros externos 11 · De prueba 3 · Teoremas en el cierre 128
 
 ```lean
 Audit.Hardness.build_instruction {α : Type} [Audit.Compiler.Data α] {n s t : α → Nat}
@@ -808,7 +808,7 @@ Audit.Hardness.build_instruction {α : Type} [Audit.Compiler.Data α] {n s t : �
 
 ### `Audit.Hardness.build_blockSize`
 
-[Prueba](../../Audit/Hardness/BuildStep.lean#L75) · [Axiomas](../axiomas.txt#L424) · Parámetros externos 5 · De prueba 1 · Teoremas en el cierre 94
+[Prueba](../../Audit/Hardness/BuildStep.lean#L75) · [Axiomas](../axiomas.txt#L424) · Parámetros externos 5 · De prueba 1 · Teoremas en el cierre 96
 
 ```lean
 Audit.Hardness.build_blockSize {α : Type} [Audit.Compiler.Data α] {n : α → Nat} (M : Audit.Machine.Program)
@@ -819,7 +819,7 @@ Audit.Hardness.build_blockSize {α : Type} [Audit.Compiler.Data α] {n : α → 
 
 ### `Audit.Hardness.build_dispatch`
 
-[Prueba](../../Audit/Hardness/BuildStep.lean#L79) · [Axiomas](../axiomas.txt#L425) · Parámetros externos 11 · De prueba 3 · Teoremas en el cierre 130
+[Prueba](../../Audit/Hardness/BuildStep.lean#L79) · [Axiomas](../axiomas.txt#L425) · Parámetros externos 11 · De prueba 3 · Teoremas en el cierre 132
 
 ```lean
 Audit.Hardness.build_dispatch {α : Type} [Audit.Compiler.Data α] {n s t : α → Nat}
@@ -832,7 +832,7 @@ Audit.Hardness.build_dispatch {α : Type} [Audit.Compiler.Data α] {n s t : α �
 
 ### `Audit.Hardness.build_transition`
 
-[Prueba](../../Audit/Hardness/BuildStep.lean#L88) · [Axiomas](../axiomas.txt#L426) · Parámetros externos 9 · De prueba 3 · Teoremas en el cierre 131
+[Prueba](../../Audit/Hardness/BuildStep.lean#L88) · [Axiomas](../axiomas.txt#L426) · Parámetros externos 9 · De prueba 3 · Teoremas en el cierre 133
 
 ```lean
 Audit.Hardness.build_transition {α : Type} [Audit.Compiler.Data α] {n s t : α → Nat}

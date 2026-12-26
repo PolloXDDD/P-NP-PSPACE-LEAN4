@@ -8,7 +8,7 @@ El bloque de Lean muestra el tipo elaborado. La lista de citas directas recoge l
 
 ### `Audit.Transfer.accessible_iff`
 
-[Prueba](../../Audit/Transfer/Accessible.lean#L15) · [Axiomas](../axiomas.txt#L1210) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 255
+[Prueba](../../Audit/Transfer/Accessible.lean#L15) · [Axiomas](../axiomas.txt#L1210) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 257
 
 ```lean
 Audit.Transfer.accessible_iff (T U : Audit.Machine.Oracle) :
@@ -19,7 +19,7 @@ Audit.Transfer.accessible_iff (T U : Audit.Machine.Oracle) :
 
 ### `Audit.Transfer.accessible_zero`
 
-[Prueba](../../Audit/Transfer/Accessible.lean#L19) · [Axiomas](../axiomas.txt#L1211) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 268
+[Prueba](../../Audit/Transfer/Accessible.lean#L19) · [Axiomas](../axiomas.txt#L1211) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 270
 
 ```lean
 Audit.Transfer.accessible_zero (O : Audit.Machine.Oracle) :
@@ -30,7 +30,7 @@ Audit.Transfer.accessible_zero (O : Audit.Machine.Oracle) :
 
 ### `Audit.Transfer.accessible_A`
 
-[Prueba](../../Audit/Transfer/Accessible.lean#L24) · [Axiomas](../axiomas.txt#L1212) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 471
+[Prueba](../../Audit/Transfer/Accessible.lean#L24) · [Axiomas](../axiomas.txt#L1212) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 473
 
 ```lean
 Audit.Transfer.accessible_A :
@@ -41,7 +41,7 @@ Audit.Transfer.accessible_A :
 
 ### `Audit.Transfer.accessible_B`
 
-[Prueba](../../Audit/Transfer/Accessible.lean#L27) · [Axiomas](../axiomas.txt#L1213) · Parámetros externos 1 · De prueba 1 · Teoremas en el cierre 313
+[Prueba](../../Audit/Transfer/Accessible.lean#L27) · [Axiomas](../axiomas.txt#L1213) · Parámetros externos 1 · De prueba 1 · Teoremas en el cierre 315
 
 ```lean
 Audit.Transfer.accessible_B :
@@ -52,7 +52,7 @@ Audit.Transfer.accessible_B :
 
 ### `Audit.Transfer.accessible_finite`
 
-[Prueba](../../Audit/Transfer/Accessible.lean#L30) · [Axiomas](../axiomas.txt#L1214) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 263
+[Prueba](../../Audit/Transfer/Accessible.lean#L30) · [Axiomas](../axiomas.txt#L1214) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 265
 
 ```lean
 Audit.Transfer.accessible_finite {T U : Audit.Machine.Oracle} (h : Audit.Transfer.FiniteChange T U) :
@@ -63,7 +63,7 @@ Audit.Transfer.accessible_finite {T U : Audit.Machine.Oracle} (h : Audit.Transfe
 
 ### `Audit.Transfer.accessible_comparison`
 
-[Prueba](../../Audit/Transfer/Accessible.lean#L33) · [Axiomas](../axiomas.txt#L1215) · Parámetros externos 4 · De prueba 1 · Teoremas en el cierre 257
+[Prueba](../../Audit/Transfer/Accessible.lean#L33) · [Axiomas](../axiomas.txt#L1215) · Parámetros externos 4 · De prueba 1 · Teoremas en el cierre 259
 
 ```lean
 Audit.Transfer.accessible_comparison {T U : Audit.Machine.Oracle} (h : Audit.Transfer.Accessible T U)
@@ -74,7 +74,7 @@ Audit.Transfer.accessible_comparison {T U : Audit.Machine.Oracle} (h : Audit.Tra
 
 ### `Audit.Transfer.not_accessible_pair`
 
-[Prueba](../../Audit/Transfer/Accessible.lean#L37) · [Axiomas](../axiomas.txt#L1216) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 500
+[Prueba](../../Audit/Transfer/Accessible.lean#L37) · [Axiomas](../axiomas.txt#L1216) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 502
 
 ```lean
 Audit.Transfer.not_accessible_pair : ¬Audit.Transfer.Accessible Audit.QBF.A Audit.Separation.B
@@ -84,7 +84,7 @@ Audit.Transfer.not_accessible_pair : ¬Audit.Transfer.Accessible Audit.QBF.A Aud
 
 ### `Audit.Transfer.similarity_frame`
 
-[Prueba](../../Audit/Transfer/Accessible.lean#L42) · [Axiomas](../axiomas.txt#L1217) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 259
+[Prueba](../../Audit/Transfer/Accessible.lean#L42) · [Axiomas](../axiomas.txt#L1217) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 261
 
 ```lean
 Audit.Transfer.similarity_frame : Audit.Modal.EquivalenceFrame Audit.Transfer.similarity
@@ -94,7 +94,7 @@ Audit.Transfer.similarity_frame : Audit.Modal.EquivalenceFrame Audit.Transfer.si
 
 ### `Audit.Transfer.similarity_not_universal`
 
-[Prueba](../../Audit/Transfer/Accessible.lean#L49) · [Axiomas](../axiomas.txt#L1218) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 501
+[Prueba](../../Audit/Transfer/Accessible.lean#L49) · [Axiomas](../axiomas.txt#L1218) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 503
 
 ```lean
 Audit.Transfer.similarity_not_universal : ¬Audit.Modal.Universal Audit.Transfer.similarity
@@ -115,7 +115,7 @@ Audit.Transfer.certified_iff (T : Audit.Machine.Oracle) (c : Audit.Argument.Comp
 
 ### `Audit.Transfer.checked_facts`
 
-[Prueba](../../Audit/Transfer/Accessible.lean#L72) · [Axiomas](../axiomas.txt#L1220) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 471
+[Prueba](../../Audit/Transfer/Accessible.lean#L72) · [Axiomas](../axiomas.txt#L1220) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 473
 
 ```lean
 Audit.Transfer.checked_facts (T : Audit.Machine.Oracle) (c : Audit.Argument.Comparison) :
@@ -128,7 +128,7 @@ Audit.Transfer.checked_facts (T : Audit.Machine.Oracle) (c : Audit.Argument.Comp
 
 ### `Audit.Transfer.checked_premises`
 
-[Prueba](../../Audit/Transfer/Accessible.lean#L76) · [Axiomas](../axiomas.txt#L1221) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 474
+[Prueba](../../Audit/Transfer/Accessible.lean#L76) · [Axiomas](../axiomas.txt#L1221) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 476
 
 ```lean
 Audit.Transfer.checked_premises (T : Audit.Machine.Oracle) :
@@ -139,7 +139,7 @@ Audit.Transfer.checked_premises (T : Audit.Machine.Oracle) :
 
 ### `Audit.Transfer.checked_nonexplosion`
 
-[Prueba](../../Audit/Transfer/Accessible.lean#L81) · [Axiomas](../axiomas.txt#L1222) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 475
+[Prueba](../../Audit/Transfer/Accessible.lean#L81) · [Axiomas](../axiomas.txt#L1222) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 477
 
 ```lean
 Audit.Transfer.checked_nonexplosion :
@@ -150,7 +150,7 @@ Audit.Transfer.checked_nonexplosion :
 
 ### `Audit.Transfer.checked_possibility`
 
-[Prueba](../../Audit/Transfer/Accessible.lean#L90) · [Axiomas](../axiomas.txt#L1223) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 282
+[Prueba](../../Audit/Transfer/Accessible.lean#L90) · [Axiomas](../axiomas.txt#L1223) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 284
 
 ```lean
 Audit.Transfer.checked_possibility (T : Audit.Machine.Oracle) (c : Audit.Argument.Comparison) :
@@ -162,7 +162,7 @@ Audit.Transfer.checked_possibility (T : Audit.Machine.Oracle) (c : Audit.Argumen
 
 ### `Audit.Transfer.checked_zero`
 
-[Prueba](../../Audit/Transfer/Accessible.lean#L98) · [Axiomas](../axiomas.txt#L1224) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 283
+[Prueba](../../Audit/Transfer/Accessible.lean#L98) · [Axiomas](../axiomas.txt#L1224) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 285
 
 ```lean
 Audit.Transfer.checked_zero :
@@ -180,7 +180,7 @@ Audit.Transfer.checked_zero :
 
 ### `Audit.Transfer.checked_objection_not_separation`
 
-[Prueba](../../Audit/Transfer/Accessible.lean#L105) · [Axiomas](../axiomas.txt#L1225) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 472
+[Prueba](../../Audit/Transfer/Accessible.lean#L105) · [Axiomas](../axiomas.txt#L1225) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 474
 
 ```lean
 Audit.Transfer.checked_objection_not_separation :
@@ -206,7 +206,7 @@ Sin citas directas a otros teoremas del inventario.
 
 ### `Audit.Transfer.certificate_length`
 
-[Prueba](../../Audit/Transfer/Certificate.lean#L22) · [Axiomas](../axiomas.txt#L1227) · Parámetros externos 7 · De prueba 3 · Teoremas en el cierre 143
+[Prueba](../../Audit/Transfer/Certificate.lean#L22) · [Axiomas](../axiomas.txt#L1227) · Parámetros externos 7 · De prueba 3 · Teoremas en el cierre 145
 
 ```lean
 Audit.Transfer.certificate_length {O : Audit.Machine.Oracle} {L : Audit.Machine.Language}
@@ -220,7 +220,7 @@ Audit.Transfer.certificate_length {O : Audit.Machine.Oracle} {L : Audit.Machine.
 
 ### `Audit.Transfer.can_testPath`
 
-[Prueba](../../Audit/Transfer/Certificate.lean#L51) · [Axiomas](../axiomas.txt#L1228) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 123
+[Prueba](../../Audit/Transfer/Certificate.lean#L51) · [Axiomas](../axiomas.txt#L1228) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 125
 
 ```lean
 Audit.Transfer.can_testPath (M : Audit.Machine.Program) (p : Audit.Machine.Poly)
@@ -244,7 +244,7 @@ Audit.Transfer.testPath_spec {O : Audit.Machine.Oracle} {L : Audit.Machine.Langu
 
 ### `Audit.Transfer.NP_certificates`
 
-[Prueba](../../Audit/Transfer/Certificate.lean#L61) · [Axiomas](../axiomas.txt#L1230) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 176
+[Prueba](../../Audit/Transfer/Certificate.lean#L61) · [Axiomas](../axiomas.txt#L1230) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 178
 
 ```lean
 Audit.Transfer.NP_certificates {O : Audit.Machine.Oracle} {L : Audit.Machine.Language} :
@@ -260,7 +260,7 @@ Audit.Transfer.NP_certificates {O : Audit.Machine.Oracle} {L : Audit.Machine.Lan
 
 ### `Audit.Transfer.Transcript.can_bit`
 
-[Prueba](../../Audit/Transfer/Certified.lean#L13) · [Axiomas](../axiomas.txt#L1231) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 63
+[Prueba](../../Audit/Transfer/Certified.lean#L13) · [Axiomas](../axiomas.txt#L1231) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 65
 
 ```lean
 Audit.Transfer.Transcript.can_bit {R : Audit.Machine.Oracle} :
@@ -271,7 +271,7 @@ Audit.Transfer.Transcript.can_bit {R : Audit.Machine.Oracle} :
 
 ### `Audit.Transfer.Transcript.can_coin`
 
-[Prueba](../../Audit/Transfer/Certified.lean#L14) · [Axiomas](../axiomas.txt#L1232) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 61
+[Prueba](../../Audit/Transfer/Certified.lean#L14) · [Axiomas](../axiomas.txt#L1232) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 63
 
 ```lean
 Audit.Transfer.Transcript.can_coin {R : Audit.Machine.Oracle} :
@@ -282,7 +282,7 @@ Audit.Transfer.Transcript.can_coin {R : Audit.Machine.Oracle} :
 
 ### `Audit.Transfer.Transcript.can_payload`
 
-[Prueba](../../Audit/Transfer/Certified.lean#L15) · [Axiomas](../axiomas.txt#L1233) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 60
+[Prueba](../../Audit/Transfer/Certified.lean#L15) · [Axiomas](../axiomas.txt#L1233) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 62
 
 ```lean
 Audit.Transfer.Transcript.can_payload {R : Audit.Machine.Oracle} :
@@ -293,7 +293,7 @@ Audit.Transfer.Transcript.can_payload {R : Audit.Machine.Oracle} :
 
 ### `Audit.Transfer.Transcript.can_need`
 
-[Prueba](../../Audit/Transfer/Certified.lean#L17) · [Axiomas](../axiomas.txt#L1234) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 102
+[Prueba](../../Audit/Transfer/Certified.lean#L17) · [Axiomas](../axiomas.txt#L1234) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 104
 
 ```lean
 Audit.Transfer.Transcript.can_need {R : Audit.Machine.Oracle} (p : Audit.Transfer.Transcript.Clocks) :
@@ -304,7 +304,7 @@ Audit.Transfer.Transcript.can_need {R : Audit.Machine.Oracle} (p : Audit.Transfe
 
 ### `Audit.Transfer.Transcript.can_valid`
 
-[Prueba](../../Audit/Transfer/Certified.lean#L24) · [Axiomas](../axiomas.txt#L1235) · Parámetros externos 4 · De prueba 1 · Teoremas en el cierre 113
+[Prueba](../../Audit/Transfer/Certified.lean#L24) · [Axiomas](../axiomas.txt#L1235) · Parámetros externos 4 · De prueba 1 · Teoremas en el cierre 115
 
 ```lean
 Audit.Transfer.Transcript.can_valid {R : Audit.Machine.Oracle} {v : Audit.Transfer.Transcript.Tests}
@@ -317,7 +317,7 @@ Audit.Transfer.Transcript.can_valid {R : Audit.Machine.Oracle} {v : Audit.Transf
 
 ### `Audit.Transfer.Transcript.can_tick`
 
-[Prueba](../../Audit/Transfer/Certified.lean#L33) · [Axiomas](../axiomas.txt#L1236) · Parámetros externos 5 · De prueba 1 · Teoremas en el cierre 124
+[Prueba](../../Audit/Transfer/Certified.lean#L33) · [Axiomas](../axiomas.txt#L1236) · Parámetros externos 5 · De prueba 1 · Teoremas en el cierre 126
 
 ```lean
 Audit.Transfer.Transcript.can_tick {R : Audit.Machine.Oracle} {v : Audit.Transfer.Transcript.Tests}
@@ -344,7 +344,7 @@ Audit.Transfer.Transcript.replay_size (M : Audit.Machine.Program) (p : Audit.Tra
 
 ### `Audit.Transfer.Transcript.can_replay`
 
-[Prueba](../../Audit/Transfer/Certified.lean#L65) · [Axiomas](../axiomas.txt#L1238) · Parámetros externos 5 · De prueba 1 · Teoremas en el cierre 133
+[Prueba](../../Audit/Transfer/Certified.lean#L65) · [Axiomas](../axiomas.txt#L1238) · Parámetros externos 5 · De prueba 1 · Teoremas en el cierre 135
 
 ```lean
 Audit.Transfer.Transcript.can_replay {R : Audit.Machine.Oracle} {v : Audit.Transfer.Transcript.Tests}
@@ -358,7 +358,7 @@ Audit.Transfer.Transcript.can_replay {R : Audit.Machine.Oracle} {v : Audit.Trans
 
 ### `Audit.Transfer.Transcript.can_cost`
 
-[Prueba](../../Audit/Transfer/Certified.lean#L89) · [Axiomas](../axiomas.txt#L1239) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 97
+[Prueba](../../Audit/Transfer/Certified.lean#L89) · [Axiomas](../axiomas.txt#L1239) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 99
 
 ```lean
 Audit.Transfer.Transcript.can_cost {R : Audit.Machine.Oracle} (p : Audit.Transfer.Transcript.Clocks)
@@ -370,7 +370,7 @@ Audit.Transfer.Transcript.can_cost {R : Audit.Machine.Oracle} (p : Audit.Transfe
 
 ### `Audit.Transfer.Transcript.can_check`
 
-[Prueba](../../Audit/Transfer/Certified.lean#L94) · [Axiomas](../axiomas.txt#L1240) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 135
+[Prueba](../../Audit/Transfer/Certified.lean#L94) · [Axiomas](../axiomas.txt#L1240) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 137
 
 ```lean
 Audit.Transfer.Transcript.can_check {R : Audit.Machine.Oracle} {v : Audit.Transfer.Transcript.Tests}
@@ -398,7 +398,7 @@ Audit.Transfer.Transcript.check_spec {O : Audit.Machine.Oracle} {M : Audit.Machi
 
 ### `Audit.Transfer.Transcript.substitute`
 
-[Prueba](../../Audit/Transfer/Certified.lean#L120) · [Axiomas](../axiomas.txt#L1242) · Parámetros externos 6 · De prueba 2 · Teoremas en el cierre 186
+[Prueba](../../Audit/Transfer/Certified.lean#L120) · [Axiomas](../axiomas.txt#L1242) · Parámetros externos 6 · De prueba 2 · Teoremas en el cierre 188
 
 ```lean
 Audit.Transfer.Transcript.substitute {O R : Audit.Machine.Oracle} {p : Audit.Transfer.Transcript.Clocks}
@@ -422,7 +422,7 @@ Sin citas directas a otros teoremas del inventario.
 
 ### `Audit.Transfer.NP_inclusion_iff`
 
-[Prueba](../../Audit/Transfer/Certified.lean#L136) · [Axiomas](../axiomas.txt#L1244) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 206
+[Prueba](../../Audit/Transfer/Certified.lean#L136) · [Axiomas](../axiomas.txt#L1244) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 208
 
 ```lean
 Audit.Transfer.NP_inclusion_iff (O R : Audit.Machine.Oracle) :
@@ -434,7 +434,7 @@ Audit.Transfer.NP_inclusion_iff (O R : Audit.Machine.Oracle) :
 
 ### `Audit.Transfer.NP_zero_iff`
 
-[Prueba](../../Audit/Transfer/Certified.lean#L151) · [Axiomas](../axiomas.txt#L1245) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 211
+[Prueba](../../Audit/Transfer/Certified.lean#L151) · [Axiomas](../axiomas.txt#L1245) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 213
 
 ```lean
 Audit.Transfer.NP_zero_iff (O : Audit.Machine.Oracle) :
@@ -567,7 +567,7 @@ Audit.Transfer.eventually_fails {m : Audit.Transfer.Mode} {s : Nat → Audit.Mac
 
 ### `Audit.Transfer.time_inclusion_iff`
 
-[Prueba](../../Audit/Transfer/Criteria.lean#L12) · [Axiomas](../axiomas.txt#L1255) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 131
+[Prueba](../../Audit/Transfer/Criteria.lean#L12) · [Axiomas](../axiomas.txt#L1255) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 133
 
 ```lean
 Audit.Transfer.time_inclusion_iff (O R : Audit.Machine.Oracle) :
@@ -579,7 +579,7 @@ Audit.Transfer.time_inclusion_iff (O R : Audit.Machine.Oracle) :
 
 ### `Audit.Transfer.space_inclusion_iff`
 
-[Prueba](../../Audit/Transfer/Criteria.lean#L16) · [Axiomas](../axiomas.txt#L1256) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 128
+[Prueba](../../Audit/Transfer/Criteria.lean#L16) · [Axiomas](../axiomas.txt#L1256) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 130
 
 ```lean
 Audit.Transfer.space_inclusion_iff (O R : Audit.Machine.Oracle) :
@@ -591,7 +591,7 @@ Audit.Transfer.space_inclusion_iff (O R : Audit.Machine.Oracle) :
 
 ### `Audit.Transfer.time_zero_iff`
 
-[Prueba](../../Audit/Transfer/Criteria.lean#L20) · [Axiomas](../axiomas.txt#L1257) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 138
+[Prueba](../../Audit/Transfer/Criteria.lean#L20) · [Axiomas](../axiomas.txt#L1257) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 140
 
 ```lean
 Audit.Transfer.time_zero_iff (O : Audit.Machine.Oracle) :
@@ -602,7 +602,7 @@ Audit.Transfer.time_zero_iff (O : Audit.Machine.Oracle) :
 
 ### `Audit.Transfer.space_zero_iff`
 
-[Prueba](../../Audit/Transfer/Criteria.lean#L23) · [Axiomas](../axiomas.txt#L1258) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 135
+[Prueba](../../Audit/Transfer/Criteria.lean#L23) · [Axiomas](../axiomas.txt#L1258) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 137
 
 ```lean
 Audit.Transfer.space_zero_iff (O : Audit.Machine.Oracle) :
@@ -613,7 +613,7 @@ Audit.Transfer.space_zero_iff (O : Audit.Machine.Oracle) :
 
 ### `Audit.Transfer.per_class`
 
-[Prueba](../../Audit/Transfer/Criteria.lean#L26) · [Axiomas](../axiomas.txt#L1259) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 234
+[Prueba](../../Audit/Transfer/Criteria.lean#L26) · [Axiomas](../axiomas.txt#L1259) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 236
 
 ```lean
 Audit.Transfer.per_class (O : Audit.Machine.Oracle) :
@@ -627,7 +627,7 @@ Audit.Transfer.per_class (O : Audit.Machine.Oracle) :
 
 ### `Audit.Transfer.transfer_from_collapse`
 
-[Prueba](../../Audit/Transfer/Criteria.lean#L32) · [Axiomas](../axiomas.txt#L1260) · Parámetros externos 3 · De prueba 2 · Teoremas en el cierre 191
+[Prueba](../../Audit/Transfer/Criteria.lean#L32) · [Axiomas](../axiomas.txt#L1260) · Parámetros externos 3 · De prueba 2 · Teoremas en el cierre 193
 
 ```lean
 Audit.Transfer.transfer_from_collapse {O : Audit.Machine.Oracle}
@@ -639,7 +639,7 @@ Audit.Transfer.transfer_from_collapse {O : Audit.Machine.Oracle}
 
 ### `Audit.Transfer.transfer_from_separation`
 
-[Prueba](../../Audit/Transfer/Criteria.lean#L36) · [Axiomas](../axiomas.txt#L1261) · Parámetros externos 3 · De prueba 2 · Teoremas en el cierre 213
+[Prueba](../../Audit/Transfer/Criteria.lean#L36) · [Axiomas](../axiomas.txt#L1261) · Parámetros externos 3 · De prueba 2 · Teoremas en el cierre 215
 
 ```lean
 Audit.Transfer.transfer_from_separation {O : Audit.Machine.Oracle}
@@ -652,7 +652,7 @@ Audit.Transfer.transfer_from_separation {O : Audit.Machine.Oracle}
 
 ### `Audit.Transfer.A_per_class`
 
-[Prueba](../../Audit/Transfer/Criteria.lean#L46) · [Axiomas](../axiomas.txt#L1262) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 360
+[Prueba](../../Audit/Transfer/Criteria.lean#L46) · [Axiomas](../axiomas.txt#L1262) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 362
 
 ```lean
 Audit.Transfer.A_per_class :
@@ -665,7 +665,7 @@ Audit.Transfer.A_per_class :
 
 ### `Audit.Transfer.B_per_class`
 
-[Prueba](../../Audit/Transfer/Criteria.lean#L54) · [Axiomas](../axiomas.txt#L1263) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 311
+[Prueba](../../Audit/Transfer/Criteria.lean#L54) · [Axiomas](../axiomas.txt#L1263) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 313
 
 ```lean
 Audit.Transfer.B_per_class :
@@ -680,7 +680,7 @@ Audit.Transfer.B_per_class :
 
 ### `Audit.Transfer.exp_obstruction`
 
-[Prueba](../../Audit/Transfer/Criteria.lean#L66) · [Axiomas](../axiomas.txt#L1264) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 283
+[Prueba](../../Audit/Transfer/Criteria.lean#L66) · [Axiomas](../axiomas.txt#L1264) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 285
 
 ```lean
 Audit.Transfer.exp_obstruction {E : Audit.Machine.Oracle}
@@ -696,7 +696,7 @@ Audit.Transfer.exp_obstruction {E : Audit.Machine.Oracle}
 
 ### `Audit.Transfer.collapse_without_erasure`
 
-[Prueba](../../Audit/Transfer/Criteria.lean#L75) · [Axiomas](../axiomas.txt#L1265) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 294
+[Prueba](../../Audit/Transfer/Criteria.lean#L75) · [Axiomas](../axiomas.txt#L1265) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 296
 
 ```lean
 Audit.Transfer.collapse_without_erasure :
@@ -713,7 +713,7 @@ Audit.Transfer.collapse_without_erasure :
 
 ### `Audit.Transfer.SameClasses.collapse`
 
-[Prueba](../../Audit/Transfer/Density.lean#L19) · [Axiomas](../axiomas.txt#L1266) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 359
+[Prueba](../../Audit/Transfer/Density.lean#L19) · [Axiomas](../axiomas.txt#L1266) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 361
 
 ```lean
 Audit.Transfer.SameClasses.collapse {O : Audit.Machine.Oracle}
@@ -724,7 +724,7 @@ Audit.Transfer.SameClasses.collapse {O : Audit.Machine.Oracle}
 
 ### `Audit.Transfer.SameClasses.separate`
 
-[Prueba](../../Audit/Transfer/Density.lean#L22) · [Axiomas](../axiomas.txt#L1267) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 197
+[Prueba](../../Audit/Transfer/Density.lean#L22) · [Axiomas](../axiomas.txt#L1267) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 199
 
 ```lean
 Audit.Transfer.SameClasses.separate {O : Audit.Machine.Oracle}
@@ -735,7 +735,7 @@ Audit.Transfer.SameClasses.separate {O : Audit.Machine.Oracle}
 
 ### `Audit.Transfer.tail_A`
 
-[Prueba](../../Audit/Transfer/Density.lean#L26) · [Axiomas](../axiomas.txt#L1268) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 416
+[Prueba](../../Audit/Transfer/Density.lean#L26) · [Axiomas](../axiomas.txt#L1268) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 418
 
 ```lean
 Audit.Transfer.tail_A (k : Nat) :
@@ -750,7 +750,7 @@ Audit.Transfer.tail_A (k : Nat) :
 
 ### `Audit.Transfer.tail_B`
 
-[Prueba](../../Audit/Transfer/Density.lean#L33) · [Axiomas](../axiomas.txt#L1269) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 265
+[Prueba](../../Audit/Transfer/Density.lean#L33) · [Axiomas](../axiomas.txt#L1269) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 267
 
 ```lean
 Audit.Transfer.tail_B (k : Nat) : Audit.Transfer.Separate (Audit.Transfer.tail Audit.Separation.B k)
@@ -794,7 +794,7 @@ Sin citas directas a otros teoremas del inventario.
 
 ### `Audit.Transfer.opposite_limits`
 
-[Prueba](../../Audit/Transfer/Density.lean#L63) · [Axiomas](../axiomas.txt#L1273) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 459
+[Prueba](../../Audit/Transfer/Density.lean#L63) · [Axiomas](../axiomas.txt#L1273) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 461
 
 ```lean
 Audit.Transfer.opposite_limits :
@@ -831,7 +831,7 @@ Audit.Transfer.dense_orbit (T R : Audit.Machine.Oracle) :
 
 ### `Audit.Transfer.dense_opposites`
 
-[Prueba](../../Audit/Transfer/Density.lean#L88) · [Axiomas](../axiomas.txt#L1276) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 456
+[Prueba](../../Audit/Transfer/Density.lean#L88) · [Axiomas](../axiomas.txt#L1276) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 458
 
 ```lean
 Audit.Transfer.dense_opposites (T : Audit.Machine.Oracle) :
@@ -843,7 +843,7 @@ Audit.Transfer.dense_opposites (T : Audit.Machine.Oracle) :
 
 ### `Audit.Transfer.every_finite_table`
 
-[Prueba](../../Audit/Transfer/Density.lean#L93) · [Axiomas](../axiomas.txt#L1277) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 461
+[Prueba](../../Audit/Transfer/Density.lean#L93) · [Axiomas](../axiomas.txt#L1277) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 463
 
 ```lean
 Audit.Transfer.every_finite_table (T : Audit.Machine.Oracle) (xs : List Audit.Machine.Word) :
@@ -859,7 +859,7 @@ Audit.Transfer.every_finite_table (T : Audit.Machine.Oracle) (xs : List Audit.Ma
 
 ### `Audit.Transfer.near_both`
 
-[Prueba](../../Audit/Transfer/Density.lean#L102) · [Axiomas](../axiomas.txt#L1278) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 457
+[Prueba](../../Audit/Transfer/Density.lean#L102) · [Axiomas](../axiomas.txt#L1278) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 459
 
 ```lean
 Audit.Transfer.near_both (T : Audit.Machine.Oracle) (c : Audit.Argument.Comparison) :
@@ -871,7 +871,7 @@ Audit.Transfer.near_both (T : Audit.Machine.Oracle) (c : Audit.Argument.Comparis
 
 ### `Audit.Transfer.neither_forced`
 
-[Prueba](../../Audit/Transfer/Density.lean#L109) · [Axiomas](../axiomas.txt#L1279) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 459
+[Prueba](../../Audit/Transfer/Density.lean#L109) · [Axiomas](../axiomas.txt#L1279) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 461
 
 ```lean
 Audit.Transfer.neither_forced (T : Audit.Machine.Oracle) (c : Audit.Argument.Comparison) :
@@ -883,7 +883,7 @@ Audit.Transfer.neither_forced (T : Audit.Machine.Oracle) (c : Audit.Argument.Com
 
 ### `Audit.Transfer.no_local_invariance`
 
-[Prueba](../../Audit/Transfer/Density.lean#L118) · [Axiomas](../axiomas.txt#L1280) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 458
+[Prueba](../../Audit/Transfer/Density.lean#L118) · [Axiomas](../axiomas.txt#L1280) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 460
 
 ```lean
 Audit.Transfer.no_local_invariance (T : Audit.Machine.Oracle) (c : Audit.Argument.Comparison) :
@@ -894,7 +894,7 @@ Audit.Transfer.no_local_invariance (T : Audit.Machine.Oracle) (c : Audit.Argumen
 
 ### `Audit.Transfer.adaptive_indistinguishability`
 
-[Prueba](../../Audit/Transfer/Density.lean#L127) · [Axiomas](../axiomas.txt#L1281) · Parámetros externos 4 · De prueba 0 · Teoremas en el cierre 460
+[Prueba](../../Audit/Transfer/Density.lean#L127) · [Axiomas](../axiomas.txt#L1281) · Parámetros externos 4 · De prueba 0 · Teoremas en el cierre 462
 
 ```lean
 Audit.Transfer.adaptive_indistinguishability (T : Audit.Machine.Oracle) (M : Audit.Machine.Program)
@@ -980,7 +980,7 @@ Audit.Transfer.cut_finite (O : Audit.Machine.Oracle) (k : Nat) :
 
 ### `Audit.Transfer.can_cut`
 
-[Prueba](../../Audit/Transfer/Finite.lean#L49) · [Axiomas](../axiomas.txt#L1288) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 72
+[Prueba](../../Audit/Transfer/Finite.lean#L49) · [Axiomas](../axiomas.txt#L1288) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 74
 
 ```lean
 Audit.Transfer.can_cut {R : Audit.Machine.Oracle} (T : Audit.Machine.Oracle) (k : Nat) :
@@ -991,7 +991,7 @@ Audit.Transfer.can_cut {R : Audit.Machine.Oracle} (T : Audit.Machine.Oracle) (k 
 
 ### `Audit.Transfer.can_splice`
 
-[Prueba](../../Audit/Transfer/Finite.lean#L60) · [Axiomas](../axiomas.txt#L1289) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 99
+[Prueba](../../Audit/Transfer/Finite.lean#L60) · [Axiomas](../axiomas.txt#L1289) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 101
 
 ```lean
 Audit.Transfer.can_splice (T R : Audit.Machine.Oracle) (k : Nat) :
@@ -1002,7 +1002,7 @@ Audit.Transfer.can_splice (T R : Audit.Machine.Oracle) (k : Nat) :
 
 ### `Audit.Transfer.FiniteChange.decidable`
 
-[Prueba](../../Audit/Transfer/Finite.lean#L65) · [Axiomas](../axiomas.txt#L1290) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 105
+[Prueba](../../Audit/Transfer/Finite.lean#L65) · [Axiomas](../axiomas.txt#L1290) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 107
 
 ```lean
 Audit.Transfer.FiniteChange.decidable {O R : Audit.Machine.Oracle} (h : Audit.Transfer.FiniteChange O R) :
@@ -1013,7 +1013,7 @@ Audit.Transfer.FiniteChange.decidable {O R : Audit.Machine.Oracle} (h : Audit.Tr
 
 ### `Audit.Transfer.FiniteChange.classes`
 
-[Prueba](../../Audit/Transfer/Finite.lean#L73) · [Axiomas](../axiomas.txt#L1291) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 204
+[Prueba](../../Audit/Transfer/Finite.lean#L73) · [Axiomas](../axiomas.txt#L1291) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 206
 
 ```lean
 Audit.Transfer.FiniteChange.classes {O R : Audit.Machine.Oracle} (h : Audit.Transfer.FiniteChange O R) :
@@ -1035,7 +1035,7 @@ Sin citas directas a otros teoremas del inventario.
 
 ### `Audit.Transfer.finite_zero`
 
-[Prueba](../../Audit/Transfer/Finite.lean#L80) · [Axiomas](../axiomas.txt#L1293) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 205
+[Prueba](../../Audit/Transfer/Finite.lean#L80) · [Axiomas](../axiomas.txt#L1293) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 207
 
 ```lean
 Audit.Transfer.finite_zero {O : Audit.Machine.Oracle} (h : Audit.Transfer.FiniteOracle O) :
@@ -1047,7 +1047,7 @@ Audit.Transfer.finite_zero {O : Audit.Machine.Oracle} (h : Audit.Transfer.Finite
 
 ### `Audit.Transfer.splice_classes`
 
-[Prueba](../../Audit/Transfer/Finite.lean#L84) · [Axiomas](../axiomas.txt#L1294) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 207
+[Prueba](../../Audit/Transfer/Finite.lean#L84) · [Axiomas](../axiomas.txt#L1294) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 209
 
 ```lean
 Audit.Transfer.splice_classes (T R : Audit.Machine.Oracle) (k : Nat) :
@@ -1058,7 +1058,7 @@ Audit.Transfer.splice_classes (T R : Audit.Machine.Oracle) (k : Nat) :
 
 ### `Audit.Transfer.cut_classes`
 
-[Prueba](../../Audit/Transfer/Finite.lean#L87) · [Axiomas](../axiomas.txt#L1295) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 209
+[Prueba](../../Audit/Transfer/Finite.lean#L87) · [Axiomas](../axiomas.txt#L1295) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 211
 
 ```lean
 Audit.Transfer.cut_classes (O : Audit.Machine.Oracle) (k : Nat) :
@@ -1071,7 +1071,7 @@ Audit.Transfer.cut_classes (O : Audit.Machine.Oracle) (k : Nat) :
 
 ### `Audit.Transfer.tail_classes`
 
-[Prueba](../../Audit/Transfer/Finite.lean#L91) · [Axiomas](../axiomas.txt#L1296) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 208
+[Prueba](../../Audit/Transfer/Finite.lean#L91) · [Axiomas](../axiomas.txt#L1296) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 210
 
 ```lean
 Audit.Transfer.tail_classes (O : Audit.Machine.Oracle) (k : Nat) :
@@ -1084,7 +1084,7 @@ Audit.Transfer.tail_classes (O : Audit.Machine.Oracle) (k : Nat) :
 
 ### `Audit.Transfer.finite_transfer`
 
-[Prueba](../../Audit/Transfer/Finite.lean#L96) · [Axiomas](../axiomas.txt#L1297) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 206
+[Prueba](../../Audit/Transfer/Finite.lean#L96) · [Axiomas](../axiomas.txt#L1297) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 208
 
 ```lean
 Audit.Transfer.finite_transfer {O : Audit.Machine.Oracle} (c : Audit.Argument.Comparison)
@@ -1096,7 +1096,7 @@ Audit.Transfer.finite_transfer {O : Audit.Machine.Oracle} (c : Audit.Argument.Co
 
 ### `Audit.Transfer.cut_transfer`
 
-[Prueba](../../Audit/Transfer/Finite.lean#L101) · [Axiomas](../axiomas.txt#L1298) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 210
+[Prueba](../../Audit/Transfer/Finite.lean#L101) · [Axiomas](../axiomas.txt#L1298) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 212
 
 ```lean
 Audit.Transfer.cut_transfer (O : Audit.Machine.Oracle) (k : Nat) (c : Audit.Argument.Comparison) :
@@ -1107,7 +1107,7 @@ Audit.Transfer.cut_transfer (O : Audit.Machine.Oracle) (k : Nat) (c : Audit.Argu
 
 ### `Audit.Transfer.tail_transfer`
 
-[Prueba](../../Audit/Transfer/Finite.lean#L105) · [Axiomas](../axiomas.txt#L1299) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 209
+[Prueba](../../Audit/Transfer/Finite.lean#L105) · [Axiomas](../axiomas.txt#L1299) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 211
 
 ```lean
 Audit.Transfer.tail_transfer (O : Audit.Machine.Oracle) (k : Nat) (c : Audit.Argument.Comparison) :
@@ -1417,7 +1417,7 @@ Audit.Transfer.time_in (m : Audit.Transfer.Mode) (O : Audit.Machine.Oracle) :
 
 ### `Audit.Transfer.in_space`
 
-[Prueba](../../Audit/Transfer/Neighborhood.lean#L27) · [Axiomas](../axiomas.txt#L1327) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 155
+[Prueba](../../Audit/Transfer/Neighborhood.lean#L27) · [Axiomas](../axiomas.txt#L1327) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 157
 
 ```lean
 Audit.Transfer.in_space (m : Audit.Transfer.Mode) (O : Audit.Machine.Oracle) :
@@ -1452,7 +1452,7 @@ Audit.Transfer.near_invariant {T : Audit.Machine.Oracle} {F : Audit.Machine.Orac
 
 ### `Audit.Transfer.interior_membership`
 
-[Prueba](../../Audit/Transfer/Neighborhood.lean#L56) · [Axiomas](../axiomas.txt#L1330) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 219
+[Prueba](../../Audit/Transfer/Neighborhood.lean#L56) · [Axiomas](../axiomas.txt#L1330) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 221
 
 ```lean
 Audit.Transfer.interior_membership (T : Audit.Machine.Oracle) (m : Audit.Transfer.Mode)
@@ -1465,7 +1465,7 @@ Audit.Transfer.interior_membership (T : Audit.Machine.Oracle) (m : Audit.Transfe
 
 ### `Audit.Transfer.interior_inclusion`
 
-[Prueba](../../Audit/Transfer/Neighborhood.lean#L63) · [Axiomas](../axiomas.txt#L1331) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 220
+[Prueba](../../Audit/Transfer/Neighborhood.lean#L63) · [Axiomas](../axiomas.txt#L1331) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 222
 
 ```lean
 Audit.Transfer.interior_inclusion (T : Audit.Machine.Oracle) (m : Audit.Transfer.Mode)
@@ -1500,7 +1500,7 @@ Audit.Transfer.indicator_decides (L : Audit.Machine.Language) :
 
 ### `Audit.Transfer.near_membership`
 
-[Prueba](../../Audit/Transfer/Neighborhood.lean#L87) · [Axiomas](../axiomas.txt#L1334) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 217
+[Prueba](../../Audit/Transfer/Neighborhood.lean#L87) · [Axiomas](../axiomas.txt#L1334) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 219
 
 ```lean
 Audit.Transfer.near_membership (T : Audit.Machine.Oracle) (m : Audit.Transfer.Mode)
@@ -1511,7 +1511,7 @@ Audit.Transfer.near_membership (T : Audit.Machine.Oracle) (m : Audit.Transfer.Mo
 
 ### `Audit.Transfer.near_nonmembership`
 
-[Prueba](../../Audit/Transfer/Neighborhood.lean#L95) · [Axiomas](../axiomas.txt#L1335) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 219
+[Prueba](../../Audit/Transfer/Neighborhood.lean#L95) · [Axiomas](../axiomas.txt#L1335) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 221
 
 ```lean
 Audit.Transfer.near_nonmembership (T : Audit.Machine.Oracle) (m : Audit.Transfer.Mode)
@@ -1524,7 +1524,7 @@ Audit.Transfer.near_nonmembership (T : Audit.Machine.Oracle) (m : Audit.Transfer
 
 ### `Audit.Transfer.all_finite_fragments`
 
-[Prueba](../../Audit/Transfer/Neighborhood.lean#L108) · [Axiomas](../axiomas.txt#L1336) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 126
+[Prueba](../../Audit/Transfer/Neighborhood.lean#L108) · [Axiomas](../axiomas.txt#L1336) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 128
 
 ```lean
 Audit.Transfer.all_finite_fragments (m : Audit.Transfer.Mode) (L : Audit.Machine.Language) (k : Nat) :
@@ -1535,7 +1535,7 @@ Audit.Transfer.all_finite_fragments (m : Audit.Transfer.Mode) (L : Audit.Machine
 
 ### `Audit.Transfer.diagonal_outside`
 
-[Prueba](../../Audit/Transfer/Neighborhood.lean#L119) · [Axiomas](../axiomas.txt#L1337) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 163
+[Prueba](../../Audit/Transfer/Neighborhood.lean#L119) · [Axiomas](../axiomas.txt#L1337) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 165
 
 ```lean
 Audit.Transfer.diagonal_outside (m : Audit.Transfer.Mode) :
@@ -1546,7 +1546,7 @@ Audit.Transfer.diagonal_outside (m : Audit.Transfer.Mode) :
 
 ### `Audit.Transfer.nonuniform_counterexample`
 
-[Prueba](../../Audit/Transfer/Neighborhood.lean#L127) · [Axiomas](../axiomas.txt#L1338) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 263
+[Prueba](../../Audit/Transfer/Neighborhood.lean#L127) · [Axiomas](../axiomas.txt#L1338) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 265
 
 ```lean
 Audit.Transfer.nonuniform_counterexample (m : Audit.Transfer.Mode) :
@@ -1569,7 +1569,7 @@ Audit.Transfer.nonuniform_counterexample (m : Audit.Transfer.Mode) :
 
 ### `Audit.Transfer.no_quantifier_swap`
 
-[Prueba](../../Audit/Transfer/Neighborhood.lean#L140) · [Axiomas](../axiomas.txt#L1339) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 268
+[Prueba](../../Audit/Transfer/Neighborhood.lean#L140) · [Axiomas](../axiomas.txt#L1339) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 270
 
 ```lean
 Audit.Transfer.no_quantifier_swap (m : Audit.Transfer.Mode) :
@@ -1583,7 +1583,7 @@ Audit.Transfer.no_quantifier_swap (m : Audit.Transfer.Mode) :
 
 ### `Audit.Transfer.failure_at_other_limits`
 
-[Prueba](../../Audit/Transfer/Neighborhood.lean#L149) · [Axiomas](../axiomas.txt#L1340) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 456
+[Prueba](../../Audit/Transfer/Neighborhood.lean#L149) · [Axiomas](../axiomas.txt#L1340) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 458
 
 ```lean
 Audit.Transfer.failure_at_other_limits (c : Audit.Argument.Comparison) :
@@ -1707,7 +1707,7 @@ Audit.Transfer.prepare_moves {O : Audit.Machine.Oracle} {c : Audit.Compiler.Cmd}
 
 ### `Audit.Transfer.preimage_NP`
 
-[Prueba](../../Audit/Transfer/Preimage.lean#L120) · [Axiomas](../axiomas.txt#L1349) · Parámetros externos 7 · De prueba 3 · Teoremas en el cierre 25
+[Prueba](../../Audit/Transfer/Preimage.lean#L120) · [Axiomas](../axiomas.txt#L1349) · Parámetros externos 7 · De prueba 3 · Teoremas en el cierre 27
 
 ```lean
 Audit.Transfer.preimage_NP {O : Audit.Machine.Oracle} {f : Audit.Machine.Word → Audit.Machine.Word}
@@ -1716,7 +1716,7 @@ Audit.Transfer.preimage_NP {O : Audit.Machine.Oracle} {f : Audit.Machine.Word �
   Audit.Machine.NPWith O L
 ```
 
-**Citas directas** [`Compiler.Works.output`](Compiler.md#auditcompilerworksoutput) · [`Machine.Poly.mono`](Compiler.md#auditmachinepolymono) · [`Machine.run_stable`](General.md#auditmachinerun_stable) · [`Transfer.drop_surjective`](Transfer.md#audittransferdrop_surjective) · [`Transfer.prepare_moves`](Transfer.md#audittransferprepare_moves)
+**Citas directas** [`Compiler.Bound.poly`](Complementos.md#auditcompilerboundpoly) · [`Compiler.Works.output`](Compiler.md#auditcompilerworksoutput) · [`Machine.Poly.mono`](Compiler.md#auditmachinepolymono) · [`Machine.run_stable`](General.md#auditmachinerun_stable) · [`Transfer.drop_surjective`](Transfer.md#audittransferdrop_surjective) · [`Transfer.prepare_moves`](Transfer.md#audittransferprepare_moves)
 
 ## [Audit/Transfer/Program.lean](../../Audit/Transfer/Program.lean)
 
@@ -1875,7 +1875,7 @@ Audit.Transfer.cut_never_global (k : Nat) :
 
 ### `Audit.Transfer.tail_solutions`
 
-[Prueba](../../Audit/Transfer/Program.lean#L102) · [Axiomas](../axiomas.txt#L1363) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 230
+[Prueba](../../Audit/Transfer/Program.lean#L102) · [Axiomas](../axiomas.txt#L1363) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 232
 
 ```lean
 Audit.Transfer.tail_solutions (k : Nat) :
@@ -1887,7 +1887,7 @@ Audit.Transfer.tail_solutions (k : Nat) :
 
 ### `Audit.Transfer.first_failure`
 
-[Prueba](../../Audit/Transfer/Program.lean#L109) · [Axiomas](../axiomas.txt#L1364) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 242
+[Prueba](../../Audit/Transfer/Program.lean#L109) · [Axiomas](../axiomas.txt#L1364) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 244
 
 ```lean
 Audit.Transfer.first_failure :
@@ -1901,7 +1901,7 @@ Audit.Transfer.first_failure :
 
 ### `Audit.Transfer.SAT_uniform`
 
-[Prueba](../../Audit/Transfer/Program.lean#L116) · [Axiomas](../axiomas.txt#L1365) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 372
+[Prueba](../../Audit/Transfer/Program.lean#L116) · [Axiomas](../axiomas.txt#L1365) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 374
 
 ```lean
 Audit.Transfer.SAT_uniform :
@@ -1915,7 +1915,7 @@ Audit.Transfer.SAT_uniform :
 
 ### `Audit.Transfer.TQBF_uniform`
 
-[Prueba](../../Audit/Transfer/Program.lean#L120) · [Axiomas](../axiomas.txt#L1366) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 392
+[Prueba](../../Audit/Transfer/Program.lean#L120) · [Axiomas](../axiomas.txt#L1366) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 394
 
 ```lean
 Audit.Transfer.TQBF_uniform :
@@ -1929,7 +1929,7 @@ Audit.Transfer.TQBF_uniform :
 
 ### `Audit.Transfer.finite_A_criteria`
 
-[Prueba](../../Audit/Transfer/Program.lean#L124) · [Axiomas](../axiomas.txt#L1367) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 450
+[Prueba](../../Audit/Transfer/Program.lean#L124) · [Axiomas](../axiomas.txt#L1367) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 452
 
 ```lean
 Audit.Transfer.finite_A_criteria :
@@ -1944,7 +1944,7 @@ Audit.Transfer.finite_A_criteria :
 
 ### `Audit.Transfer.modal_A_criteria`
 
-[Prueba](../../Audit/Transfer/Program.lean#L130) · [Axiomas](../axiomas.txt#L1368) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 451
+[Prueba](../../Audit/Transfer/Program.lean#L130) · [Axiomas](../axiomas.txt#L1368) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 453
 
 ```lean
 Audit.Transfer.modal_A_criteria :
@@ -2026,7 +2026,7 @@ Audit.Transfer.plan_support (T : Audit.Machine.Oracle) (m : Audit.Transfer.Mode)
 
 ### `Audit.Transfer.member_value`
 
-[Prueba](../../Audit/Transfer/Reports.lean#L62) · [Axiomas](../axiomas.txt#L1374) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 227
+[Prueba](../../Audit/Transfer/Reports.lean#L62) · [Axiomas](../axiomas.txt#L1374) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 229
 
 ```lean
 Audit.Transfer.member_value (T : Audit.Machine.Oracle) (m : Audit.Transfer.Mode)
@@ -2039,7 +2039,7 @@ Audit.Transfer.member_value (T : Audit.Machine.Oracle) (m : Audit.Transfer.Mode)
 
 ### `Audit.Transfer.equality_value`
 
-[Prueba](../../Audit/Transfer/Reports.lean#L66) · [Axiomas](../axiomas.txt#L1375) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 460
+[Prueba](../../Audit/Transfer/Reports.lean#L66) · [Axiomas](../axiomas.txt#L1375) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 462
 
 ```lean
 Audit.Transfer.equality_value (T : Audit.Machine.Oracle) (c : Audit.Argument.Comparison) :
@@ -2050,7 +2050,7 @@ Audit.Transfer.equality_value (T : Audit.Machine.Oracle) (c : Audit.Argument.Com
 
 ### `Audit.Transfer.nearby_nonexplosion`
 
-[Prueba](../../Audit/Transfer/Reports.lean#L69) · [Axiomas](../axiomas.txt#L1376) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 467
+[Prueba](../../Audit/Transfer/Reports.lean#L69) · [Axiomas](../axiomas.txt#L1376) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 469
 
 ```lean
 Audit.Transfer.nearby_nonexplosion : Audit.Modal.Paraconsistent (Audit.Modal.ValidIn Audit.Transfer.nearby)
@@ -2111,7 +2111,7 @@ Audit.Transfer.modal_erasure_iff (T : Audit.Machine.Oracle) (m : Audit.Transfer.
 
 ### `Audit.Transfer.pointwise_is_weaker`
 
-[Prueba](../../Audit/Transfer/Reports.lean#L117) · [Axiomas](../axiomas.txt#L1381) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 264
+[Prueba](../../Audit/Transfer/Reports.lean#L117) · [Axiomas](../axiomas.txt#L1381) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 266
 
 ```lean
 Audit.Transfer.pointwise_is_weaker (T : Audit.Machine.Oracle) (m : Audit.Transfer.Mode) :
@@ -2155,7 +2155,7 @@ Audit.Transfer.robust_witness (T : Audit.Machine.Oracle) (m : Audit.Transfer.Mod
 
 ### `Audit.Transfer.pointwise_witness`
 
-[Prueba](../../Audit/Transfer/Robust.lean#L30) · [Axiomas](../axiomas.txt#L1384) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 208
+[Prueba](../../Audit/Transfer/Robust.lean#L30) · [Axiomas](../axiomas.txt#L1384) · Parámetros externos 3 · De prueba 0 · Teoremas en el cierre 210
 
 ```lean
 Audit.Transfer.pointwise_witness (T : Audit.Machine.Oracle) (m : Audit.Transfer.Mode)
@@ -2183,7 +2183,7 @@ Audit.Transfer.robust_finite (T : Audit.Machine.Oracle) (m : Audit.Transfer.Mode
 
 ### `Audit.Transfer.strict_order`
 
-[Prueba](../../Audit/Transfer/Robust.lean#L51) · [Axiomas](../axiomas.txt#L1386) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 270
+[Prueba](../../Audit/Transfer/Robust.lean#L51) · [Axiomas](../axiomas.txt#L1386) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 272
 
 ```lean
 Audit.Transfer.strict_order (m : Audit.Transfer.Mode) :
@@ -2249,7 +2249,7 @@ Audit.Transfer.comparison_inclusion (O : Audit.Machine.Oracle) (c : Audit.Argume
 
 ### `Audit.Transfer.stable_inclusion`
 
-[Prueba](../../Audit/Transfer/Robust.lean#L97) · [Axiomas](../axiomas.txt#L1391) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 225
+[Prueba](../../Audit/Transfer/Robust.lean#L97) · [Axiomas](../axiomas.txt#L1391) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 227
 
 ```lean
 Audit.Transfer.stable_inclusion (T : Audit.Machine.Oracle) (c : Audit.Argument.Comparison) :
@@ -2279,7 +2279,7 @@ Audit.Transfer.uniform_comparison (T : Audit.Machine.Oracle) (c : Audit.Argument
 
 ### `Audit.Transfer.pointwise_A`
 
-[Prueba](../../Audit/Transfer/Robust.lean#L111) · [Axiomas](../axiomas.txt#L1393) · Parámetros externos 5 · De prueba 2 · Teoremas en el cierre 409
+[Prueba](../../Audit/Transfer/Robust.lean#L111) · [Axiomas](../axiomas.txt#L1393) · Parámetros externos 5 · De prueba 2 · Teoremas en el cierre 411
 
 ```lean
 Audit.Transfer.pointwise_A (c : Audit.Argument.Comparison) (L : Audit.Machine.Language)
@@ -2304,7 +2304,7 @@ Audit.Transfer.pad_length (p : Audit.Machine.Poly) (x : Audit.Machine.Word) :
 
 ### `Audit.Transfer.can_pad`
 
-[Prueba](../../Audit/Transfer/Substitute.lean#L22) · [Axiomas](../axiomas.txt#L1395) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 98
+[Prueba](../../Audit/Transfer/Substitute.lean#L22) · [Axiomas](../axiomas.txt#L1395) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 100
 
 ```lean
 Audit.Transfer.can_pad {R : Audit.Machine.Oracle} (p : Audit.Machine.Poly) :
@@ -2326,7 +2326,7 @@ Audit.Transfer.unpad_pad (p : Audit.Machine.Poly) (x : Audit.Machine.Word) :
 
 ### `Audit.Transfer.can_unpad`
 
-[Prueba](../../Audit/Transfer/Substitute.lean#L31) · [Axiomas](../axiomas.txt#L1397) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 89
+[Prueba](../../Audit/Transfer/Substitute.lean#L31) · [Axiomas](../axiomas.txt#L1397) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 91
 
 ```lean
 Audit.Transfer.can_unpad {R : Audit.Machine.Oracle} :
@@ -2353,7 +2353,7 @@ Audit.Transfer.long_paths (M : Audit.Machine.Program) (O : Audit.Machine.Oracle)
 
 ### `Audit.Transfer.simulate_NTime`
 
-[Prueba](../../Audit/Transfer/Substitute.lean#L44) · [Axiomas](../axiomas.txt#L1399) · Parámetros externos 7 · De prueba 2 · Teoremas en el cierre 172
+[Prueba](../../Audit/Transfer/Substitute.lean#L44) · [Axiomas](../axiomas.txt#L1399) · Parámetros externos 7 · De prueba 2 · Teoremas en el cierre 174
 
 ```lean
 Audit.Transfer.simulate_NTime {O R : Audit.Machine.Oracle} {M : Audit.Machine.Program}
@@ -2366,7 +2366,7 @@ Audit.Transfer.simulate_NTime {O R : Audit.Machine.Oracle} {M : Audit.Machine.Pr
 
 ### `Audit.Transfer.substitute_NP`
 
-[Prueba](../../Audit/Transfer/Substitute.lean#L59) · [Axiomas](../axiomas.txt#L1400) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 178
+[Prueba](../../Audit/Transfer/Substitute.lean#L59) · [Axiomas](../axiomas.txt#L1400) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 180
 
 ```lean
 Audit.Transfer.substitute_NP {O R : Audit.Machine.Oracle}
@@ -2378,7 +2378,7 @@ Audit.Transfer.substitute_NP {O R : Audit.Machine.Oracle}
 
 ### `Audit.Transfer.oracle_NP_eq`
 
-[Prueba](../../Audit/Transfer/Substitute.lean#L63) · [Axiomas](../axiomas.txt#L1401) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 185
+[Prueba](../../Audit/Transfer/Substitute.lean#L63) · [Axiomas](../axiomas.txt#L1401) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 187
 
 ```lean
 Audit.Transfer.oracle_NP_eq {O : Audit.Machine.Oracle} (h : Audit.Machine.P (Audit.Machine.language O)) :
@@ -2421,7 +2421,7 @@ Sin citas directas a otros teoremas del inventario.
 
 ### `Audit.Transfer.sameClasses_iff`
 
-[Prueba](../../Audit/Transfer/Substitute.lean#L83) · [Axiomas](../axiomas.txt#L1405) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 196
+[Prueba](../../Audit/Transfer/Substitute.lean#L83) · [Axiomas](../axiomas.txt#L1405) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 198
 
 ```lean
 Audit.Transfer.sameClasses_iff {O R : Audit.Machine.Oracle} :
@@ -2433,7 +2433,7 @@ Audit.Transfer.sameClasses_iff {O R : Audit.Machine.Oracle} :
 
 ### `Audit.Transfer.same_zero_iff`
 
-[Prueba](../../Audit/Transfer/Substitute.lean#L94) · [Axiomas](../axiomas.txt#L1406) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 206
+[Prueba](../../Audit/Transfer/Substitute.lean#L94) · [Axiomas](../axiomas.txt#L1406) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 208
 
 ```lean
 Audit.Transfer.same_zero_iff (O : Audit.Machine.Oracle) :

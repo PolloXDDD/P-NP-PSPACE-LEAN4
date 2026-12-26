@@ -101,7 +101,7 @@ Audit.Hierarchy.space_decider {T : Audit.Hierarchy.Rate} {O : Audit.Machine.Orac
 
 ### `Audit.Hierarchy.linear_next`
 
-[Prueba](../../Audit/Hierarchy/Cycle.lean#L25) · [Axiomas](../axiomas.txt#L484) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 125
+[Prueba](../../Audit/Hierarchy/Cycle.lean#L25) · [Axiomas](../axiomas.txt#L484) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 127
 
 ```lean
 Audit.Hierarchy.linear_next (O : Audit.Machine.Oracle) :
@@ -112,7 +112,7 @@ Audit.Hierarchy.linear_next (O : Audit.Machine.Oracle) :
 
 ### `Audit.Hierarchy.bounded_trajectory`
 
-[Prueba](../../Audit/Hierarchy/Cycle.lean#L33) · [Axiomas](../axiomas.txt#L485) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 128
+[Prueba](../../Audit/Hierarchy/Cycle.lean#L33) · [Axiomas](../axiomas.txt#L485) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 130
 
 ```lean
 Audit.Hierarchy.bounded_trajectory (O : Audit.Machine.Oracle) :
@@ -147,7 +147,7 @@ Sin citas directas a otros teoremas del inventario.
 
 ### `Audit.Hierarchy.trajectory_meets`
 
-[Prueba](../../Audit/Hierarchy/Cycle.lean#L99) · [Axiomas](../axiomas.txt#L488) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 138
+[Prueba](../../Audit/Hierarchy/Cycle.lean#L99) · [Axiomas](../axiomas.txt#L488) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 140
 
 ```lean
 Audit.Hierarchy.trajectory_meets (O : Audit.Machine.Oracle) (a : Audit.Hierarchy.Input) :
@@ -160,7 +160,7 @@ Audit.Hierarchy.trajectory_meets (O : Audit.Machine.Oracle) (a : Audit.Hierarchy
 
 ### `Audit.Hierarchy.linear_init`
 
-[Prueba](../../Audit/Hierarchy/Detector.lean#L19) · [Axiomas](../axiomas.txt#L489) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 127
+[Prueba](../../Audit/Hierarchy/Detector.lean#L19) · [Axiomas](../axiomas.txt#L489) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 129
 
 ```lean
 Audit.Hierarchy.linear_init (O : Audit.Machine.Oracle) :
@@ -171,7 +171,7 @@ Audit.Hierarchy.linear_init (O : Audit.Machine.Oracle) :
 
 ### `Audit.Hierarchy.linear_check`
 
-[Prueba](../../Audit/Hierarchy/Detector.lean#L23) · [Axiomas](../axiomas.txt#L490) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 89
+[Prueba](../../Audit/Hierarchy/Detector.lean#L23) · [Axiomas](../axiomas.txt#L490) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 91
 
 ```lean
 Audit.Hierarchy.linear_check (O : Audit.Machine.Oracle) : Audit.Hierarchy.Linear O Audit.Hierarchy.checking
@@ -181,7 +181,7 @@ Audit.Hierarchy.linear_check (O : Audit.Machine.Oracle) : Audit.Hierarchy.Linear
 
 ### `Audit.Hierarchy.linear_move`
 
-[Prueba](../../Audit/Hierarchy/Detector.lean#L26) · [Axiomas](../axiomas.txt#L491) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 126
+[Prueba](../../Audit/Hierarchy/Detector.lean#L26) · [Axiomas](../axiomas.txt#L491) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 128
 
 ```lean
 Audit.Hierarchy.linear_move (O : Audit.Machine.Oracle) :
@@ -215,7 +215,7 @@ Sin citas directas a otros teoremas del inventario.
 
 ### `Audit.Hierarchy.state_bound`
 
-[Prueba](../../Audit/Hierarchy/Detector.lean#L45) · [Axiomas](../axiomas.txt#L494) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 129
+[Prueba](../../Audit/Hierarchy/Detector.lean#L45) · [Axiomas](../axiomas.txt#L494) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 131
 
 ```lean
 Audit.Hierarchy.state_bound (O : Audit.Machine.Oracle) :
@@ -244,7 +244,7 @@ Audit.Hierarchy.stop_trace (O : Audit.Machine.Oracle) (a : Audit.Hierarchy.Input
 
 ### `Audit.Hierarchy.detector`
 
-[Prueba](../../Audit/Hierarchy/Detector.lean#L70) · [Axiomas](../axiomas.txt#L496) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 150
+[Prueba](../../Audit/Hierarchy/Detector.lean#L70) · [Axiomas](../axiomas.txt#L496) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 152
 
 ```lean
 Audit.Hierarchy.detector (O : Audit.Machine.Oracle) :
@@ -273,7 +273,7 @@ Audit.Hierarchy.simulates {M : Audit.Machine.Program} {O : Audit.Machine.Oracle}
 
 ### `Audit.Hierarchy.complement`
 
-[Prueba](../../Audit/Hierarchy/Detector.lean#L96) · [Axiomas](../axiomas.txt#L498) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 165
+[Prueba](../../Audit/Hierarchy/Detector.lean#L96) · [Axiomas](../axiomas.txt#L498) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 167
 
 ```lean
 Audit.Hierarchy.complement (O : Audit.Machine.Oracle) :
@@ -302,7 +302,7 @@ Sin citas directas a otros teoremas del inventario.
 
 ### `Audit.Hierarchy.linear_constructible`
 
-[Prueba](../../Audit/Hierarchy/Examples.lean#L18) · [Axiomas](../axiomas.txt#L500) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 87
+[Prueba](../../Audit/Hierarchy/Examples.lean#L18) · [Axiomas](../axiomas.txt#L500) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 89
 
 ```lean
 Audit.Hierarchy.linear_constructible : Audit.Hierarchy.Constructible fun n => n
@@ -324,7 +324,7 @@ Audit.Hierarchy.square_trace (n i j : Nat) (h : i + j = n) :
 
 ### `Audit.Hierarchy.square_constructible`
 
-[Prueba](../../Audit/Hierarchy/Examples.lean#L48) · [Axiomas](../axiomas.txt#L502) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 96
+[Prueba](../../Audit/Hierarchy/Examples.lean#L48) · [Axiomas](../axiomas.txt#L502) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 98
 
 ```lean
 Audit.Hierarchy.square_constructible : Audit.Hierarchy.Constructible Audit.Hierarchy.square
@@ -344,7 +344,7 @@ Sin citas directas a otros teoremas del inventario.
 
 ### `Audit.Hierarchy.linear_vs_square`
 
-[Prueba](../../Audit/Hierarchy/Examples.lean#L68) · [Axiomas](../axiomas.txt#L504) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 197
+[Prueba](../../Audit/Hierarchy/Examples.lean#L68) · [Axiomas](../axiomas.txt#L504) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 199
 
 ```lean
 Audit.Hierarchy.linear_vs_square (O : Audit.Machine.Oracle) :
@@ -750,7 +750,7 @@ Audit.Hierarchy.Linear.isZero {α : Type} [Audit.Compiler.Data α] {O : Audit.Ma
 
 ### `Audit.Hierarchy.bounded_loop`
 
-[Prueba](../../Audit/Hierarchy/Loop.lean#L72) · [Axiomas](../axiomas.txt#L538) · Parámetros externos 14 · De prueba 4 · Teoremas en el cierre 65
+[Prueba](../../Audit/Hierarchy/Loop.lean#L72) · [Axiomas](../axiomas.txt#L538) · Parámetros externos 14 · De prueba 4 · Teoremas en el cierre 67
 
 ```lean
 Audit.Hierarchy.bounded_loop {α β : Type} [Audit.Compiler.Data α] [Audit.Compiler.Data β]
@@ -768,7 +768,7 @@ Audit.Hierarchy.bounded_loop {α β : Type} [Audit.Compiler.Data α] [Audit.Comp
 
 ### `Audit.Hierarchy.Linear.loop`
 
-[Prueba](../../Audit/Hierarchy/Loop.lean#L96) · [Axiomas](../axiomas.txt#L539) · Parámetros externos 14 · De prueba 4 · Teoremas en el cierre 66
+[Prueba](../../Audit/Hierarchy/Loop.lean#L96) · [Axiomas](../axiomas.txt#L539) · Parámetros externos 14 · De prueba 4 · Teoremas en el cierre 68
 
 ```lean
 Audit.Hierarchy.Linear.loop {α β : Type} [Audit.Compiler.Data α] [Audit.Compiler.Data β]
@@ -846,7 +846,7 @@ Audit.Hierarchy.pair_space {α β γ : Type} [Audit.Compiler.Data α] [Audit.Com
 
 ### `Audit.Hierarchy.lin_strip`
 
-[Prueba](../../Audit/Hierarchy/Read.lean#L11) · [Axiomas](../axiomas.txt#L544) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 86
+[Prueba](../../Audit/Hierarchy/Read.lean#L11) · [Axiomas](../axiomas.txt#L544) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 88
 
 ```lean
 Audit.Hierarchy.lin_strip {O : Audit.Machine.Oracle} :
@@ -857,7 +857,7 @@ Audit.Hierarchy.lin_strip {O : Audit.Machine.Oracle} :
 
 ### `Audit.Hierarchy.lin_first`
 
-[Prueba](../../Audit/Hierarchy/Read.lean#L19) · [Axiomas](../axiomas.txt#L545) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 90
+[Prueba](../../Audit/Hierarchy/Read.lean#L19) · [Axiomas](../axiomas.txt#L545) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 92
 
 ```lean
 Audit.Hierarchy.lin_first {O : Audit.Machine.Oracle} : Audit.Hierarchy.Linear O Audit.Universal.firstField
@@ -867,7 +867,7 @@ Audit.Hierarchy.lin_first {O : Audit.Machine.Oracle} : Audit.Hierarchy.Linear O 
 
 ### `Audit.Hierarchy.lin_rest`
 
-[Prueba](../../Audit/Hierarchy/Read.lean#L20) · [Axiomas](../axiomas.txt#L546) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 88
+[Prueba](../../Audit/Hierarchy/Read.lean#L20) · [Axiomas](../axiomas.txt#L546) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 90
 
 ```lean
 Audit.Hierarchy.lin_rest {O : Audit.Machine.Oracle} : Audit.Hierarchy.Linear O Audit.Universal.rest
@@ -877,7 +877,7 @@ Audit.Hierarchy.lin_rest {O : Audit.Machine.Oracle} : Audit.Hierarchy.Linear O A
 
 ### `Audit.Hierarchy.lin_readRow`
 
-[Prueba](../../Audit/Hierarchy/Read.lean#L22) · [Axiomas](../axiomas.txt#L547) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 98
+[Prueba](../../Audit/Hierarchy/Read.lean#L22) · [Axiomas](../axiomas.txt#L547) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 100
 
 ```lean
 Audit.Hierarchy.lin_readRow {O : Audit.Machine.Oracle} : Audit.Hierarchy.Linear O Audit.Universal.readRow
@@ -887,7 +887,7 @@ Audit.Hierarchy.lin_readRow {O : Audit.Machine.Oracle} : Audit.Hierarchy.Linear 
 
 ### `Audit.Hierarchy.lin_scan`
 
-[Prueba](../../Audit/Hierarchy/Read.lean#L30) · [Axiomas](../axiomas.txt#L548) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 100
+[Prueba](../../Audit/Hierarchy/Read.lean#L30) · [Axiomas](../axiomas.txt#L548) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 102
 
 ```lean
 Audit.Hierarchy.lin_scan {O : Audit.Machine.Oracle} :
@@ -898,7 +898,7 @@ Audit.Hierarchy.lin_scan {O : Audit.Machine.Oracle} :
 
 ### `Audit.Hierarchy.lin_lookup`
 
-[Prueba](../../Audit/Hierarchy/Read.lean#L35) · [Axiomas](../axiomas.txt#L549) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 107
+[Prueba](../../Audit/Hierarchy/Read.lean#L35) · [Axiomas](../axiomas.txt#L549) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 109
 
 ```lean
 Audit.Hierarchy.lin_lookup {O : Audit.Machine.Oracle} :
@@ -1028,7 +1028,7 @@ Audit.Hierarchy.lin_start {O : Audit.Machine.Oracle} : Audit.Hierarchy.Linear O 
 
 ### `Audit.Hierarchy.lin_needs`
 
-[Prueba](../../Audit/Hierarchy/Read.lean#L73) · [Axiomas](../axiomas.txt#L560) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 98
+[Prueba](../../Audit/Hierarchy/Read.lean#L73) · [Axiomas](../axiomas.txt#L560) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 100
 
 ```lean
 Audit.Hierarchy.lin_needs {O : Audit.Machine.Oracle} : Audit.Hierarchy.Linear O Audit.Universal.needs
@@ -1038,7 +1038,7 @@ Audit.Hierarchy.lin_needs {O : Audit.Machine.Oracle} : Audit.Hierarchy.Linear O 
 
 ### `Audit.Hierarchy.lin_request`
 
-[Prueba](../../Audit/Hierarchy/Read.lean#L77) · [Axiomas](../axiomas.txt#L561) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 101
+[Prueba](../../Audit/Hierarchy/Read.lean#L77) · [Axiomas](../axiomas.txt#L561) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 103
 
 ```lean
 Audit.Hierarchy.lin_request {O : Audit.Machine.Oracle} :
@@ -1049,7 +1049,7 @@ Audit.Hierarchy.lin_request {O : Audit.Machine.Oracle} :
 
 ### `Audit.Hierarchy.lin_update`
 
-[Prueba](../../Audit/Hierarchy/Read.lean#L80) · [Axiomas](../axiomas.txt#L562) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 105
+[Prueba](../../Audit/Hierarchy/Read.lean#L80) · [Axiomas](../axiomas.txt#L562) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 107
 
 ```lean
 Audit.Hierarchy.lin_update {O : Audit.Machine.Oracle} :
@@ -1060,7 +1060,7 @@ Audit.Hierarchy.lin_update {O : Audit.Machine.Oracle} :
 
 ### `Audit.Hierarchy.lin_dispatch`
 
-[Prueba](../../Audit/Hierarchy/Read.lean#L101) · [Axiomas](../axiomas.txt#L563) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 110
+[Prueba](../../Audit/Hierarchy/Read.lean#L101) · [Axiomas](../axiomas.txt#L563) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 112
 
 ```lean
 Audit.Hierarchy.lin_dispatch {O : Audit.Machine.Oracle} :
@@ -1087,7 +1087,7 @@ Audit.Hierarchy.padded_input {S T : Audit.Hierarchy.Rate} (h : Audit.Hierarchy.L
 
 ### `Audit.Hierarchy.hierarchy_language`
 
-[Prueba](../../Audit/Hierarchy/Separation.lean#L23) · [Axiomas](../axiomas.txt#L565) · Parámetros externos 5 · De prueba 2 · Teoremas en el cierre 188
+[Prueba](../../Audit/Hierarchy/Separation.lean#L23) · [Axiomas](../axiomas.txt#L565) · Parámetros externos 5 · De prueba 2 · Teoremas en el cierre 190
 
 ```lean
 Audit.Hierarchy.hierarchy_language {S T : Audit.Hierarchy.Rate} (h : Audit.Hierarchy.LittleO S T)
@@ -1099,7 +1099,7 @@ Audit.Hierarchy.hierarchy_language {S T : Audit.Hierarchy.Rate} (h : Audit.Hiera
 
 ### `Audit.Hierarchy.space_hierarchy`
 
-[Prueba](../../Audit/Hierarchy/Separation.lean#L38) · [Axiomas](../axiomas.txt#L566) · Parámetros externos 5 · De prueba 2 · Teoremas en el cierre 191
+[Prueba](../../Audit/Hierarchy/Separation.lean#L38) · [Axiomas](../axiomas.txt#L566) · Parámetros externos 5 · De prueba 2 · Teoremas en el cierre 193
 
 ```lean
 Audit.Hierarchy.space_hierarchy {S T : Audit.Hierarchy.Rate} (h : Audit.Hierarchy.LittleO S T)
@@ -1112,7 +1112,7 @@ Audit.Hierarchy.space_hierarchy {S T : Audit.Hierarchy.Rate} (h : Audit.Hierarch
 
 ### `Audit.Hierarchy.relativizes`
 
-[Prueba](../../Audit/Hierarchy/Separation.lean#L45) · [Axiomas](../axiomas.txt#L567) · Parámetros externos 4 · De prueba 2 · Teoremas en el cierre 193
+[Prueba](../../Audit/Hierarchy/Separation.lean#L45) · [Axiomas](../axiomas.txt#L567) · Parámetros externos 4 · De prueba 2 · Teoremas en el cierre 195
 
 ```lean
 Audit.Hierarchy.relativizes {S T : Audit.Hierarchy.Rate} (h : Audit.Hierarchy.LittleO S T)
@@ -1160,7 +1160,7 @@ Sin citas directas a otros teoremas del inventario.
 
 ### `Audit.Hierarchy.lin_recurse`
 
-[Prueba](../../Audit/Hierarchy/Words.lean#L18) · [Axiomas](../axiomas.txt#L570) · Parámetros externos 11 · De prueba 4 · Teoremas en el cierre 91
+[Prueba](../../Audit/Hierarchy/Words.lean#L18) · [Axiomas](../axiomas.txt#L570) · Parámetros externos 11 · De prueba 4 · Teoremas en el cierre 93
 
 ```lean
 Audit.Hierarchy.lin_recurse {α β : Type} [Audit.Compiler.Data α] [Audit.Compiler.Data β]
@@ -1175,7 +1175,7 @@ Audit.Hierarchy.lin_recurse {α β : Type} [Audit.Compiler.Data α] [Audit.Compi
 
 ### `Audit.Hierarchy.Linear.add`
 
-[Prueba](../../Audit/Hierarchy/Words.lean#L39) · [Axiomas](../axiomas.txt#L571) · Parámetros externos 7 · De prueba 2 · Teoremas en el cierre 92
+[Prueba](../../Audit/Hierarchy/Words.lean#L39) · [Axiomas](../axiomas.txt#L571) · Parámetros externos 7 · De prueba 2 · Teoremas en el cierre 94
 
 ```lean
 Audit.Hierarchy.Linear.add {α : Type} [Audit.Compiler.Data α] {O : Audit.Machine.Oracle} {f g : α → Nat}
@@ -1187,7 +1187,7 @@ Audit.Hierarchy.Linear.add {α : Type} [Audit.Compiler.Data α] {O : Audit.Machi
 
 ### `Audit.Hierarchy.Linear.sub`
 
-[Prueba](../../Audit/Hierarchy/Words.lean#L44) · [Axiomas](../axiomas.txt#L572) · Parámetros externos 7 · De prueba 2 · Teoremas en el cierre 92
+[Prueba](../../Audit/Hierarchy/Words.lean#L44) · [Axiomas](../axiomas.txt#L572) · Parámetros externos 7 · De prueba 2 · Teoremas en el cierre 94
 
 ```lean
 Audit.Hierarchy.Linear.sub {α : Type} [Audit.Compiler.Data α] {O : Audit.Machine.Oracle} {f g : α → Nat}
@@ -1199,7 +1199,7 @@ Audit.Hierarchy.Linear.sub {α : Type} [Audit.Compiler.Data α] {O : Audit.Machi
 
 ### `Audit.Hierarchy.Linear.eqNat`
 
-[Prueba](../../Audit/Hierarchy/Words.lean#L49) · [Axiomas](../axiomas.txt#L573) · Parámetros externos 7 · De prueba 2 · Teoremas en el cierre 94
+[Prueba](../../Audit/Hierarchy/Words.lean#L49) · [Axiomas](../axiomas.txt#L573) · Parámetros externos 7 · De prueba 2 · Teoremas en el cierre 96
 
 ```lean
 Audit.Hierarchy.Linear.eqNat {α : Type} [Audit.Compiler.Data α] {O : Audit.Machine.Oracle} {f g : α → Nat}
@@ -1211,7 +1211,7 @@ Audit.Hierarchy.Linear.eqNat {α : Type} [Audit.Compiler.Data α] {O : Audit.Mac
 
 ### `Audit.Hierarchy.Linear.le`
 
-[Prueba](../../Audit/Hierarchy/Words.lean#L57) · [Axiomas](../axiomas.txt#L574) · Parámetros externos 7 · De prueba 2 · Teoremas en el cierre 93
+[Prueba](../../Audit/Hierarchy/Words.lean#L57) · [Axiomas](../axiomas.txt#L574) · Parámetros externos 7 · De prueba 2 · Teoremas en el cierre 95
 
 ```lean
 Audit.Hierarchy.Linear.le {α : Type} [Audit.Compiler.Data α] {O : Audit.Machine.Oracle} {f g : α → Nat}
@@ -1223,7 +1223,7 @@ Audit.Hierarchy.Linear.le {α : Type} [Audit.Compiler.Data α] {O : Audit.Machin
 
 ### `Audit.Hierarchy.lin_length`
 
-[Prueba](../../Audit/Hierarchy/Words.lean#L65) · [Axiomas](../axiomas.txt#L575) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 86
+[Prueba](../../Audit/Hierarchy/Words.lean#L65) · [Axiomas](../axiomas.txt#L575) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 88
 
 ```lean
 Audit.Hierarchy.lin_length {O : Audit.Machine.Oracle} : Audit.Hierarchy.Linear O fun x => List.length x
@@ -1233,7 +1233,7 @@ Audit.Hierarchy.lin_length {O : Audit.Machine.Oracle} : Audit.Hierarchy.Linear O
 
 ### `Audit.Hierarchy.Linear.length`
 
-[Prueba](../../Audit/Hierarchy/Words.lean#L86) · [Axiomas](../axiomas.txt#L576) · Parámetros externos 5 · De prueba 1 · Teoremas en el cierre 87
+[Prueba](../../Audit/Hierarchy/Words.lean#L86) · [Axiomas](../axiomas.txt#L576) · Parámetros externos 5 · De prueba 1 · Teoremas en el cierre 89
 
 ```lean
 Audit.Hierarchy.Linear.length {α : Type} [Audit.Compiler.Data α] {O : Audit.Machine.Oracle}
@@ -1245,7 +1245,7 @@ Audit.Hierarchy.Linear.length {α : Type} [Audit.Compiler.Data α] {O : Audit.Ma
 
 ### `Audit.Hierarchy.Linear.reverse`
 
-[Prueba](../../Audit/Hierarchy/Words.lean#L89) · [Axiomas](../axiomas.txt#L577) · Parámetros externos 5 · De prueba 1 · Teoremas en el cierre 86
+[Prueba](../../Audit/Hierarchy/Words.lean#L89) · [Axiomas](../axiomas.txt#L577) · Parámetros externos 5 · De prueba 1 · Teoremas en el cierre 88
 
 ```lean
 Audit.Hierarchy.Linear.reverse {α : Type} [Audit.Compiler.Data α] {O : Audit.Machine.Oracle}
@@ -1282,7 +1282,7 @@ Audit.Hierarchy.trim_trace (x y : Audit.Machine.Word) (N : Nat) (h : Audit.Compi
 
 ### `Audit.Hierarchy.lin_eq`
 
-[Prueba](../../Audit/Hierarchy/Words.lean#L123) · [Axiomas](../axiomas.txt#L580) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 88
+[Prueba](../../Audit/Hierarchy/Words.lean#L123) · [Axiomas](../axiomas.txt#L580) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 90
 
 ```lean
 Audit.Hierarchy.lin_eq {O : Audit.Machine.Oracle} : Audit.Hierarchy.Linear O fun z => z.fst == z.snd

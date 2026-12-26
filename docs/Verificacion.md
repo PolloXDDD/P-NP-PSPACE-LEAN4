@@ -9,18 +9,18 @@
 | Versión | Lean 4.37.1 para Linux x86-64, compilación oficial `6be762c4573d467cf3159beda61a8e74cc269a36` |
 | Dependencias de Lake | Ninguna adicional. [Manifiesto](../lake-manifest.json) |
 | `lake build` | [Compilación limpia](compilacion.txt) correcta, 279 tareas |
-| `#print axioms` | [1 511 consultas](../Axioms.lean) y [1 511 respuestas](axiomas.txt) |
+| `#print axioms` | [1 532 consultas](../Axioms.lean) y [1 532 respuestas](axiomas.txt) |
 | Inspección del entorno | 5 673 declaraciones de 137 módulos con declaraciones propias |
 | Axiomas personalizados | Ninguno |
 | `leanchecker` | Comprobación por módulos y repetición con `--fresh` correctas |
 | `lake check --paranoid --json` | [Informe completo](lake-check.json) con aislamiento habilitado y dictamen `accepted` |
-| Alcance de los teoremas | [1 511 firmas, parámetros y dependencias](Dependencias.md) agrupados en 13 archivos |
+| Alcance de los teoremas | [1 532 firmas, parámetros y dependencias](Dependencias.md) agrupados en 14 archivos |
 | Prueba modal | [Árbol tipado](arbol.txt) y [40 casos en cinco cálculos](calculos.tsv), con 14 fórmulas por caso |
 | Ejemplos | [Salida reproducible](ejemplos.txt), [visor de pruebas](Prueba.html) y [tabla de 4 096 valuaciones](Explorador.html) |
 
 El archivo oficial usado fue `lean-4.37.1-linux.tar.zst`. Su suma SHA-256 es `dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1`.
 
-El control aislado se realizó sobre la biblioteca de [`021d78b40f37534fa7a460972df064d90f61c7e4`](https://github.com/PolloXDDD/P-NP-PSPACE-LEAN4/commit/021d78b40f37534fa7a460972df064d90f61c7e4). La reproducción completa con los scripts y las fichas partió del [commit `bdbd238532ebe83600e699bc817ac1614428a430`](https://github.com/PolloXDDD/P-NP-PSPACE-LEAN4/commit/bdbd238532ebe83600e699bc817ac1614428a430). Se comprobó con `git diff --exit-code` que coinciden `Audit/`, `Audit.lean`, `Axioms.lean`, `lean-toolchain`, `lakefile.toml` y `lake-manifest.json`. Los informes y la descripción de la ejecución se incorporan posteriormente.
+El control aislado se realizó sobre la biblioteca de [`021d78b40f37534fa7a460972df064d90f61c7e4`](https://github.com/PolloXDDD/P-NP-PSPACE-LEAN4/commit/021d78b40f37534fa7a460972df064d90f61c7e4). El [registro inicial](https://github.com/PolloXDDD/P-NP-PSPACE-LEAN4/commit/d6293c1cc1108ff80bcf98be88c73da2cb0f7eb8) incluye la reproducción de las primeras 1 511 consultas. Las 21 consultas complementarias se añadieron fuera de la biblioteca. Se mantiene el mismo código matemático en `Audit/` y `Audit.lean`, con los mismos `lean-toolchain`, `lakefile.toml` y `lake-manifest.json`.
 
 ## Reproducir desde una copia limpia
 
@@ -41,6 +41,8 @@ lake env leanchecker --fresh --verbose Audit
 lake env lean Axioms.lean
 lake env lean scripts/Check.lean
 lake env lean scripts/Scope.lean
+python3 scripts/axioms.py
+python3 scripts/axioms.py --index
 python3 scripts/scope.py
 lake env lean scripts/Statements.lean
 lake env lean --run scripts/Demo.lean
@@ -90,19 +92,21 @@ La biblioteca [`Audit.lean`](../Audit.lean) importa todos los resultados. La con
 | `Classical.choice` | Elección clásica y razonamiento clásico derivado |
 | `Quot.sound` | Igualdad de clases de equivalencia en cocientes |
 
-El inventario de consultas individuales incluye los teoremas con nombre escritos en los archivos de la biblioteca. Una línea puede registrar dependencias indirectas. El recuento exacto de [`axiomas.txt`](axiomas.txt) es el siguiente.
+El inventario de consultas individuales incluye las 1 532 constantes de teorema con ubicación propia en el entorno de Lean. El grupo principal contiene 1 511 enunciados explícitos. El [complemento](firmas/Complementos.md) añade 20 proyecciones de campos de prueba y el resultado local `unary_change.zero_unary_false`. Una proyección exige una estructura que contenga el campo. Por ejemplo, `CommonFacts.simulation` extrae una simulación de una instancia particular. La existencia de la instancia se comprueba en [Method.lean](../Audit/Reduction/Method.lean). No se cuenta cada proyección como un resultado independiente del artículo.
+
+Hay otras 2 133 constantes de teorema sin ubicación propia, entre ellas ecuaciones auxiliares. El recorrido con `collectAxioms` abarca las 3 665 constantes de teorema y las 2 008 declaraciones restantes. Una línea puede registrar dependencias indirectas. El recuento exacto de [`axiomas.txt`](axiomas.txt) es el siguiente.
 
 | Conjunto de dependencias | Teoremas |
 | --- | ---: |
-| Ninguna | 139 |
+| Ninguna | 148 |
 | `propext` | 58 |
 | `Quot.sound` | 2 |
-| `propext` y `Classical.choice` | 137 |
-| `propext` y `Quot.sound` | 100 |
-| Las tres | 1 075 |
-| **Total** | **1 511** |
+| `propext` y `Classical.choice` | 144 |
+| `propext` y `Quot.sound` | 101 |
+| Las tres | 1 079 |
+| **Total** | **1 532** |
 
-[`scripts/axioms.py`](../scripts/axioms.py) genera las consultas siguiendo los espacios de nombres de la biblioteca y vincula cada teorema con la línea de su declaración y con la respuesta de Lean. El script facilita la revisión humana. El control de todas las declaraciones es independiente del reconocimiento textual de nombres.
+[`scripts/axioms.py`](../scripts/axioms.py) cruza los nombres y las líneas de las declaraciones explícitas con las posiciones aportadas por Lean. Añade las demás firmas localizadas al final, de modo que se conservan las líneas de las 1 511 respuestas iniciales. La lectura del entorno no toma como entrada el archivo de consultas. Por ello una omisión en las consultas se detecta al cotejar ambas listas.
 
 [`Scope.lean`](../scripts/Scope.lean) extrae los tipos elaborados y las constantes utilizadas en el entorno del kernel. [`scope.py`](../scripts/scope.py) sigue también referencias a través de definiciones y auxiliares. Comprueba que los doce resultados de entrada seleccionados no tienen parámetros externos y coteja las rutas que distinguen la lógica objeto de los hechos sobre máquinas. Las [fichas de alcance](Dependencias.md) indican el significado de cada recuento. Este análisis de dependencias describe los términos elaborados. La validez de los términos se verifica independientemente mediante el kernel.
 
@@ -115,12 +119,12 @@ La comprobación normal nunca reescribe los resultados de referencia. Al modific
 ```sh
 set -e
 lake build
+lake env lean scripts/Scope.lean
 python3 scripts/axioms.py --write
 lake env lean Axioms.lean > .lake/axiomas.txt
 lake env lean scripts/Check.lean
 cp .lake/axiomas.txt docs/axiomas.txt
 python3 scripts/axioms.py --index --write
-lake env lean scripts/Scope.lean
 python3 scripts/scope.py --write
 lake env lean scripts/Statements.lean > docs/enunciados.txt
 lake env lean --run scripts/Demo.lean > docs/ejemplos.txt

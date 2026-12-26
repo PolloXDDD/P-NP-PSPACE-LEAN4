@@ -329,7 +329,7 @@ Audit.Modal.Pool.transfer {α : Type} {g : Audit.Modal.Pool.Grouping} {i j : Aud
 
 ### `Audit.Modal.Pool.transfer_in`
 
-[Prueba](../../Audit/Modal/Pooling.lean#L102) · [Axiomas](../axiomas.txt#L678) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 10
+[Prueba](../../Audit/Modal/Pooling.lean#L102) · [Axiomas](../axiomas.txt#L678) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 11
 
 ```lean
 Audit.Modal.Pool.transfer_in {α : Type} {g : Audit.Modal.Pool.Grouping} {i j : Audit.Modal.World}
@@ -337,7 +337,7 @@ Audit.Modal.Pool.transfer_in {α : Type} {g : Audit.Modal.Pool.Grouping} {i j : 
   (h : Audit.Modal.Formula.atW i p ∈ Γ) : Audit.Modal.Pool.consequence g Γ (Audit.Modal.Formula.atW j p)
 ```
 
-**Citas directas** [`Modal.Pool.transfer`](Modal.md#auditmodalpooltransfer) · [`Modal.semantic_tarski`](Modal.md#auditmodalsemantic_tarski)
+**Citas directas** [`Modal.Pool.transfer`](Modal.md#auditmodalpooltransfer) · [`Modal.Tarski.weakening`](Complementos.md#auditmodaltarskiweakening) · [`Modal.semantic_tarski`](Modal.md#auditmodalsemantic_tarski)
 
 ## [Audit/Modal/Reports.lean](../../Audit/Modal/Reports.lean)
 
@@ -516,14 +516,14 @@ Audit.Modal.semantic_system {α : Type} {C : Audit.Modal.Family α} (hs : Audit.
 
 ### `Audit.Modal.system_paraconsistent`
 
-[Prueba](../../Audit/Modal/Systems.lean#L62) · [Axiomas](../axiomas.txt#L694) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 0
+[Prueba](../../Audit/Modal/Systems.lean#L62) · [Axiomas](../axiomas.txt#L694) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 1
 
 ```lean
 Audit.Modal.system_paraconsistent {α : Type} {R : Audit.Modal.Relation α} (h : Audit.Modal.System R) :
   Audit.Modal.Paraconsistent R
 ```
 
-Sin citas directas a otros teoremas del inventario.
+**Citas directas** [`Modal.System.nonexplosive`](Complementos.md#auditmodalsystemnonexplosive)
 
 ### `Audit.Modal.entailment_system`
 

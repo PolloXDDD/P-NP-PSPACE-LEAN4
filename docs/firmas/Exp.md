@@ -40,7 +40,7 @@ Sin citas directas a otros teoremas del inventario.
 
 ### `Audit.Exponential.SingleExp.mul`
 
-[Prueba](../../Audit/Exp/Bounds.lean#L30) · [Axiomas](../axiomas.txt#L320) · Parámetros externos 4 · De prueba 2 · Teoremas en el cierre 1
+[Prueba](../../Audit/Exp/Bounds.lean#L30) · [Axiomas](../axiomas.txt#L320) · Parámetros externos 4 · De prueba 2 · Teoremas en el cierre 3
 
 ```lean
 Audit.Exponential.SingleExp.mul {f g : Nat → Nat} (h : Audit.Exponential.SingleExp f)
@@ -51,7 +51,7 @@ Sin citas directas a otros teoremas del inventario.
 
 ### `Audit.Exponential.SingleExp.add`
 
-[Prueba](../../Audit/Exp/Bounds.lean#L38) · [Axiomas](../axiomas.txt#L321) · Parámetros externos 4 · De prueba 2 · Teoremas en el cierre 1
+[Prueba](../../Audit/Exp/Bounds.lean#L38) · [Axiomas](../axiomas.txt#L321) · Parámetros externos 4 · De prueba 2 · Teoremas en el cierre 3
 
 ```lean
 Audit.Exponential.SingleExp.add {f g : Nat → Nat} (h : Audit.Exponential.SingleExp f)
@@ -62,36 +62,36 @@ Sin citas directas a otros teoremas del inventario.
 
 ### `Audit.Exponential.SingleExp.after`
 
-[Prueba](../../Audit/Exp/Bounds.lean#L51) · [Axiomas](../axiomas.txt#L322) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 4
+[Prueba](../../Audit/Exp/Bounds.lean#L51) · [Axiomas](../axiomas.txt#L322) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 6
 
 ```lean
 Audit.Exponential.SingleExp.after {f : Nat → Nat} (h : Audit.Exponential.SingleExp f)
   (b : Audit.Compiler.Bound) : Audit.Exponential.SingleExp fun n => b.val (f n)
 ```
 
-**Citas directas** [`Exponential.SingleExp.add`](Exp.md#auditexponentialsingleexpadd) · [`Exponential.SingleExp.polynomial`](Exp.md#auditexponentialsingleexppolynomial)
+**Citas directas** [`Compiler.Bound.poly`](Complementos.md#auditcompilerboundpoly) · [`Exponential.SingleExp.add`](Exp.md#auditexponentialsingleexpadd) · [`Exponential.SingleExp.polynomial`](Exp.md#auditexponentialsingleexppolynomial)
 
 ### `Audit.Exponential.SingleExp.clock`
 
-[Prueba](../../Audit/Exp/Bounds.lean#L61) · [Axiomas](../axiomas.txt#L323) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 0
+[Prueba](../../Audit/Exp/Bounds.lean#L61) · [Axiomas](../axiomas.txt#L323) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 1
 
 ```lean
 Audit.Exponential.SingleExp.clock {f : Nat → Nat} (h : Audit.Exponential.SingleExp f) :
   ∃ p, ∀ (n : Nat), f n ≤ 2 ^ p.eval n
 ```
 
-Sin citas directas a otros teoremas del inventario.
+**Citas directas** [`Compiler.Bound.poly`](Complementos.md#auditcompilerboundpoly)
 
 ### `Audit.Exponential.space_to_exp`
 
-[Prueba](../../Audit/Exp/Bounds.lean#L70) · [Axiomas](../axiomas.txt#L324) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 22
+[Prueba](../../Audit/Exp/Bounds.lean#L70) · [Axiomas](../axiomas.txt#L324) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 24
 
 ```lean
 Audit.Exponential.space_to_exp (O : Audit.Machine.Oracle) :
   Audit.Machine.Included (Audit.Machine.PSPACEWith O) (Audit.Exponential.EXPWith O)
 ```
 
-**Citas directas** [`Hardness.later_halts`](Hardness.md#audithardnesslater_halts) · [`Hardness.space_clock`](Hardness.md#audithardnessspace_clock) · [`Machine.accepts_at_halt`](General.md#auditmachineaccepts_at_halt)
+**Citas directas** [`Compiler.Bound.poly`](Complementos.md#auditcompilerboundpoly) · [`Hardness.later_halts`](Hardness.md#audithardnesslater_halts) · [`Hardness.space_clock`](Hardness.md#audithardnessspace_clock) · [`Machine.accepts_at_halt`](General.md#auditmachineaccepts_at_halt)
 
 ## [Audit/Exp/Complete.lean](../../Audit/Exp/Complete.lean)
 
@@ -119,7 +119,7 @@ Audit.Exponential.instance_length (M : Audit.Machine.Program) (x : Audit.Machine
 
 ### `Audit.Exponential.can_instance`
 
-[Prueba](../../Audit/Exp/Complete.lean#L25) · [Axiomas](../axiomas.txt#L327) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 97
+[Prueba](../../Audit/Exp/Complete.lean#L25) · [Axiomas](../axiomas.txt#L327) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 99
 
 ```lean
 Audit.Exponential.can_instance (M : Audit.Machine.Program) (p : Audit.Machine.Poly) :
@@ -131,7 +131,7 @@ Audit.Exponential.can_instance (M : Audit.Machine.Program) (p : Audit.Machine.Po
 
 ### `Audit.Exponential.can_rebuild`
 
-[Prueba](../../Audit/Exp/Complete.lean#L34) · [Axiomas](../axiomas.txt#L328) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 103
+[Prueba](../../Audit/Exp/Complete.lean#L34) · [Axiomas](../axiomas.txt#L328) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 105
 
 ```lean
 Audit.Exponential.can_rebuild :
@@ -154,7 +154,7 @@ Audit.Exponential.rebuild_spec (M : Audit.Machine.Program) (x : Audit.Machine.Wo
 
 ### `Audit.Exponential.can_bounded`
 
-[Prueba](../../Audit/Exp/Complete.lean#L46) · [Axiomas](../axiomas.txt#L330) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 140
+[Prueba](../../Audit/Exp/Complete.lean#L46) · [Axiomas](../axiomas.txt#L330) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 142
 
 ```lean
 Audit.Exponential.can_bounded (D : Audit.Machine.Program) (q : Audit.Machine.Poly) :
@@ -165,7 +165,7 @@ Audit.Exponential.can_bounded (D : Audit.Machine.Program) (q : Audit.Machine.Pol
 
 ### `Audit.Exponential.E_in_EXP`
 
-[Prueba](../../Audit/Exp/Complete.lean#L53) · [Axiomas](../axiomas.txt#L331) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 162
+[Prueba](../../Audit/Exp/Complete.lean#L53) · [Axiomas](../axiomas.txt#L331) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 164
 
 ```lean
 Audit.Exponential.E_in_EXP (D : Audit.Machine.Program) (q : Audit.Machine.Poly) :
@@ -192,7 +192,7 @@ Audit.Exponential.E_correct {D : Audit.Machine.Program} {q : Audit.Machine.Poly}
 
 ### `Audit.Exponential.E_hard`
 
-[Prueba](../../Audit/Exp/Complete.lean#L70) · [Axiomas](../axiomas.txt#L333) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 117
+[Prueba](../../Audit/Exp/Complete.lean#L70) · [Axiomas](../axiomas.txt#L333) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 119
 
 ```lean
 Audit.Exponential.E_hard {D : Audit.Machine.Program} {q : Audit.Machine.Poly}
@@ -204,7 +204,7 @@ Audit.Exponential.E_hard {D : Audit.Machine.Program} {q : Audit.Machine.Poly}
 
 ### `Audit.Exponential.exp_complete_exists`
 
-[Prueba](../../Audit/Exp/Complete.lean#L82) · [Axiomas](../axiomas.txt#L334) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 271
+[Prueba](../../Audit/Exp/Complete.lean#L82) · [Axiomas](../axiomas.txt#L334) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 273
 
 ```lean
 Audit.Exponential.exp_complete_exists :
@@ -219,7 +219,7 @@ Audit.Exponential.exp_complete_exists :
 
 ### `Audit.Exponential.exp_lower_TQBF_iff`
 
-[Prueba](../../Audit/Exp/Complete.lean#L89) · [Axiomas](../axiomas.txt#L335) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 361
+[Prueba](../../Audit/Exp/Complete.lean#L89) · [Axiomas](../axiomas.txt#L335) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 363
 
 ```lean
 Audit.Exponential.exp_lower_TQBF_iff :
@@ -233,7 +233,7 @@ Audit.Exponential.exp_lower_TQBF_iff :
 
 ### `Audit.Exponential.can_selfInput`
 
-[Prueba](../../Audit/Exp/Hierarchy.lean#L13) · [Axiomas](../axiomas.txt#L336) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 102
+[Prueba](../../Audit/Exp/Hierarchy.lean#L13) · [Axiomas](../axiomas.txt#L336) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 104
 
 ```lean
 Audit.Exponential.can_selfInput :
@@ -256,7 +256,7 @@ Audit.Exponential.self_spec {M : Audit.Machine.Program} {x : Audit.Machine.Word}
 
 ### `Audit.Exponential.uniform_invert`
 
-[Prueba](../../Audit/Exp/Hierarchy.lean#L26) · [Axiomas](../axiomas.txt#L338) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 176
+[Prueba](../../Audit/Exp/Hierarchy.lean#L26) · [Axiomas](../axiomas.txt#L338) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 178
 
 ```lean
 Audit.Exponential.uniform_invert (D : Audit.Machine.Program) (q : Audit.Machine.Poly) :
@@ -291,7 +291,7 @@ Audit.Exponential.diagonal_outside {D : Audit.Machine.Program} {q : Audit.Machin
 
 ### `Audit.Exponential.uniform_time_hierarchy`
 
-[Prueba](../../Audit/Exp/Hierarchy.lean#L70) · [Axiomas](../axiomas.txt#L341) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 210
+[Prueba](../../Audit/Exp/Hierarchy.lean#L70) · [Axiomas](../axiomas.txt#L341) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 212
 
 ```lean
 Audit.Exponential.uniform_time_hierarchy :
@@ -302,7 +302,7 @@ Audit.Exponential.uniform_time_hierarchy :
 
 ### `Audit.Exponential.time_hierarchy`
 
-[Prueba](../../Audit/Exp/Hierarchy.lean#L76) · [Axiomas](../axiomas.txt#L342) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 225
+[Prueba](../../Audit/Exp/Hierarchy.lean#L76) · [Axiomas](../axiomas.txt#L342) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 227
 
 ```lean
 Audit.Exponential.time_hierarchy (O : Audit.Machine.Oracle) :
@@ -341,7 +341,7 @@ Audit.Exponential.padding_trace (p : Audit.Machine.Poly) (x : Audit.Machine.Word
 
 ### `Audit.Exponential.storage_exp`
 
-[Prueba](../../Audit/Exp/Padding.lean#L45) · [Axiomas](../axiomas.txt#L345) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 6
+[Prueba](../../Audit/Exp/Padding.lean#L45) · [Axiomas](../axiomas.txt#L345) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 8
 
 ```lean
 Audit.Exponential.storage_exp (p : Audit.Machine.Poly) :
@@ -352,7 +352,7 @@ Audit.Exponential.storage_exp (p : Audit.Machine.Poly) :
 
 ### `Audit.Exponential.padding_machine`
 
-[Prueba](../../Audit/Exp/Padding.lean#L48) · [Axiomas](../axiomas.txt#L346) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 114
+[Prueba](../../Audit/Exp/Padding.lean#L48) · [Axiomas](../axiomas.txt#L346) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 116
 
 ```lean
 Audit.Exponential.padding_machine (p : Audit.Machine.Poly) :
@@ -367,7 +367,7 @@ Audit.Exponential.padding_machine (p : Audit.Machine.Poly) :
 
 ### `Audit.Exponential.uniform_padding`
 
-[Prueba](../../Audit/Exp/Padding.lean#L72) · [Axiomas](../axiomas.txt#L347) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 122
+[Prueba](../../Audit/Exp/Padding.lean#L72) · [Axiomas](../axiomas.txt#L347) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 124
 
 ```lean
 Audit.Exponential.uniform_padding (p : Audit.Machine.Poly)
@@ -375,11 +375,11 @@ Audit.Exponential.uniform_padding (p : Audit.Machine.Poly)
   ∃ M q, ∀ (O : Audit.Machine.Oracle), Audit.Exponential.ETime O (Audit.Exponential.padded p (f O)) M q
 ```
 
-**Citas directas** [`Compiler.Can.pair`](Compiler.md#auditcompilercanpair) · [`Compiler.Can.snd`](Compiler.md#auditcompilercansnd) · [`Compiler.Works.seq`](Compiler.md#auditcompilerworksseq) · [`Compiler.Works.weaken`](Compiler.md#auditcompilerworksweaken) · [`Compiler.can_fst`](Compiler.md#auditcompilercan_fst) · [`Compiler.can_snd`](Compiler.md#auditcompilercan_snd) · [`Compiler.decision_moves`](Compiler.md#auditcompilerdecision_moves) · [`Compiler.width_nat`](Compiler.md#auditcompilerwidth_nat) · [`Compiler.width_pair`](Compiler.md#auditcompilerwidth_pair) · [`Exponential.SingleExp.add`](Exp.md#auditexponentialsingleexpadd) · [`Exponential.SingleExp.after`](Exp.md#auditexponentialsingleexpafter) · [`Exponential.SingleExp.clock`](Exp.md#auditexponentialsingleexpclock) · [`Exponential.SingleExp.polynomial`](Exp.md#auditexponentialsingleexppolynomial) · [`Exponential.padding_machine`](Exp.md#auditexponentialpadding_machine) · [`Exponential.storage_exp`](Exp.md#auditexponentialstorage_exp) · [`Machine.run_stable`](General.md#auditmachinerun_stable) · [`Universal.Uniform.pre`](Universal.md#audituniversaluniformpre)
+**Citas directas** [`Compiler.Bound.mono`](Complementos.md#auditcompilerboundmono) · [`Compiler.Can.pair`](Compiler.md#auditcompilercanpair) · [`Compiler.Can.snd`](Compiler.md#auditcompilercansnd) · [`Compiler.Works.seq`](Compiler.md#auditcompilerworksseq) · [`Compiler.Works.weaken`](Compiler.md#auditcompilerworksweaken) · [`Compiler.can_fst`](Compiler.md#auditcompilercan_fst) · [`Compiler.can_snd`](Compiler.md#auditcompilercan_snd) · [`Compiler.decision_moves`](Compiler.md#auditcompilerdecision_moves) · [`Compiler.width_nat`](Compiler.md#auditcompilerwidth_nat) · [`Compiler.width_pair`](Compiler.md#auditcompilerwidth_pair) · [`Exponential.SingleExp.add`](Exp.md#auditexponentialsingleexpadd) · [`Exponential.SingleExp.after`](Exp.md#auditexponentialsingleexpafter) · [`Exponential.SingleExp.clock`](Exp.md#auditexponentialsingleexpclock) · [`Exponential.SingleExp.polynomial`](Exp.md#auditexponentialsingleexppolynomial) · [`Exponential.padding_machine`](Exp.md#auditexponentialpadding_machine) · [`Exponential.storage_exp`](Exp.md#auditexponentialstorage_exp) · [`Machine.run_stable`](General.md#auditmachinerun_stable) · [`Universal.Uniform.pre`](Universal.md#audituniversaluniformpre)
 
 ### `Audit.Exponential.padding_exp`
 
-[Prueba](../../Audit/Exp/Padding.lean#L92) · [Axiomas](../axiomas.txt#L348) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 123
+[Prueba](../../Audit/Exp/Padding.lean#L92) · [Axiomas](../axiomas.txt#L348) · Parámetros externos 3 · De prueba 1 · Teoremas en el cierre 125
 
 ```lean
 Audit.Exponential.padding_exp (p : Audit.Machine.Poly) {f : Audit.Machine.Word × Nat → Bool}
@@ -391,7 +391,7 @@ Audit.Exponential.padding_exp (p : Audit.Machine.Poly) {f : Audit.Machine.Word �
 
 ### `Audit.Exponential.padding_iff`
 
-[Prueba](../../Audit/Exp/Padding.lean#L97) · [Axiomas](../axiomas.txt#L349) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 148
+[Prueba](../../Audit/Exp/Padding.lean#L97) · [Axiomas](../axiomas.txt#L349) · Parámetros externos 1 · De prueba 0 · Teoremas en el cierre 150
 
 ```lean
 Audit.Exponential.padding_iff (L : Audit.Machine.Language) :
@@ -420,7 +420,7 @@ Audit.Exponential.approx_agrees {D : Audit.Machine.Program} {O : Audit.Machine.O
 
 ### `Audit.Exponential.can_advance`
 
-[Prueba](../../Audit/Exp/Substitution.lean#L31) · [Axiomas](../axiomas.txt#L351) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 144
+[Prueba](../../Audit/Exp/Substitution.lean#L31) · [Axiomas](../axiomas.txt#L351) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 146
 
 ```lean
 Audit.Exponential.can_advance (M D : Audit.Machine.Program) :
@@ -432,7 +432,7 @@ Audit.Exponential.can_advance (M D : Audit.Machine.Program) :
 
 ### `Audit.Exponential.can_traceAt`
 
-[Prueba](../../Audit/Exp/Substitution.lean#L44) · [Axiomas](../axiomas.txt#L352) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 145
+[Prueba](../../Audit/Exp/Substitution.lean#L44) · [Axiomas](../axiomas.txt#L352) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 147
 
 ```lean
 Audit.Exponential.can_traceAt (M D : Audit.Machine.Program) :
@@ -444,7 +444,7 @@ Audit.Exponential.can_traceAt (M D : Audit.Machine.Program) :
 
 ### `Audit.Exponential.can_answer`
 
-[Prueba](../../Audit/Exp/Substitution.lean#L60) · [Axiomas](../axiomas.txt#L353) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 146
+[Prueba](../../Audit/Exp/Substitution.lean#L60) · [Axiomas](../axiomas.txt#L353) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 148
 
 ```lean
 Audit.Exponential.can_answer (M D : Audit.Machine.Program) :
@@ -455,7 +455,7 @@ Audit.Exponential.can_answer (M D : Audit.Machine.Program) :
 
 ### `Audit.Exponential.space_oracle_exp`
 
-[Prueba](../../Audit/Exp/Substitution.lean#L63) · [Axiomas](../axiomas.txt#L354) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 196
+[Prueba](../../Audit/Exp/Substitution.lean#L63) · [Axiomas](../axiomas.txt#L354) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 198
 
 ```lean
 Audit.Exponential.space_oracle_exp {O : Audit.Machine.Oracle}
@@ -463,11 +463,11 @@ Audit.Exponential.space_oracle_exp {O : Audit.Machine.Oracle}
   Audit.Machine.Included (Audit.Machine.PSPACEWith O) Audit.Exponential.EXP
 ```
 
-**Citas directas** [`Compiler.bool_out`](Compiler.md#auditcompilerbool_out) · [`Exponential.approx_agrees`](Exp.md#auditexponentialapprox_agrees) · [`Exponential.can_answer`](Exp.md#auditexponentialcan_answer) · [`Exponential.padding_iff`](Exp.md#auditexponentialpadding_iff) · [`Hardness.later_halts`](Hardness.md#audithardnesslater_halts) · [`Hardness.space_clock`](Hardness.md#audithardnessspace_clock) · [`Machine.accepts_at_halt`](General.md#auditmachineaccepts_at_halt) · [`Transfer.det_agree_space`](Transfer.md#audittransferdet_agree_space)
+**Citas directas** [`Compiler.Bound.poly`](Complementos.md#auditcompilerboundpoly) · [`Compiler.bool_out`](Compiler.md#auditcompilerbool_out) · [`Exponential.approx_agrees`](Exp.md#auditexponentialapprox_agrees) · [`Exponential.can_answer`](Exp.md#auditexponentialcan_answer) · [`Exponential.padding_iff`](Exp.md#auditexponentialpadding_iff) · [`Hardness.later_halts`](Hardness.md#audithardnesslater_halts) · [`Hardness.space_clock`](Hardness.md#audithardnessspace_clock) · [`Machine.accepts_at_halt`](General.md#auditmachineaccepts_at_halt) · [`Transfer.det_agree_space`](Transfer.md#audittransferdet_agree_space)
 
 ### `Audit.Exponential.exp_chain`
 
-[Prueba](../../Audit/Exp/Substitution.lean#L86) · [Axiomas](../axiomas.txt#L355) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 230
+[Prueba](../../Audit/Exp/Substitution.lean#L86) · [Axiomas](../axiomas.txt#L355) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 232
 
 ```lean
 Audit.Exponential.exp_chain {O : Audit.Machine.Oracle}
@@ -481,7 +481,7 @@ Audit.Exponential.exp_chain {O : Audit.Machine.Oracle}
 
 ### `Audit.Exponential.exp_complete_collapse`
 
-[Prueba](../../Audit/Exp/Substitution.lean#L90) · [Axiomas](../axiomas.txt#L356) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 235
+[Prueba](../../Audit/Exp/Substitution.lean#L90) · [Axiomas](../axiomas.txt#L356) · Parámetros externos 2 · De prueba 1 · Teoremas en el cierre 237
 
 ```lean
 Audit.Exponential.exp_complete_collapse {O : Audit.Machine.Oracle}

@@ -1509,3 +1509,24 @@
 'Audit.Verdict.class_invariance_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Verdict.open_obligations' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Verdict.relativized_results' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Reading.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Reading.objection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Reading.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Reading.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Compiler.Bound.mono' does not depend on any axioms
+'Audit.Compiler.Bound.poly' does not depend on any axioms
+'Audit.Modal.Tarski.assumption' does not depend on any axioms
+'Audit.Modal.Tarski.weakening' does not depend on any axioms
+'Audit.Modal.Tarski.cut' does not depend on any axioms
+'Audit.Modal.System.consequence' does not depend on any axioms
+'Audit.Modal.System.substitution' does not depend on any axioms
+'Audit.Modal.System.extension' does not depend on any axioms
+'Audit.Modal.System.nonexplosive' does not depend on any axioms
+'Audit.Reduction.CommonFacts.representation' depends on axioms: [propext, Classical.choice]
+'Audit.Reduction.CommonFacts.enumeration' depends on axioms: [propext, Classical.choice]
+'Audit.Reduction.CommonFacts.query' depends on axioms: [propext, Classical.choice]
+'Audit.Reduction.CommonFacts.simulation' depends on axioms: [propext, Classical.choice]
+'Audit.Reduction.CommonFacts.lower' depends on axioms: [propext, Classical.choice]
+'Audit.Reduction.CommonFacts.upper' depends on axioms: [propext, Classical.choice]
+'Audit.Reduction.CommonFacts.guess' depends on axioms: [propext, Classical.choice]
+'Audit.Reduction.unary_change.zero_unary_false' depends on axioms: [propext, Quot.sound]

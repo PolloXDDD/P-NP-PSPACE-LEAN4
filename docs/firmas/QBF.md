@@ -78,7 +78,7 @@ Audit.QBF.Reader.check_spec (w v : Audit.Machine.Word) :
 
 ### `Audit.QBF.Reader.can_check`
 
-[Prueba](../../Audit/QBF/MatrixSpace.lean#L104) · [Axiomas](../axiomas.txt#L755) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 135
+[Prueba](../../Audit/QBF/MatrixSpace.lean#L104) · [Axiomas](../axiomas.txt#L755) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 137
 
 ```lean
 Audit.QBF.Reader.can_check {r : Audit.Compiler.Resource} {O : Audit.Machine.Oracle} :
@@ -148,7 +148,7 @@ Sin citas directas a otros teoremas del inventario.
 
 ### `Audit.QBF.can_strip`
 
-[Prueba](../../Audit/QBF/Prefix.lean#L63) · [Axiomas](../axiomas.txt#L761) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 87
+[Prueba](../../Audit/QBF/Prefix.lean#L63) · [Axiomas](../axiomas.txt#L761) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 89
 
 ```lean
 Audit.QBF.can_strip {r : Audit.Compiler.Resource} {O : Audit.Machine.Oracle} :
@@ -315,7 +315,7 @@ Audit.QBF.Reader.can_cursor {α : Type} [Audit.Compiler.Data α] {r : Audit.Comp
 
 ### `Audit.QBF.Reader.can_need`
 
-[Prueba](../../Audit/QBF/ReaderCode.lean#L43) · [Axiomas](../axiomas.txt#L775) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 59
+[Prueba](../../Audit/QBF/ReaderCode.lean#L43) · [Axiomas](../axiomas.txt#L775) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 61
 
 ```lean
 Audit.QBF.Reader.can_need {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -328,7 +328,7 @@ Audit.QBF.Reader.can_need {α : Type} [Audit.Compiler.Data α] {r : Audit.Compil
 
 ### `Audit.QBF.Reader.can_index`
 
-[Prueba](../../Audit/QBF/ReaderCode.lean#L47) · [Axiomas](../axiomas.txt#L776) · Parámetros externos 10 · De prueba 3 · Teoremas en el cierre 59
+[Prueba](../../Audit/QBF/ReaderCode.lean#L47) · [Axiomas](../axiomas.txt#L776) · Parámetros externos 10 · De prueba 3 · Teoremas en el cierre 61
 
 ```lean
 Audit.QBF.Reader.can_index {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -342,7 +342,7 @@ Audit.QBF.Reader.can_index {α : Type} [Audit.Compiler.Data α] {r : Audit.Compi
 
 ### `Audit.QBF.Reader.can_give`
 
-[Prueba](../../Audit/QBF/ReaderCode.lean#L52) · [Axiomas](../axiomas.txt#L777) · Parámetros externos 10 · De prueba 3 · Teoremas en el cierre 59
+[Prueba](../../Audit/QBF/ReaderCode.lean#L52) · [Axiomas](../axiomas.txt#L777) · Parámetros externos 10 · De prueba 3 · Teoremas en el cierre 61
 
 ```lean
 Audit.QBF.Reader.can_give {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -356,7 +356,7 @@ Audit.QBF.Reader.can_give {α : Type} [Audit.Compiler.Data α] {r : Audit.Compil
 
 ### `Audit.QBF.Reader.can_stack_empty`
 
-[Prueba](../../Audit/QBF/ReaderCode.lean#L57) · [Axiomas](../axiomas.txt#L778) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 49
+[Prueba](../../Audit/QBF/ReaderCode.lean#L57) · [Axiomas](../axiomas.txt#L778) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 51
 
 ```lean
 Audit.QBF.Reader.can_stack_empty {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -368,7 +368,7 @@ Audit.QBF.Reader.can_stack_empty {α : Type} [Audit.Compiler.Data α] {r : Audit
 
 ### `Audit.QBF.Reader.can_stack_tail`
 
-[Prueba](../../Audit/QBF/ReaderCode.lean#L65) · [Axiomas](../axiomas.txt#L779) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 43
+[Prueba](../../Audit/QBF/ReaderCode.lean#L65) · [Axiomas](../axiomas.txt#L779) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 45
 
 ```lean
 Audit.QBF.Reader.can_stack_tail {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -380,7 +380,7 @@ Audit.QBF.Reader.can_stack_tail {α : Type} [Audit.Compiler.Data α] {r : Audit.
 
 ### `Audit.QBF.Reader.can_neg`
 
-[Prueba](../../Audit/QBF/ReaderCode.lean#L73) · [Axiomas](../axiomas.txt#L780) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 71
+[Prueba](../../Audit/QBF/ReaderCode.lean#L73) · [Axiomas](../axiomas.txt#L780) · Parámetros externos 6 · De prueba 1 · Teoremas en el cierre 73
 
 ```lean
 Audit.QBF.Reader.can_neg {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -392,7 +392,7 @@ Audit.QBF.Reader.can_neg {α : Type} [Audit.Compiler.Data α] {r : Audit.Compile
 
 ### `Audit.QBF.Reader.can_left`
 
-[Prueba](../../Audit/QBF/ReaderCode.lean#L78) · [Axiomas](../axiomas.txt#L781) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 71
+[Prueba](../../Audit/QBF/ReaderCode.lean#L78) · [Axiomas](../axiomas.txt#L781) · Parámetros externos 8 · De prueba 2 · Teoremas en el cierre 73
 
 ```lean
 Audit.QBF.Reader.can_left {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -405,7 +405,7 @@ Audit.QBF.Reader.can_left {α : Type} [Audit.Compiler.Data α] {r : Audit.Compil
 
 ### `Audit.QBF.Reader.can_right`
 
-[Prueba](../../Audit/QBF/ReaderCode.lean#L83) · [Axiomas](../axiomas.txt#L782) · Parámetros externos 10 · De prueba 3 · Teoremas en el cierre 71
+[Prueba](../../Audit/QBF/ReaderCode.lean#L83) · [Axiomas](../axiomas.txt#L782) · Parámetros externos 10 · De prueba 3 · Teoremas en el cierre 73
 
 ```lean
 Audit.QBF.Reader.can_right {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -418,7 +418,7 @@ Audit.QBF.Reader.can_right {α : Type} [Audit.Compiler.Data α] {r : Audit.Compi
 
 ### `Audit.QBF.Reader.can_read_need`
 
-[Prueba](../../Audit/QBF/ReaderCode.lean#L88) · [Axiomas](../axiomas.txt#L783) · Parámetros externos 9 · De prueba 2 · Teoremas en el cierre 82
+[Prueba](../../Audit/QBF/ReaderCode.lean#L88) · [Axiomas](../axiomas.txt#L783) · Parámetros externos 9 · De prueba 2 · Teoremas en el cierre 84
 
 ```lean
 Audit.QBF.Reader.can_read_need {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -431,7 +431,7 @@ Audit.QBF.Reader.can_read_need {α : Type} [Audit.Compiler.Data α] {r : Audit.C
 
 ### `Audit.QBF.Reader.can_read_index`
 
-[Prueba](../../Audit/QBF/ReaderCode.lean#L98) · [Axiomas](../axiomas.txt#L784) · Parámetros externos 12 · De prueba 4 · Teoremas en el cierre 102
+[Prueba](../../Audit/QBF/ReaderCode.lean#L98) · [Axiomas](../axiomas.txt#L784) · Parámetros externos 12 · De prueba 4 · Teoremas en el cierre 104
 
 ```lean
 Audit.QBF.Reader.can_read_index {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -446,7 +446,7 @@ Audit.QBF.Reader.can_read_index {α : Type} [Audit.Compiler.Data α] {r : Audit.
 
 ### `Audit.QBF.Reader.can_read_give`
 
-[Prueba](../../Audit/QBF/ReaderCode.lean#L108) · [Axiomas](../axiomas.txt#L785) · Parámetros externos 11 · De prueba 3 · Teoremas en el cierre 86
+[Prueba](../../Audit/QBF/ReaderCode.lean#L108) · [Axiomas](../axiomas.txt#L785) · Parámetros externos 11 · De prueba 3 · Teoremas en el cierre 88
 
 ```lean
 Audit.QBF.Reader.can_read_give {α : Type} [Audit.Compiler.Data α] {r : Audit.Compiler.Resource}
@@ -461,7 +461,7 @@ Audit.QBF.Reader.can_read_give {α : Type} [Audit.Compiler.Data α] {r : Audit.C
 
 ### `Audit.QBF.Reader.can_read`
 
-[Prueba](../../Audit/QBF/ReaderCode.lean#L123) · [Axiomas](../axiomas.txt#L786) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 116
+[Prueba](../../Audit/QBF/ReaderCode.lean#L123) · [Axiomas](../axiomas.txt#L786) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 118
 
 ```lean
 Audit.QBF.Reader.can_read {r : Audit.Compiler.Resource} {O : Audit.Machine.Oracle} :
@@ -472,7 +472,7 @@ Audit.QBF.Reader.can_read {r : Audit.Compiler.Resource} {O : Audit.Machine.Oracl
 
 ### `Audit.QBF.Reader.can_active`
 
-[Prueba](../../Audit/QBF/ReaderCode.lean#L137) · [Axiomas](../axiomas.txt#L787) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 99
+[Prueba](../../Audit/QBF/ReaderCode.lean#L137) · [Axiomas](../axiomas.txt#L787) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 101
 
 ```lean
 Audit.QBF.Reader.can_active {r : Audit.Compiler.Resource} {O : Audit.Machine.Oracle} :
@@ -483,7 +483,7 @@ Audit.QBF.Reader.can_active {r : Audit.Compiler.Resource} {O : Audit.Machine.Ora
 
 ### `Audit.QBF.Reader.can_result`
 
-[Prueba](../../Audit/QBF/ReaderCode.lean#L144) · [Axiomas](../axiomas.txt#L788) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 97
+[Prueba](../../Audit/QBF/ReaderCode.lean#L144) · [Axiomas](../axiomas.txt#L788) · Parámetros externos 2 · De prueba 0 · Teoremas en el cierre 99
 
 ```lean
 Audit.QBF.Reader.can_result {r : Audit.Compiler.Resource} {O : Audit.Machine.Oracle} :
@@ -520,7 +520,7 @@ Audit.QBF.treeCheck_spec (w : Audit.Machine.Word) : Audit.QBF.treeCheck w = Bool
 
 ### `Audit.QBF.treeCheck_space`
 
-[Prueba](../../Audit/QBF/Space.lean#L61) · [Axiomas](../axiomas.txt#L791) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 148
+[Prueba](../../Audit/QBF/Space.lean#L61) · [Axiomas](../axiomas.txt#L791) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 150
 
 ```lean
 Audit.QBF.treeCheck_space :
@@ -531,7 +531,7 @@ Audit.QBF.treeCheck_space :
 
 ### `Audit.QBF.tqbf_in_PSPACE`
 
-[Prueba](../../Audit/QBF/Space.lean#L65) · [Axiomas](../axiomas.txt#L792) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 168
+[Prueba](../../Audit/QBF/Space.lean#L65) · [Axiomas](../axiomas.txt#L792) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 170
 
 ```lean
 Audit.QBF.tqbf_in_PSPACE : Audit.Machine.PSPACE Audit.QBF.TQBF
@@ -541,7 +541,7 @@ Audit.QBF.tqbf_in_PSPACE : Audit.Machine.PSPACE Audit.QBF.TQBF
 
 ### `Audit.QBF.space_oracle_closed`
 
-[Prueba](../../Audit/QBF/Space.lean#L67) · [Axiomas](../axiomas.txt#L793) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 202
+[Prueba](../../Audit/QBF/Space.lean#L67) · [Axiomas](../axiomas.txt#L793) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 204
 
 ```lean
 Audit.QBF.space_oracle_closed : Audit.Machine.PSPACEWith Audit.QBF.A = Audit.Machine.PSPACE
@@ -551,7 +551,7 @@ Audit.QBF.space_oracle_closed : Audit.Machine.PSPACEWith Audit.QBF.A = Audit.Mac
 
 ### `Audit.QBF.np_A_upper`
 
-[Prueba](../../Audit/QBF/Space.lean#L70) · [Axiomas](../axiomas.txt#L794) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 216
+[Prueba](../../Audit/QBF/Space.lean#L70) · [Axiomas](../axiomas.txt#L794) · Parámetros externos 0 · De prueba 0 · Teoremas en el cierre 218
 
 ```lean
 Audit.QBF.np_A_upper : Audit.Machine.Included (Audit.Machine.NPWith Audit.QBF.A) Audit.Machine.PSPACE

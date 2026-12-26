@@ -107,6 +107,11 @@ def signature_page(group, members, records, data, closures):
     yield ('[Guía de lectura](../Dependencias.md) · [Índice general](../Indice.md) · '
            '[Reproducción](../Verificacion.md)')
     yield ''
+    if group == 'Complementos':
+        yield ('Lean registra estas declaraciones como teoremas con ubicación propia. Una '
+               'proyección recupera un campo ya incluido en una estructura. Su tipo indica qué '
+               'instancia hace falta. El lema local se declara dentro de otra prueba.')
+        yield ''
     yield ('El bloque de Lean muestra el tipo elaborado. La lista de citas directas recoge los '
            'teoremas del inventario mencionados en el cuerpo del término. El recuento transitivo '
            'sigue también definiciones, tipos y auxiliares. No mide el número mínimo de lemas.')
@@ -121,7 +126,8 @@ def signature_page(group, members, records, data, closures):
             yield ''
             yield f'### `{rec.name}`'
             yield ''
-            yield (f'[Prueba](../../{rec.path}#L{rec.line}) · [Axiomas](../axiomas.txt#L{number}) · '
+            label = {'projection': 'Proyección', 'explicit': 'Prueba', 'other': 'Resultado local'}[rec.kind]
+            yield (f'[{label}](../../{rec.path}#L{rec.line}) · [Axiomas](../axiomas.txt#L{number}) · '
                    f'Parámetros externos {info["binders"]} · De prueba {info["proofBinders"]} · '
                    f'Teoremas en el cierre {total}')
             yield ''
@@ -146,6 +152,16 @@ def summary(groups, records, data, closures):
            f'En {sum(not t["proofBinders"] for t in counts)} firmas no hay argumentos externos '
            'de tipo proposición. Un teorema sin argumentos puede expresar una equivalencia o '
            'contener condiciones dentro de una conjunción. Su alcance lo determina el tipo completo.')
+    yield ''
+    explicit = sum(r.kind == 'explicit' for r in records.values())
+    projections = sum(r.kind == 'projection' for r in records.values())
+    unlocated = sum(r['isTheorem'] and not r['sourceLine'] for r in data.values())
+    yield (f'El inventario incluye {explicit} enunciados declarados con `theorem` o `lemma`, '
+           f'{projections} proyecciones de campos de prueba y el '
+           '[resultado local de `unary_change`](firmas/Complementos.md#auditreductionunary_changezero_unary_false). '
+           'Lean identifica las declaraciones por sus ubicaciones propias, antes de leer las consultas. '
+           f'Las otras {unlocated} constantes de teorema carecen de ubicación propia. Se revisan '
+           'junto con las definiciones en el control global de axiomas.')
     yield ''
     yield '## Cómo leer las fichas'
     yield ''
