@@ -5,7 +5,12 @@ cd "$(dirname "$0")/.."
 lean --version
 lake build
 python3 scripts/axioms.py
-lake env lean Axioms.lean | tee .lake/axiomas.txt
+lake env lean Axioms.lean > .lake/axiomas.txt
 diff --unified docs/axiomas.txt .lake/axiomas.txt
+python3 scripts/axioms.py --index
 lake env lean scripts/Check.lean
+lake env lean scripts/Statements.lean > .lake/enunciados.txt
+lake env lean --run scripts/Demo.lean > .lake/ejemplos.txt
+diff --unified docs/ejemplos.txt .lake/ejemplos.txt
 lake env leanchecker --verbose Audit
+printf '%s\n' 'Biblioteca, axiomas, índice, enunciados, ejemplos y kernel verificados.'
