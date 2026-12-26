@@ -1,0 +1,255 @@
+"""Reconstruye las firmas y el grafo local a partir del entorno que leyó Scope.lean."""
+
+import argparse
+from collections import defaultdict
+from itertools import groupby
+import json
+from pathlib import Path
+import sys
+
+sys.dont_write_bytecode = True
+from axioms import ROOT, entries, signature_target
+
+
+DOC = ROOT / 'docs'
+MAIN = [
+    'Reduction.main_reduction', 'Reduction.reports_with_sources', 'Reduction.explicit_report',
+    'Reduction.equivalence_audit', 'Reduction.absence_audit', 'Reduction.simulation_audit',
+    'Reduction.erasure_tasks', 'Reduction.positive_controls', 'Reduction.Identification.audit',
+    'Verdict.modal_audit', 'Verdict.relativized_results', 'Verdict.open_obligations',
+]
+LOGIC = [
+    'Modal.non_explosion', 'Modal.adequacy', 'Modal.Reports.adequacy',
+    'Reduction.Inbox.explicit_derivation', 'Reduction.Inbox.no_explosion_after_delivery',
+    'Reduction.Inbox.optimal', 'Reduction.Inbox.exact_joint',
+    'Reduction.Equivalence.independent_readings', 'Reduction.Equivalence.return_objection',
+    'Reduction.Identification.adequacy', 'Reduction.Identification.exchange',
+    'Reduction.Identification.not_explosive', 'Reduction.Experiment.answer_spec',
+]
+MACHINES = [
+    'QBF.exactly_one_query', 'QBF.sat_with_tqbf', 'Cook.sat_complete',
+    'Results.tqbf_complete', 'Results.A_chain', 'Separation.B_separates',
+    'Reduction.unary_separation', 'Reduction.unary_outside_P', 'Universal.universal_simulator',
+    'Exponential.exp_complete_exists', 'Hierarchy.space_hierarchy', 'Reduction.np_laws',
+]
+MIXED = [
+    'Article.conclusion_spec', 'Results.all_premises', 'Reception.received_both',
+    'Reduction.Inbox.delivery_price', 'Reduction.Sources.actual_reports',
+    'Reduction.Identification.cost', 'Existence.sound_derivation',
+    'Arbitrary.unknown_iff', 'Reduction.Unknown.unknown_negative_iff',
+    'Operational.no_structural_extension', 'Reduction.written_step_iff',
+]
+
+
+def reach(data, name):
+    """Cierre sobre tipos y cuerpos, incluidas las constantes generadas por Lean."""
+    seen = {name}
+    stack = list(data[name]['refs'])
+    while stack:
+        key = stack.pop()
+        if key not in seen:
+            seen.add(key)
+            stack.extend(data[key]['refs'])
+    return seen - {name}
+
+
+def read_graph(records):
+    rows = (ROOT / '.lake/alcance.jsonl').read_text(encoding='utf-8').splitlines()
+    data = {r['name']: r for r in map(json.loads, rows)}
+    if not data or len(data) != len(rows):
+        raise SystemExit('Grafo vacío o identificadores repetidos')
+    if {n for n, r in data.items() if r['statement']} != set(records):
+        raise SystemExit('Los teoremas consultados no coinciden con el entorno de Lean')
+    for n, r in data.items():
+        if any(k not in data for k in r['refs']):
+            raise SystemExit(f'Falta una referencia local de {n}')
+        if not (set(r['inValue']) | set(r['inType'])) <= set(r['refs']):
+            raise SystemExit(f'Grafo incompleto en {n}')
+        if r['statement'] and (not r['statement']['type'].startswith(n)
+                               or '⋯' in r['statement']['type']):
+            raise SystemExit(f'Firma truncada o incorrecta en {n}')
+    return data
+
+
+def validate(data, closures):
+    """Estos controles fallan si cambia la frontera documentada entre los resultados."""
+    for name in MAIN:
+        if data['Audit.' + name]['statement']['binders']:
+            raise SystemExit(f'El resultado principal {name} ahora tiene parámetros externos')
+    for name in LOGIC:
+        for dep in closures['Audit.' + name]:
+            if dep.startswith(('Audit.Machine.', 'Audit.Separation.', 'Audit.QBF.',
+                               'Audit.Article.', 'Audit.Results.')):
+                raise SystemExit(f'Nueva dependencia computacional en {name} mediante {dep}')
+    for name in MACHINES:
+        if 'Audit.Modal.Formula' in closures['Audit.' + name]:
+            raise SystemExit(f'Nueva dependencia de la sintaxis modal en {name}')
+    # Controles positivos para detectar una extracción que omita los cuerpos de las pruebas.
+    for root, target in [('Reduction.main_reduction', 'Results.A_chain'),
+                         ('Reduction.Inbox.explicit_derivation', 'Reduction.Inbox.jointTree'),
+                         ('Reduction.Inbox.explicit_derivation', 'Modal.Reports.adequacy'),
+                         ('Reduction.Identification.cost', 'Results.positive_A'),
+                         ('Reduction.reports_with_sources', 'Separation.B_separates')]:
+        if 'Audit.' + target not in closures['Audit.' + root]:
+            raise SystemExit(f'No se encontró la dependencia esperada {root} → {target}')
+
+
+def thm_link(rec, from_folder=False):
+    target = signature_target(rec)
+    if from_folder:
+        target = target.split('/', 1)[1]
+    return f'[`{rec.name[6:]}`]({target})'
+
+
+def signature_page(group, members, records, data, closures):
+    yield f'# Firmas de {group}'
+    yield ''
+    yield ('[Guía de lectura](../Dependencias.md) · [Índice general](../Indice.md) · '
+           '[Reproducción](../Verificacion.md)')
+    yield ''
+    if group == 'Complementos':
+        yield ('Lean registra estas declaraciones como teoremas con ubicación propia. Una '
+               'proyección recupera un campo ya incluido en una estructura. Su tipo indica qué '
+               'instancia hace falta. El lema local se declara dentro de otra prueba.')
+        yield ''
+    yield ('El bloque de Lean muestra el tipo elaborado. La lista de citas directas recoge los '
+           'teoremas del inventario mencionados en el cuerpo del término. El recuento transitivo '
+           'sigue también definiciones, tipos y auxiliares. No mide el número mínimo de lemas.')
+    for path, block in groupby(members, key=lambda pair: pair[1].path):
+        yield ''
+        yield f'## [{path}](../../{path})'
+        for number, rec in block:
+            row = data[rec.name]
+            info = row['statement']
+            direct = sorted(set(row['inValue']).intersection(records))
+            total = len(closures[rec.name].intersection(records))
+            yield ''
+            yield f'### `{rec.name}`'
+            yield ''
+            label = {'projection': 'Proyección', 'explicit': 'Prueba', 'other': 'Resultado local'}[rec.kind]
+            yield (f'[{label}](../../{rec.path}#L{rec.line}) · [Axiomas](../axiomas.txt#L{number}) · '
+                   f'Parámetros externos {info["binders"]} · De prueba {info["proofBinders"]} · '
+                   f'Teoremas en el cierre {total}')
+            yield ''
+            yield '```lean'
+            yield info['type']
+            yield '```'
+            yield ''
+            if direct:
+                yield '**Citas directas** ' + ' · '.join(
+                    thm_link(records[k], True) for k in direct)
+            else:
+                yield 'Sin citas directas a otros teoremas del inventario.'
+
+
+def summary(groups, records, data, closures):
+    counts = [r['statement'] for r in data.values() if r['statement']]
+    yield '# Alcance y dependencias de las pruebas'
+    yield ''
+    yield '[Índice](Indice.md) · [Auditoría](Auditoria.md) · [Derivación](Derivacion.md) · [Verificación](Verificacion.md)'
+    yield ''
+    yield (f'Lean extrajo {len(counts)} firmas y examinó {len(data)} declaraciones locales. '
+           f'En {sum(not t["proofBinders"] for t in counts)} firmas no hay argumentos externos '
+           'de tipo proposición. Un teorema sin argumentos puede expresar una equivalencia o '
+           'contener condiciones dentro de una conjunción. Su alcance lo determina el tipo completo.')
+    yield ''
+    explicit = sum(r.kind == 'explicit' for r in records.values())
+    projections = sum(r.kind == 'projection' for r in records.values())
+    unlocated = sum(r['isTheorem'] and not r['sourceLine'] for r in data.values())
+    yield (f'El inventario incluye {explicit} enunciados declarados con `theorem` o `lemma`, '
+           f'{projections} proyecciones de campos de prueba y el '
+           '[resultado local de `unary_change`](firmas/Complementos.md#auditreductionunary_changezero_unary_false). '
+           'Lean identifica las declaraciones por sus ubicaciones propias, antes de leer las consultas. '
+           f'Las otras {unlocated} constantes de teorema carecen de ubicación propia. Se revisan '
+           'junto con las definiciones en el control global de axiomas.')
+    yield ''
+    yield '## Cómo leer las fichas'
+    yield ''
+    yield ('- **Parámetros externos** cuenta los argumentos, explícitos e implícitos, obtenidos '
+           'al recorrer los productos dependientes iniciales del tipo con `forallTelescope`. '
+           'Incluye los antecedentes de flechas en esa posición. Se excluyen los niveles de universo.')
+    yield ('- **De prueba** cuenta los argumentos anteriores cuyo tipo es una proposición, '
+           'según `Meta.isProp`. No descompone fórmulas internas ni las hipótesis de una estructura.')
+    yield ('- **Citas directas** enumera los teoremas con nombre de este inventario que aparecen '
+           'en el cuerpo elaborado. Las definiciones y los auxiliares generados no son citas directas '
+           'a los teoremas que puedan usar internamente.')
+    yield ('- **Cierre** sigue las constantes locales del tipo y del cuerpo mediante '
+           '`ConstantInfo.getUsedConstantsAsSet`, incluidas las referencias estructurales de '
+           'inductivos y recursores. Se cuenta una vez cada teorema alcanzado y se excluye el propio '
+           'resultado. La ausencia de una referencia describe esta prueba concreta, sin afirmar '
+           'independencia semántica o necesidad de todas las referencias presentes.')
+    yield ('- Los axiomas estándar se comprueban por separado mediante [`#print axioms`](axiomas.txt) '
+           'y [`collectAxioms`](../scripts/Check.lean). El recorrido local no incluye la biblioteca estándar.')
+    yield ''
+    yield '## Controles de separación'
+    yield ''
+    yield ('[Scope.lean](../scripts/Scope.lean) extrae los datos del entorno del kernel. '
+           '[scope.py](../scripts/scope.py) exige que los resultados principales listados abajo '
+           'no acepten argumentos externos. Para el bloque de lógica, rechaza cualquier ruta local '
+           'hacia los espacios de nombres `Machine`, `Separation`, `QBF`, `Article` y `Results` de '
+           '`Audit`. Para el bloque de máquinas, rechaza cualquier ruta hacia `Audit.Modal.Formula`. '
+           'También exige rutas conocidas, entre ellas la de la derivación explícita al árbol y a '
+           'la completitud de los informes. Estos controles se ejecutan en `scripts/verify.sh`.')
+    yield ''
+    yield ('La columna **fórmulas** detecta `Audit.Modal.Formula`. **Pᴼ** detecta '
+           '`Audit.Machine.PWith`. **A** y **B** detectan las definiciones concretas `Audit.QBF.A` '
+           'y `Audit.Separation.B`. Un nombre de mundo en una fórmula no identifica por sí mismo '
+           'un oráculo concreto. La presencia de una definición no implica la verdad del enunciado definido.')
+    for title, names in [('Resultados principales', MAIN), ('Lógica objeto', LOGIC),
+                         ('Máquinas y clases', MACHINES), ('Interpretaciones y condiciones', MIXED)]:
+        yield ''
+        yield f'### {title}'
+        yield ''
+        yield '| Resultado | De prueba | Cierre | Fórmulas | Pᴼ | A | B |'
+        yield '| --- | ---: | ---: | --- | --- | --- | --- |'
+        for name in names:
+            n = 'Audit.' + name
+            c = closures[n]
+            marks = ['Sí' if 'Audit.' + dep in c else '—' for dep in
+                     ['Modal.Formula', 'Machine.PWith', 'QBF.A', 'Separation.B']]
+            yield (f'| {thm_link(records[n])} | {data[n]["statement"]["proofBinders"]} | '
+                   f'{len(c.intersection(records))} | ' + ' | '.join(marks) + ' |')
+    yield ''
+    yield '## Todas las firmas por carpeta de código'
+    yield ''
+    for group, members in sorted(groups.items()):
+        yield f'- [{group}](firmas/{group}.md) · {len(members)}'
+    yield ''
+    yield ('Cada ficha enlaza con la declaración y el informe individual. Los tipos usan la '
+           'impresión normal de Lean con nombres completos. Para obtener el grafo intermedio en '
+           '`.lake/alcance.jsonl`, ejecuta `lake env lean scripts/Scope.lean` después de `lake build`.')
+
+
+def main():
+    opts = argparse.ArgumentParser(description=__doc__)
+    opts.add_argument('--write', action='store_true')
+    args = opts.parse_args()
+    records = {rec.name: rec for rec in entries()}
+    if len(records) != len({signature_target(r) for r in records.values()}):
+        raise SystemExit('Colisión de anclas de teoremas')
+    data = read_graph(records)
+    closures = {n: reach(data, n) for n in records}
+    validate(data, closures)
+    groups = defaultdict(list)
+    for i, rec in enumerate(records.values(), 1):
+        groups[Path(signature_target(rec).split('#')[0]).stem].append((i, rec))
+
+    def emit(path, lines):
+        content = '\n'.join(lines) + '\n'
+        if args.write:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding='utf-8')
+        elif not path.is_file() or path.read_text(encoding='utf-8') != content:
+            raise SystemExit(f'Actualizar {path.name} con python3 scripts/scope.py --write')
+
+    emit(DOC / 'Dependencias.md', summary(groups, records, data, closures))
+    for group, members in groups.items():
+        emit(DOC / 'firmas' / f'{group}.md',
+             signature_page(group, members, records, data, closures))
+    if {p.stem for p in (DOC / 'firmas').glob('*.md')} != set(groups):
+        raise SystemExit('Hay archivos de firmas sin correspondencia en la biblioteca')
+    print(f'{len(records)} fichas de alcance y dependencias en {len(groups)} grupos')
+
+
+if __name__ == '__main__':
+    main()

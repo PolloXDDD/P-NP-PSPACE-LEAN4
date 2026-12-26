@@ -1,6 +1,7 @@
 """Genera o comprueba las consultas de Lean y el índice de resultados."""
 
 import argparse
+import json
 from itertools import groupby
 from pathlib import Path
 import re
@@ -15,9 +16,10 @@ class Entry(NamedTuple):
     path: str
     line: int
     name: str
+    kind: str = "explicit"
 
 
-def entries():
+def source_entries():
     """Sigue los espacios de nombres y el estilo declarativo de la biblioteca."""
     files = [ROOT / 'Audit.lean', *sorted((ROOT / 'Audit').rglob('*.lean'))]
     for path in files:
@@ -36,15 +38,46 @@ def entries():
             raise RuntimeError(f'Queda un ámbito sin cerrar en {path}')
 
 
+def entries():
+    """Cruza la lista explícita con los nombres y las líneas exportados por Lean."""
+    graph = ROOT / '.lake/alcance.jsonl'
+    if not graph.is_file():
+        raise SystemExit('Ejecuta lake env lean scripts/Scope.lean después de lake build')
+    located = {}
+    for raw in graph.read_text(encoding='utf-8').splitlines():
+        row = json.loads(raw)
+        if bool(row['statement']) != (row['isTheorem'] and row['sourceLine'] > 0):
+            raise SystemExit(f"Firma o posición incoherente en {row['name']}")
+        if not row['statement']:
+            continue
+        rec = Entry(row['module'].replace('.', '/') + '.lean', row['sourceLine'], row['name'],
+                    'projection' if row['projection'] else 'other')
+        if rec.name in located:
+            raise SystemExit(f'Declaración repetida en el entorno de Lean, {rec.name}')
+        located[rec.name] = rec
+    for rec in source_entries():
+        found = located.pop(rec.name, None)
+        if not found or found.kind == 'projection' or rec[:3] != found[:3]:
+            raise SystemExit(f'El entorno de Lean no confirma la declaración {rec}')
+        yield rec
+    # Se conserva el orden de los teoremas escritos con theorem o lemma.
+    # La segunda parte incluye todas las demás firmas con ubicación propia.
+    yield from sorted(located.values())
+
+
 def inventory(records):
     yield 'import Audit'
     yield ''
     yield '-- Generado por python3 scripts/axioms.py --write'
-    for path, block in groupby(records, key=lambda r: r.path):
-        yield ''
-        yield '-- ' + path
-        for rec in block:
-            yield '#print axioms ' + rec.name
+    for main, section in groupby(records, key=lambda r: r.kind == 'explicit'):
+        if not main:
+            yield ''
+            yield '-- Otras declaraciones de teorema con ubicación propia en Lean'
+        for path, block in groupby(section, key=lambda r: r.path):
+            yield ''
+            yield '-- ' + path
+            for rec in block:
+                yield '#print axioms ' + rec.name
 
 
 def dependencies(records):
@@ -62,26 +95,44 @@ def dependencies(records):
         yield i, rec, ' '.join(CODES[a] for a in match[1].split(', '))
 
 
+def signature_target(rec):
+    """Carpeta de las fuentes y ancla de su encabezado en Markdown."""
+    path = Path(rec.path)
+    group = path.parts[1] if len(path.parts) > 2 else 'General'
+    if rec.kind != 'explicit':
+        group = 'Complementos'
+    slug = rec.name.replace('.', '').lower()
+    return f'firmas/{group}.md#{slug}'
+
+
 def index(records):
     yield '# Índice de teoremas'
     yield ''
     yield (f'Cada uno de los {len(records)} nombres enlaza con su declaración. '
-           'La segunda columna lleva a la salida de Lean para ese resultado.')
+           'Las columnas siguientes llevan al tipo con sus dependencias y al informe de axiomas.')
+    yield ''
+    yield ('Las primeras entradas corresponden a los enunciados con `theorem` o `lemma`. '
+           'Las [declaraciones complementarias](firmas/Complementos.md) incluyen las proyecciones '
+           'de prueba y los resultados locales que Lean registra con ubicación propia.')
     yield ''
     yield ' | '.join(f'**{code}** equivale a `{name}`'
                      for name, code in CODES.items()) + ' | **∅** indica que no usa axiomas.'
     yield ''
-    yield ('[Dictamen](../Audit/Verdict.lean) · [Auditoría](Auditoria.md) · '
+    yield ('[Reducción principal](../Audit/Reduction/Main.lean) · [Dependencias](Dependencias.md) · '
+           '[Dictamen](../Audit/Verdict.lean) · [Auditoría](Auditoria.md) · '
            '[Reproducción](Verificacion.md) · [Consultas de Lean](../Axioms.lean)')
-    for path, block in groupby(dependencies(records), key=lambda r: r[1].path):
+    for (main, path), block in groupby(dependencies(records),
+                                       key=lambda r: (r[1].kind == 'explicit', r[1].path)):
         yield ''
-        yield f'## [{path}](../{path})'
+        prefix = '' if main else 'Declaraciones complementarias de '
+        yield f'## {prefix}[{path}](../{path})'
         yield ''
-        yield '| Teorema | Axiomas |'
-        yield '| --- | --- |'
+        yield '| Teorema | Alcance | Axiomas |'
+        yield '| --- | --- | --- |'
         for number, rec, codes in block:
             label = f'`{rec.name}`'
-            yield f'| [{label}](../{rec.path}#L{rec.line}) | [{codes}](axiomas.txt#L{number}) |'
+            yield (f'| [{label}](../{rec.path}#L{rec.line}) | [Firma]({signature_target(rec)}) '
+                   f'| [{codes}](axiomas.txt#L{number}) |')
 
 
 def main():
@@ -100,7 +151,7 @@ def main():
     elif target.read_text(encoding='utf-8') != content:
         flags = '--index ' if args.index else ''
         raise SystemExit(f'Actualizar {target.name} con python3 scripts/axioms.py {flags}--write')
-    print(f'{len(records)} teoremas en {target.name}')
+    print(f'{len(records)} declaraciones con ubicación propia en {target.name}')
 
 
 if __name__ == '__main__':

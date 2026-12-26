@@ -4,16 +4,25 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 lean --version
 lake build
+lake env lean scripts/Scope.lean
 python3 scripts/axioms.py
 lake env lean Axioms.lean > .lake/axiomas.txt
 diff --unified docs/axiomas.txt .lake/axiomas.txt
 python3 scripts/axioms.py --index
 lake env lean scripts/Check.lean
+python3 scripts/scope.py
 lake env lean scripts/Statements.lean > .lake/enunciados.txt
 diff --unified docs/enunciados.txt .lake/enunciados.txt
 lake env lean --run scripts/Demo.lean > .lake/ejemplos.txt
 diff --unified docs/ejemplos.txt .lake/ejemplos.txt
+lake env lean --run scripts/Proof.lean > .lake/arbol.txt
+diff --unified docs/arbol.txt .lake/arbol.txt
+python3 scripts/links.py
+lake env lean .lake/Readme.lean > .lake/readme.txt
+lake env lean --run scripts/Compare.lean > .lake/calculos.tsv
+diff --unified docs/calculos.tsv .lake/calculos.tsv
+python3 scripts/compare.py
 lake env lean --run scripts/Models.lean > .lake/modelos.txt
 python3 scripts/table.py
 lake env leanchecker --verbose Audit
-printf '%s\n' 'Biblioteca, axiomas, índice, enunciados, ejemplos y kernel verificados.'
+printf '%s\n' 'Biblioteca, axiomas, dependencias, enunciados, ejemplos y kernel verificados.'

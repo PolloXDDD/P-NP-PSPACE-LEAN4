@@ -1,7 +1,7 @@
 import Audit.Classes
 
 /-! Enumeración de todos los programas finitos equipados con un reloj.
-Basta la sobreyectividad. La construcción del oráculo puede usar elección. -/
+La decodificación es ejecutable. Los índices no canónicos pueden repetirse. -/
 namespace Audit.Separation
 open Machine
 
@@ -64,15 +64,83 @@ theorem index_injective : Function.Injective index := by
   obtain ⟨rfl, rfl, rfl⟩ := h
   rfl
 
-noncomputable def enumerate (n : Nat) : Plan := by
-  classical
-  exact if h : ∃ t, index t = n then Classical.choose h else ⟨[], 0, 0⟩
+theorem sqrt_pair (a b : Nat) : Nat.sqrt (pair a b) = a + b := by
+  let r := Nat.sqrt (pair a b)
+  have hlo : r*r ≤ pair a b := Nat.sqrt_le _
+  have hhi : pair a b < (r+1)*(r+1) := Nat.lt_succ_sqrt _
+  change r = a+b
+  by_cases h : r < a+b
+  · have e := Nat.mul_le_mul h h
+    exact (Nat.not_le_of_gt hhi (Nat.le_trans e (Nat.le_add_right ..))).elim
+  · by_cases g : a+b < r
+    · have e := Nat.mul_le_mul g g
+      rw [Nat.succ_mul,Nat.mul_succ] at e
+      unfold pair at hlo
+      omega
+    · omega
+
+def unpair (n : Nat) : Nat × Nat :=
+  let m := Nat.sqrt n
+  let a := n - m*m
+  (a,m-a)
+
+theorem unpair_pair (a b : Nat) : unpair (pair a b) = (a,b) := by
+  unfold unpair
+  rw [sqrt_pair]
+  simp [pair]
+
+def decodeInstr (n : Nat) : Instr :=
+  let z := unpair n
+  let a := unpair z.2
+  let b := unpair a.2
+  match z.1 with
+  | 0 => .jump z.2
+  | 1 => .pushX (a.1 == 1) a.2
+  | 2 => .pushY (a.1 == 1) a.2
+  | 3 => .popX a.1 b.1 b.2
+  | 4 => .popY a.1 b.1 b.2
+  | 5 => .ask a.1 a.2
+  | 6 => .coin a.1 a.2
+  | 7 => .halt (z.2 == 1)
+  | _ => .reply
+
+theorem decodeInstr_encode (i : Instr) : decodeInstr (encodeInstr i) = i := by
+  have hb (b : Bool) : (b.toNat == 1) = b := by cases b <;> rfl
+  cases i <;> simp [decodeInstr,encodeInstr,unpair_pair,hb]
+
+def readProgram : Nat → Nat → Program
+  | 0, _ | _, 0 => []
+  | t+1, n+1 => decodeInstr (unpair n).1 :: readProgram t (unpair n).2
+
+theorem readProgram_encode (M : Program) (t : Nat) (ht : M.length ≤ t) :
+    readProgram t (encodeProgram M) = M := by
+  induction M generalizing t with
+  | nil => cases t <;> rfl
+  | cons i M ih =>
+    cases t with
+    | zero => contradiction
+    | succ t =>
+      rw [encodeProgram,readProgram,unpair_pair,decodeInstr_encode,ih t (Nat.le_of_succ_le_succ ht)]
+
+theorem length_le_code (M : Program) : M.length ≤ encodeProgram M := by
+  induction M with
+  | nil => exact Nat.le_refl 0
+  | cons i M ih =>
+    simp only [List.length_cons,encodeProgram,pair]
+    have hl (n : Nat) : n ≤ n*n := by
+      cases n
+      · exact Nat.le_refl 0
+      · rw [Nat.mul_succ]; omega
+    have h := hl (encodeInstr i + encodeProgram M)
+    omega
+
+def enumerate (n : Nat) : Plan :=
+  let t := unpair n
+  let p := unpair t.2
+  ⟨readProgram t.1 t.1, p.1, p.2⟩
 
 theorem enumerate_index (t : Plan) : enumerate (index t) = t := by
-  have h : ∃ u, index u = index t := ⟨t, rfl⟩
-  unfold enumerate
-  rw [dite_eq_left h]
-  exact index_injective (Classical.choose_spec h)
+  simp only [enumerate,index,unpair_pair,readProgram_encode _ _ (length_le_code _)]
 
 theorem all_plans : Function.Surjective enumerate := fun t => ⟨index t, enumerate_index t⟩
 

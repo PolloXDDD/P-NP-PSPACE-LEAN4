@@ -1,6 +1,6 @@
 # Máquinas, clases de lenguajes y oráculos
 
-[Auditoría del argumento](Auditoria.md) · [Semántica modal](Modal.md) · [Índice](Indice.md)
+[Auditoría del argumento](Auditoria.md) · [Reducción](Reduccion.md) · [Transferencia](Transferencia.md) · [Índice](Indice.md)
 
 ## Convenciones y alcance
 
@@ -58,7 +58,7 @@ Se comprueba el alcance de todos los índices. SAT requiere una asignación de l
 
 El [transductor](../Audit/SAT.lean) tiene siete instrucciones. Cuenta los ceros en la pila auxiliar, restaura el delimitador si existe y devuelve dos ceros por cada marca. [`exactly_one_query`](../Audit/Query.lean) prueba que, con cualquier oráculo, hay un único instante de consulta, la palabra en ese instante es `expand x` y la consulta ocurre antes de $5(n+1)$ pasos. La siguiente transición devuelve la respuesta.
 
-En [`Examples.concrete_difference`](../Audit/Examples.lean), $x_0$ se codifica como `01001`. La pregunta `001001` expresa $\exists x_0\,x_0$. En el paso 30 el programa acepta con TQBF y rechaza con `empty`. [`same_program_fails`](../Audit/SAT.lean) demuestra que cambiar solo el reloj no repara ese programa.
+En [`Examples.concrete_difference`](../Audit/Examples.lean), $x_0$ se codifica como `01001`. La pregunta `001001` expresa $\exists x_0\,x_0$. Al observarlo tras 30 pasos, el programa ya ha aceptado con TQBF y ha rechazado con `empty`. El estado de parada es absorbente. [`same_program_fails`](../Audit/SAT.lean) demuestra que cambiar solo el reloj no repara ese programa.
 
 ### Evaluación ordinaria de la consulta
 
@@ -114,22 +114,27 @@ Decidir TQBF con una única consulta al propio oráculo solo prueba TQBF ∈ P�
 La [máquina no determinista](../Audit/Separation/Guess.lean) para `ExistsLength O` acepta $x$ cuando existe una palabra de longitud $|x|$ a la que $O$ responde sí. Adivina sus bits y consulta. El reloj es lineal. Para construir un B que derrote a todo candidato determinista polinómico se utiliza [diagonalización por extensiones finitas](../Audit/Separation/Diagonal.lean).
 
 1. Se [enumeran](../Audit/Separation/Enumeration.lean) los pares de programa y reloj. La primera tabla fija la respuesta positiva a la palabra vacía, que TQBF rechaza.
-2. En cada etapa se elige una [longitud nueva](../Audit/Separation/Counting.lean) $n$ con $t=p(n)<2^n$. Se ejecuta el candidato sobre $0^n$ con respuestas negativas para las palabras aún libres.
+2. En cada etapa se elige una [longitud nueva](../Audit/Separation/Counting.lean) $n$ con $t=p(n)<2^n$. Se ejecuta el candidato sobre $1^n$ con respuestas negativas para las palabras aún libres.
 3. En los primeros $t$ instantes se observan a lo sumo $t$ palabras en la pila de consulta. Se elige una palabra $u$ de longitud $n$ ausente de la traza. Si el candidato acepta, se mantienen negativas todas las de longitud $n$. En otro caso se hace positiva $u$.
 4. Se fijan todas las respuestas hasta longitud $n+t$, incluidas las negativas. `det_agrees` garantiza que las consultas adaptativas conservan la traza. Esto preserva cada derrota en las etapas posteriores.
 5. `B_agrees` demuestra que el oráculo límite concuerda con cada segmento. `witness_not_in_P` y `witness_in_NP` dan un lenguaje concreto de NPᴮ fuera de Pᴮ. La inclusión en PSPACEᴮ da también Pᴮ ≠ PSPACEᴮ.
 
-B se define mediante elección clásica. Es un testigo matemático y no se le atribuye un coste ordinario. El [oráculo diagonal de `Article`](../Audit/Article.lean) es otro ejemplo independiente, usado para refutar una eliminación de todos los oráculos incluso con espacio polinómico. No se deduce de ahí que B sea indecidible.
+El candidato de cada etapa se obtiene con `enumerate`, que invierte un emparejamiento de naturales mediante raíz cuadrada. La [longitud elegida](../Audit/Separation/Counting.lean) es $2^{\ell+c+d+4}$, con $\ell$ el límite anterior y $c,d$ los parámetros del reloj. `missing` busca en una lista finita de palabras. [`readAt`](../Audit/Separation/Diagonal.lean) devuelve la respuesta de la primera tabla que ya cubre la entrada. La longitud de la entrada acota el número de avances necesarios, pues el límite de la etapa $i$ es al menos $i$. `B_spec` y `B_agrees` justifican el oráculo resultante. Estas definiciones son ejecutables en Lean. El [ejemplo](ejemplos.txt) evalúa la etapa 0, con longitud nueva 16 y reloj cero.
 
-## Tres significados de simular
+El [programa unario](../Audit/Reduction/Unary.lean) comprueba además que la entrada sea de la forma $1^n$. A diferencia de `ExistsLength`, rechaza cualquier palabra que contenga un cero. Ambos predicados coinciden en las entradas de la diagonalización. `unary_separation` verifica el testigo exacto del artículo y [`fixed_vs_replaced`](../Audit/Reduction/Witness.lean) mantiene separado el papel del oráculo en el lenguaje y en la ejecución.
+
+La existencia del código de B en Lean no certifica un coste polinómico para B en las máquinas del artículo. El [oráculo diagonal de `Article`](../Audit/Article.lean) es un ejemplo independiente que refuta una eliminación de todos los oráculos incluso con espacio polinómico. El [oráculo de `Variant`](../Audit/Reduction/Variant.lean) también es distinto en su construcción y en las garantías que se prueban. No se transfiere su cota inferior al B original.
+
+## Cuatro significados de simular
 
 | Requisito | Teorema comprobado |
 | --- | --- |
 | Mantener la misma ejecución de cada programa, o solo su aceptación | [`sameBehavior_iff` y `sameAcceptance_iff`](../Audit/Simulation.lean) caracterizan exactamente al oráculo vacío. |
 | Reproducir en tiempo polinómico las respuestas de este programa de SAT con algún programa ordinario | [`implementation_iff_np`](../Audit/Verdict.lean) equivale a P = NP. |
 | Para cada decisor polinómico con O, encontrar algún decisor ordinario polinómico para el mismo lenguaje | [`simulation_iff`](../Audit/Results.lean) equivale a que el lenguaje del oráculo esté en P. Para A equivale a la cadena ordinaria completa. |
+| Simular cada configuración de toda máquina durante un número arbitrario de pasos, con un programa y un polinomio comunes | [`Universal.simulator_iff`](../Audit/Universal/Change.lean) caracteriza la existencia de ese simulador. [`Universal.universal_simulator`](../Audit/Universal/Run.lean) lo verifica cuando conserva el oráculo de la máquina simulada. |
 
-El último predicado tiene cuantificadores «para cada programa, reloj y lenguaje, existen un programa y un reloj». No se exige un compilador efectivo que devuelva esos dos testigos a partir del primero.
+La tercera fila tiene cuantificadores «para cada programa, reloj y lenguaje, existen un programa y un reloj». No exige un compilador efectivo que devuelva esos dos testigos a partir del primero. La última fila sí cuantifica primero sobre un único simulador. La [auditoría de las garantías comunes](Reduccion.md) especifica la codificación de la entrada y la cota comprobada.
 
 ## Referencias conceptuales
 

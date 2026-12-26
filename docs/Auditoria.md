@@ -1,23 +1,23 @@
 # Auditoría del argumento
 
-[Inicio](../README.md) · [Lógica modal](Modal.md) · [Modelo de computación](Modelo.md) · [Índice](Indice.md)
+[Inicio](../README.md) · [Reducción principal](Reduccion.md) · [Árbol modal](Derivacion.md) · [Máquinas](Modelo.md) · [Dependencias](Dependencias.md)
 
 ## Qué se ha comprobado
 
 El artículo *Proving P=NP=PSPACE Through Relativization in Paraconsistent Logic* propone seleccionar un oráculo que produzca una igualdad y trasladar esa igualdad al caso ordinario. La cuestión lógica es si esa selección y ese traslado son inferencias válidas. La cuestión matemática es qué habría que probar para que la fórmula resultante exprese una igualdad extensional de clases de lenguajes.
 
-La auditoría parte del texto facilitado por su autor. El texto no especifica reglas, conectivos modales, marcos ni codificación de máquinas. Se estudia una lectura modal paraconsistente, se construye un segundo cálculo que permite el traslado y se analiza la cuantificación sobre **al menos un sistema**, incluso con otro lenguaje. Estas elecciones de formalización se distinguen de las afirmaciones del texto.
+La auditoría parte del texto facilitado por su autor. El texto no especifica reglas, conectivos modales, marcos ni codificación de máquinas. Se comparan varios cálculos modales paraconsistentes y se analiza la cuantificación sobre **al menos un sistema**, incluso con otro lenguaje. Estas elecciones de formalización se distinguen de las afirmaciones del texto.
 
-El dictamen principal es [`Audit.Verdict.modal_audit`](../Audit/Verdict.lean#L24). Tiene un tipo cerrado, sin parámetros que den por verdaderas las igualdades ordinarias.
+El dictamen sobre el artículo original es [`Audit.Verdict.modal_audit`](../Audit/Verdict.lean#L24). La [reducción ampliada](Reduccion.md) tiene como punto de entrada [`Audit.Reduction.main_reduction`](../Audit/Reduction/Main.lean). Se pueden consultar las [firmas y dependencias de todos los resultados](Dependencias.md). Los dictámenes principales tienen tipos cerrados y no reciben como hipótesis las igualdades ordinarias.
 
 ## Reconstrucción
 
-En [`Argument`](../Audit/Argument.lean), $p$ designa la comparación de P con NP y $q$ la comparación de P con PSPACE. Ambas se evalúan en un punto. El operador $@_i$ cambia el punto de evaluación al nombre $i$. El nombre $o$ denota el mundo ordinario, $A$ el de TQBF y $B$ el del oráculo que separa las clases. La negación $¬$ en las fórmulas siguientes es la conectiva de la lógica objeto.
+En [`Argument`](../Audit/Argument.lean), $p$ designa la comparación de P con NP y $q$ la comparación de P con PSPACE. Ambas se evalúan en un punto. El operador $@_i$ cambia el punto de evaluación al nombre $i$. El nombre $o$, también escrito 0, denota el mundo ordinario, $A$ el de TQBF y $B$ el del oráculo que separa las clases. La negación $¬$ en las fórmulas siguientes es la conectiva de la lógica objeto.
 
 | Parte | Fórmula | Definición |
 | --- | --- | --- |
 | Primer argumento | $@_A p,\, ¬@_B p$ | `barrier` |
-| Concesión de todos los resultados relativizados | $\Gamma = \{ @_A q,\, @_A p,\, ¬@_B p \}$ | `premises` |
+| Las tres premisas del artículo | $\Gamma = \{ @_A q,\, @_A p,\, ¬@_B p \}$ | `premises` |
 | Conclusión conjunta | $G = @_o p \land @_o q$ | `goal` |
 
 En [`Article.comparisonAt`](../Audit/Article.lean), la interpretación de $p$ en un oráculo $O$ es `PWith O = NPWith O`. La de $q$ es `PWith O = PSPACEWith O`. [`Article.conclusion_chain`](../Audit/Article.lean) prueba que la conjunción ordinaria equivale a P = NP y NP = PSPACE.
@@ -35,6 +35,14 @@ En [`Article.comparisonAt`](../Audit/Article.lean), la interpretación de $p$ en
 | La completitud de TQBF da Pᴬ = PSPACEᴬ. | Resultado verificado. La prueba incluye la reducción desde PSPACE y la simulación de consultas en espacio polinómico. | [`Results.tqbf_complete`, `hardness_direction` y `A_chain`](../Audit/Results.lean) |
 | «The behavior of machines with oracles would be exactly the same as in the world without oracles.» | La invariancia del mismo programa y la de su aceptación fallan para A. Permitir cambiar de programa conduce a otra obligación. | [`Verdict.oracle_algorithm`](../Audit/Verdict.lean#L116), [`Results.simulation_A_iff`](../Audit/Results.lean) |
 | Se concluye P = NP = PSPACE. | Existe un cálculo paraconsistente que deriva la fórmula. La corrección del paso hacia las clases ordinarias sigue pendiente. | [`Reports.syntactic_witness`](../Audit/Logic/ReportAdequacy.lean#L39), [`Arbitrary.unknown_iff`](../Audit/Arbitrary.lean#L90) |
+
+## El papel exacto de la equivalencia
+
+El artículo puede entender la equivalencia como un bicondicional material, como dos reglas con las premisas ya disponibles o como una identificación válida para cualquier fórmula. [Equivalencia](Equivalencia.md) muestra que las tres lecturas tienen consecuencias diferentes.
+
+* Con el bicondicional material, una objeción al antecedente puede sostener el condicional aunque falte apoyo a la conclusión. [`detachment_iff`](../Audit/Reduction/Equivalence.lean) da la condición exacta para poder separar el consecuente para todo valor de destino.
+* En un cálculo con identidad, debilitamiento y corte, el intercambio con contexto entre una premisa ya demostrada y la meta tiene la fuerza de la meta. [`article_iff`](../Audit/Reduction/Equivalence.lean) aplica esta observación a las dos comparaciones.
+* Se verificó un [cálculo con identificación de A y 0](../Audit/Reduction/Identification.lean). Intercambiar también las fórmulas negativas obliga a devolver a A la objeción recibida en 0. En la interpretación de las máquinas, la igualdad en A ya está probada. Así se localiza un fallo de corrección en una fuente conocida.
 
 ## Dos posibilidades y una contradicción
 
@@ -67,6 +75,8 @@ El [explorador interactivo](Explorador.html) ofrece las cuatro opciones de cada 
 
 El caso con recepción permite precisar el coste de «elegir» la respuesta favorable. [`Operational.reported_answer`](../Audit/Operational.lean#L58) exhibe una observación de una ejecución real, de duración acotada. Su aceptación recibe los dos signos en la semántica de informes. Al ejecutar el programa con el oráculo vacío, la salida es `some false`. Seleccionar el signo positivo en el registro de informes no modifica la ejecución.
 
+El [árbol completo](Derivacion.md) especifica los pasos y la procedencia de las hojas. [`Inbox.exact_goal` e `Inbox.exact_joint`](../Audit/Reduction/Provenance.lean) distinguen qué premisas hacen falta para la conclusión positiva y para la conjunción con la objeción. La cota mínima de tres recepciones se demuestra solo para el fragmento tipado. Las condiciones sobre las premisas se prueban para el cálculo reforzado completo.
+
 ## «Aunque sea un sistema conocido o desconocido»
 
 Lean verifica la existencia literal mediante [`Arbitrary.unknown_exists`](../Audit/Arbitrary.lean#L74). El testigo modal más informativo es el de recepción. Su regla se aplica a cada literal con independencia del nombre del problema. El cálculo no contiene una regla que mencione P, NP, PSPACE, SAT o TQBF.
@@ -85,6 +95,8 @@ La dirección hacia la derecha aplica corrección a premisas ya verificadas sobr
 
 Esta equivalencia localiza la obligación pendiente. Demostrar solo el lado existencial sin condición de corrección acredita una propiedad del cálculo elegido. La lectura fiel requiere además una justificación que conecte los informes con los lenguajes decididos.
 
+La dirección negativa necesita otra distinción. Designar una objeción no basta para afirmar una separación extensional. [`Unknown.unknown_negative_iff`](../Audit/Reduction/Unknown.lean) exige certificación de las objeciones y caracteriza la existencia correspondiente por P ≠ NP. `unknown_bare` permite derivar ambos signos sin ese contrato. `no_pair` demuestra que las dos lecturas certificadas opuestas son incompatibles, incluso permitiendo sistemas diferentes.
+
 ## Obligaciones matemáticas pendientes
 
 | Lo que se quiere obtener | Caracterización probada | Qué queda por establecer |
@@ -93,6 +105,8 @@ Esta equivalencia localiza la obligación pendiente. Demostrar solo el lado exis
 | P = PSPACE y, por inclusión, la cadena completa | `P TQBF` | Un decisor ordinario de TQBF con tiempo polinómico, o una prueba de su existencia. |
 | Trasladar la comparación de A al mundo ordinario con A fijo | `concreteTransfer c ↔ comparisonAt empty c` | Justificar la comparación ordinaria correspondiente. |
 | Reproducir todas las respuestas del programa de SAT con otro programa ordinario | `OrdinarySATImplementation ↔ P = NP` | Permitir cambiar el programa no proporciona la prueba de la cota. |
+| Obtener P ≠ NP usando el testigo unario de B | [`UnaryBridge ↔ NP (U B)`](../Audit/Reduction/Witness.lean) | La cota `¬P (U B)` ya está probada. La pertenencia a NP ordinaria sigue abierta. |
+| Justificar la contraposición desde B por la ley positiva | [`EqualityLaw .np ↔ P ≠ NP`](../Audit/Reduction/Quantifiers.lean) | El paso lógico es válido bajo esa ley. Falta la ley para la comparación ordinaria. |
 | Simular en tiempo polinómico todos los lenguajes de Pᴬ | `PolynomialSimulation A ↔ ordinaryConclusion` | Construir o demostrar las simulaciones en el modelo ordinario. |
 
 Las equivalencias anteriores están en [`Verdict.open_obligations`](../Audit/Verdict.lean#L134) y [`Verdict.oracle_algorithm`](../Audit/Verdict.lean#L116). El transporte para **todo** oráculo sí se refuta en [`Results.no_uniform_transfer`](../Audit/Results.lean). El caso fijo de B da [`Article.B_transfer_price`](../Audit/Article.lean), que equivale a la separación ordinaria para P frente a NP.

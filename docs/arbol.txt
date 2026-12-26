@@ -1,0 +1,17 @@
+((@0 p ∧ @0 q) ∧ ¬@0 p)  [conjunción]
+├─ (@0 p ∧ @0 q)  [conjunción]
+│  ├─ @0 p  [recepción en 0]
+│  │  └─ ◇p  [posibilidad]
+│  │     └─ @A p  [premisa 1]
+│  └─ @0 q  [recepción en 0]
+│     └─ ◇q  [posibilidad]
+│        └─ @A q  [premisa 0]
+└─ ¬@0 p  [sacar ¬ de @]
+   └─ @0 ¬p  [recepción en 0]
+      └─ ◇¬p  [posibilidad]
+         └─ @B ¬p  [introducir ¬ tras @]
+            └─ ¬@B p  [premisa 2]
+
+Índices de las hojas [1, 0, 2]
+Recepciones en 0 por la conclusión del artículo  2
+Recepciones en 0 por la objeción                 1

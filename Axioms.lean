@@ -170,6 +170,7 @@ import Audit
 #print axioms Audit.Compiler.prefix_agrees
 #print axioms Audit.Compiler.run_paths
 #print axioms Audit.Compiler.finite_paths
+#print axioms Audit.Compiler.can_simulatePath_using
 #print axioms Audit.Compiler.can_simulatePath
 #print axioms Audit.Compiler.NP_subset_PSPACE
 #print axioms Audit.Compiler.complete_collapse
@@ -371,6 +372,56 @@ import Audit
 #print axioms Audit.Existence.minimal_faithful_iff
 #print axioms Audit.Existence.faithful_iff_tqbf
 
+-- Audit/Exp/Bounds.lean
+#print axioms Audit.Exponential.SingleExp.polynomial
+#print axioms Audit.Exponential.SingleExp.power
+#print axioms Audit.Exponential.SingleExp.enlarge
+#print axioms Audit.Exponential.SingleExp.mul
+#print axioms Audit.Exponential.SingleExp.add
+#print axioms Audit.Exponential.SingleExp.after
+#print axioms Audit.Exponential.SingleExp.clock
+#print axioms Audit.Exponential.space_to_exp
+
+-- Audit/Exp/Complete.lean
+#print axioms Audit.Exponential.zero_prefix
+#print axioms Audit.Exponential.instance_length
+#print axioms Audit.Exponential.can_instance
+#print axioms Audit.Exponential.can_rebuild
+#print axioms Audit.Exponential.rebuild_spec
+#print axioms Audit.Exponential.can_bounded
+#print axioms Audit.Exponential.E_in_EXP
+#print axioms Audit.Exponential.E_correct
+#print axioms Audit.Exponential.E_hard
+#print axioms Audit.Exponential.exp_complete_exists
+#print axioms Audit.Exponential.exp_lower_TQBF_iff
+
+-- Audit/Exp/Hierarchy.lean
+#print axioms Audit.Exponential.can_selfInput
+#print axioms Audit.Exponential.self_spec
+#print axioms Audit.Exponential.uniform_invert
+#print axioms Audit.Exponential.self_word
+#print axioms Audit.Exponential.diagonal_outside
+#print axioms Audit.Exponential.uniform_time_hierarchy
+#print axioms Audit.Exponential.time_hierarchy
+
+-- Audit/Exp/Padding.lean
+#print axioms Audit.Exponential.double_trace
+#print axioms Audit.Exponential.padding_trace
+#print axioms Audit.Exponential.storage_exp
+#print axioms Audit.Exponential.padding_machine
+#print axioms Audit.Exponential.uniform_padding
+#print axioms Audit.Exponential.padding_exp
+#print axioms Audit.Exponential.padding_iff
+
+-- Audit/Exp/Substitution.lean
+#print axioms Audit.Exponential.approx_agrees
+#print axioms Audit.Exponential.can_advance
+#print axioms Audit.Exponential.can_traceAt
+#print axioms Audit.Exponential.can_answer
+#print axioms Audit.Exponential.space_oracle_exp
+#print axioms Audit.Exponential.exp_chain
+#print axioms Audit.Exponential.exp_complete_collapse
+
 -- Audit/Hardness/Actions.lean
 #print axioms Audit.Hardness.eval_assign
 #print axioms Audit.Hardness.eval_copy
@@ -512,6 +563,131 @@ import Audit
 #print axioms Audit.Hardness.scope_dispatch
 #print axioms Audit.Hardness.scope_transition
 
+-- Audit/Hierarchy/Classes.lean
+#print axioms Audit.Hierarchy.initial_bound
+#print axioms Audit.Hierarchy.constructible_size
+#print axioms Audit.Hierarchy.Constructible.grows
+#print axioms Audit.Hierarchy.LittleO.with_constant
+#print axioms Audit.Hierarchy.small_prefix
+#print axioms Audit.Hierarchy.inclusion
+#print axioms Audit.Hierarchy.pure_space
+#print axioms Audit.Hierarchy.space_decider
+
+-- Audit/Hierarchy/Cycle.lean
+#print axioms Audit.Hierarchy.linear_next
+#print axioms Audit.Hierarchy.bounded_trajectory
+#print axioms Audit.Hierarchy.repeat_config
+#print axioms Audit.Hierarchy.meet_at
+#print axioms Audit.Hierarchy.trajectory_meets
+
+-- Audit/Hierarchy/Detector.lean
+#print axioms Audit.Hierarchy.linear_init
+#print axioms Audit.Hierarchy.linear_check
+#print axioms Audit.Hierarchy.linear_move
+#print axioms Audit.Hierarchy.check_spec
+#print axioms Audit.Hierarchy.move_spec
+#print axioms Audit.Hierarchy.state_bound
+#print axioms Audit.Hierarchy.stop_trace
+#print axioms Audit.Hierarchy.detector
+#print axioms Audit.Hierarchy.simulates
+#print axioms Audit.Hierarchy.complement
+
+-- Audit/Hierarchy/Examples.lean
+#print axioms Audit.Hierarchy.to_square
+#print axioms Audit.Hierarchy.linear_constructible
+#print axioms Audit.Hierarchy.square_trace
+#print axioms Audit.Hierarchy.square_constructible
+#print axioms Audit.Hierarchy.linear_little_square
+#print axioms Audit.Hierarchy.linear_vs_square
+#print axioms Audit.Hierarchy.no_input_room
+#print axioms Audit.Hierarchy.sublinear
+#print axioms Audit.Hierarchy.pspace_union
+
+-- Audit/Hierarchy/Linear.lean
+#print axioms Audit.Hierarchy.fromTime
+#print axioms Audit.Hierarchy.Linear.output
+#print axioms Audit.Hierarchy.Linear.comp
+#print axioms Audit.Hierarchy.Linear.pair
+#print axioms Audit.Hierarchy.Linear.congr
+#print axioms Audit.Hierarchy.Linear.recode
+#print axioms Audit.Hierarchy.lin_id
+#print axioms Audit.Hierarchy.lin_bits
+#print axioms Audit.Hierarchy.Linear.decode
+#print axioms Audit.Hierarchy.lin_const
+#print axioms Audit.Hierarchy.lin_fst
+#print axioms Audit.Hierarchy.lin_snd
+#print axioms Audit.Hierarchy.Linear.fst
+#print axioms Audit.Hierarchy.Linear.snd
+#print axioms Audit.Hierarchy.lin_select
+#print axioms Audit.Hierarchy.Linear.cond
+#print axioms Audit.Hierarchy.Linear.not
+#print axioms Audit.Hierarchy.Linear.and
+#print axioms Audit.Hierarchy.Linear.or
+
+-- Audit/Hierarchy/Loop.lean
+#print axioms Audit.Hierarchy.lin_cons
+#print axioms Audit.Hierarchy.Linear.cons
+#print axioms Audit.Hierarchy.lin_tail
+#print axioms Audit.Hierarchy.lin_head
+#print axioms Audit.Hierarchy.Linear.tail
+#print axioms Audit.Hierarchy.Linear.head
+#print axioms Audit.Hierarchy.Linear.isEmpty
+#print axioms Audit.Hierarchy.lin_query
+#print axioms Audit.Hierarchy.Linear.succ
+#print axioms Audit.Hierarchy.Linear.pred
+#print axioms Audit.Hierarchy.Linear.isZero
+#print axioms Audit.Hierarchy.bounded_loop
+#print axioms Audit.Hierarchy.Linear.loop
+
+-- Audit/Hierarchy/Memory.lean
+#print axioms Audit.Hierarchy.insert_space
+#print axioms Audit.Hierarchy.save_space
+#print axioms Audit.Hierarchy.swap_space
+#print axioms Audit.Hierarchy.pair_space
+
+-- Audit/Hierarchy/Read.lean
+#print axioms Audit.Hierarchy.lin_strip
+#print axioms Audit.Hierarchy.lin_first
+#print axioms Audit.Hierarchy.lin_rest
+#print axioms Audit.Hierarchy.lin_readRow
+#print axioms Audit.Hierarchy.lin_scan
+#print axioms Audit.Hierarchy.lin_lookup
+#print axioms Audit.Hierarchy.Linear.fieldsOf
+#print axioms Audit.Hierarchy.Linear.config
+#print axioms Audit.Hierarchy.Linear.pc
+#print axioms Audit.Hierarchy.Linear.x
+#print axioms Audit.Hierarchy.Linear.y
+#print axioms Audit.Hierarchy.Linear.stopped
+#print axioms Audit.Hierarchy.Linear.result
+#print axioms Audit.Hierarchy.lin_running
+#print axioms Audit.Hierarchy.lin_stopped
+#print axioms Audit.Hierarchy.lin_start
+#print axioms Audit.Hierarchy.lin_needs
+#print axioms Audit.Hierarchy.lin_request
+#print axioms Audit.Hierarchy.lin_update
+#print axioms Audit.Hierarchy.lin_dispatch
+
+-- Audit/Hierarchy/Separation.lean
+#print axioms Audit.Hierarchy.padded_input
+#print axioms Audit.Hierarchy.hierarchy_language
+#print axioms Audit.Hierarchy.space_hierarchy
+#print axioms Audit.Hierarchy.relativizes
+#print axioms Audit.Hierarchy.ordinary_DSPACE
+
+-- Audit/Hierarchy/Words.lean
+#print axioms Audit.Hierarchy.grow_trace
+#print axioms Audit.Hierarchy.lin_recurse
+#print axioms Audit.Hierarchy.Linear.add
+#print axioms Audit.Hierarchy.Linear.sub
+#print axioms Audit.Hierarchy.Linear.eqNat
+#print axioms Audit.Hierarchy.Linear.le
+#print axioms Audit.Hierarchy.lin_length
+#print axioms Audit.Hierarchy.Linear.length
+#print axioms Audit.Hierarchy.Linear.reverse
+#print axioms Audit.Hierarchy.Linear.eqBool
+#print axioms Audit.Hierarchy.trim_trace
+#print axioms Audit.Hierarchy.lin_eq
+
 -- Audit/Logic/Adequacy.lean
 #print axioms Audit.Modal.adequacy
 #print axioms Audit.Modal.finite_countermodel
@@ -643,6 +819,7 @@ import Audit
 #print axioms Audit.Modal.Reports.other
 #print axioms Audit.Modal.Reports.at_summary
 #print axioms Audit.Modal.Reports.generated_iff
+#print axioms Audit.Modal.Reports.below_eval
 #print axioms Audit.Modal.Reports.upwards
 #print axioms Audit.Modal.Reports.stable
 #print axioms Audit.Modal.Reports.transfer
@@ -815,6 +992,335 @@ import Audit
 #print axioms Audit.Reception.positive_price
 #print axioms Audit.Reception.directed_witness
 
+-- Audit/Reduction/Barrier.lean
+#print axioms Audit.Reduction.Barrier.external_iff
+#print axioms Audit.Reduction.Barrier.actual_mixed
+#print axioms Audit.Reduction.Barrier.coexist_iff
+#print axioms Audit.Reduction.Barrier.absence_iff
+#print axioms Audit.Reduction.Barrier.actual
+#print axioms Audit.Reduction.Barrier.forced
+#print axioms Audit.Reduction.Barrier.total_formula
+#print axioms Audit.Reduction.Barrier.absence_scheme
+#print axioms Audit.Reduction.Barrier.both_directions
+
+-- Audit/Reduction/Calculi.lean
+#print axioms Audit.Reduction.Inbox.scheme_spec
+#print axioms Audit.Reduction.Inbox.adequacy
+#print axioms Audit.Reduction.Inbox.calculus_eq
+#print axioms Audit.Reduction.Denial.clash_iff
+#print axioms Audit.Reduction.Denial.exception_iff
+#print axioms Audit.Reduction.Denial.adequacy
+#print axioms Audit.Reduction.Denial.calculus_eq
+
+-- Audit/Reduction/Denial.lean
+#print axioms Audit.Reduction.Denial.stable
+#print axioms Audit.Reduction.Denial.example_models
+#print axioms Audit.Reduction.Denial.without_barrier
+#print axioms Audit.Reduction.Denial.with_barrier
+#print axioms Audit.Reduction.Denial.no_B_transfer
+#print axioms Audit.Reduction.Denial.no_A_transfer
+#print axioms Audit.Reduction.Denial.not_explosive
+#print axioms Audit.Reduction.Denial.system
+#print axioms Audit.Reduction.Denial.modality
+#print axioms Audit.Reduction.Denial.not_sound
+#print axioms Audit.Reduction.Denial.audit
+
+-- Audit/Reduction/Derivation.lean
+#print axioms Audit.Reduction.Inbox.leaves
+#print axioms Audit.Reduction.Inbox.explicit_derivation
+#print axioms Audit.Reduction.Inbox.reception_required
+#print axioms Audit.Reduction.Inbox.test_model
+#print axioms Audit.Reduction.Inbox.no_explosion_after_delivery
+#print axioms Audit.Reduction.Inbox.delivery_price
+#print axioms Audit.Reduction.Inbox.no_concrete_delivery
+
+-- Audit/Reduction/Dual.lean
+#print axioms Audit.Reduction.Dual.involution
+#print axioms Audit.Reduction.Dual.twice
+#print axioms Audit.Reduction.Dual.eval_swap
+#print axioms Audit.Reduction.Dual.designation
+#print axioms Audit.Reduction.Dual.reverse_order
+#print axioms Audit.Reduction.Dual.generated_iff
+
+-- Audit/Reduction/Equivalence.lean
+#print axioms Audit.Reduction.Equivalence.base_spec
+#print axioms Audit.Reduction.Equivalence.context_iff
+#print axioms Audit.Reduction.Equivalence.article_iff
+#print axioms Audit.Reduction.Equivalence.reports_direction
+#print axioms Audit.Reduction.Equivalence.context_matters
+#print axioms Audit.Reduction.Equivalence.material_value
+#print axioms Audit.Reduction.Equivalence.detachment_iff
+#print axioms Audit.Reduction.Equivalence.detach_if_consistent
+#print axioms Audit.Reduction.Equivalence.material_all_iff
+#print axioms Audit.Reduction.Equivalence.named_of_absence
+#print axioms Audit.Reduction.Equivalence.every_named
+#print axioms Audit.Reduction.Equivalence.material_without_transfer
+#print axioms Audit.Reduction.Equivalence.exchange_without_material
+#print axioms Audit.Reduction.Equivalence.independent_readings
+#print axioms Audit.Reduction.Equivalence.return_objection
+
+-- Audit/Reduction/Experiment.lean
+#print axioms Audit.Reduction.Experiment.adequate
+#print axioms Audit.Reduction.Experiment.denials
+#print axioms Audit.Reduction.Experiment.receives
+#print axioms Audit.Reduction.Experiment.common
+#print axioms Audit.Reduction.Experiment.atName_spec
+#print axioms Audit.Reduction.Experiment.all_selected
+#print axioms Audit.Reduction.Experiment.selected_iff
+#print axioms Audit.Reduction.Experiment.shrink
+#print axioms Audit.Reduction.Experiment.omitted
+#print axioms Audit.Reduction.Experiment.isolated_ok
+#print axioms Audit.Reduction.Experiment.possibility
+#print axioms Audit.Reduction.Experiment.at_zero
+#print axioms Audit.Reduction.Experiment.low_model
+#print axioms Audit.Reduction.Experiment.at_B
+#print axioms Audit.Reduction.Experiment.no_neg_q
+#print axioms Audit.Reduction.Experiment.conjunction
+#print axioms Audit.Reduction.Experiment.split_model
+#print axioms Audit.Reduction.Experiment.uniform_absence
+#print axioms Audit.Reduction.Experiment.absence_checked
+#print axioms Audit.Reduction.Experiment.modality_checked
+#print axioms Audit.Reduction.Experiment.extra_checked
+#print axioms Audit.Reduction.Experiment.high_out_model
+#print axioms Audit.Reduction.Experiment.against_A
+#print axioms Audit.Reduction.Experiment.answer_spec
+
+-- Audit/Reduction/Identification.lean
+#print axioms Audit.Reduction.Identification.stable
+#print axioms Audit.Reduction.Identification.rename_spec
+#print axioms Audit.Reduction.Identification.duplicate_distinct
+#print axioms Audit.Reduction.Identification.duplicate_eval
+#print axioms Audit.Reduction.Identification.duplicate_models
+#print axioms Audit.Reduction.Identification.adequacy
+#print axioms Audit.Reduction.Identification.calculus_eq
+#print axioms Audit.Reduction.Identification.example_models
+#print axioms Audit.Reduction.Identification.system
+#print axioms Audit.Reduction.Identification.modal
+#print axioms Audit.Reduction.Identification.extends_inbox
+#print axioms Audit.Reduction.Identification.exchange
+#print axioms Audit.Reduction.Identification.objection_at_A
+#print axioms Audit.Reduction.Identification.strict_extension
+#print axioms Audit.Reduction.Identification.not_explosive
+#print axioms Audit.Reduction.Identification.cost
+#print axioms Audit.Reduction.Identification.audit
+
+-- Audit/Reduction/Invariant.lean
+#print axioms Audit.Reduction.Global.homogeneous
+#print axioms Audit.Reduction.Global.dia_value
+#print axioms Audit.Reduction.Global.box_value
+#print axioms Audit.Reduction.Global.eval_project
+#print axioms Audit.Reduction.Global.constant_models
+#print axioms Audit.Reduction.Global.eval_constant
+#print axioms Audit.Reduction.Global.adequate
+#print axioms Audit.Reduction.Global.proof_eq
+#print axioms Audit.Reduction.Global.stable
+#print axioms Audit.Reduction.Global.no_explosion
+#print axioms Audit.Reduction.Global.system
+#print axioms Audit.Reduction.Global.exchange
+#print axioms Audit.Reduction.Global.modal_cost
+#print axioms Audit.Reduction.Global.transfer_B
+#print axioms Audit.Reduction.Global.positive_result
+#print axioms Audit.Reduction.Global.negative_result
+#print axioms Audit.Reduction.Global.article_nontrivial
+#print axioms Audit.Reduction.Global.not_sound_for_machines
+#print axioms Audit.Reduction.Global.hypothetical_reduction
+
+-- Audit/Reduction/Main.lean
+#print axioms Audit.Reduction.reports_with_sources
+#print axioms Audit.Reduction.explicit_report
+#print axioms Audit.Reduction.equivalence_audit
+#print axioms Audit.Reduction.main_reduction
+#print axioms Audit.Reduction.erasure_tasks
+#print axioms Audit.Reduction.simulation_audit
+#print axioms Audit.Reduction.absence_audit
+#print axioms Audit.Reduction.positive_controls
+
+-- Audit/Reduction/Maps.lean
+#print axioms Audit.Reduction.Maps.extension_mono
+#print axioms Audit.Reduction.Maps.interpolate
+#print axioms Audit.Reduction.Maps.endpoints
+#print axioms Audit.Reduction.Maps.congruence
+#print axioms Audit.Reduction.Maps.transport_iff
+#print axioms Audit.Reduction.Maps.mere_function
+#print axioms Audit.Reduction.Maps.preserves_separation
+#print axioms Audit.Reduction.Maps.roundtrip
+#print axioms Audit.Reduction.Maps.maps_iff_law
+#print axioms Audit.Reduction.Maps.direction
+#print axioms Audit.Reduction.Maps.no_two_way
+#print axioms Audit.Reduction.Maps.map_vs_program
+
+-- Audit/Reduction/Method.lean
+#print axioms Audit.Reduction.common_facts
+#print axioms Audit.Reduction.at_zero
+#print axioms Audit.Reduction.uniform_inclusions
+#print axioms Audit.Reduction.no_uniform_polarity
+#print axioms Audit.Reduction.common_facts_insufficient
+#print axioms Audit.Reduction.common_facts_distinguishable
+#print axioms Audit.Reduction.unary_bridge_implies
+#print axioms Audit.Reduction.unary_zero
+#print axioms Audit.Reduction.unary_zero_in_P
+#print axioms Audit.Reduction.unary_change
+#print axioms Audit.Reduction.if_B_is_easy
+#print axioms Audit.Reduction.unary_same_program_fails
+
+-- Audit/Reduction/Polarity.lean
+#print axioms Audit.Reduction.box_as_all
+#print axioms Audit.Reduction.dia_as_exists
+#print axioms Audit.Reduction.box_support_iff
+#print axioms Audit.Reduction.homogeneous_iff_atoms
+#print axioms Audit.Reduction.box_value_iff
+#print axioms Audit.Reduction.concrete_laws
+#print axioms Audit.Reduction.oneSided_box
+#print axioms Audit.Reduction.oneSided_premises
+#print axioms Audit.Reduction.oneSided_total
+#print axioms Audit.Reduction.oneSided_not_full
+#print axioms Audit.Reduction.object_countermodels
+#print axioms Audit.Reduction.no_concrete_box_support
+#print axioms Audit.Reduction.no_concrete_box_value
+
+-- Audit/Reduction/PositiveQuery.lean
+#print axioms Audit.Reduction.unaryTest_spec
+#print axioms Audit.Reduction.can_unaryTest
+#print axioms Audit.Reduction.can_nested
+#print axioms Audit.Reduction.nested_spec
+#print axioms Audit.Reduction.positive_query
+#print axioms Audit.Reduction.easier_bridge
+#print axioms Audit.Reduction.collapse_cost
+
+-- Audit/Reduction/Provenance.lean
+#print axioms Audit.Reduction.Inbox.constant_models
+#print axioms Audit.Reduction.Inbox.omit_models
+#print axioms Audit.Reduction.Inbox.needs_positive
+#print axioms Audit.Reduction.Inbox.needs_negative
+#print axioms Audit.Reduction.Inbox.deliver_positive
+#print axioms Audit.Reduction.Inbox.deliver_negative
+#print axioms Audit.Reduction.Inbox.exact_positive
+#print axioms Audit.Reduction.Inbox.exact_negative
+#print axioms Audit.Reduction.Inbox.and_iff
+#print axioms Audit.Reduction.Inbox.exact_goal
+#print axioms Audit.Reduction.Inbox.exact_joint
+#print axioms Audit.Reduction.Inbox.premise_cost
+#print axioms Audit.Reduction.Inbox.provenance
+#print axioms Audit.Reduction.Inbox.optimal
+
+-- Audit/Reduction/Quantifiers.lean
+#print axioms Audit.Reduction.specialize_zero
+#print axioms Audit.Reduction.all_iff_forward
+#print axioms Audit.Reduction.reflect_one_iff
+#print axioms Audit.Reduction.invariant_iff
+#print axioms Audit.Reduction.contra_at
+#print axioms Audit.Reduction.contra_converse
+#print axioms Audit.Reduction.opposite_polarity
+#print axioms Audit.Reduction.opposite_polarity_neg
+#print axioms Audit.Reduction.invariant_both
+#print axioms Audit.Reduction.quantifier_countermodel
+#print axioms Audit.Reduction.invalid_syllogism
+#print axioms Audit.Reduction.machine_countermodel
+#print axioms Audit.Reduction.B_reduction
+#print axioms Audit.Reduction.A_reduction
+#print axioms Audit.Reduction.universal_results_fail
+#print axioms Audit.Reduction.equality_law_iff
+#print axioms Audit.Reduction.separation_law_iff
+#print axioms Audit.Reduction.absolute_impossible
+#print axioms Audit.Reduction.incompatible_laws
+#print axioms Audit.Reduction.written_step_iff
+#print axioms Audit.Reduction.np_laws
+#print axioms Audit.Reduction.space_laws
+
+-- Audit/Reduction/Reception.lean
+#print axioms Audit.Reduction.Inbox.common_sign
+#print axioms Audit.Reduction.Inbox.stable
+#print axioms Audit.Reduction.Inbox.example_models
+#print axioms Audit.Reduction.Inbox.example_premises
+#print axioms Audit.Reduction.Inbox.system
+#print axioms Audit.Reduction.Inbox.modality
+#print axioms Audit.Reduction.Inbox.without_barrier
+#print axioms Audit.Reduction.Inbox.receive
+#print axioms Audit.Reduction.Inbox.no_uniform_forward
+#print axioms Audit.Reduction.Inbox.audit
+
+-- Audit/Reduction/Repair.lean
+#print axioms Audit.Reduction.signed_contra
+#print axioms Audit.Reduction.signed_dual
+#print axioms Audit.Reduction.repair_from_B
+#print axioms Audit.Reduction.repair_from_A
+#print axioms Audit.Reduction.forced_gap
+#print axioms Audit.Reduction.gap_possible
+#print axioms Audit.Reduction.designated_laws
+#print axioms Audit.Reduction.material_no_transfer
+
+-- Audit/Reduction/Sources.lean
+#print axioms Audit.Reduction.Sources.existential_iff
+#print axioms Audit.Reduction.Sources.additional_sign
+#print axioms Audit.Reduction.Sources.one_source_both
+#print axioms Audit.Reduction.Sources.in_inbox
+#print axioms Audit.Reduction.Sources.extra_inbox
+#print axioms Audit.Reduction.Sources.high_model
+#print axioms Audit.Reduction.Sources.disjunction_only
+#print axioms Audit.Reduction.Sources.actual_reports
+#print axioms Audit.Reduction.Sources.reception_alone
+
+-- Audit/Reduction/Steps.lean
+#print axioms Audit.Reduction.Inbox.delivery_iff
+#print axioms Audit.Reduction.Inbox.Tree.sound
+#print axioms Audit.Reduction.Inbox.Tree.reports
+#print axioms Audit.Reduction.Inbox.Tree.tableau
+#print axioms Audit.Reduction.Inbox.Tree.from_mem
+
+-- Audit/Reduction/Unary.lean
+#print axioms Audit.Reduction.unary_spec
+#print axioms Audit.Reduction.unary_ones
+#print axioms Audit.Reduction.unary_empty
+#print axioms Audit.Reduction.unary_take
+#print axioms Audit.Reduction.unary_collect
+#print axioms Audit.Reduction.unary_restore
+#print axioms Audit.Reduction.unary_query
+#print axioms Audit.Reduction.unary_output
+#print axioms Audit.Reduction.unary_only_query
+#print axioms Audit.Reduction.reject_nonunary
+#print axioms Audit.Reduction.unary_clock
+#print axioms Audit.Reduction.unary_machine
+#print axioms Audit.Reduction.unary_in_NP
+#print axioms Audit.Reduction.unary_stage
+#print axioms Audit.Reduction.unary_not_in_P
+#print axioms Audit.Reduction.unary_separation
+
+-- Audit/Reduction/Unknown.lean
+#print axioms Audit.Reduction.Unknown.from_B
+#print axioms Audit.Reduction.Unknown.right_iff
+#print axioms Audit.Reduction.Unknown.modal_iff
+#print axioms Audit.Reduction.Unknown.unknown_negative_iff
+#print axioms Audit.Reduction.Unknown.unknown_bare
+#print axioms Audit.Reduction.Unknown.no_pair
+
+-- Audit/Reduction/Variant.lean
+#print axioms Audit.Reduction.Variant.accepts_spec
+#print axioms Audit.Reduction.Variant.preserves
+#print axioms Audit.Reduction.Variant.defeat_other
+#print axioms Audit.Reduction.Variant.grows
+#print axioms Audit.Reduction.Variant.bound
+#print axioms Audit.Reduction.Variant.mono
+#print axioms Audit.Reduction.Variant.agrees
+#print axioms Audit.Reduction.Variant.relative_failure
+#print axioms Audit.Reduction.Variant.base_failure
+#print axioms Audit.Reduction.Variant.relative_separation
+#print axioms Audit.Reduction.Variant.dense_failure
+#print axioms Audit.Reduction.Variant.no_general_transfer
+#print axioms Audit.Reduction.Variant.alternative
+
+-- Audit/Reduction/Witness.lean
+#print axioms Audit.Reduction.negative_down
+#print axioms Audit.Reduction.unary_outside_P
+#print axioms Audit.Reduction.unary_bridge_iff
+#print axioms Audit.Reduction.unary_remaining
+#print axioms Audit.Reduction.unary_fixed_language
+#print axioms Audit.Reduction.unary_uniform_iff
+#print axioms Audit.Reduction.unary_finite_iff
+#print axioms Audit.Reduction.unary_modal_iff
+#print axioms Audit.Reduction.unary_modal_reduction
+#print axioms Audit.Reduction.original_not_robust
+#print axioms Audit.Reduction.fixed_vs_replaced
+
 -- Audit/Reduction.lean
 #print axioms Audit.Machine.execute_endQuery
 #print axioms Audit.Machine.step_endQuery
@@ -868,10 +1374,12 @@ import Audit
 
 -- Audit/Separation/Counting.lean
 #print axioms Audit.Separation.square_le_power
+#print axioms Audit.Separation.fresh_spec
 #print axioms Audit.Separation.fresh_length
 #print axioms Audit.Separation.words_count
 #print axioms Audit.Separation.words_length
 #print axioms Audit.Separation.words_unique
+#print axioms Audit.Separation.missing_spec
 #print axioms Audit.Separation.missing_word
 
 -- Audit/Separation/Diagonal.lean
@@ -879,12 +1387,18 @@ import Audit
 #print axioms Audit.Separation.det_agrees
 #print axioms Audit.Separation.seen_size
 #print axioms Audit.Separation.seen_bound
+#print axioms Audit.Separation.ones_length
+#print axioms Audit.Separation.advance_spec
+#print axioms Audit.Separation.advances
 #print axioms Audit.Separation.extend
 #print axioms Audit.Separation.stage_step
 #print axioms Audit.Separation.stage_bound
 #print axioms Audit.Separation.stage_mono
+#print axioms Audit.Separation.readAt_spec
+#print axioms Audit.Separation.B_spec
 #print axioms Audit.Separation.B_nil
 #print axioms Audit.Separation.B_agrees
+#print axioms Audit.Separation.stage_failure
 #print axioms Audit.Separation.witness_not_in_P
 #print axioms Audit.Separation.B_separates
 #print axioms Audit.Separation.separating_oracle
@@ -896,6 +1410,11 @@ import Audit
 #print axioms Audit.Separation.instr_eq
 #print axioms Audit.Separation.program_eq
 #print axioms Audit.Separation.index_injective
+#print axioms Audit.Separation.sqrt_pair
+#print axioms Audit.Separation.unpair_pair
+#print axioms Audit.Separation.decodeInstr_encode
+#print axioms Audit.Separation.readProgram_encode
+#print axioms Audit.Separation.length_le_code
 #print axioms Audit.Separation.enumerate_index
 #print axioms Audit.Separation.all_plans
 
@@ -920,6 +1439,339 @@ import Audit
 #print axioms Audit.Machine.sameBehavior_iff
 #print axioms Audit.Machine.sameAcceptance_iff
 
+-- Audit/Transfer/Accessible.lean
+#print axioms Audit.Transfer.accessible_iff
+#print axioms Audit.Transfer.accessible_zero
+#print axioms Audit.Transfer.accessible_A
+#print axioms Audit.Transfer.accessible_B
+#print axioms Audit.Transfer.accessible_finite
+#print axioms Audit.Transfer.accessible_comparison
+#print axioms Audit.Transfer.not_accessible_pair
+#print axioms Audit.Transfer.similarity_frame
+#print axioms Audit.Transfer.similarity_not_universal
+#print axioms Audit.Transfer.certified_iff
+#print axioms Audit.Transfer.checked_facts
+#print axioms Audit.Transfer.checked_premises
+#print axioms Audit.Transfer.checked_nonexplosion
+#print axioms Audit.Transfer.checked_possibility
+#print axioms Audit.Transfer.checked_zero
+#print axioms Audit.Transfer.checked_objection_not_separation
+
+-- Audit/Transfer/Certificate.lean
+#print axioms Audit.Transfer.extend_word
+#print axioms Audit.Transfer.certificate_length
+#print axioms Audit.Transfer.can_testPath
+#print axioms Audit.Transfer.testPath_spec
+#print axioms Audit.Transfer.NP_certificates
+
+-- Audit/Transfer/Certified.lean
+#print axioms Audit.Transfer.Transcript.can_bit
+#print axioms Audit.Transfer.Transcript.can_coin
+#print axioms Audit.Transfer.Transcript.can_payload
+#print axioms Audit.Transfer.Transcript.can_need
+#print axioms Audit.Transfer.Transcript.can_valid
+#print axioms Audit.Transfer.Transcript.can_tick
+#print axioms Audit.Transfer.Transcript.replay_size
+#print axioms Audit.Transfer.Transcript.can_replay
+#print axioms Audit.Transfer.Transcript.can_cost
+#print axioms Audit.Transfer.Transcript.can_check
+#print axioms Audit.Transfer.Transcript.check_spec
+#print axioms Audit.Transfer.Transcript.substitute
+#print axioms Audit.Transfer.negative_iff
+#print axioms Audit.Transfer.NP_inclusion_iff
+#print axioms Audit.Transfer.NP_zero_iff
+
+-- Audit/Transfer/Compact.lean
+#print axioms Audit.Transfer.Often.mono
+#print axioms Audit.Transfer.Often.disj
+#print axioms Audit.Transfer.Often.finite
+#print axioms Audit.Transfer.fragment_limit
+#print axioms Audit.Transfer.finite_limit
+#print axioms Audit.Transfer.finite_zero_limit
+#print axioms Audit.Transfer.finite_candidates_iff
+#print axioms Audit.Transfer.bounded_codes_iff
+#print axioms Audit.Transfer.eventually_fails
+
+-- Audit/Transfer/Criteria.lean
+#print axioms Audit.Transfer.time_inclusion_iff
+#print axioms Audit.Transfer.space_inclusion_iff
+#print axioms Audit.Transfer.time_zero_iff
+#print axioms Audit.Transfer.space_zero_iff
+#print axioms Audit.Transfer.per_class
+#print axioms Audit.Transfer.transfer_from_collapse
+#print axioms Audit.Transfer.transfer_from_separation
+#print axioms Audit.Transfer.A_per_class
+#print axioms Audit.Transfer.B_per_class
+#print axioms Audit.Transfer.exp_obstruction
+#print axioms Audit.Transfer.collapse_without_erasure
+
+-- Audit/Transfer/Density.lean
+#print axioms Audit.Transfer.SameClasses.collapse
+#print axioms Audit.Transfer.SameClasses.separate
+#print axioms Audit.Transfer.tail_A
+#print axioms Audit.Transfer.tail_B
+#print axioms Audit.Transfer.tail_decreases
+#print axioms Audit.Transfer.tail_intersection
+#print axioms Audit.Transfer.cut_union
+#print axioms Audit.Transfer.opposite_limits
+#print axioms Audit.Transfer.puncture_spec
+#print axioms Audit.Transfer.dense_orbit
+#print axioms Audit.Transfer.dense_opposites
+#print axioms Audit.Transfer.every_finite_table
+#print axioms Audit.Transfer.near_both
+#print axioms Audit.Transfer.neither_forced
+#print axioms Audit.Transfer.no_local_invariance
+#print axioms Audit.Transfer.adaptive_indistinguishability
+
+-- Audit/Transfer/Finite.lean
+#print axioms Audit.Transfer.FiniteChange.refl
+#print axioms Audit.Transfer.FiniteChange.symm
+#print axioms Audit.Transfer.FiniteChange.trans
+#print axioms Audit.Transfer.finite_iff_table
+#print axioms Audit.Transfer.splice_finite
+#print axioms Audit.Transfer.cut_finite
+#print axioms Audit.Transfer.can_cut
+#print axioms Audit.Transfer.can_splice
+#print axioms Audit.Transfer.FiniteChange.decidable
+#print axioms Audit.Transfer.FiniteChange.classes
+#print axioms Audit.Transfer.SameClasses.comparison
+#print axioms Audit.Transfer.finite_zero
+#print axioms Audit.Transfer.splice_classes
+#print axioms Audit.Transfer.cut_classes
+#print axioms Audit.Transfer.tail_classes
+#print axioms Audit.Transfer.finite_transfer
+#print axioms Audit.Transfer.cut_transfer
+#print axioms Audit.Transfer.tail_transfer
+
+-- Audit/Transfer/Local.lean
+#print axioms Audit.Transfer.zero_language
+#print axioms Audit.Transfer.Agree.refl
+#print axioms Audit.Transfer.Agree.symm
+#print axioms Audit.Transfer.Agree.trans
+#print axioms Audit.Transfer.Agree.mono
+#print axioms Audit.Transfer.agree_all
+#print axioms Audit.Transfer.agree_splice
+#print axioms Audit.Transfer.splice_zero
+#print axioms Audit.Transfer.splice_large
+#print axioms Audit.Transfer.splice_approaches
+#print axioms Audit.Transfer.tail_zero
+#print axioms Audit.Transfer.tail_approaches
+#print axioms Audit.Transfer.cut_approaches
+#print axioms Audit.Transfer.unique_limit
+#print axioms Audit.Transfer.Near.of_center
+#print axioms Audit.Transfer.Near.mono
+#print axioms Audit.Transfer.Near.of_often
+#print axioms Audit.Transfer.Interior.center
+#print axioms Audit.Transfer.Interior.incompatible
+#print axioms Audit.Transfer.in_words
+#print axioms Audit.Transfer.mem_table
+#print axioms Audit.Transfer.list_bounded
+#print axioms Audit.Transfer.near_finite
+#print axioms Audit.Transfer.run_agree
+#print axioms Audit.Transfer.det_agree_space
+
+-- Audit/Transfer/Neighborhood.lean
+#print axioms Audit.Transfer.SameClasses.membership
+#print axioms Audit.Transfer.time_in
+#print axioms Audit.Transfer.in_space
+#print axioms Audit.Transfer.interior_invariant
+#print axioms Audit.Transfer.near_invariant
+#print axioms Audit.Transfer.interior_membership
+#print axioms Audit.Transfer.interior_inclusion
+#print axioms Audit.Transfer.indicator_spec
+#print axioms Audit.Transfer.indicator_decides
+#print axioms Audit.Transfer.near_membership
+#print axioms Audit.Transfer.near_nonmembership
+#print axioms Audit.Transfer.all_finite_fragments
+#print axioms Audit.Transfer.diagonal_outside
+#print axioms Audit.Transfer.nonuniform_counterexample
+#print axioms Audit.Transfer.no_quantifier_swap
+#print axioms Audit.Transfer.failure_at_other_limits
+
+-- Audit/Transfer/Preimage.lean
+#print axioms Audit.Transfer.fetch_shift
+#print axioms Audit.Transfer.execute_shift
+#print axioms Audit.Transfer.step_shift
+#print axioms Audit.Transfer.run_shift
+#print axioms Audit.Transfer.drop_surjective
+#print axioms Audit.Transfer.out_of_code
+#print axioms Audit.Transfer.prefix_run
+#print axioms Audit.Transfer.prepare_moves
+#print axioms Audit.Transfer.preimage_NP
+
+-- Audit/Transfer/Program.lean
+#print axioms Audit.Transfer.lower_expand
+#print axioms Audit.Transfer.scope_positive
+#print axioms Audit.Transfer.write_min
+#print axioms Audit.Transfer.sat_query_min
+#print axioms Audit.Transfer.sat_tail_answer
+#print axioms Audit.Transfer.sat_cut_answer
+#print axioms Audit.Transfer.sat_tail_large
+#print axioms Audit.Transfer.fails_after_six
+#print axioms Audit.Transfer.tail_threshold
+#print axioms Audit.Transfer.A_infinite
+#print axioms Audit.Transfer.no_finite_oracle_for_program
+#print axioms Audit.Transfer.cut_local_correct
+#print axioms Audit.Transfer.cut_never_global
+#print axioms Audit.Transfer.tail_solutions
+#print axioms Audit.Transfer.first_failure
+#print axioms Audit.Transfer.SAT_uniform
+#print axioms Audit.Transfer.TQBF_uniform
+#print axioms Audit.Transfer.finite_A_criteria
+#print axioms Audit.Transfer.modal_A_criteria
+
+-- Audit/Transfer/Reports.lean
+#print axioms Audit.Transfer.nearby_frame
+#print axioms Audit.Transfer.observed_value
+#print axioms Audit.Transfer.answer_value
+#print axioms Audit.Transfer.check_value
+#print axioms Audit.Transfer.plan_support
+#print axioms Audit.Transfer.member_value
+#print axioms Audit.Transfer.equality_value
+#print axioms Audit.Transfer.nearby_nonexplosion
+#print axioms Audit.Transfer.nearby_genuinely_modal
+#print axioms Audit.Transfer.robust_spec
+#print axioms Audit.Transfer.modal_erasure
+#print axioms Audit.Transfer.modal_erasure_iff
+#print axioms Audit.Transfer.pointwise_is_weaker
+
+-- Audit/Transfer/Robust.lean
+#print axioms Audit.Transfer.robust_plan
+#print axioms Audit.Transfer.robust_witness
+#print axioms Audit.Transfer.pointwise_witness
+#print axioms Audit.Transfer.robust_finite
+#print axioms Audit.Transfer.strict_order
+#print axioms Audit.Transfer.delete_finite
+#print axioms Audit.Transfer.delete_table
+#print axioms Audit.Transfer.deletion_test
+#print axioms Audit.Transfer.comparison_inclusion
+#print axioms Audit.Transfer.stable_inclusion
+#print axioms Audit.Transfer.uniform_comparison
+#print axioms Audit.Transfer.pointwise_A
+
+-- Audit/Transfer/Substitute.lean
+#print axioms Audit.Transfer.pad_length
+#print axioms Audit.Transfer.can_pad
+#print axioms Audit.Transfer.unpad_pad
+#print axioms Audit.Transfer.can_unpad
+#print axioms Audit.Transfer.long_paths
+#print axioms Audit.Transfer.simulate_NTime
+#print axioms Audit.Transfer.substitute_NP
+#print axioms Audit.Transfer.oracle_NP_eq
+#print axioms Audit.Transfer.SameClasses.refl
+#print axioms Audit.Transfer.SameClasses.symm
+#print axioms Audit.Transfer.SameClasses.trans
+#print axioms Audit.Transfer.sameClasses_iff
+#print axioms Audit.Transfer.same_zero_iff
+
+-- Audit/Transfer/Transcript.lean
+#print axioms Audit.Transfer.Transcript.play_first
+#print axioms Audit.Transfer.Transcript.valid_step
+#print axioms Audit.Transfer.Transcript.sound
+#print axioms Audit.Transfer.Transcript.block_bound
+#print axioms Audit.Transfer.Transcript.tick_good
+#print axioms Audit.Transfer.Transcript.complete
+
+-- Audit/Transfer/Witness.lean
+#print axioms Audit.Transfer.solves_p
+#print axioms Audit.Transfer.solves_np
+#print axioms Audit.Transfer.solves_pspace
+#print axioms Audit.Transfer.membership
+#print axioms Audit.Transfer.Checks.transfer
+#print axioms Audit.Transfer.local_check
+#print axioms Audit.Transfer.check_near
+#print axioms Audit.Transfer.solves_near
+#print axioms Audit.Transfer.fixed_limit
+#print axioms Audit.Transfer.inputwise_limit
+#print axioms Audit.Transfer.erase_pure
+#print axioms Audit.Transfer.erase_correct
+#print axioms Audit.Transfer.pure_witness
+#print axioms Audit.Transfer.zero_limit
+#print axioms Audit.Transfer.uniform_iff
+#print axioms Audit.Transfer.intersection_iff
+
+-- Audit/Universal/Change.lean
+#print axioms Audit.Universal.pack_injective
+#print axioms Audit.Universal.config_injective
+#print axioms Audit.Universal.result_config
+#print axioms Audit.Universal.can_resultBit
+#print axioms Audit.Universal.can_probe
+#print axioms Audit.Universal.Simulates.unique
+#print axioms Audit.Universal.Simulates.needs
+#print axioms Audit.Universal.Simulates.change
+#print axioms Audit.Universal.simulator_iff
+#print axioms Audit.Universal.Simulates.erase
+#print axioms Audit.Universal.query_free_iff
+#print axioms Audit.Universal.simulator_A_iff
+#print axioms Audit.Universal.fixed_simulator_iff
+#print axioms Audit.Universal.shared_simulation_opposite_classes
+
+-- Audit/Universal/Encoding.lean
+#print axioms Audit.Universal.instr_row
+#print axioms Audit.Universal.width_program
+#print axioms Audit.Universal.code_bound
+#print axioms Audit.Universal.first_pack
+#print axioms Audit.Universal.rest_pack
+#print axioms Audit.Universal.rest_length
+#print axioms Audit.Universal.read_row
+#print axioms Audit.Universal.pack_nonempty
+#print axioms Audit.Universal.read_code
+#print axioms Audit.Universal.decode_code
+#print axioms Audit.Universal.code_injective
+#print axioms Audit.Universal.scan_length
+#print axioms Audit.Universal.scan_succ
+#print axioms Audit.Universal.scan_code
+#print axioms Audit.Universal.lookup_code
+
+-- Audit/Universal/Erase.lean
+#print axioms Audit.Universal.size_pure
+#print axioms Audit.Universal.addr_pure
+#print axioms Audit.Universal.test0_instr
+#print axioms Audit.Universal.emit_pure
+#print axioms Audit.Universal.isolate_at
+#print axioms Audit.Universal.isolate_else
+#print axioms Audit.Universal.isolate_prefix
+#print axioms Audit.Universal.isolate_run
+#print axioms Audit.Universal.pure_exec
+
+-- Audit/Universal/Read.lean
+#print axioms Audit.Universal.can_first
+#print axioms Audit.Universal.can_rest
+#print axioms Audit.Universal.can_readRow
+#print axioms Audit.Universal.can_scan
+#print axioms Audit.Universal.can_lookup
+#print axioms Audit.Universal.can_needs
+#print axioms Audit.Universal.uniform_request
+#print axioms Audit.Universal.needs_spec
+#print axioms Audit.Universal.can_update
+#print axioms Audit.Universal.uniform_dispatch
+#print axioms Audit.Universal.dispatch_step
+
+-- Audit/Universal/Run.lean
+#print axioms Audit.Universal.can_instruction
+#print axioms Audit.Universal.uniform_tick
+#print axioms Audit.Universal.snapshot_step
+#print axioms Audit.Universal.snapshot_width
+#print axioms Audit.Universal.can_init
+#print axioms Audit.Universal.uniform_advance
+#print axioms Audit.Universal.uniform_finish
+#print axioms Audit.Universal.uniform_snapshot
+#print axioms Audit.Universal.realize
+#print axioms Audit.Universal.transducer
+#print axioms Audit.Universal.input_size
+#print axioms Audit.Universal.universal_simulator
+
+-- Audit/Universal/Uniform.lean
+#print axioms Audit.Universal.lift
+#print axioms Audit.Universal.query
+#print axioms Audit.Universal.Uniform.comp
+#print axioms Audit.Universal.Uniform.map
+#print axioms Audit.Universal.Uniform.pre
+#print axioms Audit.Universal.Uniform.pair
+#print axioms Audit.Universal.select
+#print axioms Audit.Universal.conditional
+#print axioms Audit.Universal.iterate
+
 -- Audit/Verdict.lean
 #print axioms Audit.Verdict.modal_audit
 #print axioms Audit.Verdict.consistent_premises
@@ -934,3 +1786,34 @@ import Audit
 #print axioms Audit.Verdict.class_invariance_iff
 #print axioms Audit.Verdict.open_obligations
 #print axioms Audit.Verdict.relativized_results
+
+-- Otras declaraciones de teorema con ubicación propia en Lean
+
+-- Audit/Arbitrary.lean
+#print axioms Audit.Arbitrary.Reading.equality
+#print axioms Audit.Arbitrary.Reading.objection
+#print axioms Audit.Arbitrary.Reading.project
+#print axioms Audit.Arbitrary.Reading.correct
+
+-- Audit/Compiler/Bounds.lean
+#print axioms Audit.Compiler.Bound.mono
+#print axioms Audit.Compiler.Bound.poly
+
+-- Audit/Modal/Systems.lean
+#print axioms Audit.Modal.Tarski.assumption
+#print axioms Audit.Modal.Tarski.weakening
+#print axioms Audit.Modal.Tarski.cut
+#print axioms Audit.Modal.System.consequence
+#print axioms Audit.Modal.System.substitution
+#print axioms Audit.Modal.System.extension
+#print axioms Audit.Modal.System.nonexplosive
+
+-- Audit/Reduction/Method.lean
+#print axioms Audit.Reduction.CommonFacts.representation
+#print axioms Audit.Reduction.CommonFacts.enumeration
+#print axioms Audit.Reduction.CommonFacts.query
+#print axioms Audit.Reduction.CommonFacts.simulation
+#print axioms Audit.Reduction.CommonFacts.lower
+#print axioms Audit.Reduction.CommonFacts.upper
+#print axioms Audit.Reduction.CommonFacts.guess
+#print axioms Audit.Reduction.unary_change.zero_unary_false
