@@ -62,27 +62,36 @@ def dependencies(records):
         yield i, rec, ' '.join(CODES[a] for a in match[1].split(', '))
 
 
+def signature_target(rec):
+    """Carpeta de las fuentes y ancla de su encabezado en Markdown."""
+    path = Path(rec.path)
+    group = path.parts[1] if len(path.parts) > 2 else 'General'
+    slug = rec.name.replace('.', '').lower()
+    return f'firmas/{group}.md#{slug}'
+
+
 def index(records):
     yield '# Índice de teoremas'
     yield ''
     yield (f'Cada uno de los {len(records)} nombres enlaza con su declaración. '
-           'La segunda columna lleva a la salida de Lean para ese resultado.')
+           'Las columnas siguientes llevan al tipo con sus dependencias y al informe de axiomas.')
     yield ''
     yield ' | '.join(f'**{code}** equivale a `{name}`'
                      for name, code in CODES.items()) + ' | **∅** indica que no usa axiomas.'
     yield ''
-    yield ('[Reducción principal](../Audit/Reduction/Main.lean) · '
+    yield ('[Reducción principal](../Audit/Reduction/Main.lean) · [Dependencias](Dependencias.md) · '
            '[Dictamen](../Audit/Verdict.lean) · [Auditoría](Auditoria.md) · '
            '[Reproducción](Verificacion.md) · [Consultas de Lean](../Axioms.lean)')
     for path, block in groupby(dependencies(records), key=lambda r: r[1].path):
         yield ''
         yield f'## [{path}](../{path})'
         yield ''
-        yield '| Teorema | Axiomas |'
-        yield '| --- | --- |'
+        yield '| Teorema | Alcance | Axiomas |'
+        yield '| --- | --- | --- |'
         for number, rec, codes in block:
             label = f'`{rec.name}`'
-            yield f'| [{label}](../{rec.path}#L{rec.line}) | [{codes}](axiomas.txt#L{number}) |'
+            yield (f'| [{label}](../{rec.path}#L{rec.line}) | [Firma]({signature_target(rec)}) '
+                   f'| [{codes}](axiomas.txt#L{number}) |')
 
 
 def main():

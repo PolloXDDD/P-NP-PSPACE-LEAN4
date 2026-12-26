@@ -13,5 +13,6 @@ La rama `audit/relativization` conserva el avance de la auditoría. El README pr
 - El [visor interactivo](Prueba.html) permite retirar cada premisa y cambiar de cálculo. Los [ejemplos ejecutables](ejemplos.txt) incluyen la primera etapa de B y el corte de la consulta de SAT.
 - [Equivalence](../Audit/Reduction/Equivalence.lean) distingue el bicondicional material y el intercambio por secuentes. El control aislado del commit `58fd901` aceptó la biblioteca en los seis verificadores antes de esta ampliación.
 - La [lectura fuerte de la equivalencia](../Audit/Reduction/Identification.lean) admite ambas reglas y el bicondicional material. La objeción regresa a A y falla la corrección en las fuentes originales. La rama incluye las 1 511 consultas de axiomas actualizadas.
+- Ya se puede revisar la [firma y las dependencias](Dependencias.md) de cada teorema desde el [índice](Indice.md). La última comprobación aislada se está ejecutando en la biblioteca de `021d78b`.
 - Quedan pendientes la documentación de la reducción y los informes de comprobación desde una copia limpia. Los registros antiguos de `compilacion.txt` y `lake-check.json` corresponden a la versión anterior.
 - Las afirmaciones ordinarias P frente a NP y P frente a PSPACE siguen abiertas.
