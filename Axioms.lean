@@ -50,6 +50,204 @@ import Audit
 #print axioms Audit.Machine.ordinary_PSPACE
 #print axioms Audit.Machine.oracle_in_P
 
+-- Audit/Compiler/Basic.lean
+#print axioms Audit.Compiler.Can.recode
+#print axioms Audit.Compiler.can_bits
+#print axioms Audit.Compiler.Can.decode
+#print axioms Audit.Compiler.popX_exec
+#print axioms Audit.Compiler.popX_nil
+#print axioms Audit.Compiler.select_exec
+#print axioms Audit.Compiler.can_select
+#print axioms Audit.Compiler.Can.cond
+#print axioms Audit.Compiler.Can.not
+#print axioms Audit.Compiler.Can.and
+#print axioms Audit.Compiler.Can.or
+#print axioms Audit.Compiler.can_cons
+#print axioms Audit.Compiler.Can.cons
+#print axioms Audit.Compiler.can_tail
+#print axioms Audit.Compiler.can_head
+#print axioms Audit.Compiler.Can.tail
+#print axioms Audit.Compiler.Can.head
+#print axioms Audit.Compiler.Can.isEmpty
+#print axioms Audit.Compiler.can_query
+#print axioms Audit.Compiler.Can.succ
+#print axioms Audit.Compiler.Can.pred
+#print axioms Audit.Compiler.Can.isZero
+
+-- Audit/Compiler/Bounds.lean
+#print axioms Audit.Machine.Poly.mono
+#print axioms Audit.Machine.Poly.add_bound
+#print axioms Audit.Machine.Poly.mul_eq
+#print axioms Audit.Machine.Poly.comp_bound
+
+-- Audit/Compiler/Code.lean
+#print axioms Audit.Compiler.test_step
+#print axioms Audit.Compiler.Cmd.emit_length
+#print axioms Audit.Compiler.at_self
+#print axioms Audit.Compiler.At.head
+#print axioms Audit.Compiler.At.tail
+#print axioms Audit.Compiler.At.left
+#print axioms Audit.Compiler.At.right
+#print axioms Audit.Compiler.At.right_emit
+#print axioms Audit.Compiler.At.body
+
+-- Audit/Compiler/Computable.lean
+#print axioms Audit.Compiler.bits_word
+#print axioms Audit.Compiler.width_word
+#print axioms Audit.Compiler.width_bool
+#print axioms Audit.Compiler.width_nat
+#print axioms Audit.Compiler.width_pair
+#print axioms Audit.Compiler.Works.weaken
+#print axioms Audit.Compiler.Works.from_time
+#print axioms Audit.Compiler.Works.output
+#print axioms Audit.Compiler.Works.seq
+#print axioms Audit.Compiler.Can.of_time
+#print axioms Audit.Compiler.Can.output
+#print axioms Audit.Compiler.Can.comp
+#print axioms Audit.Compiler.Can.congr
+#print axioms Audit.Compiler.can_id
+#print axioms Audit.Compiler.writeWord_exec
+#print axioms Audit.Compiler.can_const
+#print axioms Audit.Compiler.can_fst
+#print axioms Audit.Compiler.can_snd
+#print axioms Audit.Compiler.Can.fst
+#print axioms Audit.Compiler.Can.snd
+#print axioms Audit.Compiler.Works.pair
+#print axioms Audit.Compiler.Can.pair
+
+-- Audit/Compiler/Copy.lean
+#print axioms Audit.Compiler.clear_exec
+#print axioms Audit.Compiler.discard_exec
+#print axioms Audit.Compiler.insert_exec
+#print axioms Audit.Compiler.insertAll_exec
+#print axioms Audit.Compiler.save_exec
+#print axioms Audit.Compiler.swap_exec
+#print axioms Audit.Compiler.first_exec
+#print axioms Audit.Compiler.finish_pair
+
+-- Audit/Compiler/Execution.lean
+#print axioms Audit.Compiler.Moves.weaken
+#print axioms Audit.Compiler.Moves.thenDo
+#print axioms Audit.Compiler.Moves.from_time
+#print axioms Audit.Compiler.moves_step
+#print axioms Audit.Compiler.Exec.weaken
+#print axioms Audit.Compiler.Exec.from_time
+#print axioms Audit.Compiler.Exec.seq
+#print axioms Audit.Compiler.skip_exec
+#print axioms Audit.Compiler.push_exec
+#print axioms Audit.Compiler.move_branch
+#print axioms Audit.Compiler.exit_exec
+#print axioms Audit.Compiler.repeat_exec
+
+-- Audit/Compiler/Loop.lean
+#print axioms Audit.Compiler.Trace.initial
+#print axioms Audit.Compiler.loop_exec
+#print axioms Audit.Compiler.Can.loop
+#print axioms Audit.Compiler.Can.spaceLoop
+
+-- Audit/Compiler/Nondeterminism.lean
+#print axioms Audit.Compiler.pathPrefix_length
+#print axioms Audit.Compiler.prefix_agrees
+#print axioms Audit.Compiler.run_paths
+#print axioms Audit.Compiler.finite_paths
+#print axioms Audit.Compiler.can_simulatePath
+#print axioms Audit.Compiler.NP_subset_PSPACE
+#print axioms Audit.Compiler.complete_collapse
+#print axioms Audit.Compiler.ordinary_chain
+#print axioms Audit.Compiler.ordinary_iff_space
+
+-- Audit/Compiler/Realization.lean
+#print axioms Audit.Compiler.return_moves
+#print axioms Audit.Compiler.decision_moves
+#print axioms Audit.Compiler.Can.time_decides
+#print axioms Audit.Compiler.Can.space_decides
+#print axioms Audit.Compiler.Can.reduces
+
+-- Audit/Compiler/Recursion.lean
+#print axioms Audit.Compiler.recursion_trace
+#print axioms Audit.Compiler.can_recurse
+#print axioms Audit.Compiler.Can.add
+#print axioms Audit.Compiler.Can.sub
+#print axioms Audit.Compiler.Can.mul
+#print axioms Audit.Compiler.Can.pow
+#print axioms Audit.Compiler.Can.evalPoly
+#print axioms Audit.Compiler.Can.eqNat
+#print axioms Audit.Compiler.Can.lt
+#print axioms Audit.Compiler.can_length
+
+-- Audit/Compiler/Simulation.lean
+#print axioms Audit.Compiler.bool_out
+#print axioms Audit.Compiler.det_size
+#print axioms Audit.Compiler.can_det
+#print axioms Audit.Compiler.time_simulation
+#print axioms Audit.Compiler.halting_trace
+#print axioms Audit.Compiler.space_simulation
+#print axioms Audit.Compiler.can_oracle_of_space
+#print axioms Audit.Compiler.can_oracle_of_time
+#print axioms Audit.Compiler.substitute_space
+#print axioms Audit.Compiler.substitute_time
+#print axioms Audit.Compiler.oracle_space_eq
+#print axioms Audit.Compiler.oracle_time_eq
+#print axioms Audit.Compiler.complete_space_collapse
+
+-- Audit/Compiler/Step.lean
+#print axioms Audit.Compiler.width_config
+#print axioms Audit.Compiler.Can.fieldsOf
+#print axioms Audit.Compiler.Can.config
+#print axioms Audit.Compiler.Can.pc
+#print axioms Audit.Compiler.Can.x
+#print axioms Audit.Compiler.Can.y
+#print axioms Audit.Compiler.Can.stopped
+#print axioms Audit.Compiler.Can.result
+#print axioms Audit.Compiler.can_running
+#print axioms Audit.Compiler.can_stopped
+#print axioms Audit.Compiler.can_start
+#print axioms Audit.Compiler.can_execute
+#print axioms Audit.Compiler.can_dispatch
+#print axioms Audit.Compiler.can_step
+#print axioms Audit.Compiler.dest_le_cap
+#print axioms Audit.Compiler.execute_pc
+#print axioms Audit.Compiler.step_pc
+#print axioms Audit.Compiler.run_pc
+
+-- Audit/Compiler/Transfer.lean
+#print axioms Audit.Compiler.pack_length
+#print axioms Audit.Compiler.read_cons
+#print axioms Audit.Compiler.read_nil
+#print axioms Audit.Compiler.pop_exec
+#print axioms Audit.Compiler.raw_nil
+#print axioms Audit.Compiler.raw_cons
+#print axioms Audit.Compiler.pack_nil
+#print axioms Audit.Compiler.pack_cons
+#print axioms Audit.Compiler.addBit_exec
+#print axioms Audit.Compiler.moveLoop_exec
+#print axioms Audit.Compiler.move_exec
+#print axioms Audit.Compiler.move_packed
+#print axioms Audit.Compiler.move_raw
+#print axioms Audit.Compiler.move_restore
+
+-- Audit/Compiler/Tree.lean
+#print axioms Audit.Compiler.Tree.combine_ex
+#print axioms Audit.Compiler.Tree.combine_all
+#print axioms Audit.Compiler.Tree.exists_value
+#print axioms Audit.Compiler.Tree.can_active
+#print axioms Audit.Compiler.Tree.can_next
+#print axioms Audit.Compiler.Tree.state_size
+#print axioms Audit.Compiler.Tree.traverse
+#print axioms Audit.Compiler.Tree.can_value
+
+-- Audit/Compiler/Words.lean
+#print axioms Audit.Compiler.Can.length
+#print axioms Audit.Compiler.Can.replicate
+#print axioms Audit.Compiler.Can.drop
+#print axioms Audit.Compiler.Can.atD
+#print axioms Audit.Compiler.reverse_trace
+#print axioms Audit.Compiler.can_reverse_append
+#print axioms Audit.Compiler.Can.reverse
+#print axioms Audit.Compiler.Can.append
+#print axioms Audit.Compiler.Can.eqBool
+#print axioms Audit.Compiler.Can.take
+
 -- Audit/LP.lean
 #print axioms Audit.LP.Value.supports
 #print axioms Audit.LP.Value.flip_supports
