@@ -1,0 +1,132 @@
+Audit.Verdict.modal_audit :
+  ¬Modal.Derives Argument.premises Argument.goal ∧
+    Modal.Reports.Derives Argument.premises Argument.goal ∧
+      Modal.Reports.Derives Argument.premises (Argument.separation Modal.World.ordinary Argument.Comparison.np) ∧
+        ¬Modal.Reports.Derives Argument.premises (Argument.equality Modal.World.B Argument.Comparison.np) ∧
+          Modal.Paraconsistent Modal.Reports.Derives ∧
+            ¬Existence.Faithful Modal.Reports.Derives ∧
+              Arbitrary.ExistsBare ∧ (Arbitrary.ExistsFaithful ↔ Machine.P = Machine.NP ∧ Machine.P = Machine.PSPACE)
+Audit.Modal.non_explosion :
+  ¬Modal.Entails [Modal.Formula.atom true, (Modal.Formula.atom true).neg] (Modal.Formula.atom false)
+Audit.Modal.modal_non_explosion :
+  ¬Modal.Entails [(Modal.Formula.atom true).box, (Modal.Formula.atom true).neg.box] (Modal.Formula.atom false).dia
+Audit.Modal.adequacy {α : Type} (Γ : List (Modal.Formula α)) (p : Modal.Formula α) :
+  Modal.Derives Γ p ↔ Modal.Entails Γ p
+Audit.Modal.Reports.adequacy {α : Type} (Γ : List (Modal.Formula α)) (p : Modal.Formula α) :
+  Modal.Reports.Derives Γ p ↔ Modal.Reports.consequence Γ p
+Audit.Modal.Reports.syntactic_witness :
+  Modal.System Modal.Reports.Derives ∧
+    Modal.DistinguishesPossibility Modal.Reports.Derives ∧
+      Modal.Reports.Derives Argument.premises Argument.goal ∧
+        Modal.Reports.Derives Argument.premises (Argument.separation Modal.World.ordinary Argument.Comparison.np) ∧
+          ¬Modal.Reports.Derives Argument.premises (Argument.equality Modal.World.B Argument.Comparison.np) ∧
+            ¬Existence.Faithful Modal.Reports.Derives
+Audit.Argument.frame_iff {W : Type} (F : Modal.Frame W) (c : Argument.Comparison) :
+  Argument.ValidOn F Argument.premises (Argument.equality Modal.World.ordinary c) ↔
+    F.name Modal.World.A = F.name Modal.World.ordinary
+Audit.Modal.possible_to_actual_iff {W : Type} (F : Modal.Frame W) (w : W) :
+  (∀ (v : Modal.Valuation W Unit) (p : Modal.Formula Unit),
+      Modal.Holds { toFrame := F, val := v } w p.dia → Modal.Holds { toFrame := F, val := v } w p) ↔
+    ∀ (u : W), F.rel w u → u = w
+Audit.Modal.name_to_actual_iff {W : Type} (F : Modal.Frame W) (i : Modal.World) (w : W) :
+  (∀ (v : Modal.Valuation W Unit) (p : Modal.Formula Unit),
+      Modal.Holds { toFrame := F, val := v } w (Modal.Formula.atW i p) → Modal.Holds { toFrame := F, val := v } w p) ↔
+    F.name i = w
+Audit.Argument.coexistence :
+  (∀ (w : Modal.World), Modal.Models Argument.classicalCounter w Argument.premises) ∧
+    ∀ (w : Modal.World) (p : Argument.Statement),
+      ¬(Modal.Holds Argument.classicalCounter w p ∧ Modal.Holds Argument.classicalCounter w (Modal.Formula.neg p))
+Audit.Argument.strong_counter (c : Argument.Comparison) :
+  ∃ M,
+    Modal.Universal M.toFrame ∧
+      M.name = id ∧
+        (∀ (w : Modal.World), Modal.Models M w (Argument.strengthened c)) ∧
+          ∀ (w : Modal.World), ¬Modal.Holds M w (Argument.equality Modal.World.ordinary c)
+Audit.OracleWorlds.modal_profile (c : Argument.Comparison) (O : Machine.Oracle) :
+  Modal.Holds Article.concrete O (Modal.Formula.atom c).dia.box ∧
+    Modal.Holds Article.concrete O (Modal.Formula.atom c).neg.dia.box ∧
+      ¬Modal.Holds Article.concrete O ((Modal.Formula.atom c).conj (Modal.Formula.atom c).neg).dia ∧
+        ¬Modal.Holds Article.concrete O (Modal.Formula.atom c).box ∧
+          ¬Modal.Holds Article.concrete O (Modal.Formula.atom c).neg.box
+Audit.Verdict.consistent_premises :
+  (∀ (O : Machine.Oracle), Modal.Models Article.concrete O Argument.premises) ∧
+    (∀ (O : Machine.Oracle) (p : Argument.Statement),
+        ¬(Modal.Holds Article.concrete O p ∧ Modal.Holds Article.concrete O (Modal.Formula.neg p))) ∧
+      ∀ (O : Machine.Oracle) (c : Argument.Comparison),
+        Modal.Holds Article.concrete O (Modal.Formula.atom c).dia ∧
+          Modal.Holds Article.concrete O (Modal.Formula.atom c).neg.dia
+Audit.Verdict.inference (c : Argument.Comparison) :
+  Modal.Derives Argument.premises (Argument.equality Modal.World.A c) ∧
+    ¬Modal.Derives Argument.premises (Argument.equality Modal.World.ordinary c) ∧
+      ¬Modal.Entails Argument.premises (Argument.equality Modal.World.ordinary c) ∧
+        ¬Argument.transfer Modal.World.A c ∧ ¬Article.uniformTransfer c
+Audit.Existence.some_system : Existence.SomeSystem
+Audit.Arbitrary.unknown_exists.{u} : Arbitrary.ExistsBare
+Audit.Arbitrary.unknown_iff.{u} : Arbitrary.ExistsFaithful ↔ Article.ordinaryConclusion
+Audit.Reception.directed_witness :
+  ∃ R,
+    Modal.System R ∧
+      Modal.DistinguishesPossibility R ∧
+        Existence.DerivesArticle R ∧
+          R Argument.premises (Argument.separation Modal.World.ordinary Argument.Comparison.np) ∧
+            ¬Existence.Connects R Modal.World.A Modal.World.B ∧
+              ¬Existence.Connects R Modal.World.B Modal.World.A ∧
+                Modal.SoundIn R Reception.received ∧ ¬Existence.Faithful R
+Audit.Existence.minimal_faithful_iff :
+  (∃ R, Modal.Paraconsistent R ∧ Existence.Faithful R ∧ Existence.DerivesArticle R) ↔ Article.ordinaryConclusion
+Audit.Positive.positive_necessity {W : Type} {M : Modal.Model W Argument.Comparison} {w : W} {R : Existence.Logic}
+  (hd : Existence.DerivesArticle R) (hs : Modal.SoundIn R M) (hm : Modal.Models M w Argument.premises)
+  (hr : Positive.Reflects M) : Article.ordinaryConclusion
+Audit.Verdict.existential_audit :
+  Existence.SomeSystem ∧
+    (∃ R, Modal.System R ∧ Modal.DistinguishesPossibility R ∧ Existence.Faithful R ∧ ¬Existence.DerivesArticle R) ∧
+      (Existence.SomeFaithfulSystem ↔ Article.ordinaryConclusion) ∧
+        (Positive.GlutWitness ↔ Article.ordinaryConclusion) ∧ (Positive.PositiveWitness ↔ Machine.P QBF.TQBF)
+Audit.Operational.no_structural_extension :
+  ¬∃ R, Modal.System R ∧ Existence.DerivesArticle R ∧ Operational.ExtendsToMachines R
+Audit.Verdict.designation_is_not_a_decider :
+  (∀ (O : Machine.Oracle),
+      Modal.Models OracleWorlds.combined O Argument.premises ∧
+        Modal.Holds OracleWorlds.combined O (Argument.equality Modal.World.B Argument.Comparison.np) ∧
+          Modal.Holds OracleWorlds.combined O (Argument.separation Modal.World.B Argument.Comparison.np)) ∧
+    Machine.NPWith Separation.B (Separation.ExistsLength Separation.B) ∧
+      ¬Machine.PWith Separation.B (Separation.ExistsLength Separation.B)
+Audit.QBF.exactly_one_query (O : Machine.Oracle) (x : Machine.Word) :
+  ∃ i,
+    i < QBF.budget.eval (List.length x) ∧
+      QBF.Asks O x i ∧ (Machine.det QBF.satProgram O x i).x = QBF.expand x ∧ ∀ (j : Nat), QBF.Asks O x j → j = i
+Audit.QBF.sat_with_tqbf : Machine.DTime QBF.A QBF.SAT QBF.satProgram QBF.budget
+Audit.Examples.concrete_difference :
+  (Machine.det QBF.satProgram QBF.A Examples.sample 30).out = some true ∧
+    (Machine.det QBF.satProgram Machine.empty Examples.sample 30).out = some false
+Audit.Operational.reported_answer :
+  have p := Modal.Formula.atom (Operational.Observable.output QBF.satProgram Operational.sample 30 true);
+  have N := Modal.Reports.summary Operational.real;
+  Modal.Holds N Machine.empty p ∧
+    Modal.Holds N Machine.empty p.neg ∧
+      (Machine.det QBF.satProgram Machine.empty Operational.sample 30).out = some false
+Audit.Executable.runSAT_spec (w : Machine.Word) : Executable.runSAT w = some true ↔ QBF.SAT w
+Audit.Executable.exhaustive_cost (p : Machine.Poly) (k : Nat) :
+  ∃ x, k < List.length x ∧ QBF.SAT x ∧ p.eval (List.length x) < (Executable.measured (QBF.expand x)).snd
+Audit.Verdict.oracle_algorithm :
+  Machine.DTime QBF.A QBF.SAT QBF.satProgram QBF.budget ∧
+    (¬∃ p, Machine.DTime Machine.empty QBF.SAT QBF.satProgram p) ∧
+      ¬Machine.SameBehavior QBF.A ∧
+        ¬Machine.SameAcceptance QBF.A ∧ (Verdict.OrdinarySATImplementation ↔ Machine.P = Machine.NP)
+Audit.Verdict.relativized_results :
+  Machine.CompleteFor Machine.NP QBF.SAT ∧
+    Machine.CompleteFor Machine.PSPACE QBF.TQBF ∧
+      Machine.PWith QBF.A = Machine.NPWith QBF.A ∧
+        Machine.NPWith QBF.A = Machine.PSPACEWith QBF.A ∧
+          Machine.PSPACEWith QBF.A = Machine.PSPACE ∧
+            Machine.PWith Separation.B ≠ Machine.NPWith Separation.B ∧
+              Machine.PWith Separation.B ≠ Machine.PSPACEWith Separation.B ∧ QBF.A ≠ Separation.B
+Audit.Verdict.class_invariance_iff :
+  Machine.PWith QBF.A = Machine.P ∧ Machine.NPWith QBF.A = Machine.NP ∧ Machine.PSPACEWith QBF.A = Machine.PSPACE ↔
+    Article.ordinaryConclusion
+Audit.Verdict.open_obligations :
+  (Article.concreteTransfer Argument.Comparison.np ↔ Machine.P = Machine.NP) ∧
+    (Article.concreteTransfer Argument.Comparison.space ↔ Machine.P = Machine.PSPACE) ∧
+      (Machine.P = Machine.NP ↔ Machine.P QBF.SAT) ∧
+        (Article.ordinaryConclusion ↔ Machine.P QBF.TQBF) ∧
+          (Results.PolynomialSimulation QBF.A ↔ Article.ordinaryConclusion)
