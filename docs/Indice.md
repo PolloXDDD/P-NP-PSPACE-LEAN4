@@ -1,6 +1,6 @@
 # Índice de teoremas
 
-Cada uno de los 1493 nombres enlaza con su declaración. La segunda columna lleva a la salida de Lean para ese resultado.
+Cada uno de los 1511 nombres enlaza con su declaración. La segunda columna lleva a la salida de Lean para ese resultado.
 
 **P** equivale a `propext` | **C** equivale a `Classical.choice` | **Q** equivale a `Quot.sound` | **∅** indica que no usa axiomas.
 
@@ -1356,825 +1356,848 @@ Cada uno de los 1493 nombres enlaza con su declaración. La segunda columna llev
 | [`Audit.Reduction.Experiment.against_A`](../Audit/Reduction/Experiment.lean#L384) | [P C Q](axiomas.txt#L904) |
 | [`Audit.Reduction.Experiment.answer_spec`](../Audit/Reduction/Experiment.lean#L439) | [P C Q](axiomas.txt#L905) |
 
+## [Audit/Reduction/Identification.lean](../Audit/Reduction/Identification.lean)
+
+| Teorema | Axiomas |
+| --- | --- |
+| [`Audit.Reduction.Identification.stable`](../Audit/Reduction/Identification.lean#L37) | [P Q](axiomas.txt#L906) |
+| [`Audit.Reduction.Identification.rename_spec`](../Audit/Reduction/Identification.lean#L45) | [P Q](axiomas.txt#L907) |
+| [`Audit.Reduction.Identification.duplicate_distinct`](../Audit/Reduction/Identification.lean#L69) | [∅](axiomas.txt#L908) |
+| [`Audit.Reduction.Identification.duplicate_eval`](../Audit/Reduction/Identification.lean#L74) | [P](axiomas.txt#L909) |
+| [`Audit.Reduction.Identification.duplicate_models`](../Audit/Reduction/Identification.lean#L102) | [P Q](axiomas.txt#L910) |
+| [`Audit.Reduction.Identification.adequacy`](../Audit/Reduction/Identification.lean#L114) | [P C Q](axiomas.txt#L911) |
+| [`Audit.Reduction.Identification.calculus_eq`](../Audit/Reduction/Identification.lean#L136) | [P C Q](axiomas.txt#L912) |
+| [`Audit.Reduction.Identification.example_models`](../Audit/Reduction/Identification.lean#L139) | [P C Q](axiomas.txt#L913) |
+| [`Audit.Reduction.Identification.system`](../Audit/Reduction/Identification.lean#L147) | [P C Q](axiomas.txt#L914) |
+| [`Audit.Reduction.Identification.modal`](../Audit/Reduction/Identification.lean#L154) | [P C Q](axiomas.txt#L915) |
+| [`Audit.Reduction.Identification.extends_inbox`](../Audit/Reduction/Identification.lean#L159) | [P C Q](axiomas.txt#L916) |
+| [`Audit.Reduction.Identification.exchange`](../Audit/Reduction/Identification.lean#L165) | [P C Q](axiomas.txt#L917) |
+| [`Audit.Reduction.Identification.objection_at_A`](../Audit/Reduction/Identification.lean#L171) | [P C Q](axiomas.txt#L918) |
+| [`Audit.Reduction.Identification.strict_extension`](../Audit/Reduction/Identification.lean#L174) | [P C Q](axiomas.txt#L919) |
+| [`Audit.Reduction.Identification.not_explosive`](../Audit/Reduction/Identification.lean#L178) | [P C Q](axiomas.txt#L920) |
+| [`Audit.Reduction.Identification.cost`](../Audit/Reduction/Identification.lean#L191) | [P C Q](axiomas.txt#L921) |
+| [`Audit.Reduction.Identification.audit`](../Audit/Reduction/Identification.lean#L197) | [P C Q](axiomas.txt#L922) |
+
 ## [Audit/Reduction/Invariant.lean](../Audit/Reduction/Invariant.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Reduction.Global.homogeneous`](../Audit/Reduction/Invariant.lean#L31) | [P](axiomas.txt#L906) |
-| [`Audit.Reduction.Global.dia_value`](../Audit/Reduction/Invariant.lean#L33) | [P](axiomas.txt#L907) |
-| [`Audit.Reduction.Global.box_value`](../Audit/Reduction/Invariant.lean#L40) | [P](axiomas.txt#L908) |
-| [`Audit.Reduction.Global.eval_project`](../Audit/Reduction/Invariant.lean#L45) | [P](axiomas.txt#L909) |
-| [`Audit.Reduction.Global.constant_models`](../Audit/Reduction/Invariant.lean#L58) | [P Q](axiomas.txt#L910) |
-| [`Audit.Reduction.Global.eval_constant`](../Audit/Reduction/Invariant.lean#L63) | [P Q](axiomas.txt#L911) |
-| [`Audit.Reduction.Global.adequate`](../Audit/Reduction/Invariant.lean#L76) | [P C Q](axiomas.txt#L912) |
-| [`Audit.Reduction.Global.proof_eq`](../Audit/Reduction/Invariant.lean#L98) | [P C Q](axiomas.txt#L913) |
-| [`Audit.Reduction.Global.stable`](../Audit/Reduction/Invariant.lean#L101) | [P Q](axiomas.txt#L914) |
-| [`Audit.Reduction.Global.no_explosion`](../Audit/Reduction/Invariant.lean#L107) | [P C Q](axiomas.txt#L915) |
-| [`Audit.Reduction.Global.system`](../Audit/Reduction/Invariant.lean#L113) | [P C Q](axiomas.txt#L916) |
-| [`Audit.Reduction.Global.exchange`](../Audit/Reduction/Invariant.lean#L119) | [P C Q](axiomas.txt#L917) |
-| [`Audit.Reduction.Global.modal_cost`](../Audit/Reduction/Invariant.lean#L128) | [P C Q](axiomas.txt#L918) |
-| [`Audit.Reduction.Global.transfer_B`](../Audit/Reduction/Invariant.lean#L137) | [P C Q](axiomas.txt#L919) |
-| [`Audit.Reduction.Global.positive_result`](../Audit/Reduction/Invariant.lean#L144) | [P C Q](axiomas.txt#L920) |
-| [`Audit.Reduction.Global.negative_result`](../Audit/Reduction/Invariant.lean#L153) | [P C Q](axiomas.txt#L921) |
-| [`Audit.Reduction.Global.article_nontrivial`](../Audit/Reduction/Invariant.lean#L158) | [P C Q](axiomas.txt#L922) |
-| [`Audit.Reduction.Global.not_sound_for_machines`](../Audit/Reduction/Invariant.lean#L165) | [P C Q](axiomas.txt#L923) |
-| [`Audit.Reduction.Global.hypothetical_reduction`](../Audit/Reduction/Invariant.lean#L170) | [P C Q](axiomas.txt#L924) |
+| [`Audit.Reduction.Global.homogeneous`](../Audit/Reduction/Invariant.lean#L31) | [P](axiomas.txt#L923) |
+| [`Audit.Reduction.Global.dia_value`](../Audit/Reduction/Invariant.lean#L33) | [P](axiomas.txt#L924) |
+| [`Audit.Reduction.Global.box_value`](../Audit/Reduction/Invariant.lean#L40) | [P](axiomas.txt#L925) |
+| [`Audit.Reduction.Global.eval_project`](../Audit/Reduction/Invariant.lean#L45) | [P](axiomas.txt#L926) |
+| [`Audit.Reduction.Global.constant_models`](../Audit/Reduction/Invariant.lean#L58) | [P Q](axiomas.txt#L927) |
+| [`Audit.Reduction.Global.eval_constant`](../Audit/Reduction/Invariant.lean#L63) | [P Q](axiomas.txt#L928) |
+| [`Audit.Reduction.Global.adequate`](../Audit/Reduction/Invariant.lean#L76) | [P C Q](axiomas.txt#L929) |
+| [`Audit.Reduction.Global.proof_eq`](../Audit/Reduction/Invariant.lean#L98) | [P C Q](axiomas.txt#L930) |
+| [`Audit.Reduction.Global.stable`](../Audit/Reduction/Invariant.lean#L101) | [P Q](axiomas.txt#L931) |
+| [`Audit.Reduction.Global.no_explosion`](../Audit/Reduction/Invariant.lean#L107) | [P C Q](axiomas.txt#L932) |
+| [`Audit.Reduction.Global.system`](../Audit/Reduction/Invariant.lean#L113) | [P C Q](axiomas.txt#L933) |
+| [`Audit.Reduction.Global.exchange`](../Audit/Reduction/Invariant.lean#L119) | [P C Q](axiomas.txt#L934) |
+| [`Audit.Reduction.Global.modal_cost`](../Audit/Reduction/Invariant.lean#L128) | [P C Q](axiomas.txt#L935) |
+| [`Audit.Reduction.Global.transfer_B`](../Audit/Reduction/Invariant.lean#L137) | [P C Q](axiomas.txt#L936) |
+| [`Audit.Reduction.Global.positive_result`](../Audit/Reduction/Invariant.lean#L144) | [P C Q](axiomas.txt#L937) |
+| [`Audit.Reduction.Global.negative_result`](../Audit/Reduction/Invariant.lean#L153) | [P C Q](axiomas.txt#L938) |
+| [`Audit.Reduction.Global.article_nontrivial`](../Audit/Reduction/Invariant.lean#L158) | [P C Q](axiomas.txt#L939) |
+| [`Audit.Reduction.Global.not_sound_for_machines`](../Audit/Reduction/Invariant.lean#L165) | [P C Q](axiomas.txt#L940) |
+| [`Audit.Reduction.Global.hypothetical_reduction`](../Audit/Reduction/Invariant.lean#L170) | [P C Q](axiomas.txt#L941) |
 
 ## [Audit/Reduction/Main.lean](../Audit/Reduction/Main.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Reduction.reports_with_sources`](../Audit/Reduction/Main.lean#L21) | [P C Q](axiomas.txt#L925) |
-| [`Audit.Reduction.explicit_report`](../Audit/Reduction/Main.lean#L38) | [P C Q](axiomas.txt#L926) |
-| [`Audit.Reduction.main_reduction`](../Audit/Reduction/Main.lean#L56) | [P C Q](axiomas.txt#L927) |
-| [`Audit.Reduction.erasure_tasks`](../Audit/Reduction/Main.lean#L73) | [P C Q](axiomas.txt#L928) |
-| [`Audit.Reduction.simulation_audit`](../Audit/Reduction/Main.lean#L86) | [P C Q](axiomas.txt#L929) |
-| [`Audit.Reduction.absence_audit`](../Audit/Reduction/Main.lean#L98) | [P C Q](axiomas.txt#L930) |
-| [`Audit.Reduction.positive_controls`](../Audit/Reduction/Main.lean#L117) | [P C Q](axiomas.txt#L931) |
+| [`Audit.Reduction.reports_with_sources`](../Audit/Reduction/Main.lean#L21) | [P C Q](axiomas.txt#L942) |
+| [`Audit.Reduction.explicit_report`](../Audit/Reduction/Main.lean#L39) | [P C Q](axiomas.txt#L943) |
+| [`Audit.Reduction.equivalence_audit`](../Audit/Reduction/Main.lean#L57) | [P C Q](axiomas.txt#L944) |
+| [`Audit.Reduction.main_reduction`](../Audit/Reduction/Main.lean#L74) | [P C Q](axiomas.txt#L945) |
+| [`Audit.Reduction.erasure_tasks`](../Audit/Reduction/Main.lean#L91) | [P C Q](axiomas.txt#L946) |
+| [`Audit.Reduction.simulation_audit`](../Audit/Reduction/Main.lean#L104) | [P C Q](axiomas.txt#L947) |
+| [`Audit.Reduction.absence_audit`](../Audit/Reduction/Main.lean#L116) | [P C Q](axiomas.txt#L948) |
+| [`Audit.Reduction.positive_controls`](../Audit/Reduction/Main.lean#L135) | [P C Q](axiomas.txt#L949) |
 
 ## [Audit/Reduction/Maps.lean](../Audit/Reduction/Maps.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Reduction.Maps.extension_mono`](../Audit/Reduction/Maps.lean#L22) | [∅](axiomas.txt#L932) |
-| [`Audit.Reduction.Maps.interpolate`](../Audit/Reduction/Maps.lean#L25) | [P Q](axiomas.txt#L933) |
-| [`Audit.Reduction.Maps.endpoints`](../Audit/Reduction/Maps.lean#L47) | [P C](axiomas.txt#L934) |
-| [`Audit.Reduction.Maps.congruence`](../Audit/Reduction/Maps.lean#L50) | [P C](axiomas.txt#L935) |
-| [`Audit.Reduction.Maps.transport_iff`](../Audit/Reduction/Maps.lean#L57) | [P C Q](axiomas.txt#L936) |
-| [`Audit.Reduction.Maps.mere_function`](../Audit/Reduction/Maps.lean#L74) | [P C Q](axiomas.txt#L937) |
-| [`Audit.Reduction.Maps.preserves_separation`](../Audit/Reduction/Maps.lean#L78) | [P C Q](axiomas.txt#L938) |
-| [`Audit.Reduction.Maps.roundtrip`](../Audit/Reduction/Maps.lean#L84) | [P C](axiomas.txt#L939) |
-| [`Audit.Reduction.Maps.maps_iff_law`](../Audit/Reduction/Maps.lean#L98) | [P C Q](axiomas.txt#L940) |
-| [`Audit.Reduction.Maps.direction`](../Audit/Reduction/Maps.lean#L107) | [P C Q](axiomas.txt#L941) |
-| [`Audit.Reduction.Maps.no_two_way`](../Audit/Reduction/Maps.lean#L119) | [P C Q](axiomas.txt#L942) |
-| [`Audit.Reduction.Maps.map_vs_program`](../Audit/Reduction/Maps.lean#L127) | [P C Q](axiomas.txt#L943) |
+| [`Audit.Reduction.Maps.extension_mono`](../Audit/Reduction/Maps.lean#L22) | [∅](axiomas.txt#L950) |
+| [`Audit.Reduction.Maps.interpolate`](../Audit/Reduction/Maps.lean#L25) | [P Q](axiomas.txt#L951) |
+| [`Audit.Reduction.Maps.endpoints`](../Audit/Reduction/Maps.lean#L47) | [P C](axiomas.txt#L952) |
+| [`Audit.Reduction.Maps.congruence`](../Audit/Reduction/Maps.lean#L50) | [P C](axiomas.txt#L953) |
+| [`Audit.Reduction.Maps.transport_iff`](../Audit/Reduction/Maps.lean#L57) | [P C Q](axiomas.txt#L954) |
+| [`Audit.Reduction.Maps.mere_function`](../Audit/Reduction/Maps.lean#L74) | [P C Q](axiomas.txt#L955) |
+| [`Audit.Reduction.Maps.preserves_separation`](../Audit/Reduction/Maps.lean#L78) | [P C Q](axiomas.txt#L956) |
+| [`Audit.Reduction.Maps.roundtrip`](../Audit/Reduction/Maps.lean#L84) | [P C](axiomas.txt#L957) |
+| [`Audit.Reduction.Maps.maps_iff_law`](../Audit/Reduction/Maps.lean#L98) | [P C Q](axiomas.txt#L958) |
+| [`Audit.Reduction.Maps.direction`](../Audit/Reduction/Maps.lean#L107) | [P C Q](axiomas.txt#L959) |
+| [`Audit.Reduction.Maps.no_two_way`](../Audit/Reduction/Maps.lean#L119) | [P C Q](axiomas.txt#L960) |
+| [`Audit.Reduction.Maps.map_vs_program`](../Audit/Reduction/Maps.lean#L127) | [P C Q](axiomas.txt#L961) |
 
 ## [Audit/Reduction/Method.lean](../Audit/Reduction/Method.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Reduction.common_facts`](../Audit/Reduction/Method.lean#L24) | [P C Q](axiomas.txt#L944) |
-| [`Audit.Reduction.at_zero`](../Audit/Reduction/Method.lean#L33) | [∅](axiomas.txt#L945) |
-| [`Audit.Reduction.uniform_inclusions`](../Audit/Reduction/Method.lean#L36) | [P C Q](axiomas.txt#L946) |
-| [`Audit.Reduction.no_uniform_polarity`](../Audit/Reduction/Method.lean#L40) | [P C Q](axiomas.txt#L947) |
-| [`Audit.Reduction.common_facts_insufficient`](../Audit/Reduction/Method.lean#L44) | [P C Q](axiomas.txt#L948) |
-| [`Audit.Reduction.common_facts_distinguishable`](../Audit/Reduction/Method.lean#L53) | [P C Q](axiomas.txt#L949) |
-| [`Audit.Reduction.unary_bridge_implies`](../Audit/Reduction/Method.lean#L65) | [P C](axiomas.txt#L950) |
-| [`Audit.Reduction.unary_zero`](../Audit/Reduction/Method.lean#L68) | [P Q](axiomas.txt#L951) |
-| [`Audit.Reduction.unary_zero_in_P`](../Audit/Reduction/Method.lean#L76) | [P C Q](axiomas.txt#L952) |
-| [`Audit.Reduction.unary_change`](../Audit/Reduction/Method.lean#L81) | [P C Q](axiomas.txt#L953) |
-| [`Audit.Reduction.if_B_is_easy`](../Audit/Reduction/Method.lean#L88) | [P C Q](axiomas.txt#L954) |
-| [`Audit.Reduction.unary_same_program_fails`](../Audit/Reduction/Method.lean#L96) | [P C Q](axiomas.txt#L955) |
+| [`Audit.Reduction.common_facts`](../Audit/Reduction/Method.lean#L24) | [P C Q](axiomas.txt#L962) |
+| [`Audit.Reduction.at_zero`](../Audit/Reduction/Method.lean#L33) | [∅](axiomas.txt#L963) |
+| [`Audit.Reduction.uniform_inclusions`](../Audit/Reduction/Method.lean#L36) | [P C Q](axiomas.txt#L964) |
+| [`Audit.Reduction.no_uniform_polarity`](../Audit/Reduction/Method.lean#L40) | [P C Q](axiomas.txt#L965) |
+| [`Audit.Reduction.common_facts_insufficient`](../Audit/Reduction/Method.lean#L44) | [P C Q](axiomas.txt#L966) |
+| [`Audit.Reduction.common_facts_distinguishable`](../Audit/Reduction/Method.lean#L53) | [P C Q](axiomas.txt#L967) |
+| [`Audit.Reduction.unary_bridge_implies`](../Audit/Reduction/Method.lean#L65) | [P C](axiomas.txt#L968) |
+| [`Audit.Reduction.unary_zero`](../Audit/Reduction/Method.lean#L68) | [P Q](axiomas.txt#L969) |
+| [`Audit.Reduction.unary_zero_in_P`](../Audit/Reduction/Method.lean#L76) | [P C Q](axiomas.txt#L970) |
+| [`Audit.Reduction.unary_change`](../Audit/Reduction/Method.lean#L81) | [P C Q](axiomas.txt#L971) |
+| [`Audit.Reduction.if_B_is_easy`](../Audit/Reduction/Method.lean#L88) | [P C Q](axiomas.txt#L972) |
+| [`Audit.Reduction.unary_same_program_fails`](../Audit/Reduction/Method.lean#L96) | [P C Q](axiomas.txt#L973) |
 
 ## [Audit/Reduction/Polarity.lean](../Audit/Reduction/Polarity.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Reduction.box_as_all`](../Audit/Reduction/Polarity.lean#L26) | [∅](axiomas.txt#L956) |
-| [`Audit.Reduction.dia_as_exists`](../Audit/Reduction/Polarity.lean#L30) | [∅](axiomas.txt#L957) |
-| [`Audit.Reduction.box_support_iff`](../Audit/Reduction/Polarity.lean#L34) | [P Q](axiomas.txt#L958) |
-| [`Audit.Reduction.homogeneous_iff_atoms`](../Audit/Reduction/Polarity.lean#L44) | [P Q](axiomas.txt#L959) |
-| [`Audit.Reduction.box_value_iff`](../Audit/Reduction/Polarity.lean#L53) | [P](axiomas.txt#L960) |
-| [`Audit.Reduction.concrete_laws`](../Audit/Reduction/Polarity.lean#L78) | [P C Q](axiomas.txt#L961) |
-| [`Audit.Reduction.oneSided_box`](../Audit/Reduction/Polarity.lean#L93) | [P Q](axiomas.txt#L962) |
-| [`Audit.Reduction.oneSided_premises`](../Audit/Reduction/Polarity.lean#L101) | [∅](axiomas.txt#L963) |
-| [`Audit.Reduction.oneSided_total`](../Audit/Reduction/Polarity.lean#L105) | [∅](axiomas.txt#L964) |
-| [`Audit.Reduction.oneSided_not_full`](../Audit/Reduction/Polarity.lean#L109) | [P](axiomas.txt#L965) |
-| [`Audit.Reduction.object_countermodels`](../Audit/Reduction/Polarity.lean#L119) | [P Q](axiomas.txt#L966) |
-| [`Audit.Reduction.no_concrete_box_support`](../Audit/Reduction/Polarity.lean#L129) | [P C Q](axiomas.txt#L967) |
-| [`Audit.Reduction.no_concrete_box_value`](../Audit/Reduction/Polarity.lean#L135) | [P C Q](axiomas.txt#L968) |
+| [`Audit.Reduction.box_as_all`](../Audit/Reduction/Polarity.lean#L26) | [∅](axiomas.txt#L974) |
+| [`Audit.Reduction.dia_as_exists`](../Audit/Reduction/Polarity.lean#L30) | [∅](axiomas.txt#L975) |
+| [`Audit.Reduction.box_support_iff`](../Audit/Reduction/Polarity.lean#L34) | [P Q](axiomas.txt#L976) |
+| [`Audit.Reduction.homogeneous_iff_atoms`](../Audit/Reduction/Polarity.lean#L44) | [P Q](axiomas.txt#L977) |
+| [`Audit.Reduction.box_value_iff`](../Audit/Reduction/Polarity.lean#L53) | [P](axiomas.txt#L978) |
+| [`Audit.Reduction.concrete_laws`](../Audit/Reduction/Polarity.lean#L78) | [P C Q](axiomas.txt#L979) |
+| [`Audit.Reduction.oneSided_box`](../Audit/Reduction/Polarity.lean#L93) | [P Q](axiomas.txt#L980) |
+| [`Audit.Reduction.oneSided_premises`](../Audit/Reduction/Polarity.lean#L101) | [∅](axiomas.txt#L981) |
+| [`Audit.Reduction.oneSided_total`](../Audit/Reduction/Polarity.lean#L105) | [∅](axiomas.txt#L982) |
+| [`Audit.Reduction.oneSided_not_full`](../Audit/Reduction/Polarity.lean#L109) | [P](axiomas.txt#L983) |
+| [`Audit.Reduction.object_countermodels`](../Audit/Reduction/Polarity.lean#L119) | [P Q](axiomas.txt#L984) |
+| [`Audit.Reduction.no_concrete_box_support`](../Audit/Reduction/Polarity.lean#L129) | [P C Q](axiomas.txt#L985) |
+| [`Audit.Reduction.no_concrete_box_value`](../Audit/Reduction/Polarity.lean#L135) | [P C Q](axiomas.txt#L986) |
 
 ## [Audit/Reduction/PositiveQuery.lean](../Audit/Reduction/PositiveQuery.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Reduction.unaryTest_spec`](../Audit/Reduction/PositiveQuery.lean#L15) | [P C Q](axiomas.txt#L969) |
-| [`Audit.Reduction.can_unaryTest`](../Audit/Reduction/PositiveQuery.lean#L18) | [P C Q](axiomas.txt#L970) |
-| [`Audit.Reduction.can_nested`](../Audit/Reduction/PositiveQuery.lean#L25) | [P C Q](axiomas.txt#L971) |
-| [`Audit.Reduction.nested_spec`](../Audit/Reduction/PositiveQuery.lean#L30) | [P C Q](axiomas.txt#L972) |
-| [`Audit.Reduction.positive_query`](../Audit/Reduction/PositiveQuery.lean#L49) | [P C Q](axiomas.txt#L973) |
-| [`Audit.Reduction.easier_bridge`](../Audit/Reduction/PositiveQuery.lean#L55) | [P C Q](axiomas.txt#L974) |
-| [`Audit.Reduction.collapse_cost`](../Audit/Reduction/PositiveQuery.lean#L58) | [P C Q](axiomas.txt#L975) |
+| [`Audit.Reduction.unaryTest_spec`](../Audit/Reduction/PositiveQuery.lean#L15) | [P C Q](axiomas.txt#L987) |
+| [`Audit.Reduction.can_unaryTest`](../Audit/Reduction/PositiveQuery.lean#L18) | [P C Q](axiomas.txt#L988) |
+| [`Audit.Reduction.can_nested`](../Audit/Reduction/PositiveQuery.lean#L25) | [P C Q](axiomas.txt#L989) |
+| [`Audit.Reduction.nested_spec`](../Audit/Reduction/PositiveQuery.lean#L30) | [P C Q](axiomas.txt#L990) |
+| [`Audit.Reduction.positive_query`](../Audit/Reduction/PositiveQuery.lean#L49) | [P C Q](axiomas.txt#L991) |
+| [`Audit.Reduction.easier_bridge`](../Audit/Reduction/PositiveQuery.lean#L55) | [P C Q](axiomas.txt#L992) |
+| [`Audit.Reduction.collapse_cost`](../Audit/Reduction/PositiveQuery.lean#L58) | [P C Q](axiomas.txt#L993) |
 
 ## [Audit/Reduction/Provenance.lean](../Audit/Reduction/Provenance.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Reduction.Inbox.constant_models`](../Audit/Reduction/Provenance.lean#L14) | [P Q](axiomas.txt#L976) |
-| [`Audit.Reduction.Inbox.omit_models`](../Audit/Reduction/Provenance.lean#L24) | [P Q](axiomas.txt#L977) |
-| [`Audit.Reduction.Inbox.needs_positive`](../Audit/Reduction/Provenance.lean#L32) | [P C Q](axiomas.txt#L978) |
-| [`Audit.Reduction.Inbox.needs_negative`](../Audit/Reduction/Provenance.lean#L51) | [P C Q](axiomas.txt#L979) |
-| [`Audit.Reduction.Inbox.deliver_positive`](../Audit/Reduction/Provenance.lean#L66) | [P C Q](axiomas.txt#L980) |
-| [`Audit.Reduction.Inbox.deliver_negative`](../Audit/Reduction/Provenance.lean#L71) | [P C Q](axiomas.txt#L981) |
-| [`Audit.Reduction.Inbox.exact_positive`](../Audit/Reduction/Provenance.lean#L76) | [P C Q](axiomas.txt#L982) |
-| [`Audit.Reduction.Inbox.exact_negative`](../Audit/Reduction/Provenance.lean#L80) | [P C Q](axiomas.txt#L983) |
-| [`Audit.Reduction.Inbox.and_iff`](../Audit/Reduction/Provenance.lean#L84) | [P C Q](axiomas.txt#L984) |
-| [`Audit.Reduction.Inbox.exact_goal`](../Audit/Reduction/Provenance.lean#L90) | [P C Q](axiomas.txt#L985) |
-| [`Audit.Reduction.Inbox.exact_joint`](../Audit/Reduction/Provenance.lean#L94) | [P C Q](axiomas.txt#L986) |
-| [`Audit.Reduction.Inbox.premise_cost`](../Audit/Reduction/Provenance.lean#L120) | [P C Q](axiomas.txt#L987) |
-| [`Audit.Reduction.Inbox.provenance`](../Audit/Reduction/Provenance.lean#L132) | [P C Q](axiomas.txt#L988) |
-| [`Audit.Reduction.Inbox.optimal`](../Audit/Reduction/Provenance.lean#L144) | [P C Q](axiomas.txt#L989) |
+| [`Audit.Reduction.Inbox.constant_models`](../Audit/Reduction/Provenance.lean#L14) | [P Q](axiomas.txt#L994) |
+| [`Audit.Reduction.Inbox.omit_models`](../Audit/Reduction/Provenance.lean#L24) | [P Q](axiomas.txt#L995) |
+| [`Audit.Reduction.Inbox.needs_positive`](../Audit/Reduction/Provenance.lean#L32) | [P C Q](axiomas.txt#L996) |
+| [`Audit.Reduction.Inbox.needs_negative`](../Audit/Reduction/Provenance.lean#L51) | [P C Q](axiomas.txt#L997) |
+| [`Audit.Reduction.Inbox.deliver_positive`](../Audit/Reduction/Provenance.lean#L66) | [P C Q](axiomas.txt#L998) |
+| [`Audit.Reduction.Inbox.deliver_negative`](../Audit/Reduction/Provenance.lean#L71) | [P C Q](axiomas.txt#L999) |
+| [`Audit.Reduction.Inbox.exact_positive`](../Audit/Reduction/Provenance.lean#L76) | [P C Q](axiomas.txt#L1000) |
+| [`Audit.Reduction.Inbox.exact_negative`](../Audit/Reduction/Provenance.lean#L80) | [P C Q](axiomas.txt#L1001) |
+| [`Audit.Reduction.Inbox.and_iff`](../Audit/Reduction/Provenance.lean#L84) | [P C Q](axiomas.txt#L1002) |
+| [`Audit.Reduction.Inbox.exact_goal`](../Audit/Reduction/Provenance.lean#L90) | [P C Q](axiomas.txt#L1003) |
+| [`Audit.Reduction.Inbox.exact_joint`](../Audit/Reduction/Provenance.lean#L94) | [P C Q](axiomas.txt#L1004) |
+| [`Audit.Reduction.Inbox.premise_cost`](../Audit/Reduction/Provenance.lean#L120) | [P C Q](axiomas.txt#L1005) |
+| [`Audit.Reduction.Inbox.provenance`](../Audit/Reduction/Provenance.lean#L132) | [P C Q](axiomas.txt#L1006) |
+| [`Audit.Reduction.Inbox.optimal`](../Audit/Reduction/Provenance.lean#L144) | [P C Q](axiomas.txt#L1007) |
 
 ## [Audit/Reduction/Quantifiers.lean](../Audit/Reduction/Quantifiers.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Reduction.specialize_zero`](../Audit/Reduction/Quantifiers.lean#L23) | [∅](axiomas.txt#L990) |
-| [`Audit.Reduction.all_iff_forward`](../Audit/Reduction/Quantifiers.lean#L25) | [∅](axiomas.txt#L991) |
-| [`Audit.Reduction.reflect_one_iff`](../Audit/Reduction/Quantifiers.lean#L29) | [∅](axiomas.txt#L992) |
-| [`Audit.Reduction.invariant_iff`](../Audit/Reduction/Quantifiers.lean#L32) | [∅](axiomas.txt#L993) |
-| [`Audit.Reduction.contra_at`](../Audit/Reduction/Quantifiers.lean#L39) | [∅](axiomas.txt#L994) |
-| [`Audit.Reduction.contra_converse`](../Audit/Reduction/Quantifiers.lean#L42) | [∅](axiomas.txt#L995) |
-| [`Audit.Reduction.opposite_polarity`](../Audit/Reduction/Quantifiers.lean#L46) | [P C Q](axiomas.txt#L996) |
-| [`Audit.Reduction.opposite_polarity_neg`](../Audit/Reduction/Quantifiers.lean#L53) | [P C Q](axiomas.txt#L997) |
-| [`Audit.Reduction.invariant_both`](../Audit/Reduction/Quantifiers.lean#L60) | [P C Q](axiomas.txt#L998) |
-| [`Audit.Reduction.quantifier_countermodel`](../Audit/Reduction/Quantifiers.lean#L66) | [∅](axiomas.txt#L999) |
-| [`Audit.Reduction.invalid_syllogism`](../Audit/Reduction/Quantifiers.lean#L73) | [∅](axiomas.txt#L1000) |
-| [`Audit.Reduction.machine_countermodel`](../Audit/Reduction/Quantifiers.lean#L83) | [P C](axiomas.txt#L1001) |
-| [`Audit.Reduction.B_reduction`](../Audit/Reduction/Quantifiers.lean#L99) | [P C Q](axiomas.txt#L1002) |
-| [`Audit.Reduction.A_reduction`](../Audit/Reduction/Quantifiers.lean#L104) | [P C Q](axiomas.txt#L1003) |
-| [`Audit.Reduction.universal_results_fail`](../Audit/Reduction/Quantifiers.lean#L108) | [P C Q](axiomas.txt#L1004) |
-| [`Audit.Reduction.equality_law_iff`](../Audit/Reduction/Quantifiers.lean#L114) | [P C Q](axiomas.txt#L1005) |
-| [`Audit.Reduction.separation_law_iff`](../Audit/Reduction/Quantifiers.lean#L118) | [P C Q](axiomas.txt#L1006) |
-| [`Audit.Reduction.absolute_impossible`](../Audit/Reduction/Quantifiers.lean#L123) | [P C Q](axiomas.txt#L1007) |
-| [`Audit.Reduction.incompatible_laws`](../Audit/Reduction/Quantifiers.lean#L126) | [P C Q](axiomas.txt#L1008) |
-| [`Audit.Reduction.written_step_iff`](../Audit/Reduction/Quantifiers.lean#L131) | [P C Q](axiomas.txt#L1009) |
-| [`Audit.Reduction.np_laws`](../Audit/Reduction/Quantifiers.lean#L136) | [P C Q](axiomas.txt#L1010) |
-| [`Audit.Reduction.space_laws`](../Audit/Reduction/Quantifiers.lean#L142) | [P C Q](axiomas.txt#L1011) |
+| [`Audit.Reduction.specialize_zero`](../Audit/Reduction/Quantifiers.lean#L23) | [∅](axiomas.txt#L1008) |
+| [`Audit.Reduction.all_iff_forward`](../Audit/Reduction/Quantifiers.lean#L25) | [∅](axiomas.txt#L1009) |
+| [`Audit.Reduction.reflect_one_iff`](../Audit/Reduction/Quantifiers.lean#L29) | [∅](axiomas.txt#L1010) |
+| [`Audit.Reduction.invariant_iff`](../Audit/Reduction/Quantifiers.lean#L32) | [∅](axiomas.txt#L1011) |
+| [`Audit.Reduction.contra_at`](../Audit/Reduction/Quantifiers.lean#L39) | [∅](axiomas.txt#L1012) |
+| [`Audit.Reduction.contra_converse`](../Audit/Reduction/Quantifiers.lean#L42) | [∅](axiomas.txt#L1013) |
+| [`Audit.Reduction.opposite_polarity`](../Audit/Reduction/Quantifiers.lean#L46) | [P C Q](axiomas.txt#L1014) |
+| [`Audit.Reduction.opposite_polarity_neg`](../Audit/Reduction/Quantifiers.lean#L53) | [P C Q](axiomas.txt#L1015) |
+| [`Audit.Reduction.invariant_both`](../Audit/Reduction/Quantifiers.lean#L60) | [P C Q](axiomas.txt#L1016) |
+| [`Audit.Reduction.quantifier_countermodel`](../Audit/Reduction/Quantifiers.lean#L66) | [∅](axiomas.txt#L1017) |
+| [`Audit.Reduction.invalid_syllogism`](../Audit/Reduction/Quantifiers.lean#L73) | [∅](axiomas.txt#L1018) |
+| [`Audit.Reduction.machine_countermodel`](../Audit/Reduction/Quantifiers.lean#L83) | [P C](axiomas.txt#L1019) |
+| [`Audit.Reduction.B_reduction`](../Audit/Reduction/Quantifiers.lean#L99) | [P C Q](axiomas.txt#L1020) |
+| [`Audit.Reduction.A_reduction`](../Audit/Reduction/Quantifiers.lean#L104) | [P C Q](axiomas.txt#L1021) |
+| [`Audit.Reduction.universal_results_fail`](../Audit/Reduction/Quantifiers.lean#L108) | [P C Q](axiomas.txt#L1022) |
+| [`Audit.Reduction.equality_law_iff`](../Audit/Reduction/Quantifiers.lean#L114) | [P C Q](axiomas.txt#L1023) |
+| [`Audit.Reduction.separation_law_iff`](../Audit/Reduction/Quantifiers.lean#L118) | [P C Q](axiomas.txt#L1024) |
+| [`Audit.Reduction.absolute_impossible`](../Audit/Reduction/Quantifiers.lean#L123) | [P C Q](axiomas.txt#L1025) |
+| [`Audit.Reduction.incompatible_laws`](../Audit/Reduction/Quantifiers.lean#L126) | [P C Q](axiomas.txt#L1026) |
+| [`Audit.Reduction.written_step_iff`](../Audit/Reduction/Quantifiers.lean#L131) | [P C Q](axiomas.txt#L1027) |
+| [`Audit.Reduction.np_laws`](../Audit/Reduction/Quantifiers.lean#L136) | [P C Q](axiomas.txt#L1028) |
+| [`Audit.Reduction.space_laws`](../Audit/Reduction/Quantifiers.lean#L142) | [P C Q](axiomas.txt#L1029) |
 
 ## [Audit/Reduction/Reception.lean](../Audit/Reduction/Reception.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Reduction.Inbox.common_sign`](../Audit/Reduction/Reception.lean#L14) | [∅](axiomas.txt#L1012) |
-| [`Audit.Reduction.Inbox.stable`](../Audit/Reduction/Reception.lean#L52) | [P Q](axiomas.txt#L1013) |
-| [`Audit.Reduction.Inbox.example_models`](../Audit/Reduction/Reception.lean#L64) | [P C Q](axiomas.txt#L1014) |
-| [`Audit.Reduction.Inbox.example_premises`](../Audit/Reduction/Reception.lean#L78) | [P C](axiomas.txt#L1015) |
-| [`Audit.Reduction.Inbox.system`](../Audit/Reduction/Reception.lean#L82) | [P C Q](axiomas.txt#L1016) |
-| [`Audit.Reduction.Inbox.modality`](../Audit/Reduction/Reception.lean#L88) | [P C Q](axiomas.txt#L1017) |
-| [`Audit.Reduction.Inbox.without_barrier`](../Audit/Reduction/Reception.lean#L93) | [∅](axiomas.txt#L1018) |
-| [`Audit.Reduction.Inbox.receive`](../Audit/Reduction/Reception.lean#L96) | [P Q](axiomas.txt#L1019) |
-| [`Audit.Reduction.Inbox.no_uniform_forward`](../Audit/Reduction/Reception.lean#L100) | [P C Q](axiomas.txt#L1020) |
-| [`Audit.Reduction.Inbox.audit`](../Audit/Reduction/Reception.lean#L103) | [P C Q](axiomas.txt#L1021) |
+| [`Audit.Reduction.Inbox.common_sign`](../Audit/Reduction/Reception.lean#L14) | [∅](axiomas.txt#L1030) |
+| [`Audit.Reduction.Inbox.stable`](../Audit/Reduction/Reception.lean#L52) | [P Q](axiomas.txt#L1031) |
+| [`Audit.Reduction.Inbox.example_models`](../Audit/Reduction/Reception.lean#L64) | [P C Q](axiomas.txt#L1032) |
+| [`Audit.Reduction.Inbox.example_premises`](../Audit/Reduction/Reception.lean#L78) | [P C](axiomas.txt#L1033) |
+| [`Audit.Reduction.Inbox.system`](../Audit/Reduction/Reception.lean#L82) | [P C Q](axiomas.txt#L1034) |
+| [`Audit.Reduction.Inbox.modality`](../Audit/Reduction/Reception.lean#L88) | [P C Q](axiomas.txt#L1035) |
+| [`Audit.Reduction.Inbox.without_barrier`](../Audit/Reduction/Reception.lean#L93) | [∅](axiomas.txt#L1036) |
+| [`Audit.Reduction.Inbox.receive`](../Audit/Reduction/Reception.lean#L96) | [P Q](axiomas.txt#L1037) |
+| [`Audit.Reduction.Inbox.no_uniform_forward`](../Audit/Reduction/Reception.lean#L100) | [P C Q](axiomas.txt#L1038) |
+| [`Audit.Reduction.Inbox.audit`](../Audit/Reduction/Reception.lean#L103) | [P C Q](axiomas.txt#L1039) |
 
 ## [Audit/Reduction/Repair.lean](../Audit/Reduction/Repair.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Reduction.signed_contra`](../Audit/Reduction/Repair.lean#L20) | [∅](axiomas.txt#L1022) |
-| [`Audit.Reduction.signed_dual`](../Audit/Reduction/Repair.lean#L25) | [∅](axiomas.txt#L1023) |
-| [`Audit.Reduction.repair_from_B`](../Audit/Reduction/Repair.lean#L30) | [∅](axiomas.txt#L1024) |
-| [`Audit.Reduction.repair_from_A`](../Audit/Reduction/Repair.lean#L38) | [∅](axiomas.txt#L1025) |
-| [`Audit.Reduction.forced_gap`](../Audit/Reduction/Repair.lean#L49) | [P](axiomas.txt#L1026) |
-| [`Audit.Reduction.gap_possible`](../Audit/Reduction/Repair.lean#L61) | [P Q](axiomas.txt#L1027) |
-| [`Audit.Reduction.designated_laws`](../Audit/Reduction/Repair.lean#L74) | [P Q](axiomas.txt#L1028) |
-| [`Audit.Reduction.material_no_transfer`](../Audit/Reduction/Repair.lean#L87) | [P Q](axiomas.txt#L1029) |
+| [`Audit.Reduction.signed_contra`](../Audit/Reduction/Repair.lean#L20) | [∅](axiomas.txt#L1040) |
+| [`Audit.Reduction.signed_dual`](../Audit/Reduction/Repair.lean#L25) | [∅](axiomas.txt#L1041) |
+| [`Audit.Reduction.repair_from_B`](../Audit/Reduction/Repair.lean#L30) | [∅](axiomas.txt#L1042) |
+| [`Audit.Reduction.repair_from_A`](../Audit/Reduction/Repair.lean#L38) | [∅](axiomas.txt#L1043) |
+| [`Audit.Reduction.forced_gap`](../Audit/Reduction/Repair.lean#L49) | [P](axiomas.txt#L1044) |
+| [`Audit.Reduction.gap_possible`](../Audit/Reduction/Repair.lean#L61) | [P Q](axiomas.txt#L1045) |
+| [`Audit.Reduction.designated_laws`](../Audit/Reduction/Repair.lean#L74) | [P Q](axiomas.txt#L1046) |
+| [`Audit.Reduction.material_no_transfer`](../Audit/Reduction/Repair.lean#L87) | [P Q](axiomas.txt#L1047) |
 
 ## [Audit/Reduction/Sources.lean](../Audit/Reduction/Sources.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Reduction.Sources.existential_iff`](../Audit/Reduction/Sources.lean#L18) | [P Q](axiomas.txt#L1030) |
-| [`Audit.Reduction.Sources.additional_sign`](../Audit/Reduction/Sources.lean#L33) | [∅](axiomas.txt#L1031) |
-| [`Audit.Reduction.Sources.one_source_both`](../Audit/Reduction/Sources.lean#L40) | [P](axiomas.txt#L1032) |
-| [`Audit.Reduction.Sources.in_inbox`](../Audit/Reduction/Sources.lean#L48) | [P](axiomas.txt#L1033) |
-| [`Audit.Reduction.Sources.extra_inbox`](../Audit/Reduction/Sources.lean#L55) | [P C Q](axiomas.txt#L1034) |
-| [`Audit.Reduction.Sources.high_model`](../Audit/Reduction/Sources.lean#L65) | [P C Q](axiomas.txt#L1035) |
-| [`Audit.Reduction.Sources.disjunction_only`](../Audit/Reduction/Sources.lean#L77) | [P C Q](axiomas.txt#L1036) |
-| [`Audit.Reduction.Sources.actual_reports`](../Audit/Reduction/Sources.lean#L86) | [P C Q](axiomas.txt#L1037) |
-| [`Audit.Reduction.Sources.reception_alone`](../Audit/Reduction/Sources.lean#L104) | [P C Q](axiomas.txt#L1038) |
+| [`Audit.Reduction.Sources.existential_iff`](../Audit/Reduction/Sources.lean#L18) | [P Q](axiomas.txt#L1048) |
+| [`Audit.Reduction.Sources.additional_sign`](../Audit/Reduction/Sources.lean#L33) | [∅](axiomas.txt#L1049) |
+| [`Audit.Reduction.Sources.one_source_both`](../Audit/Reduction/Sources.lean#L40) | [P](axiomas.txt#L1050) |
+| [`Audit.Reduction.Sources.in_inbox`](../Audit/Reduction/Sources.lean#L48) | [P](axiomas.txt#L1051) |
+| [`Audit.Reduction.Sources.extra_inbox`](../Audit/Reduction/Sources.lean#L55) | [P C Q](axiomas.txt#L1052) |
+| [`Audit.Reduction.Sources.high_model`](../Audit/Reduction/Sources.lean#L65) | [P C Q](axiomas.txt#L1053) |
+| [`Audit.Reduction.Sources.disjunction_only`](../Audit/Reduction/Sources.lean#L77) | [P C Q](axiomas.txt#L1054) |
+| [`Audit.Reduction.Sources.actual_reports`](../Audit/Reduction/Sources.lean#L86) | [P C Q](axiomas.txt#L1055) |
+| [`Audit.Reduction.Sources.reception_alone`](../Audit/Reduction/Sources.lean#L104) | [P C Q](axiomas.txt#L1056) |
 
 ## [Audit/Reduction/Steps.lean](../Audit/Reduction/Steps.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Reduction.Inbox.delivery_iff`](../Audit/Reduction/Steps.lean#L19) | [P Q](axiomas.txt#L1039) |
-| [`Audit.Reduction.Inbox.Tree.sound`](../Audit/Reduction/Steps.lean#L56) | [P C Q](axiomas.txt#L1040) |
-| [`Audit.Reduction.Inbox.Tree.reports`](../Audit/Reduction/Steps.lean#L70) | [P C Q](axiomas.txt#L1041) |
-| [`Audit.Reduction.Inbox.Tree.tableau`](../Audit/Reduction/Steps.lean#L75) | [P C Q](axiomas.txt#L1042) |
-| [`Audit.Reduction.Inbox.Tree.from_mem`](../Audit/Reduction/Steps.lean#L80) | [P C Q](axiomas.txt#L1043) |
+| [`Audit.Reduction.Inbox.delivery_iff`](../Audit/Reduction/Steps.lean#L19) | [P Q](axiomas.txt#L1057) |
+| [`Audit.Reduction.Inbox.Tree.sound`](../Audit/Reduction/Steps.lean#L56) | [P C Q](axiomas.txt#L1058) |
+| [`Audit.Reduction.Inbox.Tree.reports`](../Audit/Reduction/Steps.lean#L70) | [P C Q](axiomas.txt#L1059) |
+| [`Audit.Reduction.Inbox.Tree.tableau`](../Audit/Reduction/Steps.lean#L75) | [P C Q](axiomas.txt#L1060) |
+| [`Audit.Reduction.Inbox.Tree.from_mem`](../Audit/Reduction/Steps.lean#L80) | [P C Q](axiomas.txt#L1061) |
 
 ## [Audit/Reduction/Unary.lean](../Audit/Reduction/Unary.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Reduction.unary_spec`](../Audit/Reduction/Unary.lean#L11) | [P Q](axiomas.txt#L1044) |
-| [`Audit.Reduction.unary_ones`](../Audit/Reduction/Unary.lean#L19) | [P Q](axiomas.txt#L1045) |
-| [`Audit.Reduction.unary_empty`](../Audit/Reduction/Unary.lean#L23) | [P Q](axiomas.txt#L1046) |
-| [`Audit.Reduction.unary_take`](../Audit/Reduction/Unary.lean#L31) | [P C](axiomas.txt#L1047) |
-| [`Audit.Reduction.unary_collect`](../Audit/Reduction/Unary.lean#L36) | [P C Q](axiomas.txt#L1048) |
-| [`Audit.Reduction.unary_restore`](../Audit/Reduction/Unary.lean#L47) | [P C](axiomas.txt#L1049) |
-| [`Audit.Reduction.unary_query`](../Audit/Reduction/Unary.lean#L56) | [P C Q](axiomas.txt#L1050) |
-| [`Audit.Reduction.unary_output`](../Audit/Reduction/Unary.lean#L64) | [P C Q](axiomas.txt#L1051) |
-| [`Audit.Reduction.unary_only_query`](../Audit/Reduction/Unary.lean#L72) | [P C Q](axiomas.txt#L1052) |
-| [`Audit.Reduction.reject_nonunary`](../Audit/Reduction/Unary.lean#L112) | [P C Q](axiomas.txt#L1053) |
-| [`Audit.Reduction.unary_clock`](../Audit/Reduction/Unary.lean#L131) | [P C Q](axiomas.txt#L1054) |
-| [`Audit.Reduction.unary_machine`](../Audit/Reduction/Unary.lean#L145) | [P C Q](axiomas.txt#L1055) |
-| [`Audit.Reduction.unary_in_NP`](../Audit/Reduction/Unary.lean#L159) | [P C Q](axiomas.txt#L1056) |
-| [`Audit.Reduction.unary_stage`](../Audit/Reduction/Unary.lean#L162) | [P C Q](axiomas.txt#L1057) |
-| [`Audit.Reduction.unary_not_in_P`](../Audit/Reduction/Unary.lean#L171) | [P C Q](axiomas.txt#L1058) |
-| [`Audit.Reduction.unary_separation`](../Audit/Reduction/Unary.lean#L180) | [P C Q](axiomas.txt#L1059) |
+| [`Audit.Reduction.unary_spec`](../Audit/Reduction/Unary.lean#L11) | [P Q](axiomas.txt#L1062) |
+| [`Audit.Reduction.unary_ones`](../Audit/Reduction/Unary.lean#L19) | [P Q](axiomas.txt#L1063) |
+| [`Audit.Reduction.unary_empty`](../Audit/Reduction/Unary.lean#L23) | [P Q](axiomas.txt#L1064) |
+| [`Audit.Reduction.unary_take`](../Audit/Reduction/Unary.lean#L31) | [P C](axiomas.txt#L1065) |
+| [`Audit.Reduction.unary_collect`](../Audit/Reduction/Unary.lean#L36) | [P C Q](axiomas.txt#L1066) |
+| [`Audit.Reduction.unary_restore`](../Audit/Reduction/Unary.lean#L47) | [P C](axiomas.txt#L1067) |
+| [`Audit.Reduction.unary_query`](../Audit/Reduction/Unary.lean#L56) | [P C Q](axiomas.txt#L1068) |
+| [`Audit.Reduction.unary_output`](../Audit/Reduction/Unary.lean#L64) | [P C Q](axiomas.txt#L1069) |
+| [`Audit.Reduction.unary_only_query`](../Audit/Reduction/Unary.lean#L72) | [P C Q](axiomas.txt#L1070) |
+| [`Audit.Reduction.reject_nonunary`](../Audit/Reduction/Unary.lean#L112) | [P C Q](axiomas.txt#L1071) |
+| [`Audit.Reduction.unary_clock`](../Audit/Reduction/Unary.lean#L131) | [P C Q](axiomas.txt#L1072) |
+| [`Audit.Reduction.unary_machine`](../Audit/Reduction/Unary.lean#L145) | [P C Q](axiomas.txt#L1073) |
+| [`Audit.Reduction.unary_in_NP`](../Audit/Reduction/Unary.lean#L159) | [P C Q](axiomas.txt#L1074) |
+| [`Audit.Reduction.unary_stage`](../Audit/Reduction/Unary.lean#L162) | [P C Q](axiomas.txt#L1075) |
+| [`Audit.Reduction.unary_not_in_P`](../Audit/Reduction/Unary.lean#L171) | [P C Q](axiomas.txt#L1076) |
+| [`Audit.Reduction.unary_separation`](../Audit/Reduction/Unary.lean#L180) | [P C Q](axiomas.txt#L1077) |
 
 ## [Audit/Reduction/Unknown.lean](../Audit/Reduction/Unknown.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Reduction.Unknown.from_B`](../Audit/Reduction/Unknown.lean#L16) | [P Q](axiomas.txt#L1060) |
-| [`Audit.Reduction.Unknown.right_iff`](../Audit/Reduction/Unknown.lean#L22) | [P C Q](axiomas.txt#L1061) |
-| [`Audit.Reduction.Unknown.modal_iff`](../Audit/Reduction/Unknown.lean#L37) | [P C Q](axiomas.txt#L1062) |
-| [`Audit.Reduction.Unknown.unknown_negative_iff`](../Audit/Reduction/Unknown.lean#L59) | [P C Q](axiomas.txt#L1063) |
-| [`Audit.Reduction.Unknown.unknown_bare`](../Audit/Reduction/Unknown.lean#L68) | [P C Q](axiomas.txt#L1064) |
-| [`Audit.Reduction.Unknown.no_pair`](../Audit/Reduction/Unknown.lean#L78) | [P C Q](axiomas.txt#L1065) |
+| [`Audit.Reduction.Unknown.from_B`](../Audit/Reduction/Unknown.lean#L16) | [P Q](axiomas.txt#L1078) |
+| [`Audit.Reduction.Unknown.right_iff`](../Audit/Reduction/Unknown.lean#L22) | [P C Q](axiomas.txt#L1079) |
+| [`Audit.Reduction.Unknown.modal_iff`](../Audit/Reduction/Unknown.lean#L37) | [P C Q](axiomas.txt#L1080) |
+| [`Audit.Reduction.Unknown.unknown_negative_iff`](../Audit/Reduction/Unknown.lean#L59) | [P C Q](axiomas.txt#L1081) |
+| [`Audit.Reduction.Unknown.unknown_bare`](../Audit/Reduction/Unknown.lean#L68) | [P C Q](axiomas.txt#L1082) |
+| [`Audit.Reduction.Unknown.no_pair`](../Audit/Reduction/Unknown.lean#L78) | [P C Q](axiomas.txt#L1083) |
 
 ## [Audit/Reduction/Variant.lean](../Audit/Reduction/Variant.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Reduction.Variant.accepts_spec`](../Audit/Reduction/Variant.lean#L18) | [P C Q](axiomas.txt#L1066) |
-| [`Audit.Reduction.Variant.preserves`](../Audit/Reduction/Variant.lean#L33) | [P C](axiomas.txt#L1067) |
-| [`Audit.Reduction.Variant.defeat_other`](../Audit/Reduction/Variant.lean#L36) | [P C Q](axiomas.txt#L1068) |
-| [`Audit.Reduction.Variant.grows`](../Audit/Reduction/Variant.lean#L59) | [P C Q](axiomas.txt#L1069) |
-| [`Audit.Reduction.Variant.bound`](../Audit/Reduction/Variant.lean#L66) | [P C Q](axiomas.txt#L1070) |
-| [`Audit.Reduction.Variant.mono`](../Audit/Reduction/Variant.lean#L71) | [P C Q](axiomas.txt#L1071) |
-| [`Audit.Reduction.Variant.agrees`](../Audit/Reduction/Variant.lean#L83) | [P C Q](axiomas.txt#L1072) |
-| [`Audit.Reduction.Variant.relative_failure`](../Audit/Reduction/Variant.lean#L89) | [P C Q](axiomas.txt#L1073) |
-| [`Audit.Reduction.Variant.base_failure`](../Audit/Reduction/Variant.lean#L105) | [P C Q](axiomas.txt#L1074) |
-| [`Audit.Reduction.Variant.relative_separation`](../Audit/Reduction/Variant.lean#L115) | [P C Q](axiomas.txt#L1075) |
-| [`Audit.Reduction.Variant.dense_failure`](../Audit/Reduction/Variant.lean#L121) | [P C Q](axiomas.txt#L1076) |
-| [`Audit.Reduction.Variant.no_general_transfer`](../Audit/Reduction/Variant.lean#L128) | [P C Q](axiomas.txt#L1077) |
-| [`Audit.Reduction.Variant.alternative`](../Audit/Reduction/Variant.lean#L135) | [P C Q](axiomas.txt#L1078) |
+| [`Audit.Reduction.Variant.accepts_spec`](../Audit/Reduction/Variant.lean#L18) | [P C Q](axiomas.txt#L1084) |
+| [`Audit.Reduction.Variant.preserves`](../Audit/Reduction/Variant.lean#L33) | [P C](axiomas.txt#L1085) |
+| [`Audit.Reduction.Variant.defeat_other`](../Audit/Reduction/Variant.lean#L36) | [P C Q](axiomas.txt#L1086) |
+| [`Audit.Reduction.Variant.grows`](../Audit/Reduction/Variant.lean#L59) | [P C Q](axiomas.txt#L1087) |
+| [`Audit.Reduction.Variant.bound`](../Audit/Reduction/Variant.lean#L66) | [P C Q](axiomas.txt#L1088) |
+| [`Audit.Reduction.Variant.mono`](../Audit/Reduction/Variant.lean#L71) | [P C Q](axiomas.txt#L1089) |
+| [`Audit.Reduction.Variant.agrees`](../Audit/Reduction/Variant.lean#L83) | [P C Q](axiomas.txt#L1090) |
+| [`Audit.Reduction.Variant.relative_failure`](../Audit/Reduction/Variant.lean#L89) | [P C Q](axiomas.txt#L1091) |
+| [`Audit.Reduction.Variant.base_failure`](../Audit/Reduction/Variant.lean#L105) | [P C Q](axiomas.txt#L1092) |
+| [`Audit.Reduction.Variant.relative_separation`](../Audit/Reduction/Variant.lean#L115) | [P C Q](axiomas.txt#L1093) |
+| [`Audit.Reduction.Variant.dense_failure`](../Audit/Reduction/Variant.lean#L121) | [P C Q](axiomas.txt#L1094) |
+| [`Audit.Reduction.Variant.no_general_transfer`](../Audit/Reduction/Variant.lean#L128) | [P C Q](axiomas.txt#L1095) |
+| [`Audit.Reduction.Variant.alternative`](../Audit/Reduction/Variant.lean#L135) | [P C Q](axiomas.txt#L1096) |
 
 ## [Audit/Reduction/Witness.lean](../Audit/Reduction/Witness.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Reduction.negative_down`](../Audit/Reduction/Witness.lean#L11) | [P C Q](axiomas.txt#L1079) |
-| [`Audit.Reduction.unary_outside_P`](../Audit/Reduction/Witness.lean#L17) | [P C Q](axiomas.txt#L1080) |
-| [`Audit.Reduction.unary_bridge_iff`](../Audit/Reduction/Witness.lean#L20) | [P C Q](axiomas.txt#L1081) |
-| [`Audit.Reduction.unary_remaining`](../Audit/Reduction/Witness.lean#L23) | [P C Q](axiomas.txt#L1082) |
-| [`Audit.Reduction.unary_fixed_language`](../Audit/Reduction/Witness.lean#L28) | [P C Q](axiomas.txt#L1083) |
-| [`Audit.Reduction.unary_uniform_iff`](../Audit/Reduction/Witness.lean#L33) | [P C Q](axiomas.txt#L1084) |
-| [`Audit.Reduction.unary_finite_iff`](../Audit/Reduction/Witness.lean#L37) | [P C Q](axiomas.txt#L1085) |
-| [`Audit.Reduction.unary_modal_iff`](../Audit/Reduction/Witness.lean#L40) | [P C Q](axiomas.txt#L1086) |
-| [`Audit.Reduction.unary_modal_reduction`](../Audit/Reduction/Witness.lean#L44) | [P C Q](axiomas.txt#L1087) |
-| [`Audit.Reduction.original_not_robust`](../Audit/Reduction/Witness.lean#L51) | [P C Q](axiomas.txt#L1088) |
-| [`Audit.Reduction.fixed_vs_replaced`](../Audit/Reduction/Witness.lean#L56) | [P C Q](axiomas.txt#L1089) |
+| [`Audit.Reduction.negative_down`](../Audit/Reduction/Witness.lean#L11) | [P C Q](axiomas.txt#L1097) |
+| [`Audit.Reduction.unary_outside_P`](../Audit/Reduction/Witness.lean#L17) | [P C Q](axiomas.txt#L1098) |
+| [`Audit.Reduction.unary_bridge_iff`](../Audit/Reduction/Witness.lean#L20) | [P C Q](axiomas.txt#L1099) |
+| [`Audit.Reduction.unary_remaining`](../Audit/Reduction/Witness.lean#L23) | [P C Q](axiomas.txt#L1100) |
+| [`Audit.Reduction.unary_fixed_language`](../Audit/Reduction/Witness.lean#L28) | [P C Q](axiomas.txt#L1101) |
+| [`Audit.Reduction.unary_uniform_iff`](../Audit/Reduction/Witness.lean#L33) | [P C Q](axiomas.txt#L1102) |
+| [`Audit.Reduction.unary_finite_iff`](../Audit/Reduction/Witness.lean#L37) | [P C Q](axiomas.txt#L1103) |
+| [`Audit.Reduction.unary_modal_iff`](../Audit/Reduction/Witness.lean#L40) | [P C Q](axiomas.txt#L1104) |
+| [`Audit.Reduction.unary_modal_reduction`](../Audit/Reduction/Witness.lean#L44) | [P C Q](axiomas.txt#L1105) |
+| [`Audit.Reduction.original_not_robust`](../Audit/Reduction/Witness.lean#L51) | [P C Q](axiomas.txt#L1106) |
+| [`Audit.Reduction.fixed_vs_replaced`](../Audit/Reduction/Witness.lean#L56) | [P C Q](axiomas.txt#L1107) |
 
 ## [Audit/Reduction.lean](../Audit/Reduction.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Machine.execute_endQuery`](../Audit/Reduction.lean#L31) | [P C](axiomas.txt#L1090) |
-| [`Audit.Machine.step_endQuery`](../Audit/Reduction.lean#L36) | [P C](axiomas.txt#L1091) |
-| [`Audit.Machine.run_endQuery`](../Audit/Reduction.lean#L45) | [P C Q](axiomas.txt#L1092) |
-| [`Audit.Machine.det_endQuery`](../Audit/Reduction.lean#L52) | [P C Q](axiomas.txt#L1093) |
-| [`Audit.Machine.transducer_query`](../Audit/Reduction.lean#L56) | [P C Q](axiomas.txt#L1094) |
-| [`Audit.Machine.reduction_in_P`](../Audit/Reduction.lean#L63) | [P C Q](axiomas.txt#L1095) |
-| [`Audit.Machine.hard_lower`](../Audit/Reduction.lean#L72) | [P C Q](axiomas.txt#L1096) |
-| [`Audit.Machine.complete_lower`](../Audit/Reduction.lean#L77) | [P C Q](axiomas.txt#L1097) |
+| [`Audit.Machine.execute_endQuery`](../Audit/Reduction.lean#L31) | [P C](axiomas.txt#L1108) |
+| [`Audit.Machine.step_endQuery`](../Audit/Reduction.lean#L36) | [P C](axiomas.txt#L1109) |
+| [`Audit.Machine.run_endQuery`](../Audit/Reduction.lean#L45) | [P C Q](axiomas.txt#L1110) |
+| [`Audit.Machine.det_endQuery`](../Audit/Reduction.lean#L52) | [P C Q](axiomas.txt#L1111) |
+| [`Audit.Machine.transducer_query`](../Audit/Reduction.lean#L56) | [P C Q](axiomas.txt#L1112) |
+| [`Audit.Machine.reduction_in_P`](../Audit/Reduction.lean#L63) | [P C Q](axiomas.txt#L1113) |
+| [`Audit.Machine.hard_lower`](../Audit/Reduction.lean#L72) | [P C Q](axiomas.txt#L1114) |
+| [`Audit.Machine.complete_lower`](../Audit/Reduction.lean#L77) | [P C Q](axiomas.txt#L1115) |
 
 ## [Audit/Results.lean](../Audit/Results.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Results.tqbf_hard`](../Audit/Results.lean#L13) | [P C Q](axiomas.txt#L1098) |
-| [`Audit.Results.tqbf_complete`](../Audit/Results.lean#L17) | [P C Q](axiomas.txt#L1099) |
-| [`Audit.Results.A_complete`](../Audit/Results.lean#L19) | [P C Q](axiomas.txt#L1100) |
-| [`Audit.Results.hardness_direction`](../Audit/Results.lean#L23) | [P C Q](axiomas.txt#L1101) |
-| [`Audit.Results.A_collapse`](../Audit/Results.lean#L26) | [P C Q](axiomas.txt#L1102) |
-| [`Audit.Results.A_chain`](../Audit/Results.lean#L29) | [P C Q](axiomas.txt#L1103) |
-| [`Audit.Results.relativized_barrier`](../Audit/Results.lean#L32) | [P C Q](axiomas.txt#L1104) |
-| [`Audit.Results.B_space_separates`](../Audit/Results.lean#L35) | [P C Q](axiomas.txt#L1105) |
-| [`Audit.Results.all_premises`](../Audit/Results.lean#L39) | [P C Q](axiomas.txt#L1106) |
-| [`Audit.Results.canonical_barrier`](../Audit/Results.lean#L41) | [P C Q](axiomas.txt#L1107) |
-| [`Audit.Results.positive_A`](../Audit/Results.lean#L43) | [P C Q](axiomas.txt#L1108) |
-| [`Audit.Results.negative_B`](../Audit/Results.lean#L48) | [P C Q](axiomas.txt#L1109) |
-| [`Audit.Results.no_uniform_transfer`](../Audit/Results.lean#L55) | [P C Q](axiomas.txt#L1110) |
-| [`Audit.Results.fixed_bridge_iff`](../Audit/Results.lean#L60) | [P C Q](axiomas.txt#L1111) |
-| [`Audit.Results.np_bridge_iff`](../Audit/Results.lean#L64) | [P C Q](axiomas.txt#L1112) |
-| [`Audit.Results.space_bridge_iff`](../Audit/Results.lean#L66) | [P C Q](axiomas.txt#L1113) |
-| [`Audit.Results.simulation_iff`](../Audit/Results.lean#L74) | [P C Q](axiomas.txt#L1114) |
-| [`Audit.Results.ordinary_iff_tqbf`](../Audit/Results.lean#L82) | [P C Q](axiomas.txt#L1115) |
-| [`Audit.Results.simulation_A_iff`](../Audit/Results.lean#L92) | [P C Q](axiomas.txt#L1116) |
-| [`Audit.Results.concrete_goals_iff`](../Audit/Results.lean#L95) | [P C Q](axiomas.txt#L1117) |
+| [`Audit.Results.tqbf_hard`](../Audit/Results.lean#L13) | [P C Q](axiomas.txt#L1116) |
+| [`Audit.Results.tqbf_complete`](../Audit/Results.lean#L17) | [P C Q](axiomas.txt#L1117) |
+| [`Audit.Results.A_complete`](../Audit/Results.lean#L19) | [P C Q](axiomas.txt#L1118) |
+| [`Audit.Results.hardness_direction`](../Audit/Results.lean#L23) | [P C Q](axiomas.txt#L1119) |
+| [`Audit.Results.A_collapse`](../Audit/Results.lean#L26) | [P C Q](axiomas.txt#L1120) |
+| [`Audit.Results.A_chain`](../Audit/Results.lean#L29) | [P C Q](axiomas.txt#L1121) |
+| [`Audit.Results.relativized_barrier`](../Audit/Results.lean#L32) | [P C Q](axiomas.txt#L1122) |
+| [`Audit.Results.B_space_separates`](../Audit/Results.lean#L35) | [P C Q](axiomas.txt#L1123) |
+| [`Audit.Results.all_premises`](../Audit/Results.lean#L39) | [P C Q](axiomas.txt#L1124) |
+| [`Audit.Results.canonical_barrier`](../Audit/Results.lean#L41) | [P C Q](axiomas.txt#L1125) |
+| [`Audit.Results.positive_A`](../Audit/Results.lean#L43) | [P C Q](axiomas.txt#L1126) |
+| [`Audit.Results.negative_B`](../Audit/Results.lean#L48) | [P C Q](axiomas.txt#L1127) |
+| [`Audit.Results.no_uniform_transfer`](../Audit/Results.lean#L55) | [P C Q](axiomas.txt#L1128) |
+| [`Audit.Results.fixed_bridge_iff`](../Audit/Results.lean#L60) | [P C Q](axiomas.txt#L1129) |
+| [`Audit.Results.np_bridge_iff`](../Audit/Results.lean#L64) | [P C Q](axiomas.txt#L1130) |
+| [`Audit.Results.space_bridge_iff`](../Audit/Results.lean#L66) | [P C Q](axiomas.txt#L1131) |
+| [`Audit.Results.simulation_iff`](../Audit/Results.lean#L74) | [P C Q](axiomas.txt#L1132) |
+| [`Audit.Results.ordinary_iff_tqbf`](../Audit/Results.lean#L82) | [P C Q](axiomas.txt#L1133) |
+| [`Audit.Results.simulation_A_iff`](../Audit/Results.lean#L92) | [P C Q](axiomas.txt#L1134) |
+| [`Audit.Results.concrete_goals_iff`](../Audit/Results.lean#L95) | [P C Q](axiomas.txt#L1135) |
 
 ## [Audit/SAT.lean](../Audit/SAT.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.QBF.drain`](../Audit/SAT.lean#L23) | [P C](axiomas.txt#L1118) |
-| [`Audit.QBF.scan`](../Audit/SAT.lean#L32) | [P C Q](axiomas.txt#L1119) |
-| [`Audit.QBF.transducer_run`](../Audit/SAT.lean#L48) | [P C Q](axiomas.txt#L1120) |
-| [`Audit.QBF.transducer_correct`](../Audit/SAT.lean#L58) | [P C Q](axiomas.txt#L1121) |
-| [`Audit.QBF.transducer_pure`](../Audit/SAT.lean#L63) | [P C](axiomas.txt#L1122) |
-| [`Audit.QBF.sat_reduces_tqbf`](../Audit/SAT.lean#L68) | [P C Q](axiomas.txt#L1123) |
-| [`Audit.QBF.program_output`](../Audit/SAT.lean#L73) | [P C Q](axiomas.txt#L1124) |
-| [`Audit.QBF.sat_with_tqbf`](../Audit/SAT.lean#L77) | [P C Q](axiomas.txt#L1125) |
-| [`Audit.QBF.sat_in_P_A`](../Audit/SAT.lean#L82) | [P C Q](axiomas.txt#L1126) |
-| [`Audit.QBF.tqbf_in_P_A`](../Audit/SAT.lean#L84) | [P C Q](axiomas.txt#L1127) |
-| [`Audit.QBF.exists_yes`](../Audit/SAT.lean#L89) | [P C](axiomas.txt#L1128) |
-| [`Audit.QBF.forall_no`](../Audit/SAT.lean#L92) | [P C](axiomas.txt#L1129) |
-| [`Audit.QBF.A_nonempty`](../Audit/SAT.lean#L97) | [P C Q](axiomas.txt#L1130) |
-| [`Audit.QBF.behavior_changes`](../Audit/SAT.lean#L103) | [P C Q](axiomas.txt#L1131) |
-| [`Audit.QBF.acceptance_changes`](../Audit/SAT.lean#L106) | [P C Q](axiomas.txt#L1132) |
-| [`Audit.QBF.yes_instance`](../Audit/SAT.lean#L109) | [P C](axiomas.txt#L1133) |
-| [`Audit.QBF.same_program_fails`](../Audit/SAT.lean#L114) | [P C Q](axiomas.txt#L1134) |
+| [`Audit.QBF.drain`](../Audit/SAT.lean#L23) | [P C](axiomas.txt#L1136) |
+| [`Audit.QBF.scan`](../Audit/SAT.lean#L32) | [P C Q](axiomas.txt#L1137) |
+| [`Audit.QBF.transducer_run`](../Audit/SAT.lean#L48) | [P C Q](axiomas.txt#L1138) |
+| [`Audit.QBF.transducer_correct`](../Audit/SAT.lean#L58) | [P C Q](axiomas.txt#L1139) |
+| [`Audit.QBF.transducer_pure`](../Audit/SAT.lean#L63) | [P C](axiomas.txt#L1140) |
+| [`Audit.QBF.sat_reduces_tqbf`](../Audit/SAT.lean#L68) | [P C Q](axiomas.txt#L1141) |
+| [`Audit.QBF.program_output`](../Audit/SAT.lean#L73) | [P C Q](axiomas.txt#L1142) |
+| [`Audit.QBF.sat_with_tqbf`](../Audit/SAT.lean#L77) | [P C Q](axiomas.txt#L1143) |
+| [`Audit.QBF.sat_in_P_A`](../Audit/SAT.lean#L82) | [P C Q](axiomas.txt#L1144) |
+| [`Audit.QBF.tqbf_in_P_A`](../Audit/SAT.lean#L84) | [P C Q](axiomas.txt#L1145) |
+| [`Audit.QBF.exists_yes`](../Audit/SAT.lean#L89) | [P C](axiomas.txt#L1146) |
+| [`Audit.QBF.forall_no`](../Audit/SAT.lean#L92) | [P C](axiomas.txt#L1147) |
+| [`Audit.QBF.A_nonempty`](../Audit/SAT.lean#L97) | [P C Q](axiomas.txt#L1148) |
+| [`Audit.QBF.behavior_changes`](../Audit/SAT.lean#L103) | [P C Q](axiomas.txt#L1149) |
+| [`Audit.QBF.acceptance_changes`](../Audit/SAT.lean#L106) | [P C Q](axiomas.txt#L1150) |
+| [`Audit.QBF.yes_instance`](../Audit/SAT.lean#L109) | [P C](axiomas.txt#L1151) |
+| [`Audit.QBF.same_program_fails`](../Audit/SAT.lean#L114) | [P C Q](axiomas.txt#L1152) |
 
 ## [Audit/Separation/Counting.lean](../Audit/Separation/Counting.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Separation.square_le_power`](../Audit/Separation/Counting.lean#L8) | [P C Q](axiomas.txt#L1135) |
-| [`Audit.Separation.fresh_spec`](../Audit/Separation/Counting.lean#L23) | [P C Q](axiomas.txt#L1136) |
-| [`Audit.Separation.fresh_length`](../Audit/Separation/Counting.lean#L45) | [P C Q](axiomas.txt#L1137) |
-| [`Audit.Separation.words_count`](../Audit/Separation/Counting.lean#L52) | [P](axiomas.txt#L1138) |
-| [`Audit.Separation.words_length`](../Audit/Separation/Counting.lean#L57) | [P Q](axiomas.txt#L1139) |
-| [`Audit.Separation.words_unique`](../Audit/Separation/Counting.lean#L64) | [P Q](axiomas.txt#L1140) |
-| [`Audit.Separation.missing_spec`](../Audit/Separation/Counting.lean#L80) | [P C Q](axiomas.txt#L1141) |
-| [`Audit.Separation.missing_word`](../Audit/Separation/Counting.lean#L97) | [P C Q](axiomas.txt#L1142) |
+| [`Audit.Separation.square_le_power`](../Audit/Separation/Counting.lean#L8) | [P C Q](axiomas.txt#L1153) |
+| [`Audit.Separation.fresh_spec`](../Audit/Separation/Counting.lean#L23) | [P C Q](axiomas.txt#L1154) |
+| [`Audit.Separation.fresh_length`](../Audit/Separation/Counting.lean#L45) | [P C Q](axiomas.txt#L1155) |
+| [`Audit.Separation.words_count`](../Audit/Separation/Counting.lean#L52) | [P](axiomas.txt#L1156) |
+| [`Audit.Separation.words_length`](../Audit/Separation/Counting.lean#L57) | [P Q](axiomas.txt#L1157) |
+| [`Audit.Separation.words_unique`](../Audit/Separation/Counting.lean#L64) | [P Q](axiomas.txt#L1158) |
+| [`Audit.Separation.missing_spec`](../Audit/Separation/Counting.lean#L80) | [P C Q](axiomas.txt#L1159) |
+| [`Audit.Separation.missing_word`](../Audit/Separation/Counting.lean#L97) | [P C Q](axiomas.txt#L1160) |
 
 ## [Audit/Separation/Diagonal.lean](../Audit/Separation/Diagonal.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Separation.step_agrees`](../Audit/Separation/Diagonal.lean#L18) | [P C Q](axiomas.txt#L1143) |
-| [`Audit.Separation.det_agrees`](../Audit/Separation/Diagonal.lean#L23) | [P C Q](axiomas.txt#L1144) |
-| [`Audit.Separation.seen_size`](../Audit/Separation/Diagonal.lean#L39) | [P C](axiomas.txt#L1145) |
-| [`Audit.Separation.seen_bound`](../Audit/Separation/Diagonal.lean#L42) | [P C Q](axiomas.txt#L1146) |
-| [`Audit.Separation.ones_length`](../Audit/Separation/Diagonal.lean#L63) | [P](axiomas.txt#L1147) |
-| [`Audit.Separation.advance_spec`](../Audit/Separation/Diagonal.lean#L82) | [P C Q](axiomas.txt#L1148) |
-| [`Audit.Separation.advances`](../Audit/Separation/Diagonal.lean#L135) | [P C Q](axiomas.txt#L1149) |
-| [`Audit.Separation.extend`](../Audit/Separation/Diagonal.lean#L142) | [P C Q](axiomas.txt#L1150) |
-| [`Audit.Separation.stage_step`](../Audit/Separation/Diagonal.lean#L148) | [P C Q](axiomas.txt#L1151) |
-| [`Audit.Separation.stage_bound`](../Audit/Separation/Diagonal.lean#L152) | [P C Q](axiomas.txt#L1152) |
-| [`Audit.Separation.stage_mono`](../Audit/Separation/Diagonal.lean#L157) | [P C Q](axiomas.txt#L1153) |
-| [`Audit.Separation.readAt_spec`](../Audit/Separation/Diagonal.lean#L173) | [P C Q](axiomas.txt#L1154) |
-| [`Audit.Separation.B_spec`](../Audit/Separation/Diagonal.lean#L183) | [P C Q](axiomas.txt#L1155) |
-| [`Audit.Separation.B_nil`](../Audit/Separation/Diagonal.lean#L186) | [P C](axiomas.txt#L1156) |
-| [`Audit.Separation.B_agrees`](../Audit/Separation/Diagonal.lean#L188) | [P C Q](axiomas.txt#L1157) |
-| [`Audit.Separation.stage_failure`](../Audit/Separation/Diagonal.lean#L197) | [P C Q](axiomas.txt#L1158) |
-| [`Audit.Separation.witness_not_in_P`](../Audit/Separation/Diagonal.lean#L203) | [P C Q](axiomas.txt#L1159) |
-| [`Audit.Separation.B_separates`](../Audit/Separation/Diagonal.lean#L210) | [P C Q](axiomas.txt#L1160) |
-| [`Audit.Separation.separating_oracle`](../Audit/Separation/Diagonal.lean#L216) | [P C Q](axiomas.txt#L1161) |
+| [`Audit.Separation.step_agrees`](../Audit/Separation/Diagonal.lean#L18) | [P C Q](axiomas.txt#L1161) |
+| [`Audit.Separation.det_agrees`](../Audit/Separation/Diagonal.lean#L23) | [P C Q](axiomas.txt#L1162) |
+| [`Audit.Separation.seen_size`](../Audit/Separation/Diagonal.lean#L39) | [P C](axiomas.txt#L1163) |
+| [`Audit.Separation.seen_bound`](../Audit/Separation/Diagonal.lean#L42) | [P C Q](axiomas.txt#L1164) |
+| [`Audit.Separation.ones_length`](../Audit/Separation/Diagonal.lean#L63) | [P](axiomas.txt#L1165) |
+| [`Audit.Separation.advance_spec`](../Audit/Separation/Diagonal.lean#L82) | [P C Q](axiomas.txt#L1166) |
+| [`Audit.Separation.advances`](../Audit/Separation/Diagonal.lean#L135) | [P C Q](axiomas.txt#L1167) |
+| [`Audit.Separation.extend`](../Audit/Separation/Diagonal.lean#L142) | [P C Q](axiomas.txt#L1168) |
+| [`Audit.Separation.stage_step`](../Audit/Separation/Diagonal.lean#L148) | [P C Q](axiomas.txt#L1169) |
+| [`Audit.Separation.stage_bound`](../Audit/Separation/Diagonal.lean#L152) | [P C Q](axiomas.txt#L1170) |
+| [`Audit.Separation.stage_mono`](../Audit/Separation/Diagonal.lean#L157) | [P C Q](axiomas.txt#L1171) |
+| [`Audit.Separation.readAt_spec`](../Audit/Separation/Diagonal.lean#L173) | [P C Q](axiomas.txt#L1172) |
+| [`Audit.Separation.B_spec`](../Audit/Separation/Diagonal.lean#L183) | [P C Q](axiomas.txt#L1173) |
+| [`Audit.Separation.B_nil`](../Audit/Separation/Diagonal.lean#L186) | [P C](axiomas.txt#L1174) |
+| [`Audit.Separation.B_agrees`](../Audit/Separation/Diagonal.lean#L188) | [P C Q](axiomas.txt#L1175) |
+| [`Audit.Separation.stage_failure`](../Audit/Separation/Diagonal.lean#L197) | [P C Q](axiomas.txt#L1176) |
+| [`Audit.Separation.witness_not_in_P`](../Audit/Separation/Diagonal.lean#L203) | [P C Q](axiomas.txt#L1177) |
+| [`Audit.Separation.B_separates`](../Audit/Separation/Diagonal.lean#L210) | [P C Q](axiomas.txt#L1178) |
+| [`Audit.Separation.separating_oracle`](../Audit/Separation/Diagonal.lean#L216) | [P C Q](axiomas.txt#L1179) |
 
 ## [Audit/Separation/Enumeration.lean](../Audit/Separation/Enumeration.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Separation.pair_lt`](../Audit/Separation/Enumeration.lean#L14) | [P C Q](axiomas.txt#L1162) |
-| [`Audit.Separation.pair_eq`](../Audit/Separation/Enumeration.lean#L20) | [P C Q](axiomas.txt#L1163) |
-| [`Audit.Separation.bit_eq`](../Audit/Separation/Enumeration.lean#L44) | [∅](axiomas.txt#L1164) |
-| [`Audit.Separation.instr_eq`](../Audit/Separation/Enumeration.lean#L47) | [P C Q](axiomas.txt#L1165) |
-| [`Audit.Separation.program_eq`](../Audit/Separation/Enumeration.lean#L54) | [P C Q](axiomas.txt#L1166) |
-| [`Audit.Separation.index_injective`](../Audit/Separation/Enumeration.lean#L61) | [P C Q](axiomas.txt#L1167) |
-| [`Audit.Separation.sqrt_pair`](../Audit/Separation/Enumeration.lean#L67) | [P C Q](axiomas.txt#L1168) |
-| [`Audit.Separation.unpair_pair`](../Audit/Separation/Enumeration.lean#L87) | [P C Q](axiomas.txt#L1169) |
-| [`Audit.Separation.decodeInstr_encode`](../Audit/Separation/Enumeration.lean#L107) | [P C Q](axiomas.txt#L1170) |
-| [`Audit.Separation.readProgram_encode`](../Audit/Separation/Enumeration.lean#L115) | [P C Q](axiomas.txt#L1171) |
-| [`Audit.Separation.length_le_code`](../Audit/Separation/Enumeration.lean#L125) | [P C Q](axiomas.txt#L1172) |
-| [`Audit.Separation.enumerate_index`](../Audit/Separation/Enumeration.lean#L142) | [P C Q](axiomas.txt#L1173) |
-| [`Audit.Separation.all_plans`](../Audit/Separation/Enumeration.lean#L145) | [P C Q](axiomas.txt#L1174) |
+| [`Audit.Separation.pair_lt`](../Audit/Separation/Enumeration.lean#L14) | [P C Q](axiomas.txt#L1180) |
+| [`Audit.Separation.pair_eq`](../Audit/Separation/Enumeration.lean#L20) | [P C Q](axiomas.txt#L1181) |
+| [`Audit.Separation.bit_eq`](../Audit/Separation/Enumeration.lean#L44) | [∅](axiomas.txt#L1182) |
+| [`Audit.Separation.instr_eq`](../Audit/Separation/Enumeration.lean#L47) | [P C Q](axiomas.txt#L1183) |
+| [`Audit.Separation.program_eq`](../Audit/Separation/Enumeration.lean#L54) | [P C Q](axiomas.txt#L1184) |
+| [`Audit.Separation.index_injective`](../Audit/Separation/Enumeration.lean#L61) | [P C Q](axiomas.txt#L1185) |
+| [`Audit.Separation.sqrt_pair`](../Audit/Separation/Enumeration.lean#L67) | [P C Q](axiomas.txt#L1186) |
+| [`Audit.Separation.unpair_pair`](../Audit/Separation/Enumeration.lean#L87) | [P C Q](axiomas.txt#L1187) |
+| [`Audit.Separation.decodeInstr_encode`](../Audit/Separation/Enumeration.lean#L107) | [P C Q](axiomas.txt#L1188) |
+| [`Audit.Separation.readProgram_encode`](../Audit/Separation/Enumeration.lean#L115) | [P C Q](axiomas.txt#L1189) |
+| [`Audit.Separation.length_le_code`](../Audit/Separation/Enumeration.lean#L125) | [P C Q](axiomas.txt#L1190) |
+| [`Audit.Separation.enumerate_index`](../Audit/Separation/Enumeration.lean#L142) | [P C Q](axiomas.txt#L1191) |
+| [`Audit.Separation.all_plans`](../Audit/Separation/Enumeration.lean#L145) | [P C Q](axiomas.txt#L1192) |
 
 ## [Audit/Separation/Guess.lean](../Audit/Separation/Guess.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Separation.guesses_length`](../Audit/Separation/Guess.lean#L28) | [P](axiomas.txt#L1175) |
-| [`Audit.Separation.guesses_surj`](../Audit/Separation/Guess.lean#L33) | [P Q](axiomas.txt#L1176) |
-| [`Audit.Separation.guess_one`](../Audit/Separation/Guess.lean#L50) | [P C](axiomas.txt#L1177) |
-| [`Audit.Separation.guess_phase`](../Audit/Separation/Guess.lean#L56) | [P C Q](axiomas.txt#L1178) |
-| [`Audit.Separation.restore_phase`](../Audit/Separation/Guess.lean#L66) | [P C](axiomas.txt#L1179) |
-| [`Audit.Separation.guesser_run`](../Audit/Separation/Guess.lean#L75) | [P C Q](axiomas.txt#L1180) |
-| [`Audit.Separation.guesser_clock`](../Audit/Separation/Guess.lean#L84) | [P C Q](axiomas.txt#L1181) |
-| [`Audit.Separation.witness_in_NP`](../Audit/Separation/Guess.lean#L91) | [P C Q](axiomas.txt#L1182) |
+| [`Audit.Separation.guesses_length`](../Audit/Separation/Guess.lean#L28) | [P](axiomas.txt#L1193) |
+| [`Audit.Separation.guesses_surj`](../Audit/Separation/Guess.lean#L33) | [P Q](axiomas.txt#L1194) |
+| [`Audit.Separation.guess_one`](../Audit/Separation/Guess.lean#L50) | [P C](axiomas.txt#L1195) |
+| [`Audit.Separation.guess_phase`](../Audit/Separation/Guess.lean#L56) | [P C Q](axiomas.txt#L1196) |
+| [`Audit.Separation.restore_phase`](../Audit/Separation/Guess.lean#L66) | [P C](axiomas.txt#L1197) |
+| [`Audit.Separation.guesser_run`](../Audit/Separation/Guess.lean#L75) | [P C Q](axiomas.txt#L1198) |
+| [`Audit.Separation.guesser_clock`](../Audit/Separation/Guess.lean#L84) | [P C Q](axiomas.txt#L1199) |
+| [`Audit.Separation.witness_in_NP`](../Audit/Separation/Guess.lean#L91) | [P C Q](axiomas.txt#L1200) |
 
 ## [Audit/Simulation.lean](../Audit/Simulation.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Machine.withoutQueries_pure`](../Audit/Simulation.lean#L22) | [P C Q](axiomas.txt#L1183) |
-| [`Audit.Machine.fetch_map`](../Audit/Simulation.lean#L27) | [P C](axiomas.txt#L1184) |
-| [`Audit.Machine.step_map`](../Audit/Simulation.lean#L34) | [P C](axiomas.txt#L1185) |
-| [`Audit.Machine.run_withoutQueries`](../Audit/Simulation.lean#L41) | [P C](axiomas.txt#L1186) |
-| [`Audit.Machine.run_withoutCoins`](../Audit/Simulation.lean#L49) | [P C](axiomas.txt#L1187) |
-| [`Audit.Machine.pure_fixed`](../Audit/Simulation.lean#L58) | [P C Q](axiomas.txt#L1188) |
-| [`Audit.Machine.pure_invariant`](../Audit/Simulation.lean#L64) | [P C Q](axiomas.txt#L1189) |
-| [`Audit.Machine.sameBehavior_iff`](../Audit/Simulation.lean#L74) | [P C Q](axiomas.txt#L1190) |
-| [`Audit.Machine.sameAcceptance_iff`](../Audit/Simulation.lean#L88) | [P C Q](axiomas.txt#L1191) |
+| [`Audit.Machine.withoutQueries_pure`](../Audit/Simulation.lean#L22) | [P C Q](axiomas.txt#L1201) |
+| [`Audit.Machine.fetch_map`](../Audit/Simulation.lean#L27) | [P C](axiomas.txt#L1202) |
+| [`Audit.Machine.step_map`](../Audit/Simulation.lean#L34) | [P C](axiomas.txt#L1203) |
+| [`Audit.Machine.run_withoutQueries`](../Audit/Simulation.lean#L41) | [P C](axiomas.txt#L1204) |
+| [`Audit.Machine.run_withoutCoins`](../Audit/Simulation.lean#L49) | [P C](axiomas.txt#L1205) |
+| [`Audit.Machine.pure_fixed`](../Audit/Simulation.lean#L58) | [P C Q](axiomas.txt#L1206) |
+| [`Audit.Machine.pure_invariant`](../Audit/Simulation.lean#L64) | [P C Q](axiomas.txt#L1207) |
+| [`Audit.Machine.sameBehavior_iff`](../Audit/Simulation.lean#L74) | [P C Q](axiomas.txt#L1208) |
+| [`Audit.Machine.sameAcceptance_iff`](../Audit/Simulation.lean#L88) | [P C Q](axiomas.txt#L1209) |
 
 ## [Audit/Transfer/Accessible.lean](../Audit/Transfer/Accessible.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Transfer.accessible_iff`](../Audit/Transfer/Accessible.lean#L15) | [P C Q](axiomas.txt#L1192) |
-| [`Audit.Transfer.accessible_zero`](../Audit/Transfer/Accessible.lean#L19) | [P C Q](axiomas.txt#L1193) |
-| [`Audit.Transfer.accessible_A`](../Audit/Transfer/Accessible.lean#L24) | [P C Q](axiomas.txt#L1194) |
-| [`Audit.Transfer.accessible_B`](../Audit/Transfer/Accessible.lean#L27) | [P C Q](axiomas.txt#L1195) |
-| [`Audit.Transfer.accessible_finite`](../Audit/Transfer/Accessible.lean#L30) | [P C Q](axiomas.txt#L1196) |
-| [`Audit.Transfer.accessible_comparison`](../Audit/Transfer/Accessible.lean#L33) | [P C Q](axiomas.txt#L1197) |
-| [`Audit.Transfer.not_accessible_pair`](../Audit/Transfer/Accessible.lean#L37) | [P C Q](axiomas.txt#L1198) |
-| [`Audit.Transfer.similarity_frame`](../Audit/Transfer/Accessible.lean#L42) | [P C Q](axiomas.txt#L1199) |
-| [`Audit.Transfer.similarity_not_universal`](../Audit/Transfer/Accessible.lean#L49) | [P C Q](axiomas.txt#L1200) |
-| [`Audit.Transfer.certified_iff`](../Audit/Transfer/Accessible.lean#L58) | [P C Q](axiomas.txt#L1201) |
-| [`Audit.Transfer.checked_facts`](../Audit/Transfer/Accessible.lean#L72) | [P C Q](axiomas.txt#L1202) |
-| [`Audit.Transfer.checked_premises`](../Audit/Transfer/Accessible.lean#L76) | [P C Q](axiomas.txt#L1203) |
-| [`Audit.Transfer.checked_nonexplosion`](../Audit/Transfer/Accessible.lean#L81) | [P C Q](axiomas.txt#L1204) |
-| [`Audit.Transfer.checked_possibility`](../Audit/Transfer/Accessible.lean#L90) | [P C Q](axiomas.txt#L1205) |
-| [`Audit.Transfer.checked_zero`](../Audit/Transfer/Accessible.lean#L98) | [P C Q](axiomas.txt#L1206) |
-| [`Audit.Transfer.checked_objection_not_separation`](../Audit/Transfer/Accessible.lean#L105) | [P C Q](axiomas.txt#L1207) |
+| [`Audit.Transfer.accessible_iff`](../Audit/Transfer/Accessible.lean#L15) | [P C Q](axiomas.txt#L1210) |
+| [`Audit.Transfer.accessible_zero`](../Audit/Transfer/Accessible.lean#L19) | [P C Q](axiomas.txt#L1211) |
+| [`Audit.Transfer.accessible_A`](../Audit/Transfer/Accessible.lean#L24) | [P C Q](axiomas.txt#L1212) |
+| [`Audit.Transfer.accessible_B`](../Audit/Transfer/Accessible.lean#L27) | [P C Q](axiomas.txt#L1213) |
+| [`Audit.Transfer.accessible_finite`](../Audit/Transfer/Accessible.lean#L30) | [P C Q](axiomas.txt#L1214) |
+| [`Audit.Transfer.accessible_comparison`](../Audit/Transfer/Accessible.lean#L33) | [P C Q](axiomas.txt#L1215) |
+| [`Audit.Transfer.not_accessible_pair`](../Audit/Transfer/Accessible.lean#L37) | [P C Q](axiomas.txt#L1216) |
+| [`Audit.Transfer.similarity_frame`](../Audit/Transfer/Accessible.lean#L42) | [P C Q](axiomas.txt#L1217) |
+| [`Audit.Transfer.similarity_not_universal`](../Audit/Transfer/Accessible.lean#L49) | [P C Q](axiomas.txt#L1218) |
+| [`Audit.Transfer.certified_iff`](../Audit/Transfer/Accessible.lean#L58) | [P C Q](axiomas.txt#L1219) |
+| [`Audit.Transfer.checked_facts`](../Audit/Transfer/Accessible.lean#L72) | [P C Q](axiomas.txt#L1220) |
+| [`Audit.Transfer.checked_premises`](../Audit/Transfer/Accessible.lean#L76) | [P C Q](axiomas.txt#L1221) |
+| [`Audit.Transfer.checked_nonexplosion`](../Audit/Transfer/Accessible.lean#L81) | [P C Q](axiomas.txt#L1222) |
+| [`Audit.Transfer.checked_possibility`](../Audit/Transfer/Accessible.lean#L90) | [P C Q](axiomas.txt#L1223) |
+| [`Audit.Transfer.checked_zero`](../Audit/Transfer/Accessible.lean#L98) | [P C Q](axiomas.txt#L1224) |
+| [`Audit.Transfer.checked_objection_not_separation`](../Audit/Transfer/Accessible.lean#L105) | [P C Q](axiomas.txt#L1225) |
 
 ## [Audit/Transfer/Certificate.lean](../Audit/Transfer/Certificate.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Transfer.extend_word`](../Audit/Transfer/Certificate.lean#L16) | [P C Q](axiomas.txt#L1208) |
-| [`Audit.Transfer.certificate_length`](../Audit/Transfer/Certificate.lean#L22) | [P C Q](axiomas.txt#L1209) |
-| [`Audit.Transfer.can_testPath`](../Audit/Transfer/Certificate.lean#L51) | [P C Q](axiomas.txt#L1210) |
-| [`Audit.Transfer.testPath_spec`](../Audit/Transfer/Certificate.lean#L55) | [P C Q](axiomas.txt#L1211) |
-| [`Audit.Transfer.NP_certificates`](../Audit/Transfer/Certificate.lean#L61) | [P C Q](axiomas.txt#L1212) |
+| [`Audit.Transfer.extend_word`](../Audit/Transfer/Certificate.lean#L16) | [P C Q](axiomas.txt#L1226) |
+| [`Audit.Transfer.certificate_length`](../Audit/Transfer/Certificate.lean#L22) | [P C Q](axiomas.txt#L1227) |
+| [`Audit.Transfer.can_testPath`](../Audit/Transfer/Certificate.lean#L51) | [P C Q](axiomas.txt#L1228) |
+| [`Audit.Transfer.testPath_spec`](../Audit/Transfer/Certificate.lean#L55) | [P C Q](axiomas.txt#L1229) |
+| [`Audit.Transfer.NP_certificates`](../Audit/Transfer/Certificate.lean#L61) | [P C Q](axiomas.txt#L1230) |
 
 ## [Audit/Transfer/Certified.lean](../Audit/Transfer/Certified.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Transfer.Transcript.can_bit`](../Audit/Transfer/Certified.lean#L13) | [P C Q](axiomas.txt#L1213) |
-| [`Audit.Transfer.Transcript.can_coin`](../Audit/Transfer/Certified.lean#L14) | [P C Q](axiomas.txt#L1214) |
-| [`Audit.Transfer.Transcript.can_payload`](../Audit/Transfer/Certified.lean#L15) | [P C Q](axiomas.txt#L1215) |
-| [`Audit.Transfer.Transcript.can_need`](../Audit/Transfer/Certified.lean#L17) | [P C Q](axiomas.txt#L1216) |
-| [`Audit.Transfer.Transcript.can_valid`](../Audit/Transfer/Certified.lean#L24) | [P C Q](axiomas.txt#L1217) |
-| [`Audit.Transfer.Transcript.can_tick`](../Audit/Transfer/Certified.lean#L33) | [P C Q](axiomas.txt#L1218) |
-| [`Audit.Transfer.Transcript.replay_size`](../Audit/Transfer/Certified.lean#L46) | [P C Q](axiomas.txt#L1219) |
-| [`Audit.Transfer.Transcript.can_replay`](../Audit/Transfer/Certified.lean#L65) | [P C Q](axiomas.txt#L1220) |
-| [`Audit.Transfer.Transcript.can_cost`](../Audit/Transfer/Certified.lean#L89) | [P C Q](axiomas.txt#L1221) |
-| [`Audit.Transfer.Transcript.can_check`](../Audit/Transfer/Certified.lean#L94) | [P C Q](axiomas.txt#L1222) |
-| [`Audit.Transfer.Transcript.check_spec`](../Audit/Transfer/Certified.lean#L99) | [P C Q](axiomas.txt#L1223) |
-| [`Audit.Transfer.Transcript.substitute`](../Audit/Transfer/Certified.lean#L120) | [P C Q](axiomas.txt#L1224) |
-| [`Audit.Transfer.negative_iff`](../Audit/Transfer/Certified.lean#L132) | [P](axiomas.txt#L1225) |
-| [`Audit.Transfer.NP_inclusion_iff`](../Audit/Transfer/Certified.lean#L136) | [P C Q](axiomas.txt#L1226) |
-| [`Audit.Transfer.NP_zero_iff`](../Audit/Transfer/Certified.lean#L151) | [P C Q](axiomas.txt#L1227) |
+| [`Audit.Transfer.Transcript.can_bit`](../Audit/Transfer/Certified.lean#L13) | [P C Q](axiomas.txt#L1231) |
+| [`Audit.Transfer.Transcript.can_coin`](../Audit/Transfer/Certified.lean#L14) | [P C Q](axiomas.txt#L1232) |
+| [`Audit.Transfer.Transcript.can_payload`](../Audit/Transfer/Certified.lean#L15) | [P C Q](axiomas.txt#L1233) |
+| [`Audit.Transfer.Transcript.can_need`](../Audit/Transfer/Certified.lean#L17) | [P C Q](axiomas.txt#L1234) |
+| [`Audit.Transfer.Transcript.can_valid`](../Audit/Transfer/Certified.lean#L24) | [P C Q](axiomas.txt#L1235) |
+| [`Audit.Transfer.Transcript.can_tick`](../Audit/Transfer/Certified.lean#L33) | [P C Q](axiomas.txt#L1236) |
+| [`Audit.Transfer.Transcript.replay_size`](../Audit/Transfer/Certified.lean#L46) | [P C Q](axiomas.txt#L1237) |
+| [`Audit.Transfer.Transcript.can_replay`](../Audit/Transfer/Certified.lean#L65) | [P C Q](axiomas.txt#L1238) |
+| [`Audit.Transfer.Transcript.can_cost`](../Audit/Transfer/Certified.lean#L89) | [P C Q](axiomas.txt#L1239) |
+| [`Audit.Transfer.Transcript.can_check`](../Audit/Transfer/Certified.lean#L94) | [P C Q](axiomas.txt#L1240) |
+| [`Audit.Transfer.Transcript.check_spec`](../Audit/Transfer/Certified.lean#L99) | [P C Q](axiomas.txt#L1241) |
+| [`Audit.Transfer.Transcript.substitute`](../Audit/Transfer/Certified.lean#L120) | [P C Q](axiomas.txt#L1242) |
+| [`Audit.Transfer.negative_iff`](../Audit/Transfer/Certified.lean#L132) | [P](axiomas.txt#L1243) |
+| [`Audit.Transfer.NP_inclusion_iff`](../Audit/Transfer/Certified.lean#L136) | [P C Q](axiomas.txt#L1244) |
+| [`Audit.Transfer.NP_zero_iff`](../Audit/Transfer/Certified.lean#L151) | [P C Q](axiomas.txt#L1245) |
 
 ## [Audit/Transfer/Compact.lean](../Audit/Transfer/Compact.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Transfer.Often.mono`](../Audit/Transfer/Compact.lean#L11) | [∅](axiomas.txt#L1228) |
-| [`Audit.Transfer.Often.disj`](../Audit/Transfer/Compact.lean#L16) | [P C Q](axiomas.txt#L1229) |
-| [`Audit.Transfer.Often.finite`](../Audit/Transfer/Compact.lean#L26) | [P C Q](axiomas.txt#L1230) |
-| [`Audit.Transfer.fragment_limit`](../Audit/Transfer/Compact.lean#L53) | [P C Q](axiomas.txt#L1231) |
-| [`Audit.Transfer.finite_limit`](../Audit/Transfer/Compact.lean#L60) | [P C Q](axiomas.txt#L1232) |
-| [`Audit.Transfer.finite_zero_limit`](../Audit/Transfer/Compact.lean#L66) | [P C Q](axiomas.txt#L1233) |
-| [`Audit.Transfer.finite_candidates_iff`](../Audit/Transfer/Compact.lean#L72) | [P C Q](axiomas.txt#L1234) |
-| [`Audit.Transfer.bounded_codes_iff`](../Audit/Transfer/Compact.lean#L87) | [P C Q](axiomas.txt#L1235) |
-| [`Audit.Transfer.eventually_fails`](../Audit/Transfer/Compact.lean#L101) | [P C Q](axiomas.txt#L1236) |
+| [`Audit.Transfer.Often.mono`](../Audit/Transfer/Compact.lean#L11) | [∅](axiomas.txt#L1246) |
+| [`Audit.Transfer.Often.disj`](../Audit/Transfer/Compact.lean#L16) | [P C Q](axiomas.txt#L1247) |
+| [`Audit.Transfer.Often.finite`](../Audit/Transfer/Compact.lean#L26) | [P C Q](axiomas.txt#L1248) |
+| [`Audit.Transfer.fragment_limit`](../Audit/Transfer/Compact.lean#L53) | [P C Q](axiomas.txt#L1249) |
+| [`Audit.Transfer.finite_limit`](../Audit/Transfer/Compact.lean#L60) | [P C Q](axiomas.txt#L1250) |
+| [`Audit.Transfer.finite_zero_limit`](../Audit/Transfer/Compact.lean#L66) | [P C Q](axiomas.txt#L1251) |
+| [`Audit.Transfer.finite_candidates_iff`](../Audit/Transfer/Compact.lean#L72) | [P C Q](axiomas.txt#L1252) |
+| [`Audit.Transfer.bounded_codes_iff`](../Audit/Transfer/Compact.lean#L87) | [P C Q](axiomas.txt#L1253) |
+| [`Audit.Transfer.eventually_fails`](../Audit/Transfer/Compact.lean#L101) | [P C Q](axiomas.txt#L1254) |
 
 ## [Audit/Transfer/Criteria.lean](../Audit/Transfer/Criteria.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Transfer.time_inclusion_iff`](../Audit/Transfer/Criteria.lean#L12) | [P C Q](axiomas.txt#L1237) |
-| [`Audit.Transfer.space_inclusion_iff`](../Audit/Transfer/Criteria.lean#L16) | [P C Q](axiomas.txt#L1238) |
-| [`Audit.Transfer.time_zero_iff`](../Audit/Transfer/Criteria.lean#L20) | [P C Q](axiomas.txt#L1239) |
-| [`Audit.Transfer.space_zero_iff`](../Audit/Transfer/Criteria.lean#L23) | [P C Q](axiomas.txt#L1240) |
-| [`Audit.Transfer.per_class`](../Audit/Transfer/Criteria.lean#L26) | [P C Q](axiomas.txt#L1241) |
-| [`Audit.Transfer.transfer_from_collapse`](../Audit/Transfer/Criteria.lean#L32) | [P C Q](axiomas.txt#L1242) |
-| [`Audit.Transfer.transfer_from_separation`](../Audit/Transfer/Criteria.lean#L36) | [P C Q](axiomas.txt#L1243) |
-| [`Audit.Transfer.A_per_class`](../Audit/Transfer/Criteria.lean#L46) | [P C Q](axiomas.txt#L1244) |
-| [`Audit.Transfer.B_per_class`](../Audit/Transfer/Criteria.lean#L54) | [P C Q](axiomas.txt#L1245) |
-| [`Audit.Transfer.exp_obstruction`](../Audit/Transfer/Criteria.lean#L66) | [P C Q](axiomas.txt#L1246) |
-| [`Audit.Transfer.collapse_without_erasure`](../Audit/Transfer/Criteria.lean#L75) | [P C Q](axiomas.txt#L1247) |
+| [`Audit.Transfer.time_inclusion_iff`](../Audit/Transfer/Criteria.lean#L12) | [P C Q](axiomas.txt#L1255) |
+| [`Audit.Transfer.space_inclusion_iff`](../Audit/Transfer/Criteria.lean#L16) | [P C Q](axiomas.txt#L1256) |
+| [`Audit.Transfer.time_zero_iff`](../Audit/Transfer/Criteria.lean#L20) | [P C Q](axiomas.txt#L1257) |
+| [`Audit.Transfer.space_zero_iff`](../Audit/Transfer/Criteria.lean#L23) | [P C Q](axiomas.txt#L1258) |
+| [`Audit.Transfer.per_class`](../Audit/Transfer/Criteria.lean#L26) | [P C Q](axiomas.txt#L1259) |
+| [`Audit.Transfer.transfer_from_collapse`](../Audit/Transfer/Criteria.lean#L32) | [P C Q](axiomas.txt#L1260) |
+| [`Audit.Transfer.transfer_from_separation`](../Audit/Transfer/Criteria.lean#L36) | [P C Q](axiomas.txt#L1261) |
+| [`Audit.Transfer.A_per_class`](../Audit/Transfer/Criteria.lean#L46) | [P C Q](axiomas.txt#L1262) |
+| [`Audit.Transfer.B_per_class`](../Audit/Transfer/Criteria.lean#L54) | [P C Q](axiomas.txt#L1263) |
+| [`Audit.Transfer.exp_obstruction`](../Audit/Transfer/Criteria.lean#L66) | [P C Q](axiomas.txt#L1264) |
+| [`Audit.Transfer.collapse_without_erasure`](../Audit/Transfer/Criteria.lean#L75) | [P C Q](axiomas.txt#L1265) |
 
 ## [Audit/Transfer/Density.lean](../Audit/Transfer/Density.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Transfer.SameClasses.collapse`](../Audit/Transfer/Density.lean#L19) | [P C Q](axiomas.txt#L1248) |
-| [`Audit.Transfer.SameClasses.separate`](../Audit/Transfer/Density.lean#L22) | [P C Q](axiomas.txt#L1249) |
-| [`Audit.Transfer.tail_A`](../Audit/Transfer/Density.lean#L26) | [P C Q](axiomas.txt#L1250) |
-| [`Audit.Transfer.tail_B`](../Audit/Transfer/Density.lean#L33) | [P C Q](axiomas.txt#L1251) |
-| [`Audit.Transfer.tail_decreases`](../Audit/Transfer/Density.lean#L37) | [P C Q](axiomas.txt#L1252) |
-| [`Audit.Transfer.tail_intersection`](../Audit/Transfer/Density.lean#L44) | [P](axiomas.txt#L1253) |
-| [`Audit.Transfer.cut_union`](../Audit/Transfer/Density.lean#L52) | [P](axiomas.txt#L1254) |
-| [`Audit.Transfer.opposite_limits`](../Audit/Transfer/Density.lean#L63) | [P C Q](axiomas.txt#L1255) |
-| [`Audit.Transfer.puncture_spec`](../Audit/Transfer/Density.lean#L73) | [P](axiomas.txt#L1256) |
-| [`Audit.Transfer.dense_orbit`](../Audit/Transfer/Density.lean#L83) | [P](axiomas.txt#L1257) |
-| [`Audit.Transfer.dense_opposites`](../Audit/Transfer/Density.lean#L88) | [P C Q](axiomas.txt#L1258) |
-| [`Audit.Transfer.every_finite_table`](../Audit/Transfer/Density.lean#L93) | [P C Q](axiomas.txt#L1259) |
-| [`Audit.Transfer.near_both`](../Audit/Transfer/Density.lean#L102) | [P C Q](axiomas.txt#L1260) |
-| [`Audit.Transfer.neither_forced`](../Audit/Transfer/Density.lean#L109) | [P C Q](axiomas.txt#L1261) |
-| [`Audit.Transfer.no_local_invariance`](../Audit/Transfer/Density.lean#L118) | [P C Q](axiomas.txt#L1262) |
-| [`Audit.Transfer.adaptive_indistinguishability`](../Audit/Transfer/Density.lean#L127) | [P C Q](axiomas.txt#L1263) |
+| [`Audit.Transfer.SameClasses.collapse`](../Audit/Transfer/Density.lean#L19) | [P C Q](axiomas.txt#L1266) |
+| [`Audit.Transfer.SameClasses.separate`](../Audit/Transfer/Density.lean#L22) | [P C Q](axiomas.txt#L1267) |
+| [`Audit.Transfer.tail_A`](../Audit/Transfer/Density.lean#L26) | [P C Q](axiomas.txt#L1268) |
+| [`Audit.Transfer.tail_B`](../Audit/Transfer/Density.lean#L33) | [P C Q](axiomas.txt#L1269) |
+| [`Audit.Transfer.tail_decreases`](../Audit/Transfer/Density.lean#L37) | [P C Q](axiomas.txt#L1270) |
+| [`Audit.Transfer.tail_intersection`](../Audit/Transfer/Density.lean#L44) | [P](axiomas.txt#L1271) |
+| [`Audit.Transfer.cut_union`](../Audit/Transfer/Density.lean#L52) | [P](axiomas.txt#L1272) |
+| [`Audit.Transfer.opposite_limits`](../Audit/Transfer/Density.lean#L63) | [P C Q](axiomas.txt#L1273) |
+| [`Audit.Transfer.puncture_spec`](../Audit/Transfer/Density.lean#L73) | [P](axiomas.txt#L1274) |
+| [`Audit.Transfer.dense_orbit`](../Audit/Transfer/Density.lean#L83) | [P](axiomas.txt#L1275) |
+| [`Audit.Transfer.dense_opposites`](../Audit/Transfer/Density.lean#L88) | [P C Q](axiomas.txt#L1276) |
+| [`Audit.Transfer.every_finite_table`](../Audit/Transfer/Density.lean#L93) | [P C Q](axiomas.txt#L1277) |
+| [`Audit.Transfer.near_both`](../Audit/Transfer/Density.lean#L102) | [P C Q](axiomas.txt#L1278) |
+| [`Audit.Transfer.neither_forced`](../Audit/Transfer/Density.lean#L109) | [P C Q](axiomas.txt#L1279) |
+| [`Audit.Transfer.no_local_invariance`](../Audit/Transfer/Density.lean#L118) | [P C Q](axiomas.txt#L1280) |
+| [`Audit.Transfer.adaptive_indistinguishability`](../Audit/Transfer/Density.lean#L127) | [P C Q](axiomas.txt#L1281) |
 
 ## [Audit/Transfer/Finite.lean](../Audit/Transfer/Finite.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Transfer.FiniteChange.refl`](../Audit/Transfer/Finite.lean#L20) | [∅](axiomas.txt#L1264) |
-| [`Audit.Transfer.FiniteChange.symm`](../Audit/Transfer/Finite.lean#L22) | [∅](axiomas.txt#L1265) |
-| [`Audit.Transfer.FiniteChange.trans`](../Audit/Transfer/Finite.lean#L26) | [P](axiomas.txt#L1266) |
-| [`Audit.Transfer.finite_iff_table`](../Audit/Transfer/Finite.lean#L33) | [P C Q](axiomas.txt#L1267) |
-| [`Audit.Transfer.splice_finite`](../Audit/Transfer/Finite.lean#L42) | [∅](axiomas.txt#L1268) |
-| [`Audit.Transfer.cut_finite`](../Audit/Transfer/Finite.lean#L45) | [∅](axiomas.txt#L1269) |
-| [`Audit.Transfer.can_cut`](../Audit/Transfer/Finite.lean#L49) | [P C Q](axiomas.txt#L1270) |
-| [`Audit.Transfer.can_splice`](../Audit/Transfer/Finite.lean#L60) | [P C Q](axiomas.txt#L1271) |
-| [`Audit.Transfer.FiniteChange.decidable`](../Audit/Transfer/Finite.lean#L65) | [P C Q](axiomas.txt#L1272) |
-| [`Audit.Transfer.FiniteChange.classes`](../Audit/Transfer/Finite.lean#L73) | [P C Q](axiomas.txt#L1273) |
-| [`Audit.Transfer.SameClasses.comparison`](../Audit/Transfer/Finite.lean#L76) | [P C](axiomas.txt#L1274) |
-| [`Audit.Transfer.finite_zero`](../Audit/Transfer/Finite.lean#L80) | [P C Q](axiomas.txt#L1275) |
-| [`Audit.Transfer.splice_classes`](../Audit/Transfer/Finite.lean#L84) | [P C Q](axiomas.txt#L1276) |
-| [`Audit.Transfer.cut_classes`](../Audit/Transfer/Finite.lean#L87) | [P C Q](axiomas.txt#L1277) |
-| [`Audit.Transfer.tail_classes`](../Audit/Transfer/Finite.lean#L91) | [P C Q](axiomas.txt#L1278) |
-| [`Audit.Transfer.finite_transfer`](../Audit/Transfer/Finite.lean#L96) | [P C Q](axiomas.txt#L1279) |
-| [`Audit.Transfer.cut_transfer`](../Audit/Transfer/Finite.lean#L101) | [P C Q](axiomas.txt#L1280) |
-| [`Audit.Transfer.tail_transfer`](../Audit/Transfer/Finite.lean#L105) | [P C Q](axiomas.txt#L1281) |
+| [`Audit.Transfer.FiniteChange.refl`](../Audit/Transfer/Finite.lean#L20) | [∅](axiomas.txt#L1282) |
+| [`Audit.Transfer.FiniteChange.symm`](../Audit/Transfer/Finite.lean#L22) | [∅](axiomas.txt#L1283) |
+| [`Audit.Transfer.FiniteChange.trans`](../Audit/Transfer/Finite.lean#L26) | [P](axiomas.txt#L1284) |
+| [`Audit.Transfer.finite_iff_table`](../Audit/Transfer/Finite.lean#L33) | [P C Q](axiomas.txt#L1285) |
+| [`Audit.Transfer.splice_finite`](../Audit/Transfer/Finite.lean#L42) | [∅](axiomas.txt#L1286) |
+| [`Audit.Transfer.cut_finite`](../Audit/Transfer/Finite.lean#L45) | [∅](axiomas.txt#L1287) |
+| [`Audit.Transfer.can_cut`](../Audit/Transfer/Finite.lean#L49) | [P C Q](axiomas.txt#L1288) |
+| [`Audit.Transfer.can_splice`](../Audit/Transfer/Finite.lean#L60) | [P C Q](axiomas.txt#L1289) |
+| [`Audit.Transfer.FiniteChange.decidable`](../Audit/Transfer/Finite.lean#L65) | [P C Q](axiomas.txt#L1290) |
+| [`Audit.Transfer.FiniteChange.classes`](../Audit/Transfer/Finite.lean#L73) | [P C Q](axiomas.txt#L1291) |
+| [`Audit.Transfer.SameClasses.comparison`](../Audit/Transfer/Finite.lean#L76) | [P C](axiomas.txt#L1292) |
+| [`Audit.Transfer.finite_zero`](../Audit/Transfer/Finite.lean#L80) | [P C Q](axiomas.txt#L1293) |
+| [`Audit.Transfer.splice_classes`](../Audit/Transfer/Finite.lean#L84) | [P C Q](axiomas.txt#L1294) |
+| [`Audit.Transfer.cut_classes`](../Audit/Transfer/Finite.lean#L87) | [P C Q](axiomas.txt#L1295) |
+| [`Audit.Transfer.tail_classes`](../Audit/Transfer/Finite.lean#L91) | [P C Q](axiomas.txt#L1296) |
+| [`Audit.Transfer.finite_transfer`](../Audit/Transfer/Finite.lean#L96) | [P C Q](axiomas.txt#L1297) |
+| [`Audit.Transfer.cut_transfer`](../Audit/Transfer/Finite.lean#L101) | [P C Q](axiomas.txt#L1298) |
+| [`Audit.Transfer.tail_transfer`](../Audit/Transfer/Finite.lean#L105) | [P C Q](axiomas.txt#L1299) |
 
 ## [Audit/Transfer/Local.lean](../Audit/Transfer/Local.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Transfer.zero_language`](../Audit/Transfer/Local.lean#L39) | [∅](axiomas.txt#L1282) |
-| [`Audit.Transfer.Agree.refl`](../Audit/Transfer/Local.lean#L41) | [∅](axiomas.txt#L1283) |
-| [`Audit.Transfer.Agree.symm`](../Audit/Transfer/Local.lean#L43) | [∅](axiomas.txt#L1284) |
-| [`Audit.Transfer.Agree.trans`](../Audit/Transfer/Local.lean#L45) | [∅](axiomas.txt#L1285) |
-| [`Audit.Transfer.Agree.mono`](../Audit/Transfer/Local.lean#L48) | [∅](axiomas.txt#L1286) |
-| [`Audit.Transfer.agree_all`](../Audit/Transfer/Local.lean#L51) | [Q](axiomas.txt#L1287) |
-| [`Audit.Transfer.agree_splice`](../Audit/Transfer/Local.lean#L54) | [∅](axiomas.txt#L1288) |
-| [`Audit.Transfer.splice_zero`](../Audit/Transfer/Local.lean#L57) | [P Q](axiomas.txt#L1289) |
-| [`Audit.Transfer.splice_large`](../Audit/Transfer/Local.lean#L61) | [∅](axiomas.txt#L1290) |
-| [`Audit.Transfer.splice_approaches`](../Audit/Transfer/Local.lean#L64) | [∅](axiomas.txt#L1291) |
-| [`Audit.Transfer.tail_zero`](../Audit/Transfer/Local.lean#L67) | [P Q](axiomas.txt#L1292) |
-| [`Audit.Transfer.tail_approaches`](../Audit/Transfer/Local.lean#L69) | [∅](axiomas.txt#L1293) |
-| [`Audit.Transfer.cut_approaches`](../Audit/Transfer/Local.lean#L71) | [∅](axiomas.txt#L1294) |
-| [`Audit.Transfer.unique_limit`](../Audit/Transfer/Local.lean#L73) | [P Q](axiomas.txt#L1295) |
-| [`Audit.Transfer.Near.of_center`](../Audit/Transfer/Local.lean#L80) | [∅](axiomas.txt#L1296) |
-| [`Audit.Transfer.Near.mono`](../Audit/Transfer/Local.lean#L82) | [∅](axiomas.txt#L1297) |
-| [`Audit.Transfer.Near.of_often`](../Audit/Transfer/Local.lean#L87) | [∅](axiomas.txt#L1298) |
-| [`Audit.Transfer.Interior.center`](../Audit/Transfer/Local.lean#L93) | [∅](axiomas.txt#L1299) |
-| [`Audit.Transfer.Interior.incompatible`](../Audit/Transfer/Local.lean#L97) | [∅](axiomas.txt#L1300) |
-| [`Audit.Transfer.in_words`](../Audit/Transfer/Local.lean#L108) | [P Q](axiomas.txt#L1301) |
-| [`Audit.Transfer.mem_table`](../Audit/Transfer/Local.lean#L116) | [P C Q](axiomas.txt#L1302) |
-| [`Audit.Transfer.list_bounded`](../Audit/Transfer/Local.lean#L130) | [P Q](axiomas.txt#L1303) |
-| [`Audit.Transfer.near_finite`](../Audit/Transfer/Local.lean#L141) | [P C Q](axiomas.txt#L1304) |
-| [`Audit.Transfer.run_agree`](../Audit/Transfer/Local.lean#L154) | [P C Q](axiomas.txt#L1305) |
-| [`Audit.Transfer.det_agree_space`](../Audit/Transfer/Local.lean#L166) | [P C Q](axiomas.txt#L1306) |
+| [`Audit.Transfer.zero_language`](../Audit/Transfer/Local.lean#L39) | [∅](axiomas.txt#L1300) |
+| [`Audit.Transfer.Agree.refl`](../Audit/Transfer/Local.lean#L41) | [∅](axiomas.txt#L1301) |
+| [`Audit.Transfer.Agree.symm`](../Audit/Transfer/Local.lean#L43) | [∅](axiomas.txt#L1302) |
+| [`Audit.Transfer.Agree.trans`](../Audit/Transfer/Local.lean#L45) | [∅](axiomas.txt#L1303) |
+| [`Audit.Transfer.Agree.mono`](../Audit/Transfer/Local.lean#L48) | [∅](axiomas.txt#L1304) |
+| [`Audit.Transfer.agree_all`](../Audit/Transfer/Local.lean#L51) | [Q](axiomas.txt#L1305) |
+| [`Audit.Transfer.agree_splice`](../Audit/Transfer/Local.lean#L54) | [∅](axiomas.txt#L1306) |
+| [`Audit.Transfer.splice_zero`](../Audit/Transfer/Local.lean#L57) | [P Q](axiomas.txt#L1307) |
+| [`Audit.Transfer.splice_large`](../Audit/Transfer/Local.lean#L61) | [∅](axiomas.txt#L1308) |
+| [`Audit.Transfer.splice_approaches`](../Audit/Transfer/Local.lean#L64) | [∅](axiomas.txt#L1309) |
+| [`Audit.Transfer.tail_zero`](../Audit/Transfer/Local.lean#L67) | [P Q](axiomas.txt#L1310) |
+| [`Audit.Transfer.tail_approaches`](../Audit/Transfer/Local.lean#L69) | [∅](axiomas.txt#L1311) |
+| [`Audit.Transfer.cut_approaches`](../Audit/Transfer/Local.lean#L71) | [∅](axiomas.txt#L1312) |
+| [`Audit.Transfer.unique_limit`](../Audit/Transfer/Local.lean#L73) | [P Q](axiomas.txt#L1313) |
+| [`Audit.Transfer.Near.of_center`](../Audit/Transfer/Local.lean#L80) | [∅](axiomas.txt#L1314) |
+| [`Audit.Transfer.Near.mono`](../Audit/Transfer/Local.lean#L82) | [∅](axiomas.txt#L1315) |
+| [`Audit.Transfer.Near.of_often`](../Audit/Transfer/Local.lean#L87) | [∅](axiomas.txt#L1316) |
+| [`Audit.Transfer.Interior.center`](../Audit/Transfer/Local.lean#L93) | [∅](axiomas.txt#L1317) |
+| [`Audit.Transfer.Interior.incompatible`](../Audit/Transfer/Local.lean#L97) | [∅](axiomas.txt#L1318) |
+| [`Audit.Transfer.in_words`](../Audit/Transfer/Local.lean#L108) | [P Q](axiomas.txt#L1319) |
+| [`Audit.Transfer.mem_table`](../Audit/Transfer/Local.lean#L116) | [P C Q](axiomas.txt#L1320) |
+| [`Audit.Transfer.list_bounded`](../Audit/Transfer/Local.lean#L130) | [P Q](axiomas.txt#L1321) |
+| [`Audit.Transfer.near_finite`](../Audit/Transfer/Local.lean#L141) | [P C Q](axiomas.txt#L1322) |
+| [`Audit.Transfer.run_agree`](../Audit/Transfer/Local.lean#L154) | [P C Q](axiomas.txt#L1323) |
+| [`Audit.Transfer.det_agree_space`](../Audit/Transfer/Local.lean#L166) | [P C Q](axiomas.txt#L1324) |
 
 ## [Audit/Transfer/Neighborhood.lean](../Audit/Transfer/Neighborhood.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Transfer.SameClasses.membership`](../Audit/Transfer/Neighborhood.lean#L14) | [P C](axiomas.txt#L1307) |
-| [`Audit.Transfer.time_in`](../Audit/Transfer/Neighborhood.lean#L21) | [P C Q](axiomas.txt#L1308) |
-| [`Audit.Transfer.in_space`](../Audit/Transfer/Neighborhood.lean#L27) | [P C Q](axiomas.txt#L1309) |
-| [`Audit.Transfer.interior_invariant`](../Audit/Transfer/Neighborhood.lean#L35) | [∅](axiomas.txt#L1310) |
-| [`Audit.Transfer.near_invariant`](../Audit/Transfer/Neighborhood.lean#L44) | [∅](axiomas.txt#L1311) |
-| [`Audit.Transfer.interior_membership`](../Audit/Transfer/Neighborhood.lean#L56) | [P C Q](axiomas.txt#L1312) |
-| [`Audit.Transfer.interior_inclusion`](../Audit/Transfer/Neighborhood.lean#L63) | [P C Q](axiomas.txt#L1313) |
-| [`Audit.Transfer.indicator_spec`](../Audit/Transfer/Neighborhood.lean#L77) | [P C Q](axiomas.txt#L1314) |
-| [`Audit.Transfer.indicator_decides`](../Audit/Transfer/Neighborhood.lean#L82) | [P C Q](axiomas.txt#L1315) |
-| [`Audit.Transfer.near_membership`](../Audit/Transfer/Neighborhood.lean#L87) | [P C Q](axiomas.txt#L1316) |
-| [`Audit.Transfer.near_nonmembership`](../Audit/Transfer/Neighborhood.lean#L95) | [P C Q](axiomas.txt#L1317) |
-| [`Audit.Transfer.all_finite_fragments`](../Audit/Transfer/Neighborhood.lean#L108) | [P C Q](axiomas.txt#L1318) |
-| [`Audit.Transfer.diagonal_outside`](../Audit/Transfer/Neighborhood.lean#L119) | [P C Q](axiomas.txt#L1319) |
-| [`Audit.Transfer.nonuniform_counterexample`](../Audit/Transfer/Neighborhood.lean#L127) | [P C Q](axiomas.txt#L1320) |
-| [`Audit.Transfer.no_quantifier_swap`](../Audit/Transfer/Neighborhood.lean#L140) | [P C Q](axiomas.txt#L1321) |
-| [`Audit.Transfer.failure_at_other_limits`](../Audit/Transfer/Neighborhood.lean#L149) | [P C Q](axiomas.txt#L1322) |
+| [`Audit.Transfer.SameClasses.membership`](../Audit/Transfer/Neighborhood.lean#L14) | [P C](axiomas.txt#L1325) |
+| [`Audit.Transfer.time_in`](../Audit/Transfer/Neighborhood.lean#L21) | [P C Q](axiomas.txt#L1326) |
+| [`Audit.Transfer.in_space`](../Audit/Transfer/Neighborhood.lean#L27) | [P C Q](axiomas.txt#L1327) |
+| [`Audit.Transfer.interior_invariant`](../Audit/Transfer/Neighborhood.lean#L35) | [∅](axiomas.txt#L1328) |
+| [`Audit.Transfer.near_invariant`](../Audit/Transfer/Neighborhood.lean#L44) | [∅](axiomas.txt#L1329) |
+| [`Audit.Transfer.interior_membership`](../Audit/Transfer/Neighborhood.lean#L56) | [P C Q](axiomas.txt#L1330) |
+| [`Audit.Transfer.interior_inclusion`](../Audit/Transfer/Neighborhood.lean#L63) | [P C Q](axiomas.txt#L1331) |
+| [`Audit.Transfer.indicator_spec`](../Audit/Transfer/Neighborhood.lean#L77) | [P C Q](axiomas.txt#L1332) |
+| [`Audit.Transfer.indicator_decides`](../Audit/Transfer/Neighborhood.lean#L82) | [P C Q](axiomas.txt#L1333) |
+| [`Audit.Transfer.near_membership`](../Audit/Transfer/Neighborhood.lean#L87) | [P C Q](axiomas.txt#L1334) |
+| [`Audit.Transfer.near_nonmembership`](../Audit/Transfer/Neighborhood.lean#L95) | [P C Q](axiomas.txt#L1335) |
+| [`Audit.Transfer.all_finite_fragments`](../Audit/Transfer/Neighborhood.lean#L108) | [P C Q](axiomas.txt#L1336) |
+| [`Audit.Transfer.diagonal_outside`](../Audit/Transfer/Neighborhood.lean#L119) | [P C Q](axiomas.txt#L1337) |
+| [`Audit.Transfer.nonuniform_counterexample`](../Audit/Transfer/Neighborhood.lean#L127) | [P C Q](axiomas.txt#L1338) |
+| [`Audit.Transfer.no_quantifier_swap`](../Audit/Transfer/Neighborhood.lean#L140) | [P C Q](axiomas.txt#L1339) |
+| [`Audit.Transfer.failure_at_other_limits`](../Audit/Transfer/Neighborhood.lean#L149) | [P C Q](axiomas.txt#L1340) |
 
 ## [Audit/Transfer/Preimage.lean](../Audit/Transfer/Preimage.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Transfer.fetch_shift`](../Audit/Transfer/Preimage.lean#L26) | [P C](axiomas.txt#L1323) |
-| [`Audit.Transfer.execute_shift`](../Audit/Transfer/Preimage.lean#L32) | [P](axiomas.txt#L1324) |
-| [`Audit.Transfer.step_shift`](../Audit/Transfer/Preimage.lean#L38) | [P C](axiomas.txt#L1325) |
-| [`Audit.Transfer.run_shift`](../Audit/Transfer/Preimage.lean#L48) | [P C](axiomas.txt#L1326) |
-| [`Audit.Transfer.drop_surjective`](../Audit/Transfer/Preimage.lean#L55) | [P Q](axiomas.txt#L1327) |
-| [`Audit.Transfer.out_of_code`](../Audit/Transfer/Preimage.lean#L61) | [P C Q](axiomas.txt#L1328) |
-| [`Audit.Transfer.prefix_run`](../Audit/Transfer/Preimage.lean#L74) | [P C Q](axiomas.txt#L1329) |
-| [`Audit.Transfer.prepare_moves`](../Audit/Transfer/Preimage.lean#L101) | [P C Q](axiomas.txt#L1330) |
-| [`Audit.Transfer.preimage_NP`](../Audit/Transfer/Preimage.lean#L120) | [P C Q](axiomas.txt#L1331) |
+| [`Audit.Transfer.fetch_shift`](../Audit/Transfer/Preimage.lean#L26) | [P C](axiomas.txt#L1341) |
+| [`Audit.Transfer.execute_shift`](../Audit/Transfer/Preimage.lean#L32) | [P](axiomas.txt#L1342) |
+| [`Audit.Transfer.step_shift`](../Audit/Transfer/Preimage.lean#L38) | [P C](axiomas.txt#L1343) |
+| [`Audit.Transfer.run_shift`](../Audit/Transfer/Preimage.lean#L48) | [P C](axiomas.txt#L1344) |
+| [`Audit.Transfer.drop_surjective`](../Audit/Transfer/Preimage.lean#L55) | [P Q](axiomas.txt#L1345) |
+| [`Audit.Transfer.out_of_code`](../Audit/Transfer/Preimage.lean#L61) | [P C Q](axiomas.txt#L1346) |
+| [`Audit.Transfer.prefix_run`](../Audit/Transfer/Preimage.lean#L74) | [P C Q](axiomas.txt#L1347) |
+| [`Audit.Transfer.prepare_moves`](../Audit/Transfer/Preimage.lean#L101) | [P C Q](axiomas.txt#L1348) |
+| [`Audit.Transfer.preimage_NP`](../Audit/Transfer/Preimage.lean#L120) | [P C Q](axiomas.txt#L1349) |
 
 ## [Audit/Transfer/Program.lean](../Audit/Transfer/Program.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Transfer.lower_expand`](../Audit/Transfer/Program.lean#L12) | [P C Q](axiomas.txt#L1332) |
-| [`Audit.Transfer.scope_positive`](../Audit/Transfer/Program.lean#L17) | [∅](axiomas.txt#L1333) |
-| [`Audit.Transfer.write_min`](../Audit/Transfer/Program.lean#L23) | [P C Q](axiomas.txt#L1334) |
-| [`Audit.Transfer.sat_query_min`](../Audit/Transfer/Program.lean#L30) | [P C Q](axiomas.txt#L1335) |
-| [`Audit.Transfer.sat_tail_answer`](../Audit/Transfer/Program.lean#L37) | [P C Q](axiomas.txt#L1336) |
-| [`Audit.Transfer.sat_cut_answer`](../Audit/Transfer/Program.lean#L46) | [P C Q](axiomas.txt#L1337) |
-| [`Audit.Transfer.sat_tail_large`](../Audit/Transfer/Program.lean#L53) | [P C Q](axiomas.txt#L1338) |
-| [`Audit.Transfer.fails_after_six`](../Audit/Transfer/Program.lean#L57) | [P C Q](axiomas.txt#L1339) |
-| [`Audit.Transfer.tail_threshold`](../Audit/Transfer/Program.lean#L67) | [P C Q](axiomas.txt#L1340) |
-| [`Audit.Transfer.A_infinite`](../Audit/Transfer/Program.lean#L76) | [P C Q](axiomas.txt#L1341) |
-| [`Audit.Transfer.no_finite_oracle_for_program`](../Audit/Transfer/Program.lean#L83) | [P C Q](axiomas.txt#L1342) |
-| [`Audit.Transfer.cut_local_correct`](../Audit/Transfer/Program.lean#L95) | [P C Q](axiomas.txt#L1343) |
-| [`Audit.Transfer.cut_never_global`](../Audit/Transfer/Program.lean#L99) | [P C Q](axiomas.txt#L1344) |
-| [`Audit.Transfer.tail_solutions`](../Audit/Transfer/Program.lean#L102) | [P C Q](axiomas.txt#L1345) |
-| [`Audit.Transfer.first_failure`](../Audit/Transfer/Program.lean#L109) | [P C Q](axiomas.txt#L1346) |
-| [`Audit.Transfer.SAT_uniform`](../Audit/Transfer/Program.lean#L116) | [P C Q](axiomas.txt#L1347) |
-| [`Audit.Transfer.TQBF_uniform`](../Audit/Transfer/Program.lean#L120) | [P C Q](axiomas.txt#L1348) |
-| [`Audit.Transfer.finite_A_criteria`](../Audit/Transfer/Program.lean#L124) | [P C Q](axiomas.txt#L1349) |
-| [`Audit.Transfer.modal_A_criteria`](../Audit/Transfer/Program.lean#L130) | [P C Q](axiomas.txt#L1350) |
+| [`Audit.Transfer.lower_expand`](../Audit/Transfer/Program.lean#L12) | [P C Q](axiomas.txt#L1350) |
+| [`Audit.Transfer.scope_positive`](../Audit/Transfer/Program.lean#L17) | [∅](axiomas.txt#L1351) |
+| [`Audit.Transfer.write_min`](../Audit/Transfer/Program.lean#L23) | [P C Q](axiomas.txt#L1352) |
+| [`Audit.Transfer.sat_query_min`](../Audit/Transfer/Program.lean#L30) | [P C Q](axiomas.txt#L1353) |
+| [`Audit.Transfer.sat_tail_answer`](../Audit/Transfer/Program.lean#L37) | [P C Q](axiomas.txt#L1354) |
+| [`Audit.Transfer.sat_cut_answer`](../Audit/Transfer/Program.lean#L46) | [P C Q](axiomas.txt#L1355) |
+| [`Audit.Transfer.sat_tail_large`](../Audit/Transfer/Program.lean#L53) | [P C Q](axiomas.txt#L1356) |
+| [`Audit.Transfer.fails_after_six`](../Audit/Transfer/Program.lean#L57) | [P C Q](axiomas.txt#L1357) |
+| [`Audit.Transfer.tail_threshold`](../Audit/Transfer/Program.lean#L67) | [P C Q](axiomas.txt#L1358) |
+| [`Audit.Transfer.A_infinite`](../Audit/Transfer/Program.lean#L76) | [P C Q](axiomas.txt#L1359) |
+| [`Audit.Transfer.no_finite_oracle_for_program`](../Audit/Transfer/Program.lean#L83) | [P C Q](axiomas.txt#L1360) |
+| [`Audit.Transfer.cut_local_correct`](../Audit/Transfer/Program.lean#L95) | [P C Q](axiomas.txt#L1361) |
+| [`Audit.Transfer.cut_never_global`](../Audit/Transfer/Program.lean#L99) | [P C Q](axiomas.txt#L1362) |
+| [`Audit.Transfer.tail_solutions`](../Audit/Transfer/Program.lean#L102) | [P C Q](axiomas.txt#L1363) |
+| [`Audit.Transfer.first_failure`](../Audit/Transfer/Program.lean#L109) | [P C Q](axiomas.txt#L1364) |
+| [`Audit.Transfer.SAT_uniform`](../Audit/Transfer/Program.lean#L116) | [P C Q](axiomas.txt#L1365) |
+| [`Audit.Transfer.TQBF_uniform`](../Audit/Transfer/Program.lean#L120) | [P C Q](axiomas.txt#L1366) |
+| [`Audit.Transfer.finite_A_criteria`](../Audit/Transfer/Program.lean#L124) | [P C Q](axiomas.txt#L1367) |
+| [`Audit.Transfer.modal_A_criteria`](../Audit/Transfer/Program.lean#L130) | [P C Q](axiomas.txt#L1368) |
 
 ## [Audit/Transfer/Reports.lean](../Audit/Transfer/Reports.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Transfer.nearby_frame`](../Audit/Transfer/Reports.lean#L29) | [P C Q](axiomas.txt#L1351) |
-| [`Audit.Transfer.observed_value`](../Audit/Transfer/Reports.lean#L32) | [P C Q](axiomas.txt#L1352) |
-| [`Audit.Transfer.answer_value`](../Audit/Transfer/Reports.lean#L49) | [P C Q](axiomas.txt#L1353) |
-| [`Audit.Transfer.check_value`](../Audit/Transfer/Reports.lean#L55) | [P C Q](axiomas.txt#L1354) |
-| [`Audit.Transfer.plan_support`](../Audit/Transfer/Reports.lean#L59) | [P C Q](axiomas.txt#L1355) |
-| [`Audit.Transfer.member_value`](../Audit/Transfer/Reports.lean#L62) | [P C Q](axiomas.txt#L1356) |
-| [`Audit.Transfer.equality_value`](../Audit/Transfer/Reports.lean#L66) | [P C Q](axiomas.txt#L1357) |
-| [`Audit.Transfer.nearby_nonexplosion`](../Audit/Transfer/Reports.lean#L69) | [P C Q](axiomas.txt#L1358) |
-| [`Audit.Transfer.nearby_genuinely_modal`](../Audit/Transfer/Reports.lean#L77) | [P C Q](axiomas.txt#L1359) |
-| [`Audit.Transfer.robust_spec`](../Audit/Transfer/Reports.lean#L93) | [P C Q](axiomas.txt#L1360) |
-| [`Audit.Transfer.modal_erasure`](../Audit/Transfer/Reports.lean#L102) | [P C Q](axiomas.txt#L1361) |
-| [`Audit.Transfer.modal_erasure_iff`](../Audit/Transfer/Reports.lean#L108) | [P C Q](axiomas.txt#L1362) |
-| [`Audit.Transfer.pointwise_is_weaker`](../Audit/Transfer/Reports.lean#L117) | [P C Q](axiomas.txt#L1363) |
+| [`Audit.Transfer.nearby_frame`](../Audit/Transfer/Reports.lean#L29) | [P C Q](axiomas.txt#L1369) |
+| [`Audit.Transfer.observed_value`](../Audit/Transfer/Reports.lean#L32) | [P C Q](axiomas.txt#L1370) |
+| [`Audit.Transfer.answer_value`](../Audit/Transfer/Reports.lean#L49) | [P C Q](axiomas.txt#L1371) |
+| [`Audit.Transfer.check_value`](../Audit/Transfer/Reports.lean#L55) | [P C Q](axiomas.txt#L1372) |
+| [`Audit.Transfer.plan_support`](../Audit/Transfer/Reports.lean#L59) | [P C Q](axiomas.txt#L1373) |
+| [`Audit.Transfer.member_value`](../Audit/Transfer/Reports.lean#L62) | [P C Q](axiomas.txt#L1374) |
+| [`Audit.Transfer.equality_value`](../Audit/Transfer/Reports.lean#L66) | [P C Q](axiomas.txt#L1375) |
+| [`Audit.Transfer.nearby_nonexplosion`](../Audit/Transfer/Reports.lean#L69) | [P C Q](axiomas.txt#L1376) |
+| [`Audit.Transfer.nearby_genuinely_modal`](../Audit/Transfer/Reports.lean#L77) | [P C Q](axiomas.txt#L1377) |
+| [`Audit.Transfer.robust_spec`](../Audit/Transfer/Reports.lean#L93) | [P C Q](axiomas.txt#L1378) |
+| [`Audit.Transfer.modal_erasure`](../Audit/Transfer/Reports.lean#L102) | [P C Q](axiomas.txt#L1379) |
+| [`Audit.Transfer.modal_erasure_iff`](../Audit/Transfer/Reports.lean#L108) | [P C Q](axiomas.txt#L1380) |
+| [`Audit.Transfer.pointwise_is_weaker`](../Audit/Transfer/Reports.lean#L117) | [P C Q](axiomas.txt#L1381) |
 
 ## [Audit/Transfer/Robust.lean](../Audit/Transfer/Robust.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Transfer.robust_plan`](../Audit/Transfer/Robust.lean#L13) | [P C Q](axiomas.txt#L1364) |
-| [`Audit.Transfer.robust_witness`](../Audit/Transfer/Robust.lean#L21) | [P C Q](axiomas.txt#L1365) |
-| [`Audit.Transfer.pointwise_witness`](../Audit/Transfer/Robust.lean#L30) | [P C Q](axiomas.txt#L1366) |
-| [`Audit.Transfer.robust_finite`](../Audit/Transfer/Robust.lean#L38) | [P C Q](axiomas.txt#L1367) |
-| [`Audit.Transfer.strict_order`](../Audit/Transfer/Robust.lean#L51) | [P C Q](axiomas.txt#L1368) |
-| [`Audit.Transfer.delete_finite`](../Audit/Transfer/Robust.lean#L63) | [P C Q](axiomas.txt#L1369) |
-| [`Audit.Transfer.delete_table`](../Audit/Transfer/Robust.lean#L66) | [P C Q](axiomas.txt#L1370) |
-| [`Audit.Transfer.deletion_test`](../Audit/Transfer/Robust.lean#L70) | [P C Q](axiomas.txt#L1371) |
-| [`Audit.Transfer.comparison_inclusion`](../Audit/Transfer/Robust.lean#L89) | [P C Q](axiomas.txt#L1372) |
-| [`Audit.Transfer.stable_inclusion`](../Audit/Transfer/Robust.lean#L97) | [P C Q](axiomas.txt#L1373) |
-| [`Audit.Transfer.uniform_comparison`](../Audit/Transfer/Robust.lean#L102) | [P C Q](axiomas.txt#L1374) |
-| [`Audit.Transfer.pointwise_A`](../Audit/Transfer/Robust.lean#L111) | [P C Q](axiomas.txt#L1375) |
+| [`Audit.Transfer.robust_plan`](../Audit/Transfer/Robust.lean#L13) | [P C Q](axiomas.txt#L1382) |
+| [`Audit.Transfer.robust_witness`](../Audit/Transfer/Robust.lean#L21) | [P C Q](axiomas.txt#L1383) |
+| [`Audit.Transfer.pointwise_witness`](../Audit/Transfer/Robust.lean#L30) | [P C Q](axiomas.txt#L1384) |
+| [`Audit.Transfer.robust_finite`](../Audit/Transfer/Robust.lean#L38) | [P C Q](axiomas.txt#L1385) |
+| [`Audit.Transfer.strict_order`](../Audit/Transfer/Robust.lean#L51) | [P C Q](axiomas.txt#L1386) |
+| [`Audit.Transfer.delete_finite`](../Audit/Transfer/Robust.lean#L63) | [P C Q](axiomas.txt#L1387) |
+| [`Audit.Transfer.delete_table`](../Audit/Transfer/Robust.lean#L66) | [P C Q](axiomas.txt#L1388) |
+| [`Audit.Transfer.deletion_test`](../Audit/Transfer/Robust.lean#L70) | [P C Q](axiomas.txt#L1389) |
+| [`Audit.Transfer.comparison_inclusion`](../Audit/Transfer/Robust.lean#L89) | [P C Q](axiomas.txt#L1390) |
+| [`Audit.Transfer.stable_inclusion`](../Audit/Transfer/Robust.lean#L97) | [P C Q](axiomas.txt#L1391) |
+| [`Audit.Transfer.uniform_comparison`](../Audit/Transfer/Robust.lean#L102) | [P C Q](axiomas.txt#L1392) |
+| [`Audit.Transfer.pointwise_A`](../Audit/Transfer/Robust.lean#L111) | [P C Q](axiomas.txt#L1393) |
 
 ## [Audit/Transfer/Substitute.lean](../Audit/Transfer/Substitute.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Transfer.pad_length`](../Audit/Transfer/Substitute.lean#L18) | [P C Q](axiomas.txt#L1376) |
-| [`Audit.Transfer.can_pad`](../Audit/Transfer/Substitute.lean#L22) | [P C Q](axiomas.txt#L1377) |
-| [`Audit.Transfer.unpad_pad`](../Audit/Transfer/Substitute.lean#L27) | [P C](axiomas.txt#L1378) |
-| [`Audit.Transfer.can_unpad`](../Audit/Transfer/Substitute.lean#L31) | [P C Q](axiomas.txt#L1379) |
-| [`Audit.Transfer.long_paths`](../Audit/Transfer/Substitute.lean#L33) | [P C Q](axiomas.txt#L1380) |
-| [`Audit.Transfer.simulate_NTime`](../Audit/Transfer/Substitute.lean#L44) | [P C Q](axiomas.txt#L1381) |
-| [`Audit.Transfer.substitute_NP`](../Audit/Transfer/Substitute.lean#L59) | [P C Q](axiomas.txt#L1382) |
-| [`Audit.Transfer.oracle_NP_eq`](../Audit/Transfer/Substitute.lean#L63) | [P C Q](axiomas.txt#L1383) |
-| [`Audit.Transfer.SameClasses.refl`](../Audit/Transfer/Substitute.lean#L74) | [P C](axiomas.txt#L1384) |
-| [`Audit.Transfer.SameClasses.symm`](../Audit/Transfer/Substitute.lean#L76) | [P C](axiomas.txt#L1385) |
-| [`Audit.Transfer.SameClasses.trans`](../Audit/Transfer/Substitute.lean#L79) | [P C](axiomas.txt#L1386) |
-| [`Audit.Transfer.sameClasses_iff`](../Audit/Transfer/Substitute.lean#L83) | [P C Q](axiomas.txt#L1387) |
-| [`Audit.Transfer.same_zero_iff`](../Audit/Transfer/Substitute.lean#L94) | [P C Q](axiomas.txt#L1388) |
+| [`Audit.Transfer.pad_length`](../Audit/Transfer/Substitute.lean#L18) | [P C Q](axiomas.txt#L1394) |
+| [`Audit.Transfer.can_pad`](../Audit/Transfer/Substitute.lean#L22) | [P C Q](axiomas.txt#L1395) |
+| [`Audit.Transfer.unpad_pad`](../Audit/Transfer/Substitute.lean#L27) | [P C](axiomas.txt#L1396) |
+| [`Audit.Transfer.can_unpad`](../Audit/Transfer/Substitute.lean#L31) | [P C Q](axiomas.txt#L1397) |
+| [`Audit.Transfer.long_paths`](../Audit/Transfer/Substitute.lean#L33) | [P C Q](axiomas.txt#L1398) |
+| [`Audit.Transfer.simulate_NTime`](../Audit/Transfer/Substitute.lean#L44) | [P C Q](axiomas.txt#L1399) |
+| [`Audit.Transfer.substitute_NP`](../Audit/Transfer/Substitute.lean#L59) | [P C Q](axiomas.txt#L1400) |
+| [`Audit.Transfer.oracle_NP_eq`](../Audit/Transfer/Substitute.lean#L63) | [P C Q](axiomas.txt#L1401) |
+| [`Audit.Transfer.SameClasses.refl`](../Audit/Transfer/Substitute.lean#L74) | [P C](axiomas.txt#L1402) |
+| [`Audit.Transfer.SameClasses.symm`](../Audit/Transfer/Substitute.lean#L76) | [P C](axiomas.txt#L1403) |
+| [`Audit.Transfer.SameClasses.trans`](../Audit/Transfer/Substitute.lean#L79) | [P C](axiomas.txt#L1404) |
+| [`Audit.Transfer.sameClasses_iff`](../Audit/Transfer/Substitute.lean#L83) | [P C Q](axiomas.txt#L1405) |
+| [`Audit.Transfer.same_zero_iff`](../Audit/Transfer/Substitute.lean#L94) | [P C Q](axiomas.txt#L1406) |
 
 ## [Audit/Transfer/Transcript.lean](../Audit/Transfer/Transcript.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Transfer.Transcript.play_first`](../Audit/Transfer/Transcript.lean#L38) | [P C](axiomas.txt#L1389) |
-| [`Audit.Transfer.Transcript.valid_step`](../Audit/Transfer/Transcript.lean#L44) | [P C Q](axiomas.txt#L1390) |
-| [`Audit.Transfer.Transcript.sound`](../Audit/Transfer/Transcript.lean#L50) | [P C Q](axiomas.txt#L1391) |
-| [`Audit.Transfer.Transcript.block_bound`](../Audit/Transfer/Transcript.lean#L68) | [P C Q](axiomas.txt#L1392) |
-| [`Audit.Transfer.Transcript.tick_good`](../Audit/Transfer/Transcript.lean#L73) | [P C Q](axiomas.txt#L1393) |
-| [`Audit.Transfer.Transcript.complete`](../Audit/Transfer/Transcript.lean#L83) | [P C Q](axiomas.txt#L1394) |
+| [`Audit.Transfer.Transcript.play_first`](../Audit/Transfer/Transcript.lean#L38) | [P C](axiomas.txt#L1407) |
+| [`Audit.Transfer.Transcript.valid_step`](../Audit/Transfer/Transcript.lean#L44) | [P C Q](axiomas.txt#L1408) |
+| [`Audit.Transfer.Transcript.sound`](../Audit/Transfer/Transcript.lean#L50) | [P C Q](axiomas.txt#L1409) |
+| [`Audit.Transfer.Transcript.block_bound`](../Audit/Transfer/Transcript.lean#L68) | [P C Q](axiomas.txt#L1410) |
+| [`Audit.Transfer.Transcript.tick_good`](../Audit/Transfer/Transcript.lean#L73) | [P C Q](axiomas.txt#L1411) |
+| [`Audit.Transfer.Transcript.complete`](../Audit/Transfer/Transcript.lean#L83) | [P C Q](axiomas.txt#L1412) |
 
 ## [Audit/Transfer/Witness.lean](../Audit/Transfer/Witness.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Transfer.solves_p`](../Audit/Transfer/Witness.lean#L38) | [P C](axiomas.txt#L1395) |
-| [`Audit.Transfer.solves_np`](../Audit/Transfer/Witness.lean#L39) | [P C](axiomas.txt#L1396) |
-| [`Audit.Transfer.solves_pspace`](../Audit/Transfer/Witness.lean#L40) | [P C](axiomas.txt#L1397) |
-| [`Audit.Transfer.membership`](../Audit/Transfer/Witness.lean#L42) | [P C](axiomas.txt#L1398) |
-| [`Audit.Transfer.Checks.transfer`](../Audit/Transfer/Witness.lean#L51) | [P C Q](axiomas.txt#L1399) |
-| [`Audit.Transfer.local_check`](../Audit/Transfer/Witness.lean#L63) | [P C Q](axiomas.txt#L1400) |
-| [`Audit.Transfer.check_near`](../Audit/Transfer/Witness.lean#L69) | [P C Q](axiomas.txt#L1401) |
-| [`Audit.Transfer.solves_near`](../Audit/Transfer/Witness.lean#L77) | [P C Q](axiomas.txt#L1402) |
-| [`Audit.Transfer.fixed_limit`](../Audit/Transfer/Witness.lean#L83) | [P C Q](axiomas.txt#L1403) |
-| [`Audit.Transfer.inputwise_limit`](../Audit/Transfer/Witness.lean#L88) | [P C Q](axiomas.txt#L1404) |
-| [`Audit.Transfer.erase_pure`](../Audit/Transfer/Witness.lean#L94) | [P C Q](axiomas.txt#L1405) |
-| [`Audit.Transfer.erase_correct`](../Audit/Transfer/Witness.lean#L96) | [P C Q](axiomas.txt#L1406) |
-| [`Audit.Transfer.pure_witness`](../Audit/Transfer/Witness.lean#L100) | [P C Q](axiomas.txt#L1407) |
-| [`Audit.Transfer.zero_limit`](../Audit/Transfer/Witness.lean#L107) | [P C Q](axiomas.txt#L1408) |
-| [`Audit.Transfer.uniform_iff`](../Audit/Transfer/Witness.lean#L112) | [P C Q](axiomas.txt#L1409) |
-| [`Audit.Transfer.intersection_iff`](../Audit/Transfer/Witness.lean#L121) | [P C Q](axiomas.txt#L1410) |
+| [`Audit.Transfer.solves_p`](../Audit/Transfer/Witness.lean#L38) | [P C](axiomas.txt#L1413) |
+| [`Audit.Transfer.solves_np`](../Audit/Transfer/Witness.lean#L39) | [P C](axiomas.txt#L1414) |
+| [`Audit.Transfer.solves_pspace`](../Audit/Transfer/Witness.lean#L40) | [P C](axiomas.txt#L1415) |
+| [`Audit.Transfer.membership`](../Audit/Transfer/Witness.lean#L42) | [P C](axiomas.txt#L1416) |
+| [`Audit.Transfer.Checks.transfer`](../Audit/Transfer/Witness.lean#L51) | [P C Q](axiomas.txt#L1417) |
+| [`Audit.Transfer.local_check`](../Audit/Transfer/Witness.lean#L63) | [P C Q](axiomas.txt#L1418) |
+| [`Audit.Transfer.check_near`](../Audit/Transfer/Witness.lean#L69) | [P C Q](axiomas.txt#L1419) |
+| [`Audit.Transfer.solves_near`](../Audit/Transfer/Witness.lean#L77) | [P C Q](axiomas.txt#L1420) |
+| [`Audit.Transfer.fixed_limit`](../Audit/Transfer/Witness.lean#L83) | [P C Q](axiomas.txt#L1421) |
+| [`Audit.Transfer.inputwise_limit`](../Audit/Transfer/Witness.lean#L88) | [P C Q](axiomas.txt#L1422) |
+| [`Audit.Transfer.erase_pure`](../Audit/Transfer/Witness.lean#L94) | [P C Q](axiomas.txt#L1423) |
+| [`Audit.Transfer.erase_correct`](../Audit/Transfer/Witness.lean#L96) | [P C Q](axiomas.txt#L1424) |
+| [`Audit.Transfer.pure_witness`](../Audit/Transfer/Witness.lean#L100) | [P C Q](axiomas.txt#L1425) |
+| [`Audit.Transfer.zero_limit`](../Audit/Transfer/Witness.lean#L107) | [P C Q](axiomas.txt#L1426) |
+| [`Audit.Transfer.uniform_iff`](../Audit/Transfer/Witness.lean#L112) | [P C Q](axiomas.txt#L1427) |
+| [`Audit.Transfer.intersection_iff`](../Audit/Transfer/Witness.lean#L121) | [P C Q](axiomas.txt#L1428) |
 
 ## [Audit/Universal/Change.lean](../Audit/Universal/Change.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Universal.pack_injective`](../Audit/Universal/Change.lean#L11) | [P C](axiomas.txt#L1411) |
-| [`Audit.Universal.config_injective`](../Audit/Universal/Change.lean#L19) | [P C](axiomas.txt#L1412) |
-| [`Audit.Universal.result_config`](../Audit/Universal/Change.lean#L36) | [P C](axiomas.txt#L1413) |
-| [`Audit.Universal.can_resultBit`](../Audit/Universal/Change.lean#L42) | [P C Q](axiomas.txt#L1414) |
-| [`Audit.Universal.can_probe`](../Audit/Universal/Change.lean#L47) | [P C Q](axiomas.txt#L1415) |
-| [`Audit.Universal.Simulates.unique`](../Audit/Universal/Change.lean#L54) | [P C Q](axiomas.txt#L1416) |
-| [`Audit.Universal.Simulates.needs`](../Audit/Universal/Change.lean#L59) | [P C Q](axiomas.txt#L1417) |
-| [`Audit.Universal.Simulates.change`](../Audit/Universal/Change.lean#L70) | [P C Q](axiomas.txt#L1418) |
-| [`Audit.Universal.simulator_iff`](../Audit/Universal/Change.lean#L81) | [P C Q](axiomas.txt#L1419) |
-| [`Audit.Universal.Simulates.erase`](../Audit/Universal/Change.lean#L90) | [P C](axiomas.txt#L1420) |
-| [`Audit.Universal.query_free_iff`](../Audit/Universal/Change.lean#L95) | [P C Q](axiomas.txt#L1421) |
-| [`Audit.Universal.simulator_A_iff`](../Audit/Universal/Change.lean#L104) | [P C Q](axiomas.txt#L1422) |
-| [`Audit.Universal.fixed_simulator_iff`](../Audit/Universal/Change.lean#L108) | [P C Q](axiomas.txt#L1423) |
-| [`Audit.Universal.shared_simulation_opposite_classes`](../Audit/Universal/Change.lean#L114) | [P C Q](axiomas.txt#L1424) |
+| [`Audit.Universal.pack_injective`](../Audit/Universal/Change.lean#L11) | [P C](axiomas.txt#L1429) |
+| [`Audit.Universal.config_injective`](../Audit/Universal/Change.lean#L19) | [P C](axiomas.txt#L1430) |
+| [`Audit.Universal.result_config`](../Audit/Universal/Change.lean#L36) | [P C](axiomas.txt#L1431) |
+| [`Audit.Universal.can_resultBit`](../Audit/Universal/Change.lean#L42) | [P C Q](axiomas.txt#L1432) |
+| [`Audit.Universal.can_probe`](../Audit/Universal/Change.lean#L47) | [P C Q](axiomas.txt#L1433) |
+| [`Audit.Universal.Simulates.unique`](../Audit/Universal/Change.lean#L54) | [P C Q](axiomas.txt#L1434) |
+| [`Audit.Universal.Simulates.needs`](../Audit/Universal/Change.lean#L59) | [P C Q](axiomas.txt#L1435) |
+| [`Audit.Universal.Simulates.change`](../Audit/Universal/Change.lean#L70) | [P C Q](axiomas.txt#L1436) |
+| [`Audit.Universal.simulator_iff`](../Audit/Universal/Change.lean#L81) | [P C Q](axiomas.txt#L1437) |
+| [`Audit.Universal.Simulates.erase`](../Audit/Universal/Change.lean#L90) | [P C](axiomas.txt#L1438) |
+| [`Audit.Universal.query_free_iff`](../Audit/Universal/Change.lean#L95) | [P C Q](axiomas.txt#L1439) |
+| [`Audit.Universal.simulator_A_iff`](../Audit/Universal/Change.lean#L104) | [P C Q](axiomas.txt#L1440) |
+| [`Audit.Universal.fixed_simulator_iff`](../Audit/Universal/Change.lean#L108) | [P C Q](axiomas.txt#L1441) |
+| [`Audit.Universal.shared_simulation_opposite_classes`](../Audit/Universal/Change.lean#L114) | [P C Q](axiomas.txt#L1442) |
 
 ## [Audit/Universal/Encoding.lean](../Audit/Universal/Encoding.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Universal.instr_row`](../Audit/Universal/Encoding.lean#L38) | [∅](axiomas.txt#L1425) |
-| [`Audit.Universal.width_program`](../Audit/Universal/Encoding.lean#L46) | [∅](axiomas.txt#L1426) |
-| [`Audit.Universal.code_bound`](../Audit/Universal/Encoding.lean#L48) | [P C Q](axiomas.txt#L1427) |
-| [`Audit.Universal.first_pack`](../Audit/Universal/Encoding.lean#L61) | [P C](axiomas.txt#L1428) |
-| [`Audit.Universal.rest_pack`](../Audit/Universal/Encoding.lean#L64) | [P C](axiomas.txt#L1429) |
-| [`Audit.Universal.rest_length`](../Audit/Universal/Encoding.lean#L68) | [P C Q](axiomas.txt#L1430) |
-| [`Audit.Universal.read_row`](../Audit/Universal/Encoding.lean#L88) | [P C](axiomas.txt#L1431) |
-| [`Audit.Universal.pack_nonempty`](../Audit/Universal/Encoding.lean#L101) | [∅](axiomas.txt#L1432) |
-| [`Audit.Universal.read_code`](../Audit/Universal/Encoding.lean#L103) | [P C](axiomas.txt#L1433) |
-| [`Audit.Universal.decode_code`](../Audit/Universal/Encoding.lean#L116) | [P C Q](axiomas.txt#L1434) |
-| [`Audit.Universal.code_injective`](../Audit/Universal/Encoding.lean#L119) | [P C Q](axiomas.txt#L1435) |
-| [`Audit.Universal.scan_length`](../Audit/Universal/Encoding.lean#L127) | [P C Q](axiomas.txt#L1436) |
-| [`Audit.Universal.scan_succ`](../Audit/Universal/Encoding.lean#L132) | [P C](axiomas.txt#L1437) |
-| [`Audit.Universal.scan_code`](../Audit/Universal/Encoding.lean#L137) | [P C](axiomas.txt#L1438) |
-| [`Audit.Universal.lookup_code`](../Audit/Universal/Encoding.lean#L150) | [P C](axiomas.txt#L1439) |
+| [`Audit.Universal.instr_row`](../Audit/Universal/Encoding.lean#L38) | [∅](axiomas.txt#L1443) |
+| [`Audit.Universal.width_program`](../Audit/Universal/Encoding.lean#L46) | [∅](axiomas.txt#L1444) |
+| [`Audit.Universal.code_bound`](../Audit/Universal/Encoding.lean#L48) | [P C Q](axiomas.txt#L1445) |
+| [`Audit.Universal.first_pack`](../Audit/Universal/Encoding.lean#L61) | [P C](axiomas.txt#L1446) |
+| [`Audit.Universal.rest_pack`](../Audit/Universal/Encoding.lean#L64) | [P C](axiomas.txt#L1447) |
+| [`Audit.Universal.rest_length`](../Audit/Universal/Encoding.lean#L68) | [P C Q](axiomas.txt#L1448) |
+| [`Audit.Universal.read_row`](../Audit/Universal/Encoding.lean#L88) | [P C](axiomas.txt#L1449) |
+| [`Audit.Universal.pack_nonempty`](../Audit/Universal/Encoding.lean#L101) | [∅](axiomas.txt#L1450) |
+| [`Audit.Universal.read_code`](../Audit/Universal/Encoding.lean#L103) | [P C](axiomas.txt#L1451) |
+| [`Audit.Universal.decode_code`](../Audit/Universal/Encoding.lean#L116) | [P C Q](axiomas.txt#L1452) |
+| [`Audit.Universal.code_injective`](../Audit/Universal/Encoding.lean#L119) | [P C Q](axiomas.txt#L1453) |
+| [`Audit.Universal.scan_length`](../Audit/Universal/Encoding.lean#L127) | [P C Q](axiomas.txt#L1454) |
+| [`Audit.Universal.scan_succ`](../Audit/Universal/Encoding.lean#L132) | [P C](axiomas.txt#L1455) |
+| [`Audit.Universal.scan_code`](../Audit/Universal/Encoding.lean#L137) | [P C](axiomas.txt#L1456) |
+| [`Audit.Universal.lookup_code`](../Audit/Universal/Encoding.lean#L150) | [P C](axiomas.txt#L1457) |
 
 ## [Audit/Universal/Erase.lean](../Audit/Universal/Erase.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Universal.size_pure`](../Audit/Universal/Erase.lean#L19) | [P C](axiomas.txt#L1440) |
-| [`Audit.Universal.addr_pure`](../Audit/Universal/Erase.lean#L25) | [P C Q](axiomas.txt#L1441) |
-| [`Audit.Universal.test0_instr`](../Audit/Universal/Erase.lean#L30) | [P C](axiomas.txt#L1442) |
-| [`Audit.Universal.emit_pure`](../Audit/Universal/Erase.lean#L33) | [P C Q](axiomas.txt#L1443) |
-| [`Audit.Universal.isolate_at`](../Audit/Universal/Erase.lean#L46) | [P C](axiomas.txt#L1444) |
-| [`Audit.Universal.isolate_else`](../Audit/Universal/Erase.lean#L50) | [P C Q](axiomas.txt#L1445) |
-| [`Audit.Universal.isolate_prefix`](../Audit/Universal/Erase.lean#L60) | [P C Q](axiomas.txt#L1446) |
-| [`Audit.Universal.isolate_run`](../Audit/Universal/Erase.lean#L101) | [P C Q](axiomas.txt#L1447) |
-| [`Audit.Universal.pure_exec`](../Audit/Universal/Erase.lean#L107) | [P C Q](axiomas.txt#L1448) |
+| [`Audit.Universal.size_pure`](../Audit/Universal/Erase.lean#L19) | [P C](axiomas.txt#L1458) |
+| [`Audit.Universal.addr_pure`](../Audit/Universal/Erase.lean#L25) | [P C Q](axiomas.txt#L1459) |
+| [`Audit.Universal.test0_instr`](../Audit/Universal/Erase.lean#L30) | [P C](axiomas.txt#L1460) |
+| [`Audit.Universal.emit_pure`](../Audit/Universal/Erase.lean#L33) | [P C Q](axiomas.txt#L1461) |
+| [`Audit.Universal.isolate_at`](../Audit/Universal/Erase.lean#L46) | [P C](axiomas.txt#L1462) |
+| [`Audit.Universal.isolate_else`](../Audit/Universal/Erase.lean#L50) | [P C Q](axiomas.txt#L1463) |
+| [`Audit.Universal.isolate_prefix`](../Audit/Universal/Erase.lean#L60) | [P C Q](axiomas.txt#L1464) |
+| [`Audit.Universal.isolate_run`](../Audit/Universal/Erase.lean#L101) | [P C Q](axiomas.txt#L1465) |
+| [`Audit.Universal.pure_exec`](../Audit/Universal/Erase.lean#L107) | [P C Q](axiomas.txt#L1466) |
 
 ## [Audit/Universal/Read.lean](../Audit/Universal/Read.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Universal.can_first`](../Audit/Universal/Read.lean#L9) | [P C Q](axiomas.txt#L1449) |
-| [`Audit.Universal.can_rest`](../Audit/Universal/Read.lean#L10) | [P C Q](axiomas.txt#L1450) |
-| [`Audit.Universal.can_readRow`](../Audit/Universal/Read.lean#L12) | [P C Q](axiomas.txt#L1451) |
-| [`Audit.Universal.can_scan`](../Audit/Universal/Read.lean#L20) | [P C Q](axiomas.txt#L1452) |
-| [`Audit.Universal.can_lookup`](../Audit/Universal/Read.lean#L25) | [P C Q](axiomas.txt#L1453) |
-| [`Audit.Universal.can_needs`](../Audit/Universal/Read.lean#L39) | [P C Q](axiomas.txt#L1454) |
-| [`Audit.Universal.uniform_request`](../Audit/Universal/Read.lean#L43) | [P C Q](axiomas.txt#L1455) |
-| [`Audit.Universal.needs_spec`](../Audit/Universal/Read.lean#L46) | [P C](axiomas.txt#L1456) |
-| [`Audit.Universal.can_update`](../Audit/Universal/Read.lean#L71) | [P C Q](axiomas.txt#L1457) |
-| [`Audit.Universal.uniform_dispatch`](../Audit/Universal/Read.lean#L94) | [P C Q](axiomas.txt#L1458) |
-| [`Audit.Universal.dispatch_step`](../Audit/Universal/Read.lean#L97) | [P C](axiomas.txt#L1459) |
+| [`Audit.Universal.can_first`](../Audit/Universal/Read.lean#L9) | [P C Q](axiomas.txt#L1467) |
+| [`Audit.Universal.can_rest`](../Audit/Universal/Read.lean#L10) | [P C Q](axiomas.txt#L1468) |
+| [`Audit.Universal.can_readRow`](../Audit/Universal/Read.lean#L12) | [P C Q](axiomas.txt#L1469) |
+| [`Audit.Universal.can_scan`](../Audit/Universal/Read.lean#L20) | [P C Q](axiomas.txt#L1470) |
+| [`Audit.Universal.can_lookup`](../Audit/Universal/Read.lean#L25) | [P C Q](axiomas.txt#L1471) |
+| [`Audit.Universal.can_needs`](../Audit/Universal/Read.lean#L39) | [P C Q](axiomas.txt#L1472) |
+| [`Audit.Universal.uniform_request`](../Audit/Universal/Read.lean#L43) | [P C Q](axiomas.txt#L1473) |
+| [`Audit.Universal.needs_spec`](../Audit/Universal/Read.lean#L46) | [P C](axiomas.txt#L1474) |
+| [`Audit.Universal.can_update`](../Audit/Universal/Read.lean#L71) | [P C Q](axiomas.txt#L1475) |
+| [`Audit.Universal.uniform_dispatch`](../Audit/Universal/Read.lean#L94) | [P C Q](axiomas.txt#L1476) |
+| [`Audit.Universal.dispatch_step`](../Audit/Universal/Read.lean#L97) | [P C](axiomas.txt#L1477) |
 
 ## [Audit/Universal/Run.lean](../Audit/Universal/Run.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Universal.can_instruction`](../Audit/Universal/Run.lean#L21) | [P C Q](axiomas.txt#L1460) |
-| [`Audit.Universal.uniform_tick`](../Audit/Universal/Run.lean#L25) | [P C Q](axiomas.txt#L1461) |
-| [`Audit.Universal.snapshot_step`](../Audit/Universal/Run.lean#L27) | [P C Q](axiomas.txt#L1462) |
-| [`Audit.Universal.snapshot_width`](../Audit/Universal/Run.lean#L33) | [P C Q](axiomas.txt#L1463) |
-| [`Audit.Universal.can_init`](../Audit/Universal/Run.lean#L47) | [P C Q](axiomas.txt#L1464) |
-| [`Audit.Universal.uniform_advance`](../Audit/Universal/Run.lean#L50) | [P C Q](axiomas.txt#L1465) |
-| [`Audit.Universal.uniform_finish`](../Audit/Universal/Run.lean#L56) | [P C Q](axiomas.txt#L1466) |
-| [`Audit.Universal.uniform_snapshot`](../Audit/Universal/Run.lean#L68) | [P C Q](axiomas.txt#L1467) |
-| [`Audit.Universal.realize`](../Audit/Universal/Run.lean#L73) | [P C Q](axiomas.txt#L1468) |
-| [`Audit.Universal.transducer`](../Audit/Universal/Run.lean#L101) | [P C Q](axiomas.txt#L1469) |
-| [`Audit.Universal.input_size`](../Audit/Universal/Run.lean#L112) | [P C Q](axiomas.txt#L1470) |
-| [`Audit.Universal.universal_simulator`](../Audit/Universal/Run.lean#L123) | [P C Q](axiomas.txt#L1471) |
+| [`Audit.Universal.can_instruction`](../Audit/Universal/Run.lean#L21) | [P C Q](axiomas.txt#L1478) |
+| [`Audit.Universal.uniform_tick`](../Audit/Universal/Run.lean#L25) | [P C Q](axiomas.txt#L1479) |
+| [`Audit.Universal.snapshot_step`](../Audit/Universal/Run.lean#L27) | [P C Q](axiomas.txt#L1480) |
+| [`Audit.Universal.snapshot_width`](../Audit/Universal/Run.lean#L33) | [P C Q](axiomas.txt#L1481) |
+| [`Audit.Universal.can_init`](../Audit/Universal/Run.lean#L47) | [P C Q](axiomas.txt#L1482) |
+| [`Audit.Universal.uniform_advance`](../Audit/Universal/Run.lean#L50) | [P C Q](axiomas.txt#L1483) |
+| [`Audit.Universal.uniform_finish`](../Audit/Universal/Run.lean#L56) | [P C Q](axiomas.txt#L1484) |
+| [`Audit.Universal.uniform_snapshot`](../Audit/Universal/Run.lean#L68) | [P C Q](axiomas.txt#L1485) |
+| [`Audit.Universal.realize`](../Audit/Universal/Run.lean#L73) | [P C Q](axiomas.txt#L1486) |
+| [`Audit.Universal.transducer`](../Audit/Universal/Run.lean#L101) | [P C Q](axiomas.txt#L1487) |
+| [`Audit.Universal.input_size`](../Audit/Universal/Run.lean#L112) | [P C Q](axiomas.txt#L1488) |
+| [`Audit.Universal.universal_simulator`](../Audit/Universal/Run.lean#L123) | [P C Q](axiomas.txt#L1489) |
 
 ## [Audit/Universal/Uniform.lean](../Audit/Universal/Uniform.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Universal.lift`](../Audit/Universal/Uniform.lean#L16) | [P C Q](axiomas.txt#L1472) |
-| [`Audit.Universal.query`](../Audit/Universal/Uniform.lean#L20) | [P C Q](axiomas.txt#L1473) |
-| [`Audit.Universal.Uniform.comp`](../Audit/Universal/Uniform.lean#L28) | [P C Q](axiomas.txt#L1474) |
-| [`Audit.Universal.Uniform.map`](../Audit/Universal/Uniform.lean#L35) | [P C Q](axiomas.txt#L1475) |
-| [`Audit.Universal.Uniform.pre`](../Audit/Universal/Uniform.lean#L39) | [P C Q](axiomas.txt#L1476) |
-| [`Audit.Universal.Uniform.pair`](../Audit/Universal/Uniform.lean#L43) | [P C Q](axiomas.txt#L1477) |
-| [`Audit.Universal.select`](../Audit/Universal/Uniform.lean#L60) | [P C Q](axiomas.txt#L1478) |
-| [`Audit.Universal.conditional`](../Audit/Universal/Uniform.lean#L76) | [P C Q](axiomas.txt#L1479) |
-| [`Audit.Universal.iterate`](../Audit/Universal/Uniform.lean#L81) | [P C Q](axiomas.txt#L1480) |
+| [`Audit.Universal.lift`](../Audit/Universal/Uniform.lean#L16) | [P C Q](axiomas.txt#L1490) |
+| [`Audit.Universal.query`](../Audit/Universal/Uniform.lean#L20) | [P C Q](axiomas.txt#L1491) |
+| [`Audit.Universal.Uniform.comp`](../Audit/Universal/Uniform.lean#L28) | [P C Q](axiomas.txt#L1492) |
+| [`Audit.Universal.Uniform.map`](../Audit/Universal/Uniform.lean#L35) | [P C Q](axiomas.txt#L1493) |
+| [`Audit.Universal.Uniform.pre`](../Audit/Universal/Uniform.lean#L39) | [P C Q](axiomas.txt#L1494) |
+| [`Audit.Universal.Uniform.pair`](../Audit/Universal/Uniform.lean#L43) | [P C Q](axiomas.txt#L1495) |
+| [`Audit.Universal.select`](../Audit/Universal/Uniform.lean#L60) | [P C Q](axiomas.txt#L1496) |
+| [`Audit.Universal.conditional`](../Audit/Universal/Uniform.lean#L76) | [P C Q](axiomas.txt#L1497) |
+| [`Audit.Universal.iterate`](../Audit/Universal/Uniform.lean#L81) | [P C Q](axiomas.txt#L1498) |
 
 ## [Audit/Verdict.lean](../Audit/Verdict.lean)
 
 | Teorema | Axiomas |
 | --- | --- |
-| [`Audit.Verdict.modal_audit`](../Audit/Verdict.lean#L24) | [P C Q](axiomas.txt#L1481) |
-| [`Audit.Verdict.consistent_premises`](../Audit/Verdict.lean#L39) | [P C Q](axiomas.txt#L1482) |
-| [`Audit.Verdict.existential_audit`](../Audit/Verdict.lean#L48) | [P C Q](axiomas.txt#L1483) |
-| [`Audit.Verdict.designation_is_not_a_decider`](../Audit/Verdict.lean#L59) | [P C Q](axiomas.txt#L1484) |
-| [`Audit.Verdict.inference`](../Audit/Verdict.lean#L67) | [P C Q](axiomas.txt#L1485) |
-| [`Audit.Verdict.modal_respects_classical`](../Audit/Verdict.lean#L81) | [∅](axiomas.txt#L1486) |
-| [`Audit.Verdict.bivalent_obstruction`](../Audit/Verdict.lean#L84) | [P C Q](axiomas.txt#L1487) |
-| [`Audit.Verdict.implementation_iff_sat`](../Audit/Verdict.lean#L95) | [P C Q](axiomas.txt#L1488) |
-| [`Audit.Verdict.implementation_iff_np`](../Audit/Verdict.lean#L111) | [P C Q](axiomas.txt#L1489) |
-| [`Audit.Verdict.oracle_algorithm`](../Audit/Verdict.lean#L116) | [P C Q](axiomas.txt#L1490) |
-| [`Audit.Verdict.class_invariance_iff`](../Audit/Verdict.lean#L123) | [P C Q](axiomas.txt#L1491) |
-| [`Audit.Verdict.open_obligations`](../Audit/Verdict.lean#L134) | [P C Q](axiomas.txt#L1492) |
-| [`Audit.Verdict.relativized_results`](../Audit/Verdict.lean#L144) | [P C Q](axiomas.txt#L1493) |
+| [`Audit.Verdict.modal_audit`](../Audit/Verdict.lean#L24) | [P C Q](axiomas.txt#L1499) |
+| [`Audit.Verdict.consistent_premises`](../Audit/Verdict.lean#L39) | [P C Q](axiomas.txt#L1500) |
+| [`Audit.Verdict.existential_audit`](../Audit/Verdict.lean#L48) | [P C Q](axiomas.txt#L1501) |
+| [`Audit.Verdict.designation_is_not_a_decider`](../Audit/Verdict.lean#L59) | [P C Q](axiomas.txt#L1502) |
+| [`Audit.Verdict.inference`](../Audit/Verdict.lean#L67) | [P C Q](axiomas.txt#L1503) |
+| [`Audit.Verdict.modal_respects_classical`](../Audit/Verdict.lean#L81) | [∅](axiomas.txt#L1504) |
+| [`Audit.Verdict.bivalent_obstruction`](../Audit/Verdict.lean#L84) | [P C Q](axiomas.txt#L1505) |
+| [`Audit.Verdict.implementation_iff_sat`](../Audit/Verdict.lean#L95) | [P C Q](axiomas.txt#L1506) |
+| [`Audit.Verdict.implementation_iff_np`](../Audit/Verdict.lean#L111) | [P C Q](axiomas.txt#L1507) |
+| [`Audit.Verdict.oracle_algorithm`](../Audit/Verdict.lean#L116) | [P C Q](axiomas.txt#L1508) |
+| [`Audit.Verdict.class_invariance_iff`](../Audit/Verdict.lean#L123) | [P C Q](axiomas.txt#L1509) |
+| [`Audit.Verdict.open_obligations`](../Audit/Verdict.lean#L134) | [P C Q](axiomas.txt#L1510) |
+| [`Audit.Verdict.relativized_results`](../Audit/Verdict.lean#L144) | [P C Q](axiomas.txt#L1511) |

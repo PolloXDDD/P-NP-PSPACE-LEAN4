@@ -1,5 +1,5 @@
 import Audit.Reduction.Experiment
-import Audit.Reduction.Equivalence
+import Audit.Reduction.Identification
 import Audit.Reduction.Unknown
 import Audit.Reduction.Maps
 import Audit.Transfer.Criteria
@@ -8,18 +8,19 @@ import Audit.Reduction.Variant
 import Audit.Verdict
 
 /-!
-Resultado principal. Las cuatro primeras componentes son hechos sobre
-máquinas. Las dos siguientes determinan exactamente qué costaría probar
-cada bicondicional. Las últimas distinguen derivabilidad en el sistema
-hipotético de validez en la interpretación computacional.
+Puntos de entrada para la reducción del artículo. En main_reduction,
+los cuatro primeros componentes son hechos sobre máquinas. Los dos
+siguientes caracterizan cada bicondicional. Los demás comparan las
+lecturas de la invarianza y la interpretación computacional.
 -/
 namespace Audit.Reduction
 open Machine QBF Separation Argument Article Results Modal
 
-/-- El sistema más simple que realiza el árbol mantiene intactos
+/-- El sistema de recepción sin el esquema de ausencia mantiene intactos
 los valores de A y B sobre los oráculos de la construcción. -/
 theorem reports_with_sources :
-    System (Reports.Derives (α := Comparison)) ∧ DistinguishesPossibility (Reports.Derives (α := Comparison)) ∧
+    System (Reports.Derives (α := Comparison)) ∧
+    DistinguishesPossibility (Reports.Derives (α := Comparison)) ∧
     Reports.Derives premises goal ∧ Reports.Derives premises (separation .ordinary .np) ∧
     Reports.Derives premises Inbox.joint ∧ ¬ Reports.Derives premises (equality .B .np) ∧
     SoundIn Reports.Derives Reception.received ∧
@@ -50,6 +51,23 @@ theorem explicit_report :
    Inbox.articleTree.tableau,Inbox.objectionTree.tableau,Inbox.jointTree.tableau,
    Inbox.no_explosion_after_delivery.2.1,Inbox.no_explosion_after_delivery.1,
    by rw [Inbox.calculus_eq]; exact Inbox.audit.2.2.2.2.2.2.2.2⟩
+
+/-- Tres lecturas de la equivalencia en el texto. La comparación
+entre cálculos mantiene fijas las premisas y el lenguaje. -/
+theorem equivalence_audit :
+    (∀ c, Denial.Derives [] (bicond (equality .A c) (equality .ordinary c)) ∧
+      ¬ Denial.Derives premises (equality .ordinary c)) ∧
+    (∀ c, Equivalence.Exchange Reports.Derives premises (equality .A c) (equality .ordinary c) ∧
+      ¬ Equivalence.Exchange Reports.Derives [] (equality .A c) (equality .ordinary c)) ∧
+    (∀ p : Statement, Equivalence.Exchange Identification.Derives []
+      (.atW .A p) (.atW .ordinary p)) ∧
+    Identification.Derives premises (separation .A .np) ∧
+    ¬ Identification.Derives premises (equality .B .np) ∧
+    ¬ SoundIn Identification.Derives concrete :=
+  ⟨fun c => ⟨(Equivalence.material_without_transfer c).1,
+      (Equivalence.material_without_transfer c).2.2.1⟩,
+    Equivalence.context_matters,Identification.exchange,Identification.objection_at_A,
+    Identification.not_explosive.2.1,Identification.cost.2⟩
 
 /-- El par A,B, la transferencia parcial de U B y las dos lecturas de la
 invarianza. Ninguna premisa externa es parámetro de este teorema. -/

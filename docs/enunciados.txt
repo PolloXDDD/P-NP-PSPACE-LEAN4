@@ -22,6 +22,22 @@ Audit.Reduction.explicit_report :
                 ¬Reduction.Inbox.Derives (Reduction.Inbox.joint :: Argument.premises)
                       (Argument.equality Modal.World.B Argument.Comparison.np) ∧
                   ¬Modal.SoundIn Reduction.Inbox.Derives Article.concrete
+Audit.Reduction.equivalence_audit :
+  (∀ (c : Argument.Comparison),
+      Reduction.Denial.Derives []
+          (Modal.bicond (Argument.equality Modal.World.A c) (Argument.equality Modal.World.ordinary c)) ∧
+        ¬Reduction.Denial.Derives Argument.premises (Argument.equality Modal.World.ordinary c)) ∧
+    (∀ (c : Argument.Comparison),
+        Reduction.Equivalence.Exchange Modal.Reports.Derives Argument.premises (Argument.equality Modal.World.A c)
+            (Argument.equality Modal.World.ordinary c) ∧
+          ¬Reduction.Equivalence.Exchange Modal.Reports.Derives [] (Argument.equality Modal.World.A c)
+              (Argument.equality Modal.World.ordinary c)) ∧
+      (∀ (p : Argument.Statement),
+          Reduction.Equivalence.Exchange Reduction.Identification.Derives [] (Modal.Formula.atW Modal.World.A p)
+            (Modal.Formula.atW Modal.World.ordinary p)) ∧
+        Reduction.Identification.Derives Argument.premises (Argument.separation Modal.World.A Argument.Comparison.np) ∧
+          ¬Reduction.Identification.Derives Argument.premises (Argument.equality Modal.World.B Argument.Comparison.np) ∧
+            ¬Modal.SoundIn Reduction.Identification.Derives Article.concrete
 Audit.Reduction.main_reduction :
   Machine.PWith QBF.A = Machine.NPWith QBF.A ∧
     Machine.NPWith Separation.B (Reduction.U Separation.B) ∧
@@ -199,6 +215,38 @@ Audit.Reduction.Equivalence.return_objection {S : Modal.Relation Argument.Compar
         (Modal.Formula.atW Modal.World.ordinary p))
   (hn : S Argument.premises (Argument.separation Modal.World.ordinary Argument.Comparison.np)) :
   S Argument.premises (Argument.separation Modal.World.A Argument.Comparison.np)
+Audit.Reduction.Identification.adequacy (Γ : List Argument.Statement) (p : Argument.Statement) :
+  Reduction.Identification.Derives Γ p ↔ Modal.Consequence (fun {U} => Reduction.Identification.models) Γ p
+Audit.Reduction.Identification.audit :
+  Modal.System Reduction.Identification.Derives ∧
+    Modal.DistinguishesPossibility Reduction.Identification.Derives ∧
+      (∀ (p : Argument.Statement),
+          Reduction.Equivalence.Exchange Reduction.Identification.Derives [] (Modal.Formula.atW Modal.World.A p)
+            (Modal.Formula.atW Modal.World.ordinary p)) ∧
+        (∀ (p : Argument.Statement),
+            Reduction.Identification.Derives [] (Reduction.Equivalence.named Modal.World.A Modal.World.ordinary p)) ∧
+          (∀ (p : Argument.Statement), Reduction.Identification.Derives [] (Reduction.Barrier.absence p)) ∧
+            Reduction.Identification.Derives Argument.premises Argument.goal ∧
+              Reduction.Identification.Derives Argument.premises
+                  (Argument.separation Modal.World.ordinary Argument.Comparison.np) ∧
+                Reduction.Identification.Derives Argument.premises
+                    (Argument.separation Modal.World.A Argument.Comparison.np) ∧
+                  ¬Reduction.Identification.Derives Argument.premises
+                        (Argument.equality Modal.World.B Argument.Comparison.np) ∧
+                    ¬Modal.SoundIn Reduction.Identification.Derives Reception.received ∧
+                      ¬Modal.SoundIn Reduction.Identification.Derives Article.concrete
+Audit.Reduction.Identification.strict_extension :
+  Reduction.Identification.Derives Argument.premises (Argument.separation Modal.World.A Argument.Comparison.np) ∧
+    ¬Reduction.Inbox.Derives Argument.premises (Argument.separation Modal.World.A Argument.Comparison.np)
+Audit.Reduction.Identification.not_explosive :
+  ¬Reduction.Identification.Derives (Reduction.Inbox.joint :: Argument.premises)
+        (Argument.equality Modal.World.B Argument.Comparison.np) ∧
+    ¬Reduction.Identification.Derives Argument.premises (Argument.equality Modal.World.B Argument.Comparison.np) ∧
+      ¬Reduction.Identification.Derives Argument.premises
+          (Argument.separation Modal.World.ordinary Argument.Comparison.space)
+Audit.Reduction.Identification.cost :
+  ¬Modal.SoundIn Reduction.Identification.Derives Reception.received ∧
+    ¬Modal.SoundIn Reduction.Identification.Derives Article.concrete
 Audit.Reduction.erasure_tasks :
   (∀ (k : Nat),
       Machine.NPWith (Transfer.tail Separation.B k) (Reduction.U Separation.B) ∧

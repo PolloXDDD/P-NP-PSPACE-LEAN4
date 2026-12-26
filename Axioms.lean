@@ -1085,6 +1085,25 @@ import Audit
 #print axioms Audit.Reduction.Experiment.against_A
 #print axioms Audit.Reduction.Experiment.answer_spec
 
+-- Audit/Reduction/Identification.lean
+#print axioms Audit.Reduction.Identification.stable
+#print axioms Audit.Reduction.Identification.rename_spec
+#print axioms Audit.Reduction.Identification.duplicate_distinct
+#print axioms Audit.Reduction.Identification.duplicate_eval
+#print axioms Audit.Reduction.Identification.duplicate_models
+#print axioms Audit.Reduction.Identification.adequacy
+#print axioms Audit.Reduction.Identification.calculus_eq
+#print axioms Audit.Reduction.Identification.example_models
+#print axioms Audit.Reduction.Identification.system
+#print axioms Audit.Reduction.Identification.modal
+#print axioms Audit.Reduction.Identification.extends_inbox
+#print axioms Audit.Reduction.Identification.exchange
+#print axioms Audit.Reduction.Identification.objection_at_A
+#print axioms Audit.Reduction.Identification.strict_extension
+#print axioms Audit.Reduction.Identification.not_explosive
+#print axioms Audit.Reduction.Identification.cost
+#print axioms Audit.Reduction.Identification.audit
+
 -- Audit/Reduction/Invariant.lean
 #print axioms Audit.Reduction.Global.homogeneous
 #print axioms Audit.Reduction.Global.dia_value
@@ -1109,6 +1128,7 @@ import Audit
 -- Audit/Reduction/Main.lean
 #print axioms Audit.Reduction.reports_with_sources
 #print axioms Audit.Reduction.explicit_report
+#print axioms Audit.Reduction.equivalence_audit
 #print axioms Audit.Reduction.main_reduction
 #print axioms Audit.Reduction.erasure_tasks
 #print axioms Audit.Reduction.simulation_audit

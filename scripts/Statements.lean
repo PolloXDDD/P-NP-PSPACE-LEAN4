@@ -6,6 +6,7 @@ open Audit
 -- Reducción principal y lecturas de la barrera
 #check Reduction.reports_with_sources
 #check Reduction.explicit_report
+#check Reduction.equivalence_audit
 #check Reduction.main_reduction
 #check Reduction.absence_audit
 #check Reduction.Inbox.explicit_derivation
@@ -38,6 +39,11 @@ open Audit
 #check Reduction.Equivalence.material_without_transfer
 #check Reduction.Equivalence.independent_readings
 #check Reduction.Equivalence.return_objection
+#check Reduction.Identification.adequacy
+#check Reduction.Identification.audit
+#check Reduction.Identification.strict_extension
+#check Reduction.Identification.not_explosive
+#check Reduction.Identification.cost
 #check Reduction.erasure_tasks
 #check Reduction.simulation_audit
 #check Reduction.positive_controls
