@@ -3,6 +3,103 @@ import Audit
 /- Enunciados principales, sin expandir las demostraciones. -/
 open Audit
 
+-- Reducción principal y lecturas de la barrera
+#check Reduction.main_reduction
+#check Reduction.absence_audit
+#check Reduction.erasure_tasks
+#check Reduction.simulation_audit
+#check Reduction.positive_controls
+#check Reduction.contra_at
+#check Reduction.opposite_polarity
+#check Reduction.invariant_both
+#check Reduction.invalid_syllogism
+#check Reduction.machine_countermodel
+#check Reduction.np_laws
+#check Reduction.space_laws
+#check Reduction.written_step_iff
+#check Reduction.Maps.transport_iff
+#check Reduction.Maps.maps_iff_law
+#check Reduction.Maps.map_vs_program
+#check Reduction.Barrier.external_iff
+#check Reduction.Barrier.absence_iff
+#check Reduction.Barrier.absence_scheme
+#check Reduction.Barrier.both_directions
+#check Reduction.box_support_iff
+#check Reduction.box_value_iff
+#check Reduction.object_countermodels
+#check Reduction.material_no_transfer
+#check Reduction.repair_from_B
+#check Reduction.repair_from_A
+#check Reduction.forced_gap
+#check Reduction.Denial.adequacy
+#check Reduction.Inbox.adequacy
+#check Reduction.Global.adequate
+#check Reduction.Global.hypothetical_reduction
+#check Reduction.Unknown.unknown_bare
+#check Reduction.Unknown.modal_iff
+#check Reduction.Unknown.unknown_negative_iff
+#check Reduction.Unknown.no_pair
+
+-- Máquinas, simulación, diagonal y controles
+#check Universal.decode_code
+#check Separation.enumerate_index
+#check Universal.universal_simulator
+#check Universal.fixed_simulator_iff
+#check Universal.query_free_iff
+#check Universal.simulator_A_iff
+#check Reduction.unary_only_query
+#check Reduction.unary_machine
+#check Reduction.unary_stage
+#check Reduction.unary_separation
+#check Reduction.fixed_vs_replaced
+#check Reduction.unary_same_program_fails
+#check Reduction.positive_query
+#check Reduction.easier_bridge
+#check Reduction.unary_modal_reduction
+#check Reduction.Variant.dense_failure
+#check Reduction.Variant.alternative
+#check Hierarchy.space_hierarchy
+#check Hierarchy.relativizes
+#check Hierarchy.linear_vs_square
+#check Hierarchy.sublinear
+#check Hierarchy.pspace_union
+#check Exponential.uniform_time_hierarchy
+#check Exponential.exp_chain
+#check Exponential.exp_complete_exists
+#check Exponential.exp_lower_TQBF_iff
+#check Transfer.collapse_without_erasure
+
+-- Oráculo vacío y sustitución de programas
+#check Transfer.per_class
+#check Transfer.same_zero_iff
+#check Transfer.NP_inclusion_iff
+#check Transfer.A_per_class
+#check Transfer.B_per_class
+#check Transfer.cut_classes
+#check Transfer.tail_classes
+#check Transfer.opposite_limits
+#check Transfer.every_finite_table
+#check Transfer.adaptive_indistinguishability
+#check Transfer.no_local_invariance
+#check Transfer.zero_limit
+#check Transfer.finite_zero_limit
+#check Transfer.bounded_codes_iff
+#check Transfer.nonuniform_counterexample
+#check Transfer.deletion_test
+#check Transfer.uniform_comparison
+#check Transfer.pointwise_A
+#check Transfer.accessible_zero
+#check Transfer.checked_nonexplosion
+#check Transfer.checked_zero
+#check Transfer.modal_erasure
+#check Transfer.pointwise_is_weaker
+#check Transfer.tail_threshold
+#check Transfer.first_failure
+#check Transfer.cut_never_global
+#check Transfer.finite_A_criteria
+#check Transfer.modal_A_criteria
+
+-- Artículo original y semántica base
 #check Verdict.modal_audit
 #check Modal.non_explosion
 #check Modal.modal_non_explosion

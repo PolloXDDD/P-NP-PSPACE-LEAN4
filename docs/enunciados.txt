@@ -1,3 +1,372 @@
+Audit.Reduction.main_reduction :
+  Machine.PWith QBF.A = Machine.NPWith QBF.A ∧
+    Machine.NPWith Separation.B (Reduction.U Separation.B) ∧
+      ¬Machine.PWith Separation.B (Reduction.U Separation.B) ∧
+        ¬Machine.P (Reduction.U Separation.B) ∧
+          ((Machine.P ≠ Machine.NP ↔ ∀ (O : Machine.Oracle), Machine.PWith O ≠ Machine.NPWith O) ↔
+              Machine.P = Machine.NP) ∧
+            ((Machine.P = Machine.NP ↔ ∀ (O : Machine.Oracle), Machine.PWith O = Machine.NPWith O) ↔
+                Machine.P ≠ Machine.NP) ∧
+              (¬∀ (O : Machine.Oracle), Machine.PWith O = Machine.NPWith O ↔ Machine.P = Machine.NP) ∧
+                Modal.System Reduction.Global.proof ∧
+                  Reduction.Global.proof Argument.premises
+                      (Argument.separation Modal.World.ordinary Argument.Comparison.np) ∧
+                    Reduction.Global.proof Argument.premises Argument.goal ∧
+                      ¬Reduction.Global.proof Argument.premises
+                            (Argument.separation Modal.World.ordinary Argument.Comparison.space) ∧
+                        ¬Modal.SoundIn Reduction.Global.proof Article.concrete
+Audit.Reduction.absence_audit :
+  Modal.System Reduction.Denial.Derives ∧
+    Modal.DistinguishesPossibility Reduction.Denial.Derives ∧
+      Modal.System Reduction.Inbox.Derives ∧
+        Modal.DistinguishesPossibility Reduction.Inbox.Derives ∧
+          (∀ (p : Argument.Statement),
+              Reduction.Denial.Derives [] (Reduction.Barrier.absence p) ∧
+                Reduction.Inbox.Derives [] (Reduction.Barrier.absence p)) ∧
+            Reduction.Denial.Derives Argument.premises
+                (Reduction.Barrier.coexist (Modal.Formula.atom Argument.Comparison.np)) ∧
+              Reduction.Inbox.Derives Argument.premises
+                  (Reduction.Barrier.coexist (Modal.Formula.atom Argument.Comparison.np)) ∧
+                ¬Reduction.Denial.Derives Argument.premises
+                      (Argument.separation Modal.World.ordinary Argument.Comparison.np) ∧
+                  ¬Reduction.Denial.Derives Argument.premises Argument.goal ∧
+                    Reduction.Inbox.Derives Argument.premises
+                        (Argument.separation Modal.World.ordinary Argument.Comparison.np) ∧
+                      Reduction.Inbox.Derives Argument.premises Argument.goal ∧
+                        ¬Reduction.Inbox.Derives Argument.premises
+                              (Argument.equality Modal.World.B Argument.Comparison.np) ∧
+                          ¬Modal.SoundIn Reduction.Denial.Derives Article.concrete ∧
+                            ¬Modal.SoundIn Reduction.Inbox.Derives Article.concrete ∧
+                              ¬Reduction.BoxValue Article.concrete
+Audit.Reduction.erasure_tasks :
+  (∀ (k : Nat),
+      Machine.NPWith (Transfer.tail Separation.B k) (Reduction.U Separation.B) ∧
+        ¬Machine.PWith (Transfer.tail Separation.B k) (Reduction.U Separation.B)) ∧
+    (∀ (k : Nat), Machine.PWith (Transfer.tail QBF.A k) QBF.SAT ∧ Machine.PWith (Transfer.tail QBF.A k) QBF.TQBF) ∧
+      ((∃ a, Modal.Holds Transfer.nearby Separation.B (Transfer.robust Transfer.Mode.np (Reduction.U Separation.B) a)) ↔
+          Machine.NP (Reduction.U Separation.B)) ∧
+        (Machine.NP (Reduction.U Separation.B) → Machine.P ≠ Machine.NP) ∧
+          ((∃ a, Modal.Holds Transfer.nearby QBF.A (Transfer.robust Transfer.Mode.p QBF.SAT a)) ↔
+              Machine.P = Machine.NP) ∧
+            ((∃ a, Modal.Holds Transfer.nearby QBF.A (Transfer.robust Transfer.Mode.p QBF.TQBF a)) ↔
+              Machine.P = Machine.NP ∧ Machine.P = Machine.PSPACE)
+Audit.Reduction.simulation_audit :
+  (∃ D q,
+      (∀ (O : Machine.Oracle), Reduction.CommonFacts D q O) ∧
+        ∀ (c : Argument.Comparison),
+          ¬Reduction.ConsequenceOf (Reduction.CommonFacts D q) (Reduction.EqualAt c) ∧
+            ¬Reduction.ConsequenceOf (Reduction.CommonFacts D q) fun O => ¬Reduction.EqualAt c O) ∧
+    ((∃ D p, Machine.noOracle D ∧ Universal.Simulates D p Machine.empty QBF.A) ↔ Article.ordinaryConclusion) ∧
+      ((∃ D p, Machine.noOracle D ∧ Universal.Simulates D p Machine.empty Separation.B) → Machine.P ≠ Machine.NP)
+Audit.Reduction.positive_controls :
+  (∀ (O : Machine.Oracle), Machine.PWith O ≠ Exponential.EXPWith O) ∧
+    Machine.P ≠ Exponential.EXP ∧
+      (∀ (O : Machine.Oracle), Hierarchy.Separate (fun n => n) Hierarchy.square O) ∧
+        Hierarchy.Separate (fun n => n) Hierarchy.square Machine.empty ∧
+          ∀ (O : Machine.Oracle),
+            Machine.Included (Machine.PWith O) (Machine.NPWith O) ∧
+              Machine.Included (Machine.NPWith O) (Machine.PSPACEWith O)
+Audit.Reduction.contra_at {I : Type} {z : I} {F : I → Prop} (h : Reduction.AllIff z F) (i : I) (hi : ¬F i) : ¬F z
+Audit.Reduction.opposite_polarity {I : Type} {z : I} {F : I → Prop} :
+  Reduction.AllIff z F ↔ Reduction.ReflectOne z fun i => ¬F i
+Audit.Reduction.invariant_both {I : Type} {z : I} {F : I → Prop} :
+  Reduction.Invariant z F ↔ Reduction.AllIff z F ∧ Reduction.AllIff z fun i => ¬F i
+Audit.Reduction.invalid_syllogism : ¬∀ (F : Bool → Prop), (Reduction.AllIff false fun i => ¬F i) → ¬F true → ¬F false
+Audit.Reduction.machine_countermodel :
+  (Reduction.AllIff Machine.empty fun O => ¬Reduction.RejectsEmptyQuery O) ∧
+    ¬Reduction.RejectsEmptyQuery Separation.B ∧ Reduction.RejectsEmptyQuery Machine.empty
+Audit.Reduction.np_laws :
+  ((Machine.P = Machine.NP ↔ ∀ (O : Machine.Oracle), Machine.PWith O = Machine.NPWith O) ↔ Machine.P ≠ Machine.NP) ∧
+    ((Machine.P ≠ Machine.NP ↔ ∀ (O : Machine.Oracle), Machine.PWith O ≠ Machine.NPWith O) ↔ Machine.P = Machine.NP) ∧
+      ¬∀ (O : Machine.Oracle), Machine.PWith O = Machine.NPWith O ↔ Machine.P = Machine.NP
+Audit.Reduction.space_laws :
+  ((Machine.P = Machine.PSPACE ↔ ∀ (O : Machine.Oracle), Machine.PWith O = Machine.PSPACEWith O) ↔
+      Machine.P ≠ Machine.PSPACE) ∧
+    ((Machine.P ≠ Machine.PSPACE ↔ ∀ (O : Machine.Oracle), Machine.PWith O ≠ Machine.PSPACEWith O) ↔
+        Machine.P = Machine.PSPACE) ∧
+      ¬∀ (O : Machine.Oracle), Machine.PWith O = Machine.PSPACEWith O ↔ Machine.P = Machine.PSPACE
+Audit.Reduction.written_step_iff (c : Argument.Comparison) :
+  Reduction.SeparationLaw c → ¬Article.comparisonAt Separation.B c → ¬Article.comparisonAt Machine.empty c ↔
+    ¬Article.comparisonAt Machine.empty c
+Audit.Reduction.Maps.transport_iff (S T : Machine.Oracle) (c : Argument.Comparison) :
+  Reduction.Maps.Transport S T c ↔ Article.comparisonAt S c → Article.comparisonAt T c
+Audit.Reduction.Maps.maps_iff_law (c : Argument.Comparison) :
+  ((∀ (O : Machine.Oracle), Reduction.Maps.Transport Machine.empty O c) ↔ Reduction.EqualityLaw c) ∧
+    ((∀ (O : Machine.Oracle), Reduction.Maps.Transport O Machine.empty c) ↔ Reduction.SeparationLaw c)
+Audit.Reduction.Maps.map_vs_program :
+  Reduction.Maps.Transport Separation.B Machine.empty Argument.Comparison.np ∧
+    (Reduction.Maps.Transport Machine.empty Separation.B Argument.Comparison.np ↔ Machine.P ≠ Machine.NP) ∧
+      (Reduction.Maps.Transport QBF.A Machine.empty Argument.Comparison.np ↔ Machine.P = Machine.NP) ∧
+        ((∃ D q, Universal.Simulates D q Machine.empty Separation.B) → Machine.P ≠ Machine.NP)
+Audit.Reduction.Barrier.external_iff {I : Type} (z : I) (F : I → Prop) :
+  ¬Reduction.Barrier.Mixed F ↔ Reduction.Invariant z F
+Audit.Reduction.Barrier.absence_iff {W α : Type} {M : Modal.Model W α} (h : Modal.Universal M.toFrame) (w : W)
+  (p : Modal.Formula α) :
+  Modal.Holds M w (Reduction.Barrier.absence p) ↔ (∀ (v : W), Modal.Against M v p) ∨ ∀ (u : W), Modal.Holds M u p
+Audit.Reduction.Barrier.absence_scheme {W α : Type} {M : Modal.Model W α} (hu : Modal.Universal M.toFrame)
+  (hb : Reduction.BoxSupport M) :
+  (∀ (w : W) (p : Modal.Formula α), Modal.Holds M w (Reduction.Barrier.absence p)) ↔
+    ∀ (a : α), Reduction.Total M (M.name Modal.World.ordinary) (Modal.Formula.atom a)
+Audit.Reduction.Barrier.both_directions {W α : Type} {M : Modal.Model W α} (hu : Modal.Universal M.toFrame)
+  (hd : Modal.Pool.Distinct M.toFrame) : Reduction.BoxValue M ↔ Reduction.BoxSupport M ∧ Modal.Reports.generated M
+Audit.Reduction.box_support_iff {W α : Type} {M : Modal.Model W α} (h : Modal.Universal M.toFrame) :
+  Reduction.BoxSupport M ↔ ∀ (a : α) (v : W), Modal.Reports.Below (M.val (M.name Modal.World.ordinary) a) (M.val v a)
+Audit.Reduction.box_value_iff {W α : Type} {M : Modal.Model W α} (h : Modal.Universal M.toFrame) :
+  Reduction.BoxValue M ↔ Reduction.Homogeneous M
+Audit.Reduction.object_countermodels (c : Argument.Comparison) :
+  (∃ M,
+      Modal.Universal M.toFrame ∧
+        Reduction.BoxSupport M ∧
+          Modal.Models M Modal.World.ordinary Argument.premises ∧
+            Modal.Holds M Modal.World.ordinary (Argument.separation Modal.World.B c) ∧
+              ¬Modal.Holds M Modal.World.ordinary (Argument.separation Modal.World.ordinary c)) ∧
+    ∃ M,
+      Modal.Universal M.toFrame ∧
+        Reduction.BoxSupport M ∧
+          Modal.Models M Modal.World.ordinary Argument.premises ∧
+            Modal.Holds M Modal.World.ordinary (Argument.equality Modal.World.A c) ∧
+              ¬Modal.Holds M Modal.World.ordinary (Argument.equality Modal.World.ordinary c)
+Audit.Reduction.material_no_transfer (c : Argument.Comparison) :
+  ¬Modal.Entails
+      (Reduction.materialLaw (Modal.Formula.atom c) ::
+        Reduction.materialLaw (Modal.Formula.atom c).neg :: Argument.premises)
+      (Argument.separation Modal.World.ordinary Argument.Comparison.np)
+Audit.Reduction.repair_from_B {W : Type} {N : Modal.Model W Argument.Comparison} (c : Argument.Comparison)
+  (hu : Modal.Universal N.toFrame)
+  (law :
+    Modal.Holds N (N.name Modal.World.ordinary) (Modal.Formula.atom c) →
+      Modal.Holds N (N.name Modal.World.ordinary) (Modal.Formula.atom c).box)
+  (hb : Reduction.Consistent N (N.name Modal.World.B) (Modal.Formula.atom c))
+  (hz : Reduction.Total N (N.name Modal.World.ordinary) (Modal.Formula.atom c)) (w : W) :
+  Modal.Holds N w (Argument.separation Modal.World.B c) → Modal.Holds N w (Argument.separation Modal.World.ordinary c)
+Audit.Reduction.repair_from_A {W : Type} {N : Modal.Model W Argument.Comparison} (c : Argument.Comparison)
+  (hu : Modal.Universal N.toFrame)
+  (law :
+    Modal.Holds N (N.name Modal.World.ordinary) (Modal.Formula.atom c).neg →
+      Modal.Holds N (N.name Modal.World.ordinary) (Modal.Formula.atom c).neg.box)
+  (ha : Reduction.Consistent N (N.name Modal.World.A) (Modal.Formula.atom c))
+  (hz : Reduction.Total N (N.name Modal.World.ordinary) (Modal.Formula.atom c)) (w : W) :
+  Modal.Holds N w (Argument.equality Modal.World.A c) → Modal.Holds N w (Argument.equality Modal.World.ordinary c)
+Audit.Reduction.forced_gap {W : Type} {N : Modal.Model W Argument.Comparison} (hu : Modal.Universal N.toFrame)
+  (law : Reduction.BoxSupport N)
+  (ha : Reduction.Consistent N (N.name Modal.World.A) (Modal.Formula.atom Argument.Comparison.np))
+  (hb : Reduction.Consistent N (N.name Modal.World.B) (Modal.Formula.atom Argument.Comparison.np)) {w : W}
+  (hp : Modal.Models N w Argument.premises) :
+  Modal.eval N (N.name Modal.World.ordinary) (Modal.Formula.atom Argument.Comparison.np) = Modal.Value.neither
+Audit.Reduction.Denial.adequacy (Γ : List Argument.Statement) (p : Argument.Statement) :
+  Reduction.Denial.Derives Γ p ↔ Reduction.Denial.consequence Γ p
+Audit.Reduction.Inbox.adequacy (Γ : List Argument.Statement) (p : Argument.Statement) :
+  Reduction.Inbox.Derives Γ p ↔ Reduction.Inbox.consequence Γ p
+Audit.Reduction.Global.adequate {α : Type} (Γ : List (Modal.Formula α)) (p : Modal.Formula α) :
+  Reduction.Global.proof Γ p ↔ Modal.Consequence (fun {U} => Reduction.Global.models) Γ p
+Audit.Reduction.Global.hypothetical_reduction :
+  Modal.System Reduction.Global.proof ∧
+    Reduction.Global.proof Argument.premises (Argument.separation Modal.World.ordinary Argument.Comparison.np) ∧
+      Reduction.Global.proof Argument.premises Argument.goal ∧
+        ¬Reduction.Global.proof Argument.premises (Argument.separation Modal.World.ordinary Argument.Comparison.space) ∧
+          ¬Modal.DistinguishesPossibility Reduction.Global.proof ∧
+            ¬Modal.SoundIn Reduction.Global.proof Article.concrete
+Audit.Reduction.Unknown.unknown_bare.{u} :
+  ∃ L S,
+    Arbitrary.NonExplosive S ∧
+      S.derives (Arbitrary.context S) (Arbitrary.result S) ∧
+        S.derives (Arbitrary.context S) (Reduction.Unknown.objection S)
+Audit.Reduction.Unknown.modal_iff :
+  (∃ R,
+      Modal.System R ∧
+        Modal.DistinguishesPossibility R ∧
+          Existence.Faithful R ∧
+            R Argument.premises (Argument.separation Modal.World.ordinary Argument.Comparison.np)) ↔
+    Machine.P ≠ Machine.NP
+Audit.Reduction.Unknown.unknown_negative_iff.{u} : Reduction.Unknown.ExistsNegative ↔ Machine.P ≠ Machine.NP
+Audit.Reduction.Unknown.no_pair.{u} : ¬(Arbitrary.ExistsFaithful ∧ Reduction.Unknown.ExistsNegative)
+Audit.Universal.decode_code (M : Machine.Program) : Universal.decode (Universal.code M) = M
+Audit.Separation.enumerate_index (t : Separation.Plan) : Separation.enumerate (Separation.index t) = t
+Audit.Universal.universal_simulator : ∃ D p, ∀ (O : Machine.Oracle), Universal.Simulates D p O O
+Audit.Universal.fixed_simulator_iff {D : Machine.Program} {p : Machine.Poly}
+  (h : ∀ (T : Machine.Oracle), Universal.Simulates D p T T) (O R : Machine.Oracle) : Universal.Simulates D p R O ↔ O = R
+Audit.Universal.query_free_iff (O : Machine.Oracle) :
+  (∃ D p, Machine.noOracle D ∧ Universal.Simulates D p Machine.empty O) ↔ Machine.P (Machine.language O)
+Audit.Universal.simulator_A_iff :
+  (∃ D p, Machine.noOracle D ∧ Universal.Simulates D p Machine.empty QBF.A) ↔ Article.ordinaryConclusion
+Audit.Reduction.unary_only_query (O : Machine.Oracle) (n : Nat) (r : Machine.Path) (t : Nat) :
+  have c := Machine.run Reduction.unaryProgram O r (Machine.start (Separation.ones n)) t;
+  c.out = none ∧ Machine.usesOracle (Machine.fetch Reduction.unaryProgram c.pc) = true ↔ t = 5 * n + 2
+Audit.Reduction.unary_machine (O : Machine.Oracle) :
+  Machine.NTime O (Reduction.U O) Reduction.unaryProgram Reduction.unaryClock
+Audit.Reduction.unary_stage (i : Nat) :
+  have p := Separation.enumerate i;
+  have n := Separation.challenge i;
+  (Separation.stage i).limit < n ∧
+    p.clock.eval n < 2 ^ n ∧
+      ¬((Machine.det p.program Separation.B (Separation.ones n) (p.clock.eval n)).out = some true ↔
+          Reduction.U Separation.B (Separation.ones n))
+Audit.Reduction.unary_separation :
+  Machine.NPWith Separation.B (Reduction.U Separation.B) ∧
+    ¬Machine.PWith Separation.B (Reduction.U Separation.B) ∧ Machine.PWith Separation.B ≠ Machine.NPWith Separation.B
+Audit.Reduction.fixed_vs_replaced :
+  Machine.NPWith Separation.B (Reduction.U Separation.B) ∧
+    ¬Machine.PWith Separation.B (Reduction.U Separation.B) ∧
+      ¬Machine.P (Reduction.U Separation.B) ∧
+        (Reduction.UnaryBridge ↔ Machine.NP (Reduction.U Separation.B)) ∧
+          Machine.P (Reduction.U Machine.empty) ∧ Reduction.U Machine.empty ≠ Reduction.U Separation.B
+Audit.Reduction.unary_same_program_fails :
+  Machine.NTime Separation.B (Reduction.U Separation.B) Reduction.unaryProgram Reduction.unaryClock ∧
+    Machine.NTime Machine.empty (Reduction.U Machine.empty) Reduction.unaryProgram Reduction.unaryClock ∧
+      ¬∃ p, Machine.NTime Machine.empty (Reduction.U Separation.B) Reduction.unaryProgram p
+Audit.Reduction.positive_query {R O : Machine.Oracle} (h : Machine.NPWith O (Machine.language R)) :
+  Machine.NPWith O (Reduction.U R)
+Audit.Reduction.easier_bridge :
+  Machine.NP (Machine.language Separation.B) → Machine.NP (Reduction.U Separation.B) ∧ Machine.P ≠ Machine.NP
+Audit.Reduction.unary_modal_reduction {a : Separation.Plan}
+  (ha : Modal.Holds Transfer.nearby Separation.B (Transfer.robust Transfer.Mode.np (Reduction.U Separation.B) a)) :
+  Machine.noOracle (Transfer.erase a).program ∧
+    Machine.NTime Machine.empty (Reduction.U Separation.B) (Transfer.erase a).program (Transfer.erase a).clock ∧
+      Machine.P ≠ Machine.NP
+Audit.Reduction.Variant.dense_failure (R T : Machine.Oracle) :
+  Transfer.Near T fun O =>
+    Machine.NPWith O (Reduction.U O) ∧
+      ¬Machine.PWith O (Reduction.U O) ∧ Machine.PWith O ≠ Machine.NPWith O ∧ ¬Machine.NPWith R (Reduction.U O)
+Audit.Reduction.Variant.alternative :
+  ∃ O,
+    O [] = Separation.B [] ∧
+      Machine.NPWith O (Reduction.U O) ∧
+        ¬Machine.PWith O (Reduction.U O) ∧ ¬Machine.NP (Reduction.U O) ∧ ¬Machine.PSPACE (Reduction.U O)
+Audit.Hierarchy.space_hierarchy {S T : Hierarchy.Rate} (h : Hierarchy.LittleO S T) (ht : Hierarchy.Constructible T)
+  (O : Machine.Oracle) :
+  Machine.Included (Hierarchy.DSPACE O S) (Hierarchy.DSPACE O T) ∧ Hierarchy.DSPACE O S ≠ Hierarchy.DSPACE O T
+Audit.Hierarchy.relativizes {S T : Hierarchy.Rate} (h : Hierarchy.LittleO S T) (ht : Hierarchy.Constructible T) :
+  (∀ (O : Machine.Oracle), Hierarchy.Separate S T O) ∧
+    Hierarchy.Separate S T Machine.empty ∧
+      Reduction.AllIff Machine.empty (Hierarchy.Separate S T) ∧
+        Reduction.Invariant Machine.empty (Hierarchy.Separate S T)
+Audit.Hierarchy.linear_vs_square (O : Machine.Oracle) :
+  Machine.Included (Hierarchy.DSPACE O fun n => n) (Hierarchy.DSPACE O Hierarchy.square) ∧
+    (Hierarchy.DSPACE O fun n => n) ≠ Hierarchy.DSPACE O Hierarchy.square
+Audit.Hierarchy.sublinear (O : Machine.Oracle) :
+  Hierarchy.LittleO (fun x => 1) Nat.sqrt ∧
+    (Hierarchy.DSPACE O fun x => 1) = Hierarchy.DSPACE O Nat.sqrt ∧ ¬Hierarchy.Constructible Nat.sqrt
+Audit.Hierarchy.pspace_union (O : Machine.Oracle) (L : Machine.Language) :
+  Machine.PSPACEWith O L ↔ ∃ p, Hierarchy.DSPACE O p.eval L
+Audit.Exponential.uniform_time_hierarchy :
+  ∃ M p L, ∀ (O : Machine.Oracle), Exponential.ETime O (L O) M p ∧ ¬Machine.PWith O (L O)
+Audit.Exponential.exp_chain {O : Machine.Oracle} (h : Machine.CompleteFor Exponential.EXP (Machine.language O)) :
+  Machine.Included Exponential.EXP (Machine.PWith O) ∧
+    Machine.Included (Machine.PWith O) (Machine.NPWith O) ∧ Machine.Included (Machine.NPWith O) Exponential.EXP
+Audit.Exponential.exp_complete_exists :
+  ∃ O,
+    Machine.CompleteFor Exponential.EXP (Machine.language O) ∧
+      Machine.PWith O = Machine.NPWith O ∧
+        Machine.NPWith O = Machine.PSPACEWith O ∧ Machine.PSPACEWith O = Exponential.EXP
+Audit.Exponential.exp_lower_TQBF_iff :
+  Machine.Included Exponential.EXP (Machine.PWith QBF.A) ↔ Machine.PSPACE = Exponential.EXP
+Audit.Transfer.collapse_without_erasure :
+  ∃ O,
+    Machine.PWith O = Machine.NPWith O ∧
+      Machine.PWith O = Machine.PSPACEWith O ∧
+        Machine.PWith O ≠ Machine.P ∧ ¬∃ D q, Universal.Simulates D q Machine.empty O
+Audit.Transfer.per_class (O : Machine.Oracle) :
+  (Machine.PWith O = Machine.P ↔ Machine.P (Machine.language O)) ∧
+    (Machine.NPWith O = Machine.NP ↔ Machine.NP (Machine.language O) ∧ Machine.NP (Transfer.negative O)) ∧
+      (Machine.PSPACEWith O = Machine.PSPACE ↔ Machine.PSPACE (Machine.language O))
+Audit.Transfer.same_zero_iff (O : Machine.Oracle) :
+  Machine.PWith O = Machine.P ∧ Machine.NPWith O = Machine.NP ∧ Machine.PSPACEWith O = Machine.PSPACE ↔
+    Machine.P (Machine.language O)
+Audit.Transfer.NP_inclusion_iff (O R : Machine.Oracle) :
+  Machine.Included (Machine.NPWith O) (Machine.NPWith R) ↔
+    Machine.NPWith R (Machine.language O) ∧ Machine.NPWith R (Transfer.negative O)
+Audit.Transfer.A_per_class :
+  (Machine.PWith QBF.A = Machine.P ↔ Machine.P = Machine.PSPACE) ∧
+    (Machine.NPWith QBF.A = Machine.NP ↔ Machine.NP = Machine.PSPACE) ∧ Machine.PSPACEWith QBF.A = Machine.PSPACE
+Audit.Transfer.B_per_class :
+  (Machine.PWith Separation.B = Machine.P → Machine.P ≠ Machine.NP) ∧
+    (Machine.NPWith Separation.B = Machine.NP → Machine.P ≠ Machine.NP) ∧
+      (Machine.PSPACEWith Separation.B = Machine.PSPACE →
+        ¬Machine.P (Reduction.U Separation.B) ∧ Machine.PSPACE (Reduction.U Separation.B))
+Audit.Transfer.cut_classes (O : Machine.Oracle) (k : Nat) :
+  Machine.PWith (Transfer.cut O k) = Machine.P ∧
+    Machine.NPWith (Transfer.cut O k) = Machine.NP ∧ Machine.PSPACEWith (Transfer.cut O k) = Machine.PSPACE
+Audit.Transfer.tail_classes (O : Machine.Oracle) (k : Nat) :
+  Machine.PWith (Transfer.tail O k) = Machine.PWith O ∧
+    Machine.NPWith (Transfer.tail O k) = Machine.NPWith O ∧
+      Machine.PSPACEWith (Transfer.tail O k) = Machine.PSPACEWith O
+Audit.Transfer.opposite_limits :
+  Transfer.Approaches (Transfer.tail QBF.A) Machine.empty ∧
+    Transfer.Approaches (Transfer.tail Separation.B) Machine.empty ∧
+      (∀ (k : Nat), Transfer.Collapse (Transfer.tail QBF.A k)) ∧
+        ∀ (k : Nat), Transfer.Separate (Transfer.tail Separation.B k)
+Audit.Transfer.every_finite_table (T : Machine.Oracle) (xs : List Machine.Word) :
+  ∃ U V,
+    U ≠ T ∧
+      V ≠ T ∧ U ≠ V ∧ (∀ (w : Machine.Word), w ∈ xs → U w = T w ∧ V w = T w) ∧ Transfer.Collapse U ∧ Transfer.Separate V
+Audit.Transfer.adaptive_indistinguishability (T : Machine.Oracle) (M : Machine.Program) (x : Machine.Word) (t : Nat) :
+  ∃ U V,
+    Transfer.Collapse U ∧
+      Transfer.Separate V ∧
+        ∀ (r : Machine.Path),
+          Machine.run M U r (Machine.start x) t = Machine.run M T r (Machine.start x) t ∧
+            Machine.run M V r (Machine.start x) t = Machine.run M T r (Machine.start x) t
+Audit.Transfer.no_local_invariance (T : Machine.Oracle) (c : Argument.Comparison) :
+  ¬Transfer.Interior T fun U => Article.comparisonAt U c ↔ Article.comparisonAt T c
+Audit.Transfer.zero_limit {s : Nat → Machine.Oracle} {m : Transfer.Mode} {L : Machine.Language} {a : Separation.Plan}
+  (hs : Transfer.Approaches s Machine.empty) (h : Transfer.Often fun i => Transfer.Solves m (s i) L a) :
+  Machine.noOracle (Transfer.erase a).program ∧ Transfer.Solves m Machine.empty L (Transfer.erase a)
+Audit.Transfer.finite_zero_limit {m : Transfer.Mode} {s : Nat → Machine.Oracle} {L : Machine.Language}
+  (hs : Transfer.Approaches s Machine.empty) {xs : List Separation.Plan}
+  (h : Transfer.Often fun i => ∃ a, a ∈ xs ∧ Transfer.ChecksBelow m (s i) L a i) :
+  ∃ a, a ∈ xs ∧ Machine.noOracle (Transfer.erase a).program ∧ Transfer.Solves m Machine.empty L (Transfer.erase a)
+Audit.Transfer.bounded_codes_iff {m : Transfer.Mode} {s : Nat → Machine.Oracle} {L : Machine.Language}
+  (hs : Transfer.Approaches s Machine.empty) : Transfer.BoundedCodes m s L ↔ Transfer.classes m Machine.empty L
+Audit.Transfer.nonuniform_counterexample (m : Transfer.Mode) :
+  Transfer.Approaches (Transfer.tail Article.diagonal) Machine.empty ∧
+    (∀ (k : Nat), Transfer.classes m (Transfer.tail Article.diagonal k) (Machine.language Article.diagonal)) ∧
+      (∀ (xs : List Separation.Plan),
+          ∃ n,
+            ∀ (i : Nat),
+              i ≥ n →
+                ∀ (a : Separation.Plan),
+                  a ∈ xs →
+                    ¬Transfer.ChecksBelow m (Transfer.tail Article.diagonal i) (Machine.language Article.diagonal) a
+                        i) ∧
+        ¬Transfer.classes m Machine.empty (Machine.language Article.diagonal)
+Audit.Transfer.deletion_test (O : Machine.Oracle) (m : Transfer.Mode) (L : Machine.Language) :
+  (∃ xs, ∀ (qs : List Machine.Word), ∃ a, a ∈ xs ∧ Transfer.Solves m (Transfer.deleteFrom O qs) L a) ↔
+    Transfer.classes m Machine.empty L
+Audit.Transfer.uniform_comparison (T : Machine.Oracle) (c : Argument.Comparison) :
+  (∀ (L : Machine.Language),
+      Transfer.classes (Transfer.target c) Machine.empty L →
+        ∃ a, ∀ (U : Machine.Oracle), Transfer.FiniteChange T U → Transfer.Solves Transfer.Mode.p U L a) ↔
+    Article.comparisonAt Machine.empty c
+Audit.Transfer.pointwise_A (c : Argument.Comparison) (L : Machine.Language)
+  (hL : Transfer.classes (Transfer.target c) Machine.empty L) (U : Machine.Oracle) :
+  Transfer.FiniteChange QBF.A U → ∃ a, Transfer.Solves Transfer.Mode.p U L a
+Audit.Transfer.accessible_zero (O : Machine.Oracle) :
+  Transfer.Accessible Machine.empty O ↔ Machine.P (Machine.language O)
+Audit.Transfer.checked_nonexplosion : Modal.Paraconsistent (Modal.ValidIn Transfer.checked)
+Audit.Transfer.checked_zero :
+  (Modal.Holds Transfer.checked Machine.empty (Modal.Formula.atom Argument.Comparison.np).dia ↔
+      Machine.P = Machine.NP) ∧
+    (Modal.Holds Transfer.checked Machine.empty (Modal.Formula.atom Argument.Comparison.space).dia ↔
+        Machine.P = Machine.PSPACE) ∧
+      (Modal.Holds Transfer.checked Machine.empty Argument.goal ↔ Article.ordinaryConclusion)
+Audit.Transfer.modal_erasure (m : Transfer.Mode) (L : Machine.Language) (a : Separation.Plan) :
+  Modal.ValidIn Transfer.nearby [Transfer.robust m L a]
+    (Modal.Formula.atW Modal.World.ordinary (Modal.Formula.atom (Transfer.Claim.plan m L (Transfer.erase a))))
+Audit.Transfer.pointwise_is_weaker (T : Machine.Oracle) (m : Transfer.Mode) :
+  Modal.Holds Transfer.nearby T (Modal.Formula.atom (Transfer.Claim.member m (Machine.language Article.diagonal))).box ∧
+    ¬∃ a, Modal.Holds Transfer.nearby T (Transfer.robust m (Machine.language Article.diagonal) a)
+Audit.Transfer.tail_threshold (k : Nat) : (∃ p, Machine.DTime (Transfer.tail QBF.A k) QBF.SAT QBF.satProgram p) ↔ k ≤ 6
+Audit.Transfer.first_failure :
+  Machine.DTime (Transfer.tail QBF.A 6) QBF.SAT QBF.satProgram QBF.budget ∧
+    (¬∃ p, Machine.DTime (Transfer.tail QBF.A 7) QBF.SAT QBF.satProgram p) ∧
+      Machine.PWith (Transfer.tail QBF.A 7) QBF.SAT
+Audit.Transfer.cut_never_global (k : Nat) : ¬∃ p, Machine.DTime (Transfer.cut QBF.A k) QBF.SAT QBF.satProgram p
+Audit.Transfer.finite_A_criteria :
+  (Transfer.FiniteCandidates Transfer.Mode.p (Transfer.tail QBF.A) QBF.SAT ↔ Machine.P = Machine.NP) ∧
+    (Transfer.FiniteCandidates Transfer.Mode.p (Transfer.tail QBF.A) QBF.TQBF ↔ Article.ordinaryConclusion)
+Audit.Transfer.modal_A_criteria :
+  ((∃ a, Modal.Holds Transfer.nearby QBF.A (Transfer.robust Transfer.Mode.p QBF.SAT a)) ↔ Machine.P = Machine.NP) ∧
+    ((∃ a, Modal.Holds Transfer.nearby QBF.A (Transfer.robust Transfer.Mode.p QBF.TQBF a)) ↔ Article.ordinaryConclusion)
 Audit.Verdict.modal_audit :
   ¬Modal.Derives Argument.premises Argument.goal ∧
     Modal.Reports.Derives Argument.premises Argument.goal ∧

@@ -71,7 +71,8 @@ def index(records):
     yield ' | '.join(f'**{code}** equivale a `{name}`'
                      for name, code in CODES.items()) + ' | **∅** indica que no usa axiomas.'
     yield ''
-    yield ('[Dictamen](../Audit/Verdict.lean) · [Auditoría](Auditoria.md) · '
+    yield ('[Reducción principal](../Audit/Reduction/Main.lean) · '
+           '[Dictamen](../Audit/Verdict.lean) · [Auditoría](Auditoria.md) · '
            '[Reproducción](Verificacion.md) · [Consultas de Lean](../Axioms.lean)')
     for path, block in groupby(dependencies(records), key=lambda r: r[1].path):
         yield ''

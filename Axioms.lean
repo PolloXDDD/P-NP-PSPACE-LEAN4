@@ -1003,6 +1003,15 @@ import Audit
 #print axioms Audit.Reduction.Barrier.absence_scheme
 #print axioms Audit.Reduction.Barrier.both_directions
 
+-- Audit/Reduction/Calculi.lean
+#print axioms Audit.Reduction.Inbox.scheme_spec
+#print axioms Audit.Reduction.Inbox.adequacy
+#print axioms Audit.Reduction.Inbox.calculus_eq
+#print axioms Audit.Reduction.Denial.clash_iff
+#print axioms Audit.Reduction.Denial.exception_iff
+#print axioms Audit.Reduction.Denial.adequacy
+#print axioms Audit.Reduction.Denial.calculus_eq
+
 -- Audit/Reduction/Denial.lean
 #print axioms Audit.Reduction.Denial.stable
 #print axioms Audit.Reduction.Denial.example_models
@@ -1015,6 +1024,14 @@ import Audit
 #print axioms Audit.Reduction.Denial.modality
 #print axioms Audit.Reduction.Denial.not_sound
 #print axioms Audit.Reduction.Denial.audit
+
+-- Audit/Reduction/Dual.lean
+#print axioms Audit.Reduction.Dual.involution
+#print axioms Audit.Reduction.Dual.twice
+#print axioms Audit.Reduction.Dual.eval_swap
+#print axioms Audit.Reduction.Dual.designation
+#print axioms Audit.Reduction.Dual.reverse_order
+#print axioms Audit.Reduction.Dual.generated_iff
 
 -- Audit/Reduction/Invariant.lean
 #print axioms Audit.Reduction.Global.homogeneous
@@ -1041,6 +1058,8 @@ import Audit
 #print axioms Audit.Reduction.main_reduction
 #print axioms Audit.Reduction.erasure_tasks
 #print axioms Audit.Reduction.simulation_audit
+#print axioms Audit.Reduction.absence_audit
+#print axioms Audit.Reduction.positive_controls
 
 -- Audit/Reduction/Maps.lean
 #print axioms Audit.Reduction.Maps.extension_mono
@@ -1157,6 +1176,14 @@ import Audit
 #print axioms Audit.Reduction.unary_stage
 #print axioms Audit.Reduction.unary_not_in_P
 #print axioms Audit.Reduction.unary_separation
+
+-- Audit/Reduction/Unknown.lean
+#print axioms Audit.Reduction.Unknown.from_B
+#print axioms Audit.Reduction.Unknown.right_iff
+#print axioms Audit.Reduction.Unknown.modal_iff
+#print axioms Audit.Reduction.Unknown.unknown_negative_iff
+#print axioms Audit.Reduction.Unknown.unknown_bare
+#print axioms Audit.Reduction.Unknown.no_pair
 
 -- Audit/Reduction/Variant.lean
 #print axioms Audit.Reduction.Variant.accepts_spec
@@ -1356,6 +1383,19 @@ import Audit
 #print axioms Audit.Transfer.finite_candidates_iff
 #print axioms Audit.Transfer.bounded_codes_iff
 #print axioms Audit.Transfer.eventually_fails
+
+-- Audit/Transfer/Criteria.lean
+#print axioms Audit.Transfer.time_inclusion_iff
+#print axioms Audit.Transfer.space_inclusion_iff
+#print axioms Audit.Transfer.time_zero_iff
+#print axioms Audit.Transfer.space_zero_iff
+#print axioms Audit.Transfer.per_class
+#print axioms Audit.Transfer.transfer_from_collapse
+#print axioms Audit.Transfer.transfer_from_separation
+#print axioms Audit.Transfer.A_per_class
+#print axioms Audit.Transfer.B_per_class
+#print axioms Audit.Transfer.exp_obstruction
+#print axioms Audit.Transfer.collapse_without_erasure
 
 -- Audit/Transfer/Density.lean
 #print axioms Audit.Transfer.SameClasses.collapse

@@ -1,10 +1,8 @@
-import Audit.Reduction.Reception
+import Audit.Reduction.Unknown
 import Audit.Reduction.Maps
-import Audit.Reduction.PositiveQuery
-import Audit.Transfer.Certified
+import Audit.Transfer.Criteria
 import Audit.Hierarchy.Examples
 import Audit.Reduction.Variant
-import Audit.Exp.Hierarchy
 import Audit.Verdict
 
 /-!
@@ -56,5 +54,36 @@ theorem simulation_audit :
     ((∃ D p, noOracle D ∧ Audit.Universal.Simulates D p empty B) → P ≠ NP) :=
   ⟨common_facts_insufficient,Audit.Universal.simulator_A_iff,
     fun h => unary_bridge_implies (if_B_is_easy ((Audit.Universal.query_free_iff B).mp h))⟩
+
+/-- Dos cálculos modales distintos verifican el mismo esquema interno
+«sin barrera». Se comparan también con el cálculo homogéneo y con
+el modelo en el cual los átomos son igualdades matemáticas. -/
+theorem absence_audit :
+    System Denial.Derives ∧ DistinguishesPossibility Denial.Derives ∧
+    System Inbox.Derives ∧ DistinguishesPossibility Inbox.Derives ∧
+    (∀ p : Statement, Denial.Derives [] (Barrier.absence p) ∧
+      Inbox.Derives [] (Barrier.absence p)) ∧
+    Denial.Derives premises (Barrier.coexist (.atom .np)) ∧
+    Inbox.Derives premises (Barrier.coexist (.atom .np)) ∧
+    ¬ Denial.Derives premises (separation .ordinary .np) ∧
+    ¬ Denial.Derives premises goal ∧
+    Inbox.Derives premises (separation .ordinary .np) ∧ Inbox.Derives premises goal ∧
+    ¬ Inbox.Derives premises (equality .B .np) ∧
+    (¬ SoundIn Denial.Derives concrete) ∧ (¬ SoundIn Inbox.Derives concrete) ∧
+    (¬ BoxValue concrete) := by
+  rw [Denial.calculus_eq,Inbox.calculus_eq]
+  obtain ⟨hd,md,ad,cd,_,nd,_,gd,sd⟩ := Denial.audit
+  obtain ⟨hi,mi,ai,ci,gi,ni,bi,_,si⟩ := Inbox.audit
+  exact ⟨hd,md,hi,mi,fun p => ⟨ad p,ai p⟩,cd,ci,nd,gd,ni,gi,bi,sd,si,no_concrete_box_value⟩
+
+/-- Ejemplos de especialización a cero de demostraciones universales. -/
+theorem positive_controls :
+    (∀ O, PWith O ≠ Exponential.EXPWith O) ∧ P ≠ Exponential.EXP ∧
+    (∀ O, Hierarchy.Separate (fun n => n) Hierarchy.square O) ∧
+    Hierarchy.Separate (fun n => n) Hierarchy.square empty ∧
+    (∀ O, Included (PWith O) (NPWith O) ∧ Included (NPWith O) (PSPACEWith O)) := by
+  have ht (O) := (Exponential.time_hierarchy O).2
+  have hs := Hierarchy.relativizes Hierarchy.linear_little_square Hierarchy.square_constructible
+  exact ⟨ht,specialize_zero empty ht,hs.1,hs.2.1,uniform_inclusions⟩
 
 end Audit.Reduction
