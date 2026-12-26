@@ -8,9 +8,31 @@ Fórmula     local     recepción
 ◇¬p     10     10
 ◇(p∧¬p)     01     11
 □p     01     01
-@o p     01     11
-@o ¬p     10     11
+@0 p     01     11
+@0 ¬p     10     11
 meta     01     11
+
+Programa unario de 9 instrucciones. Código binario de 411 bits.
+Índice de [reply] con reloj constante 1 en la enumeración   27662338
+Entrada   rama de ceros con B   rama de ceros con oráculo vacío
+ε   acepta   rechaza
+0   rechaza   rechaza
+1   rechaza   rechaza
+Etapa 0 de B. Longitud 16, reloj 0, testigo 0000000000000000.
+
+Ejemplo independiente. Oráculo finito que solo acepta 000, entrada 111.
+[reply] pregunta 111 y rechaza.
+El programa unario pregunta 000 en una rama y acepta.
+En la rama que pregunta 111, rechaza.
+
+SAT 01001 con consulta 001001 de longitud 6
+k   tail A k   cut A k
+0   acepta   rechaza
+1   acepta   rechaza
+5   acepta   rechaza
+6   acepta   rechaza
+7   rechaza   acepta
+8   rechaza   acepta
 
 SAT   entrada   consulta   reloj   TQBF   vacío   hojas
 x₀   01001   001001   30   acepta   rechaza   2

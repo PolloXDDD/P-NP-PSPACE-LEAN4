@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Qué llega al mundo 0 · Auditoría en Lean 4</title>
+<style>
+:root{
+  --paper:#f6f5ee;--ink:#182d37;--teal:#075f58;--teal-light:#e4f1ea;
+  --gold:#854012;--gold-light:#fff0de;--gray:#526269;--line:#cbd4cd;--faint:#ecefe9;
+  --serif:Georgia,'Times New Roman',serif;--mono:'DejaVu Sans Mono',monospace;
+  color:var(--ink);background:var(--paper);font:16px/1.48 system-ui,sans-serif
+}
+*{box-sizing:border-box}body{margin:0}
+main{max-width:1124px;padding:26px 38px 42px;margin:auto}
+header,.intro,.title,.end,.stat,.result{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{font-size:.73rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:16px}
+.brand{display:flex;align-items:center;gap:12px}.seal{font:600 .76rem var(--mono);letter-spacing:0;text-transform:none;color:var(--teal)}
+.intro{padding:28px 0 24px;align-items:flex-end}p,h1,h2,h3{margin:0}
+h1{font:normal clamp(2rem,4.7vw,3.4rem)/1.07 var(--serif);letter-spacing:-.04em;margin-bottom:10px}
+h1 em{font-style:normal;color:var(--teal)}
+h2{font:normal 1.48rem/1.25 var(--serif);letter-spacing:-.016em}
+h3{font-weight:675;font-size:.96rem}
+small,.caption,.info,#description,.end{font-size:.84rem;color:var(--gray)}
+.intro p{color:var(--gray);max-width:650px;font-size:.95rem}
+.key{font-weight:550;font-size:.87rem;white-space:nowrap;border-left:1px solid var(--line);padding-left:22px}
+.key b,.sym{font:italic 1.2em var(--serif);color:var(--teal)}
+.key b{display:inline-block;width:17px}
+fieldset{margin:0;border:0;min-width:0;padding:0}
+legend,.kicker,.coltitle,.tag{font-size:.7rem;text-transform:uppercase;letter-spacing:.105em;font-weight:750;color:var(--gray)}
+legend{padding:0;margin-bottom:9px}
+.selector{display:grid;grid-template-columns:repeat(5,1fr);padding:4px;background:#e5e9e3;border-radius:8px;gap:3px}
+.selector label{position:relative}
+.selector span,button{cursor:pointer;border-radius:5px;font:650 .84rem system-ui,sans-serif;text-align:center}
+.selector span{padding:11px 5px;display:block;color:#3e5259}
+.selector label:hover span{background:#fff9}
+.selector input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.selector input:checked+span{background:var(--ink);color:white}
+input:focus-visible+span,button:focus-visible,summary:focus-visible,.source:focus-within{outline:3px solid #1069d0;outline-offset:3px}
+.mode-info{display:flex;gap:12px;justify-content:space-between;align-items:center;margin:12px 0 22px;min-height:42px}
+#description{max-width:760px;color:#344b53}
+#modality{padding:5px 10px;border-radius:18px;background:var(--teal-light);color:var(--teal);font-size:.77rem;font-weight:700;white-space:nowrap}
+#modality.closed{background:var(--gold-light);color:var(--gold)}
+.layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(290px,1fr);gap:20px;align-items:stretch}
+.box{border-radius:10px;border:1px solid var(--line);background:#fffffc;padding:22px;min-width:0}
+.title{margin-bottom:17px}.title h2{flex:1}
+button{background:none;border:0;padding:6px 8px;color:var(--teal);font-size:.78rem;text-decoration:underline;text-underline-offset:3px}
+button:hover{background:var(--faint)}
+.grid{display:grid;align-items:center;grid-template-columns:1.4fr .35fr .9fr .35fr 1fr;gap:3px}
+.coltitle{text-align:center;margin-bottom:4px;letter-spacing:.06em}.coltitle:first-child{text-align:left}
+.flow{padding:7px 0;--color:var(--teal);--bg:var(--teal-light)}
+.flow.objection{--color:var(--gold);--bg:var(--gold-light)}
+.source,.node{font:1.37rem var(--serif);color:var(--color);height:62px;border:1px solid var(--color);background:var(--bg);border-radius:7px;display:flex;align-items:center;justify-content:center;gap:6px}
+.source input{accent-color:var(--color);width:18px;height:18px;margin:0;cursor:pointer}
+.source{cursor:pointer;gap:10px}.source:hover{box-shadow:0 0 0 2px var(--bg)}
+.ref{font:normal .65rem var(--mono);color:var(--gray)}
+.node{flex-direction:column;gap:1px;border-color:transparent}
+.node small{font:650 .68rem system-ui;color:inherit}
+.arrow{display:flex;align-items:center;color:var(--color)}
+.arrow:before{content:"";border-top:1.8px solid currentColor;flex:1}
+.arrow:after{content:"";height:6px;width:6px;border-top:1.8px solid;border-right:1.8px solid;transform:translateX(-2px) rotate(45deg)}
+.arrow.off{color:#899598}.arrow.off:before{border-top-style:dashed}.arrow.off:after{border-top:0;height:12px;transform:none}
+.node.off,.source.off{color:#5f6d73;border:1px dashed #aab5b5;background:#fafbf7}
+.caption{margin-top:15px;line-height:1.55}
+#outcome{background:var(--ink);color:#fff;border-color:var(--ink);display:flex;flex-direction:column;justify-content:space-between}
+#outcome .kicker{color:#b9d1ce}
+#summary{font:1.68rem/1.16 var(--serif);letter-spacing:-.02em;margin:12px 0}
+#detail{color:#cce0e0;font-size:.85rem}
+.results{padding-top:17px}.result{padding:11px 0;border-top:1px solid #49616a;font:1.12rem var(--serif)}
+.result:last-child{padding-bottom:2px}
+.result span:nth-child(2){font:650 .77rem system-ui;text-align:right;color:#c1d2d6}
+.result span.ok:nth-child(2){color:#92ead0}
+.test{margin-top:25px;padding-top:20px;border-top:1px solid var(--line)}
+.smallgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 36px;margin-top:16px}
+.stat{border-bottom:1px solid var(--line);padding:8px 0;align-items:center}
+.stat span:first-child{font:1.13rem var(--serif)}
+.flag{color:var(--gray);font-size:.77rem;font-weight:650;white-space:nowrap}
+.flag.ok{color:var(--teal)}.info{margin-top:14px;line-height:1.55;max-width:920px}
+details{margin-top:20px;padding:16px 20px;border:1px solid var(--line);border-radius:8px;background:#fafaf5}
+summary{font-size:.9rem;font-weight:650;cursor:pointer}
+pre{font: .85rem/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:0}
+.end{margin-top:24px;border-top:1px solid var(--line);padding-top:18px;align-items:flex-start;line-height:1.55}
+.end>p{max-width:620px}.end code{font-family:var(--mono);font-size:.76rem;overflow-wrap:anywhere}
+@media(max-width:930px){
+  main{padding:24px}.layout{grid-template-columns:1fr}.box{padding:20px}
+  #outcome{display:grid;grid-template-columns:1fr 1fr;gap:22px}.results{padding:0}
+  .intro{align-items:flex-start;flex-direction:column}.key{border:0;padding:0;display:flex;gap:24px}
+  .selector span{font-size:.79rem}
+}
+@media(max-width:655px){
+  main{padding:18px 14px 32px}header{font-size:.63rem;letter-spacing:.05em}.brand{gap:6px}.seal{font-size:.65rem;text-align:right}
+  .intro{padding:22px 0 18px}.intro p{font-size:.88rem}.key{font-size:.82rem;gap:16px}
+  .selector{display:flex;flex-wrap:wrap}.selector label{flex:1 0 28%}.selector span{padding:10px 3px;font-size:.76rem}
+  .mode-info,.end{flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:15px}
+  #description{min-height:4.5em}.layout{gap:14px}
+  .box{padding:14px}.title{gap:4px;margin-bottom:14px}h2{font-size:1.25rem}
+  .source,.node{height:57px;font-size:1.09rem}.ref{display:none}
+  .coltitle{font-size:.6rem;letter-spacing:0}.source{gap:6px}.source input{width:16px;height:16px}
+  .grid{grid-template-columns:1.24fr .24fr .92fr .24fr 1fr;gap:2px}
+  #outcome{display:block;padding:18px}.results{padding-top:17px}.result{font-size:1.05rem}
+  .smallgrid{grid-template-columns:1fr;gap:3px}.end{margin-bottom:0}details{padding:12px}
+  pre{font-size:clamp(.57rem,2.5vw,.82rem)}
+}
+@media(max-width:380px){
+  .selector label{flex-basis:41%}.key{display:block}.box{padding:10px}.source,.node{font-size:1rem}
+  .title h2{font-size:1.15rem}.title button{font-size:.72rem}.node small{font-size:.59rem}
+  .source{gap:2px}.source input{width:14px;height:14px}.caption{font-size:.78rem}
+}
+@media print{main{padding:0}.box,details{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><svg width="35" height="26" viewBox="0 0 35 26" aria-hidden="true" fill="none" stroke="#075f58" stroke-width="2"><path d="M6 5H13L22 13H29M6 21H13L22 13"/><circle cx="4" cy="5" r="3"/><circle cx="4" cy="21" r="3"/><circle cx="30" cy="13" r="4"/></svg>Lógica modal paraconsistente</div>
+  <div class="seal">Lean 4 · 40 casos</div>
+</header>
+<div class="intro">
+  <div><h1>¿Qué llega al <em>mundo 0</em>?</h1>
+  <p>Cambia las reglas o retira una premisa. Sigue por separado los testimonios de A y B hasta la conclusión del artículo.</p></div>
+  <div class="key"><div><b>p</b> &nbsp; P = NP</div><div><b>q</b> &nbsp; P = PSPACE</div></div>
+</div>
+<noscript>Activa JavaScript para consultar las decisiones que Lean ha generado. El archivo funciona sin conexión.</noscript>
+<fieldset><legend>Elige un cálculo</legend>
+  <div class="selector">
+    <label><input name="mode" type="radio" value="base"><span>Base</span></label>
+    <label><input name="mode" type="radio" value="denial"><span>Desde 0</span></label>
+    <label><input name="mode" type="radio" value="reports" checked><span>Recepción</span></label>
+    <label><input name="mode" type="radio" value="inbox"><span>Recepción reforzada</span></label>
+    <label><input name="mode" type="radio" value="uniform"><span>Homogeneidad</span></label>
+  </div>
+</fieldset>
+<div class="mode-info"><p id="description"></p><span id="modality"></span></div>
+<div class="layout">
+  <section class="box" aria-labelledby="routes">
+    <div class="title"><h2 id="routes">Las tres rutas</h2><button id="reset" type="button">Restaurar premisas</button></div>
+    <div class="grid" aria-hidden="true"><span class="coltitle">Premisa</span><span></span><span class="coltitle">Posible</span><span></span><span class="coltitle">En 0</span></div>
+    <div id="flows"></div>
+    <p id="routeNote" class="caption"></p>
+  </section>
+  <section id="outcome" class="box" aria-live="polite" aria-atomic="true">
+    <div><p class="kicker">Derivación en el cálculo elegido</p>
+      <h2 id="summary"></h2><p id="detail"></p></div>
+    <div class="results">
+      <div class="result"><span>@0 p ∧ @0 q</span><span id="article"></span></div>
+      <div class="result"><span>¬@0 p</span><span id="objection"></span></div>
+      <div class="result"><span>(@0 p ∧ @0 q) ∧ ¬@0 p</span><span id="joint"></span></div>
+    </div>
+  </section>
+</div>
+<section class="test" aria-labelledby="test">
+  <h2 id="test">¿Qué queda en las fuentes?</h2>
+  <div class="smallgrid">
+    <div class="stat"><span>@B p</span><span class="flag" id="pB"></span></div>
+    <div class="stat"><span>¬@A p</span><span class="flag" id="nA"></span></div>
+    <div class="stat"><span>¬@0 q</span><span class="flag" id="nq0"></span></div>
+    <div class="stat"><span>¬@A p ∨ @B p</span><span class="flag" id="extra"></span></div>
+    <div class="stat"><span>◇p ∧ ◇¬p</span><span class="flag" id="coexist"></span></div>
+    <div class="stat"><span>¬(◇p ∧ ◇¬p)</span><span class="flag" id="absence"></span></div>
+  </div>
+  <p class="info" id="sourceNote"></p>
+</section>
+<details id="proof"><summary>Ver el árbol completo de recepción con las tres premisas</summary>
+  <p class="info">El árbol fijo se lee de las hojas a la raíz. Cada paso está tipado en Lean. Los índices de premisa comienzan en cero.</p>
+  <pre id="tree"></pre>
+</details>
+<div class="end">
+  <p><strong>Alcance.</strong> «Se deriva» significa que existe una prueba en el cálculo seleccionado. «No se deriva» indica que se ha demostrado su ausencia. La recepción en 0 recoge informes. La igualdad de las clases de máquinas sin oráculo sigue abierta.</p>
+  <p><strong>Verificación de los datos</strong><br><code>Reduction.Experiment.answer_spec</code><br><code>Reduction.Experiment.modality_checked</code></p>
+</div>
+</main>
+<script type="text/plain" id="answers">
+mode	p	q	b	modal	dp	dq	dn	p0	q0	n0	article	joint	pB	nq0	coexist	absence	extra	nA
+base	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+base	0	0	1	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+base	0	1	0	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+base	0	1	1	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+base	1	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+base	1	0	1	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+base	1	1	0	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+base	1	1	1	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+denial	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	1	1	0
+denial	0	0	1	1	0	0	1	0	0	0	0	0	0	0	0	1	1	0
+denial	0	1	0	1	0	1	0	0	0	0	0	0	0	0	0	1	1	0
+denial	0	1	1	1	0	1	1	0	0	0	0	0	0	0	0	1	1	0
+denial	1	0	0	1	1	0	0	0	0	0	0	0	0	0	0	1	1	0
+denial	1	0	1	1	1	0	1	0	0	0	0	0	0	0	1	1	1	0
+denial	1	1	0	1	1	1	0	0	0	0	0	0	0	0	0	1	1	0
+denial	1	1	1	1	1	1	1	0	0	0	0	0	0	0	1	1	1	0
+reports	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+reports	0	0	1	1	0	0	1	0	0	1	0	0	0	0	0	0	0	0
+reports	0	1	0	1	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+reports	0	1	1	1	0	1	1	0	1	1	0	0	0	0	0	0	0	0
+reports	1	0	0	1	1	0	0	1	0	0	0	0	0	0	0	0	0	0
+reports	1	0	1	1	1	0	1	1	0	1	0	0	0	0	1	0	0	0
+reports	1	1	0	1	1	1	0	1	1	0	1	0	0	0	0	0	0	0
+reports	1	1	1	1	1	1	1	1	1	1	1	1	0	0	1	0	0	0
+inbox	0	0	0	1	0	0	0	0	0	0	0	0	0	0	0	1	1	0
+inbox	0	0	1	1	0	0	1	0	0	1	0	0	0	0	0	1	1	0
+inbox	0	1	0	1	0	1	0	0	1	0	0	0	0	0	0	1	1	0
+inbox	0	1	1	1	0	1	1	0	1	1	0	0	0	0	0	1	1	0
+inbox	1	0	0	1	1	0	0	1	0	0	0	0	0	0	0	1	1	0
+inbox	1	0	1	1	1	0	1	1	0	1	0	0	0	0	1	1	1	0
+inbox	1	1	0	1	1	1	0	1	1	0	1	0	0	0	0	1	1	0
+inbox	1	1	1	1	1	1	1	1	1	1	1	1	0	0	1	1	1	0
+uniform	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+uniform	0	0	1	0	0	0	1	0	0	1	0	0	0	0	0	1	1	1
+uniform	0	1	0	0	0	1	0	0	1	0	0	0	0	0	0	0	0	0
+uniform	0	1	1	0	0	1	1	0	1	1	0	0	0	0	0	1	1	1
+uniform	1	0	0	0	1	0	0	1	0	0	0	0	1	0	0	1	1	0
+uniform	1	0	1	0	1	0	1	1	0	1	0	0	1	0	1	1	1	1
+uniform	1	1	0	0	1	1	0	1	1	0	1	0	1	0	0	1	1	0
+uniform	1	1	1	0	1	1	1	1	1	1	1	1	1	0	1	1	1	1
+</script>
+<script type="text/plain" id="fulltree">
+((@0 p ∧ @0 q) ∧ ¬@0 p)  [conjunción]
+├─ (@0 p ∧ @0 q)  [conjunción]
+│  ├─ @0 p  [recepción en 0]
+│  │  └─ ◇p  [posibilidad]
+│  │     └─ @A p  [premisa 1]
+│  └─ @0 q  [recepción en 0]
+│     └─ ◇q  [posibilidad]
+│        └─ @A q  [premisa 0]
+└─ ¬@0 p  [sacar ¬ de @]
+   └─ @0 ¬p  [recepción en 0]
+      └─ ◇¬p  [posibilidad]
+         └─ @B ¬p  [introducir ¬ tras @]
+            └─ ¬@B p  [premisa 2]
+
+Índices de las hojas [1, 0, 2]
+Recepciones en 0 por la conclusión del artículo  2
+Recepciones en 0 por la objeción                 1
+</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const rows=el('answers').textContent.trim().split('\n').map(r=>r.split('\t'));
+const header=rows.shift();
+const data=rows.map(r=>Object.fromEntries(header.map((name,i)=>[name,i ? r[i]==='1' : r[i]])));
+const descriptions={
+  base:"Los marcos son arbitrarios. Nombrar un mundo no garantiza que se pueda llegar a él desde el punto de evaluación.",
+  denial:"Un informe en 0 se propaga a todos los mundos. La negación interna de la coexistencia se deriva para cualquier fórmula. Falta el paso de regreso a 0.",
+  reports:"Cada mundo es accesible. Un informe posible se recibe en 0. Las dos fuentes conservan sus propias respuestas.",
+  inbox:"Se reciben informes en 0 y se añade la negación interna de la coexistencia para cada fórmula. Esto afecta a los signos posibles en A y B.",
+  uniform:"Todos los mundos tienen el mismo valor para cada fórmula. Se pueden intercambiar A, B y 0. Ser posible equivale a ser actual."
+};
+const sources=[
+  ['p','@A p','◇p','@0 p','dp','p0','1','Igualdad de P y NP en A'],
+  ['q','@A q','◇q','@0 q','dq','q0','0','Igualdad de P y PSPACE en A'],
+  ['b','¬@B p','◇¬p','¬@0 p','dn','n0','2','Objeción a la igualdad de P y NP en B']
+];
+function make(tag, cls, text){
+  const node=document.createElement(tag);
+  node.className=cls;
+  if(text !== undefined) node.textContent=text;
+  return node;
+}
+function arrow(){
+  const a=make('span','arrow');
+  a.setAttribute('aria-hidden','true');
+  return a;
+}
+function stop(formula){
+  const n=make('div','node');
+  n.append(make('span','',formula),make('small',''));
+  return n;
+}
+const line=sources.map(([key,first,second,third,pos,zero,idx,title])=>{
+  const group=make('div','grid flow'+(key==='b'?' objection':''));
+  const label=make('label','source');
+  const input=make('input','');
+  input.type='checkbox';
+  input.id='source-'+key;
+  input.checked=true;
+  input.setAttribute('aria-label','Premisa '+idx+'. '+title);
+  label.append(input,make('span','',first),make('span','ref','['+idx+']'));
+  const a=arrow(), b=arrow(), dia=stop(second), dest=stop(third);
+  group.append(label,a,dia,b,dest);
+  el('flows').append(group);
+  return {key,pos,zero,input,label,a,b,dia,dest};
+});
+function status(id,value){
+  el(id).textContent=value?'Se deriva':'No se deriva';
+  el(id).classList.toggle('ok',value);
+}
+function update(){
+  const mode=document.querySelector('[name=mode]:checked').value;
+  const r=data.find(row=>row.mode===mode && line.every(l=>row[l.key]===l.input.checked));
+  if(!r) throw new Error("Selección ausente en los datos de Lean");
+  el('description').textContent=descriptions[mode];
+  el('modality').textContent=r.modal?'Modalidad genuina':'Modalidad colapsada';
+  el('modality').classList.toggle('closed',!r.modal);
+  for(const l of line){
+    l.label.classList.toggle('off',!r[l.key]);
+    for(const [node,a,key] of [[l.dia,l.a,l.pos],[l.dest,l.b,l.zero]]){
+      node.classList.toggle('off',!r[key]);
+      a.classList.toggle('off',!r[key]);
+      node.querySelector('small').textContent=r[key]?'Se deriva':'No se deriva';
+    }
+  }
+  el('routeNote').textContent=({
+    base:'La posibilidad requiere accesibilidad. Aquí un marco con el punto de evaluación aislado impide dar ese paso.',
+    denial:'El trazo cortado indica dónde deja de seguirse la fórmula. La regla desde 0 tiene la dirección contraria a la recepción.',
+    reports:'La objeción sigue la misma ruta que las igualdades. El primer paso usa que ¬@B p y @B ¬p tienen el mismo valor.',
+    inbox:'Se aplica la misma recepción que en el cálculo más simple. El esquema adicional se aprecia en las fórmulas de abajo.',
+    uniform:'En este cálculo también se puede pasar directamente de una fuente a otra. Las columnas muestran qué fórmulas son derivables.'
+  })[mode];
+  const t=(title,detail)=>{el('summary').textContent=title;el('detail').textContent=detail};
+  if(r.joint){
+    t('La conclusión y la objeción',r.pB?'También se deriva la igualdad en B. La objeción a q en 0 sigue sin derivarse.':'En 0 se conservan los dos signos de p. La igualdad en B sigue sin derivarse.');
+  }else if(r.article){
+    t('La conclusión del artículo','Los informes de A bastan para las dos igualdades. Falta la objeción procedente de B.');
+  }else if(r.p0 && r.n0){
+    t('Ambos signos para p','Los dos testimonios sobre p llegan a 0. Sin el de q, falta una igualdad de la conclusión.');
+  }else if(r.n0){
+    t('Se deriva la objeción',r.q0?'También se recibe el informe sobre q. Falta el apoyo a p en 0.':'El testimonio de B permite objetar la igualdad en 0.');
+  }else if(r.p0 || r.q0){
+    t('Una sola igualdad',r.p0?'Se recibe el informe sobre p. Falta el de q.':'Se recibe el informe sobre q. Falta el de p.');
+  }else if(!r.p && !r.q && !r.b){
+    t('Sin premisas activas','No se deriva ninguna de las tres afirmaciones en 0. Puedes activar las premisas una a una.');
+  }else{
+    t('Sin transferencia a 0',mode==='base'?'Las premisas indican qué ocurre en sus fuentes. El marco no asegura acceso a ellas.':'Hay información posible. En este cálculo las reglas no la traen de vuelta a 0.');
+  }
+  for(const k of ['article','joint','pB','nA','nq0','extra','coexist','absence'])status(k,r[k]);
+  status('objection',r.n0);
+  el('sourceNote').textContent=r.extra && !r.nA && !r.pB
+    ? 'Se deriva la disyunción ¬@A p ∨ @B p. Ninguno de sus miembros se deriva por separado. Con las tres premisas, al menos una fuente debe admitir ambos signos.'
+    : r.extra
+    ? 'Los valores coinciden entre mundos. Una igualdad en A puede trasladarse a B y una objeción en B puede trasladarse a A.'
+    : mode==='reports'
+    ? 'La recepción permite conservar los signos originales de A y B. La coexistencia de testimonios opuestos es compatible con mantener distintas las fuentes.'
+    : 'Los resultados se refieren a todas las interpretaciones del cálculo que satisfacen las premisas activas.';
+}
+el('tree').textContent=el('fulltree').textContent.trim();
+document.querySelectorAll('input').forEach(input=>input.addEventListener('change',update));
+el('reset').addEventListener('click',()=>{line.forEach(l=>l.input.checked=true);update()});
+update();
+</script>
+</body>
+</html>

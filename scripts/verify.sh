@@ -22,6 +22,7 @@ if Path('.lake/arbol.txt').read_text(encoding='utf-8') not in Path('docs/Derivac
 PY
 lake env lean --run scripts/Compare.lean > .lake/calculos.tsv
 diff --unified docs/calculos.tsv .lake/calculos.tsv
+python3 scripts/compare.py
 lake env lean --run scripts/Models.lean > .lake/modelos.txt
 python3 scripts/table.py
 lake env leanchecker --verbose Audit
