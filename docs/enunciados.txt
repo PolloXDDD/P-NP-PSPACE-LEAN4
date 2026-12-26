@@ -1,3 +1,16 @@
+Audit.Reduction.reports_with_sources :
+  Modal.System Modal.Reports.Derives ∧
+    Modal.DistinguishesPossibility Modal.Reports.Derives ∧
+      Modal.Reports.Derives Argument.premises Argument.goal ∧
+        Modal.Reports.Derives Argument.premises (Argument.separation Modal.World.ordinary Argument.Comparison.np) ∧
+          Modal.Reports.Derives Argument.premises Reduction.Inbox.joint ∧
+            ¬Modal.Reports.Derives Argument.premises (Argument.equality Modal.World.B Argument.Comparison.np) ∧
+              Modal.SoundIn Modal.Reports.Derives Reception.received ∧
+                (∀ (c : Argument.Comparison),
+                    Reception.received.val QBF.A c = Modal.Value.yes ∧
+                      Reception.received.val Separation.B c = Modal.Value.no ∧
+                        Reception.received.val Machine.empty c = Modal.Value.both) ∧
+                  ¬Modal.SoundIn Modal.Reports.Derives Article.concrete
 Audit.Reduction.explicit_report :
   Modal.System Reduction.Inbox.Derives ∧
     Modal.DistinguishesPossibility Reduction.Inbox.Derives ∧
@@ -112,6 +125,39 @@ Audit.Reduction.Inbox.delivery_price (c : Argument.Comparison) :
     (Modal.ValidIn Article.concrete [(Modal.Formula.atom c).neg.dia] (Argument.separation Modal.World.ordinary c) ↔
       ¬Article.comparisonAt Machine.empty c)
 Audit.Reduction.Inbox.no_concrete_delivery : ¬Reduction.Inbox.Delivery Article.concrete
+Audit.Reduction.Sources.existential_iff {W α : Type} {M : Modal.Model W α} (hu : Modal.Universal M.toFrame)
+  (hd : Modal.Pool.Distinct M.toFrame) : Reduction.Sources.ExistentialLaw M ↔ Modal.Reports.generated M
+Audit.Reduction.Sources.one_source_both {W α : Type} {M : Modal.Model W α} (hu : Modal.Universal M.toFrame) (w : W)
+  (p : Modal.Formula α) (ha : Modal.Holds M (M.name Modal.World.A) p) (hb : Modal.Against M (M.name Modal.World.B) p)
+  (h : Modal.Holds M w (Reduction.Barrier.absence p)) :
+  Modal.eval M (M.name Modal.World.A) p = Modal.Value.both ∨ Modal.eval M (M.name Modal.World.B) p = Modal.Value.both
+Audit.Reduction.Sources.in_inbox {W : Type} {N : Modal.Model W Argument.Comparison} {w : W}
+  (hn : Reduction.Inbox.models N) (hm : Modal.Models N w Argument.premises)
+  (h : ¬Modal.Holds N w (Argument.equality Modal.World.B Argument.Comparison.np)) :
+  N.val (N.name Modal.World.A) Argument.Comparison.np = Modal.Value.both
+Audit.Reduction.Sources.disjunction_only :
+  Reduction.Inbox.Derives Argument.premises (Reduction.Sources.extra (Modal.Formula.atom Argument.Comparison.np)) ∧
+    ¬Reduction.Inbox.Derives Argument.premises (Argument.separation Modal.World.A Argument.Comparison.np) ∧
+      ¬Reduction.Inbox.Derives Argument.premises (Argument.equality Modal.World.B Argument.Comparison.np)
+Audit.Reduction.Sources.actual_reports (c : Argument.Comparison) (O : Machine.Oracle) :
+  Reduction.Sources.ExistentialLaw Reception.received ∧
+    Modal.Holds Reception.received O Reduction.Inbox.joint ∧
+      Reception.received.val Machine.empty c = Modal.Value.both ∧
+        Reception.received.val QBF.A c = Modal.Value.yes ∧
+          Reception.received.val Separation.B c = Modal.Value.no ∧
+            ¬Modal.Holds Reception.received O (Reduction.Sources.extra (Modal.Formula.atom c)) ∧
+              ¬Modal.Holds Reception.received O (Reduction.Barrier.absence (Modal.Formula.atom c))
+Audit.Reduction.Sources.reception_alone :
+  Modal.SoundIn Modal.Reports.Derives Reception.received ∧
+    ¬Modal.SoundIn Reduction.Inbox.Derives Reception.received ∧
+      ¬Modal.Reports.Derives Argument.premises (Reduction.Sources.extra (Modal.Formula.atom Argument.Comparison.np)) ∧
+        ¬Modal.Reports.Derives Argument.premises (Reduction.Barrier.absence (Modal.Formula.atom Argument.Comparison.np))
+Audit.Reduction.Experiment.answer_spec (m : Reduction.Experiment.Mode) (x : Reduction.Experiment.Switches)
+  (t : Reduction.Experiment.Target) :
+  Reduction.Experiment.answer m x t = true ↔
+    Reduction.Experiment.calculus m (Reduction.Experiment.selected x) (Reduction.Experiment.formula t)
+Audit.Reduction.Experiment.modality_checked (m : Reduction.Experiment.Mode) :
+  Modal.DistinguishesPossibility (Reduction.Experiment.calculus m) ↔ m ≠ Reduction.Experiment.Mode.uniform
 Audit.Reduction.erasure_tasks :
   (∀ (k : Nat),
       Machine.NPWith (Transfer.tail Separation.B k) (Reduction.U Separation.B) ∧

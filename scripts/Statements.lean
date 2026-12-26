@@ -4,6 +4,7 @@ import Audit
 open Audit
 
 -- Reducción principal y lecturas de la barrera
+#check Reduction.reports_with_sources
 #check Reduction.explicit_report
 #check Reduction.main_reduction
 #check Reduction.absence_audit
@@ -21,6 +22,14 @@ open Audit
 #check Reduction.Inbox.no_explosion_after_delivery
 #check Reduction.Inbox.delivery_price
 #check Reduction.Inbox.no_concrete_delivery
+#check Reduction.Sources.existential_iff
+#check Reduction.Sources.one_source_both
+#check Reduction.Sources.in_inbox
+#check Reduction.Sources.disjunction_only
+#check Reduction.Sources.actual_reports
+#check Reduction.Sources.reception_alone
+#check Reduction.Experiment.answer_spec
+#check Reduction.Experiment.modality_checked
 #check Reduction.erasure_tasks
 #check Reduction.simulation_audit
 #check Reduction.positive_controls

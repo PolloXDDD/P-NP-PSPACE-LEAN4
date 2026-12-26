@@ -20,6 +20,8 @@ from pathlib import Path
 if Path('.lake/arbol.txt').read_text(encoding='utf-8') not in Path('docs/Derivacion.md').read_text(encoding='utf-8'):
     raise SystemExit("El árbol de la guía no coincide con la derivación de Lean.")
 PY
+lake env lean --run scripts/Compare.lean > .lake/calculos.tsv
+diff --unified docs/calculos.tsv .lake/calculos.tsv
 lake env lean --run scripts/Models.lean > .lake/modelos.txt
 python3 scripts/table.py
 lake env leanchecker --verbose Audit

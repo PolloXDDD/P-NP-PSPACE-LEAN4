@@ -1042,6 +1042,32 @@ import Audit
 #print axioms Audit.Reduction.Dual.reverse_order
 #print axioms Audit.Reduction.Dual.generated_iff
 
+-- Audit/Reduction/Experiment.lean
+#print axioms Audit.Reduction.Experiment.adequate
+#print axioms Audit.Reduction.Experiment.denials
+#print axioms Audit.Reduction.Experiment.receives
+#print axioms Audit.Reduction.Experiment.common
+#print axioms Audit.Reduction.Experiment.atName_spec
+#print axioms Audit.Reduction.Experiment.all_selected
+#print axioms Audit.Reduction.Experiment.selected_iff
+#print axioms Audit.Reduction.Experiment.shrink
+#print axioms Audit.Reduction.Experiment.omitted
+#print axioms Audit.Reduction.Experiment.isolated_ok
+#print axioms Audit.Reduction.Experiment.possibility
+#print axioms Audit.Reduction.Experiment.at_zero
+#print axioms Audit.Reduction.Experiment.low_model
+#print axioms Audit.Reduction.Experiment.at_B
+#print axioms Audit.Reduction.Experiment.no_neg_q
+#print axioms Audit.Reduction.Experiment.conjunction
+#print axioms Audit.Reduction.Experiment.split_model
+#print axioms Audit.Reduction.Experiment.uniform_absence
+#print axioms Audit.Reduction.Experiment.absence_checked
+#print axioms Audit.Reduction.Experiment.modality_checked
+#print axioms Audit.Reduction.Experiment.extra_checked
+#print axioms Audit.Reduction.Experiment.high_out_model
+#print axioms Audit.Reduction.Experiment.against_A
+#print axioms Audit.Reduction.Experiment.answer_spec
+
 -- Audit/Reduction/Invariant.lean
 #print axioms Audit.Reduction.Global.homogeneous
 #print axioms Audit.Reduction.Global.dia_value
@@ -1064,6 +1090,7 @@ import Audit
 #print axioms Audit.Reduction.Global.hypothetical_reduction
 
 -- Audit/Reduction/Main.lean
+#print axioms Audit.Reduction.reports_with_sources
 #print axioms Audit.Reduction.explicit_report
 #print axioms Audit.Reduction.main_reduction
 #print axioms Audit.Reduction.erasure_tasks
@@ -1184,6 +1211,17 @@ import Audit
 #print axioms Audit.Reduction.gap_possible
 #print axioms Audit.Reduction.designated_laws
 #print axioms Audit.Reduction.material_no_transfer
+
+-- Audit/Reduction/Sources.lean
+#print axioms Audit.Reduction.Sources.existential_iff
+#print axioms Audit.Reduction.Sources.additional_sign
+#print axioms Audit.Reduction.Sources.one_source_both
+#print axioms Audit.Reduction.Sources.in_inbox
+#print axioms Audit.Reduction.Sources.extra_inbox
+#print axioms Audit.Reduction.Sources.high_model
+#print axioms Audit.Reduction.Sources.disjunction_only
+#print axioms Audit.Reduction.Sources.actual_reports
+#print axioms Audit.Reduction.Sources.reception_alone
 
 -- Audit/Reduction/Steps.lean
 #print axioms Audit.Reduction.Inbox.delivery_iff

@@ -9,5 +9,6 @@ La rama `audit/relativization` conserva el avance de la auditoría. El README pr
 - Los dos cálculos sintácticos, su corrección y completitud, el análisis de sistemas desconocidos, los criterios por clase y los enunciados también se han verificado.
 - El [árbol tipado](../Audit/Reduction/Derivation.lean) exhibe las derivaciones de los dos signos y demuestra que no se obtiene la igualdad en B, aun con la contradicción explícita.
 - La [derivación](Derivacion.md) se reproduce con `lake env lean --run scripts/Proof.lean`. Se verificaron los mínimos del árbol y las premisas necesarias y suficientes en el cálculo completo.
-- Quedan pendientes los nuevos ejemplos, las tablas, la documentación y los informes de comprobación desde una copia limpia. Los registros antiguos de `compilacion.txt` y `lake-check.json` corresponden a la versión anterior.
+- La [tabla de cinco cálculos y ocho subconjuntos](calculos.tsv) se imprime con `lake env lean --run scripts/Compare.lean`. La corrección de 14 respuestas en cada caso se prueba en [Experiment](../Audit/Reduction/Experiment.lean). [Sources](../Audit/Reduction/Sources.lean) estudia las consecuencias de conservar intactas las dos fuentes.
+- Quedan pendientes los nuevos ejemplos, el visor, la documentación y los informes de comprobación desde una copia limpia. Los registros antiguos de `compilacion.txt` y `lake-check.json` corresponden a la versión anterior.
 - Las afirmaciones ordinarias P frente a NP y P frente a PSPACE siguen abiertas.

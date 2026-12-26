@@ -1,4 +1,4 @@
-import Audit.Reduction.Provenance
+import Audit.Reduction.Experiment
 import Audit.Reduction.Unknown
 import Audit.Reduction.Maps
 import Audit.Transfer.Criteria
@@ -14,6 +14,23 @@ hipotético de validez en la interpretación computacional.
 -/
 namespace Audit.Reduction
 open Machine QBF Separation Argument Article Results Modal
+
+/-- El sistema más simple que realiza el árbol mantiene intactos
+los valores de A y B sobre los oráculos de la construcción. -/
+theorem reports_with_sources :
+    System (Reports.Derives (α := Comparison)) ∧ DistinguishesPossibility (Reports.Derives (α := Comparison)) ∧
+    Reports.Derives premises goal ∧ Reports.Derives premises (separation .ordinary .np) ∧
+    Reports.Derives premises Inbox.joint ∧ ¬ Reports.Derives premises (equality .B .np) ∧
+    SoundIn Reports.Derives Reception.received ∧
+    (∀ c, Reception.received.val A c = .yes ∧ Reception.received.val B c = .no ∧
+      Reception.received.val empty c = .both) ∧
+    ¬ SoundIn Reports.Derives concrete := by
+  obtain ⟨hs,hp,_,_,hb,hn⟩ := Reports.syntactic_witness
+  refine ⟨hs,hp,Inbox.articleTree.reports,Inbox.objectionTree.reports,Inbox.jointTree.reports,
+    hb,Sources.reception_alone.1,?_,hn⟩
+  intro c
+  obtain ⟨_,_,h0,ha,hb,_,_⟩ := Sources.actual_reports c empty
+  exact ⟨ha,hb,h0⟩
 
 /-- La versión con modalidad genuina reúne ambas derivaciones. El
 último punto separa su semántica de la lectura ordinaria de las clases. -/
