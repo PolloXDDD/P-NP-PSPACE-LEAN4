@@ -248,6 +248,147 @@ import Audit
 #print axioms Audit.Compiler.Can.eqBool
 #print axioms Audit.Compiler.Can.take
 
+-- Audit/Hardness/Actions.lean
+#print axioms Audit.Hardness.eval_assign
+#print axioms Audit.Hardness.eval_copy
+#print axioms Audit.Hardness.eval_setBits
+#print axioms Audit.Hardness.scope_assign
+#print axioms Audit.Hardness.scope_copy
+#print axioms Audit.Hardness.scope_setBits
+#print axioms Audit.Hardness.field_end
+#print axioms Audit.Hardness.field_pop
+#print axioms Audit.Hardness.field_push
+#print axioms Audit.Hardness.eval_shifted
+#print axioms Audit.Hardness.scope_shifted
+#print axioms Audit.Hardness.eval_action
+#print axioms Audit.Hardness.scope_action
+#print axioms Audit.Hardness.eval_update
+#print axioms Audit.Hardness.scope_update
+
+-- Audit/Hardness/Blocks.lean
+#print axioms Audit.Hardness.tab_length
+#print axioms Audit.Hardness.tab_bit
+#print axioms Audit.Hardness.bit_append_left
+#print axioms Audit.Hardness.bit_append_right
+#print axioms Audit.Hardness.contains_tab
+#print axioms Audit.Hardness.contains_append
+#print axioms Audit.Hardness.Contains.extend
+#print axioms Audit.Hardness.contains_new
+#print axioms Audit.Hardness.contains_extension
+#print axioms Audit.Hardness.same_of_contains
+#print axioms Audit.Hardness.Same.transfer
+#print axioms Audit.Hardness.block_pos
+#print axioms Audit.Hardness.stack_length
+#print axioms Audit.Hardness.serial_length
+#print axioms Audit.Hardness.rep_iff
+#print axioms Audit.Hardness.stack_iff
+#print axioms Audit.Hardness.out_bit
+
+-- Audit/Hardness/Build.lean
+#print axioms Audit.Hardness.write_append
+#print axioms Audit.Hardness.write_front
+#print axioms Audit.Hardness.write_var
+#print axioms Audit.Hardness.conj_width
+#print axioms Audit.Hardness.build_var
+#print axioms Audit.Hardness.build_literal
+#print axioms Audit.Hardness.build_neg
+#print axioms Audit.Hardness.build_conj
+#print axioms Audit.Hardness.build_disj
+#print axioms Audit.Hardness.build_equalBit
+#print axioms Audit.Hardness.build_mux
+#print axioms Audit.Hardness.chain_width
+#print axioms Audit.Hardness.build_chain
+#print axioms Audit.Hardness.build_every
+
+-- Audit/Hardness/BuildReach.lean
+#print axioms Audit.Hardness.build_link
+#print axioms Audit.Hardness.next_eq
+#print axioms Audit.Hardness.bottomUp_eq
+#print axioms Audit.Hardness.build_reach
+#print axioms Audit.Hardness.build_tab
+#print axioms Audit.Hardness.build_stack
+#print axioms Audit.Hardness.build_start
+#print axioms Audit.Hardness.build_matrix
+#print axioms Audit.Hardness.build_rounds
+#print axioms Audit.Hardness.build_quantifiers
+#print axioms Audit.Hardness.build_instance
+#print axioms Audit.Hardness.build_reduce
+
+-- Audit/Hardness/BuildStep.lean
+#print axioms Audit.Hardness.build_assign
+#print axioms Audit.Hardness.build_copy
+#print axioms Audit.Hardness.build_setBits
+#print axioms Audit.Hardness.build_shift
+#print axioms Audit.Hardness.build_action
+#print axioms Audit.Hardness.build_control
+#print axioms Audit.Hardness.build_update
+#print axioms Audit.Hardness.build_pop
+#print axioms Audit.Hardness.build_instruction
+#print axioms Audit.Hardness.build_blockSize
+#print axioms Audit.Hardness.build_dispatch
+#print axioms Audit.Hardness.build_transition
+
+-- Audit/Hardness/Clock.lean
+#print axioms Audit.Hardness.mem_words
+#print axioms Audit.Hardness.mem_shortWords
+#print axioms Audit.Hardness.short_count
+#print axioms Audit.Hardness.flat_count
+#print axioms Audit.Hardness.live_bound
+#print axioms Audit.Hardness.mem_live
+#print axioms Audit.Hardness.later_halts
+#print axioms Audit.Hardness.cycle_halts
+#print axioms Audit.Hardness.space_clock
+
+-- Audit/Hardness/Link.lean
+#print axioms Audit.Hardness.Contains.unique
+#print axioms Audit.Hardness.scope_link
+#print axioms Audit.Hardness.extended_size
+#print axioms Audit.Hardness.flag_value
+#print axioms Audit.Hardness.copy_from
+#print axioms Audit.Hardness.link_spec
+#print axioms Audit.Hardness.fill_pair
+#print axioms Audit.Hardness.link_realizable
+
+-- Audit/Hardness/Logic.lean
+#print axioms Audit.Hardness.eval_lit
+#print axioms Audit.Hardness.eval_conj
+#print axioms Audit.Hardness.eval_equal
+#print axioms Audit.Hardness.eval_mux
+#print axioms Audit.Hardness.eval_every
+#print axioms Audit.Hardness.scope_lit
+#print axioms Audit.Hardness.scope_equal
+#print axioms Audit.Hardness.scope_mux
+#print axioms Audit.Hardness.scope_every
+#print axioms Audit.Hardness.scope_mono
+#print axioms Audit.Hardness.eval_append
+#print axioms Audit.Hardness.pull_conj
+#print axioms Audit.Hardness.exBlock_spec
+
+-- Audit/Hardness/Reach.lean
+#print axioms Audit.Hardness.round_length
+#print axioms Audit.Hardness.scope_reach
+#print axioms Audit.Hardness.checks_more
+#print axioms Audit.Hardness.checks_iff
+
+-- Audit/Hardness/Reduction.lean
+#print axioms Audit.Hardness.scope_conditions
+#print axioms Audit.Hardness.scope_matrix
+#print axioms Audit.Hardness.eval_conditions
+#print axioms Audit.Hardness.instance_iff
+#print axioms Audit.Hardness.instance_correct
+#print axioms Audit.Hardness.reduce_correct
+
+-- Audit/Hardness/Transition.lean
+#print axioms Audit.Hardness.eval_pop
+#print axioms Audit.Hardness.eval_instruction
+#print axioms Audit.Hardness.eval_stay
+#print axioms Audit.Hardness.eval_dispatch
+#print axioms Audit.Hardness.eval_transition
+#print axioms Audit.Hardness.scope_pop
+#print axioms Audit.Hardness.scope_instruction
+#print axioms Audit.Hardness.scope_dispatch
+#print axioms Audit.Hardness.scope_transition
+
 -- Audit/LP.lean
 #print axioms Audit.LP.Value.supports
 #print axioms Audit.LP.Value.flip_supports
@@ -361,6 +502,27 @@ import Audit
 #print axioms Audit.Machine.reduction_in_P
 #print axioms Audit.Machine.hard_lower
 #print axioms Audit.Machine.complete_lower
+
+-- Audit/Results.lean
+#print axioms Audit.Results.tqbf_hard
+#print axioms Audit.Results.tqbf_complete
+#print axioms Audit.Results.A_complete
+#print axioms Audit.Results.A_collapse
+#print axioms Audit.Results.A_chain
+#print axioms Audit.Results.relativized_barrier
+#print axioms Audit.Results.B_space_separates
+#print axioms Audit.Results.all_premises
+#print axioms Audit.Results.canonical_barrier
+#print axioms Audit.Results.positive_A
+#print axioms Audit.Results.negative_B
+#print axioms Audit.Results.no_uniform_transfer
+#print axioms Audit.Results.fixed_bridge_iff
+#print axioms Audit.Results.np_bridge_iff
+#print axioms Audit.Results.space_bridge_iff
+#print axioms Audit.Results.simulation_iff
+#print axioms Audit.Results.ordinary_iff_tqbf
+#print axioms Audit.Results.simulation_A_iff
+#print axioms Audit.Results.concrete_goals_iff
 
 -- Audit/SAT.lean
 #print axioms Audit.QBF.drain
