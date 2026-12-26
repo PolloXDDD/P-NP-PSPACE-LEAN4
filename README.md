@@ -42,7 +42,8 @@ Write `p` for P = NP, `q` for P = PSPACE and `@i` for evaluation at world `i`. I
 [`Inbox.optimal`](Audit/Reduction/Provenance.lean) proves that the joint tree needs at least three deliveries in the displayed fragment. The same file proves exactly which premises are necessary and sufficient in the full strengthened calculus. [`Sources.existential_iff`](Audit/Reduction/Sources.lean) identifies the principle behind the rule.
 
 $$
-\operatorname{Support}(0,\varphi)\iff \exists v\,\operatorname{Support}(v,\varphi).
+\mathrm{Support}(0,\varphi)\iff
+\exists v\,\mathrm{Support}(v,\varphi).
 $$
 
 ### What changes when the logic says “there is no barrier”?
