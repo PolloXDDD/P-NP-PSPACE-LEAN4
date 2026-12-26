@@ -6,3 +6,7 @@ import Audit.Classes
 import Audit.Reduction
 import Audit.QBF
 import Audit.SAT
+import Audit.Separation.Guess
+import Audit.Separation.Enumeration
+import Audit.Separation.Counting
+import Audit.Separation.Diagonal
