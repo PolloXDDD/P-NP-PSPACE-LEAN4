@@ -77,6 +77,11 @@ theorem oracle_spec (w : Word) : A w = true ↔ TQBF w := by
   classical
   simp [A]
 
+theorem nil_not_tqbf : ¬ TQBF [] := by
+  rintro ⟨_ | ⟨q, qs⟩, m, h, _⟩
+  · contradiction
+  · cases q <;> contradiction
+
 theorem oracle_language : language A = TQBF :=
   funext fun w => propext (oracle_spec w)
 

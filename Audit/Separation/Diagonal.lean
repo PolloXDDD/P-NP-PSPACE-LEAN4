@@ -107,7 +107,7 @@ theorem extend (s : Segment) (p : Plan) : ∃ t, Advances s t p := by
       simp [T, ha]
 
 noncomputable def stage : Nat → Segment
-  | 0 => ⟨0, empty⟩
+  | 0 => ⟨0, fun _ => true⟩  -- ε queda fijada para distinguir B de TQBF
   | i + 1 => Classical.choose (extend (stage i) (enumerate i))
 
 theorem stage_step (i : Nat) : Advances (stage i) (stage (i+1)) (enumerate i) := by
@@ -130,6 +130,8 @@ theorem stage_mono {i j : Nat} (h : i ≤ j) :
 
 /-- La etapa de índice |w| ya ha fijado la respuesta a w. -/
 noncomputable def B : Oracle := fun w => (stage w.length).table w
+
+theorem B_nil : B [] = true := rfl
 
 theorem B_agrees (i : Nat) : Agrees (stage i) B := by
   intro w hw

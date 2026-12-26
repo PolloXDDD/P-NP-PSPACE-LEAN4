@@ -10,3 +10,4 @@ import Audit.Separation.Guess
 import Audit.Separation.Enumeration
 import Audit.Separation.Counting
 import Audit.Separation.Diagonal
+import Audit.Article
