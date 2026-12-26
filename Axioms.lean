@@ -281,6 +281,61 @@ import Audit
 #print axioms Audit.Machine.reply_spec
 #print axioms Audit.Machine.different_runs
 
+-- Audit/QBF/MatrixSpace.lean
+#print axioms Audit.QBF.Reader.stack_bound
+#print axioms Audit.QBF.Reader.rank_decreases
+#print axioms Audit.QBF.Reader.width_bound
+#print axioms Audit.QBF.Reader.terminates
+#print axioms Audit.QBF.Reader.check_spec
+#print axioms Audit.QBF.Reader.can_check
+
+-- Audit/QBF/Prefix.lean
+#print axioms Audit.QBF.bits_roundtrip
+#print axioms Audit.QBF.put_eq_pack
+#print axioms Audit.QBF.strip_pack
+#print axioms Audit.QBF.strip_inv
+#print axioms Audit.QBF.strip_trace
+#print axioms Audit.QBF.can_strip
+#print axioms Audit.QBF.prefix_valid
+#print axioms Audit.QBF.prefix_recover
+
+-- Audit/QBF/Reader.lean
+#print axioms Audit.QBF.Reader.initial
+#print axioms Audit.QBF.Reader.terminal
+#print axioms Audit.QBF.Reader.need_var
+#print axioms Audit.QBF.Reader.need_neg
+#print axioms Audit.QBF.Reader.need_binary
+#print axioms Audit.QBF.Reader.index_more
+#print axioms Audit.QBF.Reader.index_end
+#print axioms Audit.QBF.Reader.invariant
+
+-- Audit/QBF/ReaderCode.lean
+#print axioms Audit.QBF.Reader.stack_width
+#print axioms Audit.QBF.Reader.can_parts
+#print axioms Audit.QBF.Reader.can_cursor
+#print axioms Audit.QBF.Reader.can_need
+#print axioms Audit.QBF.Reader.can_index
+#print axioms Audit.QBF.Reader.can_give
+#print axioms Audit.QBF.Reader.can_stack_empty
+#print axioms Audit.QBF.Reader.can_stack_tail
+#print axioms Audit.QBF.Reader.can_neg
+#print axioms Audit.QBF.Reader.can_left
+#print axioms Audit.QBF.Reader.can_right
+#print axioms Audit.QBF.Reader.can_read_need
+#print axioms Audit.QBF.Reader.can_read_index
+#print axioms Audit.QBF.Reader.can_read_give
+#print axioms Audit.QBF.Reader.can_read
+#print axioms Audit.QBF.Reader.can_active
+#print axioms Audit.QBF.Reader.can_result
+
+-- Audit/QBF/Space.lean
+#print axioms Audit.QBF.truthTree_spec
+#print axioms Audit.QBF.treeCheck_spec
+#print axioms Audit.QBF.treeCheck_space
+#print axioms Audit.QBF.tqbf_in_PSPACE
+#print axioms Audit.QBF.space_oracle_closed
+#print axioms Audit.QBF.np_A_upper
+
 -- Audit/QBF.lean
 #print axioms Audit.QBF.oracle_spec
 #print axioms Audit.QBF.nil_not_tqbf

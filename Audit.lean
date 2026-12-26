@@ -26,3 +26,8 @@ import Audit.Compiler.Simulation
 import Audit.Compiler.Words
 import Audit.Compiler.Tree
 import Audit.Compiler.Nondeterminism
+import Audit.QBF.Reader
+import Audit.QBF.ReaderCode
+import Audit.QBF.MatrixSpace
+import Audit.QBF.Prefix
+import Audit.QBF.Space
