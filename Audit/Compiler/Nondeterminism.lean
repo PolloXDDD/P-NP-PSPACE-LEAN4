@@ -49,10 +49,10 @@ theorem finite_paths (M : Program) (O : Oracle) (x : Word) (n : Nat) :
 def simulatePath (M : Program) (O : Oracle) (a : Word × Word) (i : Nat) :=
   run M O (pathOf a.2) (start a.1) i
 
-theorem can_simulatePath (M : Program) (O : Oracle) :
-    Can .space O (fun z : (Word × Word) × Nat => simulatePath M O z.1 z.2) := by
+theorem can_simulatePath_using {r : Resource} {R O : Oracle} (hO : Can r R O) (M : Program) :
+    Can r R (fun z : (Word × Word) × Nat => simulatePath M O z.1 z.2) := by
   refine can_recurse (simulatePath M O) (can_start.comp can_fst)
-    (can_step can_query M (can_fst.snd.atD can_snd.fst) can_snd.snd)
+    (can_step hO M (can_fst.snd.atD can_snd.fst) can_snd.snd)
     ?_ (num (2 * cap M) + 2 * arg + 7) ?_
   · intro a i
     exact run_succ M O (pathOf a.2) (start a.1) i
@@ -62,6 +62,10 @@ theorem can_simulatePath (M : Program) (O : Oracle) :
     have hs : space (run M O (pathOf w) (start x) i) ≤ x.length + i := space_run ..
     have hp := run_pc M O x (pathOf w) i
     omega
+
+theorem can_simulatePath (M : Program) (O : Oracle) :
+    Can .space O (fun z : (Word × Word) × Nat => simulatePath M O z.1 z.2) :=
+  can_simulatePath_using can_query M
 
 theorem NP_subset_PSPACE (O : Oracle) : Included (NPWith O) (PSPACEWith O) := by
   rintro L ⟨M, p, h⟩

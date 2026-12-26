@@ -25,7 +25,8 @@ def Side.instr : Side → Bool → Nat → Instr
   | .x => .pushX
   | .y => .pushY
 
-inductive Test where | x | y | query
+/-- La prueba constante negativa permite compilar las consultas a 0 como saltos. -/
+inductive Test where | x | y | query | negative
 
 def Test.read (O : Oracle) : Test → Tapes → Option Bool × Tapes
   | .x, ⟨[], ys⟩ => (none, ⟨[], ys⟩)
@@ -33,17 +34,20 @@ def Test.read (O : Oracle) : Test → Tapes → Option Bool × Tapes
   | .y, ⟨xs, []⟩ => (none, ⟨xs, []⟩)
   | .y, ⟨xs, b :: ys⟩ => (some b, ⟨xs, ys⟩)
   | .query, s => (some (O s.x), s)
+  | .negative, s => (some false, s)
 
 def Test.instr (t : Test) (k : Option Bool → Nat) : Instr :=
   match t with
   | .x => .popX (k none) (k (some false)) (k (some true))
   | .y => .popY (k none) (k (some false)) (k (some true))
   | .query => .ask (k (some false)) (k (some true))
+  | .negative => .jump (k (some false))
 
 theorem test_step (O : Oracle) (t : Test) (s : Tapes) (k : Option Bool → Nat) (pc : Nat) :
     execute O false (s.atPC pc) (t.instr k) =
     (t.read O s).2.atPC (k (t.read O s).1) := by
   cases t with
+  | negative => rfl
   | query =>
     change {s.atPC pc with pc := if O s.x then k (some true) else k (some false)} =
       s.atPC (k (some (O s.x)))

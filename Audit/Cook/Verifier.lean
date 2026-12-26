@@ -21,6 +21,7 @@ theorem safe_test {p : Nat} (t : Test) (k : Option Bool → Nat) (h : ∀ o, p �
   · exact ⟨h _,h _,h _⟩
   · exact ⟨h _,h _,h _⟩
   · exact ⟨h _,h _⟩
+  · exact h _
 
 theorem Clean.append {p : Nat} {M D : Program} (h : Clean p M) (k : Clean p D) :
     Clean p (M++D) := by

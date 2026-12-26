@@ -1,8 +1,7 @@
-import Audit.Verdict
-import Audit.Examples
+import Audit.Reduction.Main
 
 /-!
-Auditoría de la relativización en lógica modal paraconsistente.
-Puntos de entrada en Audit.Verdict, Audit.Arbitrary y Audit.Reception.
-La guía de lectura y las instrucciones de reproducción están en README.md.
+Lean 4 audit of relativization in paraconsistent modal logic.
+Start with Audit.Reduction.main_reduction, Audit.Reduction.erasure_tasks
+and Audit.Verdict.modal_audit. See README.md for the verification commands.
 -/

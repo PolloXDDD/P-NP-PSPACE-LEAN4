@@ -61,13 +61,14 @@ theorem generated_iff (hu : Universal M.toFrame) (hd : Pool.Distinct M.toFrame) 
     · exact ⟨fun hp => ⟨w,Or.inl rfl,hp⟩,fun ⟨u,k,hp⟩ => (hh u k).1 hp⟩
     · exact ⟨fun hn => ⟨w,Or.inl rfl,hn⟩,fun ⟨u,k,hn⟩ => (hh u k).2 hn⟩
 
-theorem upwards (h : generated M) (w : W) (p : Formula α) :
-    Below (eval M w p) (eval M (M.name .ordinary) p) := by
-  have hr : M.rel w = M.rel (M.name .ordinary) := by
+theorem below_eval (h : Universal M.toFrame) {w v : W} (p : Formula α)
+    (hv : ∀ a, Below (M.val w a) (M.val v a)) :
+    Below (eval M w p) (eval M v p) := by
+  have hr : M.rel w = M.rel v := by
     funext u
-    exact propext ⟨fun _ => h.1 _ _,fun _ => h.1 _ _⟩
+    exact propext ⟨fun _ => h _ _,fun _ => h _ _⟩
   induction p with
-  | atom a => exact (generated_iff h.1 h.2.1).mp h w a
+  | atom a => exact hv a
   | neg p ih => exact ⟨ih.2,ih.1⟩
   | conj p q ih ik =>
     exact ⟨fun x => ⟨ih.1 x.1,ik.1 x.2⟩,fun x => Or.imp ih.2 ik.2 x⟩
@@ -75,6 +76,10 @@ theorem upwards (h : generated M) (w : W) (p : Formula α) :
     exact ⟨fun x => Or.imp ih.1 ik.1 x,fun x => ⟨ih.2 x.1,ik.2 x.2⟩⟩
   | atW => exact below_refl _
   | box | dia => rw [eval,eval,hr]; exact below_refl _
+
+theorem upwards (h : generated M) (w : W) (p : Formula α) :
+    Below (eval M w p) (eval M (M.name .ordinary) p) :=
+  below_eval h.1 p ((generated_iff h.1 h.2.1).mp h w)
 
 theorem stable : Stable (generated (α := α)) := by
   intro U M h σ

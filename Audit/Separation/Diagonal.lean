@@ -58,12 +58,36 @@ def Defeats (s : Segment) (p : Plan) : Prop :=
 def Advances (s t : Segment) (p : Plan) : Prop :=
   s.limit < t.limit ∧ Agrees s t.table ∧ Defeats t p
 
-/-- Una máquina determinista no puede distinguir la respuesta alterada en
-una palabra que no apareció en la traza. El testigo no determinista sí. -/
-theorem extend (s : Segment) (p : Plan) : ∃ t, Advances s t p := by
-  obtain ⟨n, hn, hpow⟩ := fresh_length p.clock s.limit
-  let x : Word := List.replicate n false
-  have hx : x.length = n := List.length_replicate
+def ones (n : Nat) : Word := List.replicate n true
+
+theorem ones_length (n : Nat) : (ones n).length = n := List.length_replicate
+
+/-- Una etapa efectiva. Las consultas fuera de la tabla anterior reciben
+cero durante la simulación. Se modifica a lo sumo una respuesta. -/
+def advance (s : Segment) (p : Plan) : Segment :=
+  let n := fresh p.clock s.limit
+  let t := p.clock.eval n
+  let R : Oracle := fun w => if w.length ≤ s.limit then s.table w else false
+  ⟨n+t,fun w =>
+    if w.length = n ∧ w = missing (seen p.program R (ones n) t) n then
+      decide ((det p.program R (ones n) t).out ≠ some true)
+    else R w⟩
+
+/-- La nueva longitud y la derrota quedan fijadas antes de completar
+el oráculo. El enunciado señala exactamente la entrada unaria. -/
+def FailsAt (p : Plan) (O : Oracle) (n : Nat) : Prop :=
+  ¬ ((det p.program O (ones n) (p.clock.eval n)).out = some true ↔
+    ExistsLength O (ones n))
+
+theorem advance_spec (s : Segment) (p : Plan) :
+    let n := fresh p.clock s.limit
+    s.limit < n ∧ p.clock.eval n < 2 ^ n ∧ Agrees s (advance s p).table ∧
+      ∀ O, Agrees (advance s p) O → FailsAt p O n := by
+  let n := fresh p.clock s.limit
+  obtain ⟨hn,hpow⟩ := fresh_spec p.clock s.limit
+  change s.limit < n at hn
+  let x := ones n
+  have hx : x.length = n := ones_length n
   let t := p.clock.eval n
   let R : Oracle := fun w => if w.length ≤ s.limit then s.table w else false
   let trace := seen p.program R x t
@@ -71,10 +95,12 @@ theorem extend (s : Segment) (p : Plan) : ∃ t, Advances s t p := by
     unfold trace
     rw [seen_size]
     exact hpow
-  obtain ⟨u, hu, hmiss⟩ := missing_word trace n hsize
+  let u := missing trace n
+  have hu : u.length = n := (missing_spec trace n hsize).1
+  have hmiss : u ∉ trace := (missing_spec trace n hsize).2
   let answer := (det p.program R x t).out
-  let T : Oracle := fun w => if w = u then decide (answer ≠ some true) else R w
-  refine ⟨⟨n + t, T⟩, Nat.lt_of_lt_of_le hn (Nat.le_add_right _ _), ?_, ?_⟩
+  let T : Oracle := fun w => if w.length = n ∧ w = u then decide (answer ≠ some true) else R w
+  refine ⟨hn,hpow,?_,?_⟩
   · intro w hw
     have hne : w ≠ u := fun e => by rw [e, hu] at hw; omega
     change T w = s.table w
@@ -90,9 +116,9 @@ theorem extend (s : Segment) (p : Plan) : ∃ t, Advances s t p := by
       change R w = T w
       simp [T, hne]
     have corr : answer = some true ↔ ExistsLength O x := by
-      have hc := (htime x).2
-      rw [hx, ← eqrun] at hc
-      exact hc
+      change (det p.program O x t).out = some true ↔ ExistsLength O x at htime
+      rw [← eqrun] at htime
+      exact htime
     by_cases ha : answer = some true
     · obtain ⟨w, hw, hwO⟩ := corr.mp ha
       rw [hx] at hw
@@ -104,15 +130,24 @@ theorem extend (s : Segment) (p : Plan) : ∃ t, Advances s t p := by
       refine ⟨u, hu.trans hx.symm, ?_⟩
       rw [ho u (by change u.length ≤ n + t; omega)]
       change T u = true
-      simp [T, ha]
+      simp [T, ha, hu]
 
-noncomputable def stage : Nat → Segment
+theorem advances (s : Segment) (p : Plan) : Advances s (advance s p) p := by
+  obtain ⟨hn,_,ha,hf⟩ := advance_spec s p
+  refine ⟨Nat.lt_of_lt_of_le hn (Nat.le_add_right ..),ha,?_⟩
+  intro O ho h
+  apply hf O ho
+  simpa only [ones_length] using (h (ones (fresh p.clock s.limit))).2
+
+theorem extend (s : Segment) (p : Plan) : ∃ t, Advances s t p := ⟨advance s p,advances s p⟩
+
+def stage : Nat → Segment
   | 0 => ⟨0, fun _ => true⟩  -- ε queda fijada para distinguir B de TQBF
-  | i + 1 => Classical.choose (extend (stage i) (enumerate i))
+  | i + 1 => advance (stage i) (enumerate i)
 
 theorem stage_step (i : Nat) : Advances (stage i) (stage (i+1)) (enumerate i) := by
   rw [stage]
-  exact Classical.choose_spec (extend _ _)
+  exact advances _ _
 
 theorem stage_bound (i : Nat) : i ≤ (stage i).limit := by
   induction i with
@@ -128,16 +163,42 @@ theorem stage_mono {i j : Nat} (h : i ≤ j) :
     refine ⟨Nat.le_trans ih.1 (Nat.le_of_lt hlt), ?_⟩
     exact fun w hw => (hag w (Nat.le_trans hw ih.1)).trans (ih.2 w hw)
 
-/-- La etapa de índice |w| ya ha fijado la respuesta a w. -/
-noncomputable def B : Oracle := fun w => (stage w.length).table w
+/-- Se detiene al llegar a la primera tabla que ya ha fijado w. -/
+def readAt (w : Word) (i : Nat) : Nat → Bool
+  | 0 => (stage i).table w
+  | t+1 => if w.length ≤ (stage i).limit then (stage i).table w else readAt w (i+1) t
+
+def B : Oracle := fun w => readAt w 0 w.length
+
+theorem readAt_spec (w : Word) (i t : Nat) :
+    readAt w i t = (stage (i+t)).table w := by
+  induction t generalizing i with
+  | zero => rfl
+  | succ t ih =>
+    rw [readAt]
+    split
+    · exact ((stage_mono (Nat.le_add_right ..)).2 w (by assumption)).symm
+    · rw [ih,show i+1+t = i+(t+1) by omega]
+
+theorem B_spec (w : Word) : B w = (stage w.length).table w := by
+  rw [B,readAt_spec,Nat.zero_add]
 
 theorem B_nil : B [] = true := rfl
 
 theorem B_agrees (i : Nat) : Agrees (stage i) B := by
   intro w hw
+  rw [B_spec]
   cases Nat.le_total i w.length with
   | inl h => exact (stage_mono h).2 w hw
   | inr h => exact ((stage_mono h).2 w (stage_bound _)).symm
+
+def challenge (i : Nat) := fresh (enumerate i).clock (stage i).limit
+
+theorem stage_failure (i : Nat) :
+    (stage i).limit < challenge i ∧ (enumerate i).clock.eval (challenge i) < 2^(challenge i) ∧
+    FailsAt (enumerate i) B (challenge i) := by
+  obtain ⟨hn,hs,_,hf⟩ := advance_spec (stage i) (enumerate i)
+  exact ⟨hn,hs,hf B (B_agrees (i+1))⟩
 
 theorem witness_not_in_P : ¬ PWith B (ExistsLength B) := by
   rintro ⟨M, p, h⟩

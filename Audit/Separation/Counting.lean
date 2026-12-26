@@ -18,13 +18,16 @@ theorem square_le_power {m : Nat} (hm : 4 ≤ m) : m * m ≤ 2 ^ m := by
       subst m
       decide
 
-theorem fresh_length (p : Poly) (k : Nat) :
-    ∃ n > k, p.eval n < 2 ^ n := by
+def fresh (p : Poly) (k : Nat) := 2 ^ (k + p.coeff + p.degree + 4)
+
+theorem fresh_spec (p : Poly) (k : Nat) :
+    k < fresh p k ∧ p.eval (fresh p k) < 2 ^ (fresh p k) := by
   let m := k + p.coeff + p.degree + 4
   have hm : 4 ≤ m := by unfold m; omega
   have hlarge : k < 2 ^ m :=
     Nat.lt_trans (show k < m by unfold m; omega) Nat.lt_two_pow_self
-  refine ⟨2 ^ m, hlarge, ?_⟩
+  refine ⟨hlarge, ?_⟩
+  change p.eval (2 ^ m) < 2 ^ (2 ^ m)
   have hbase : 2 ^ m + 1 ≤ 2 ^ (m + 1) := by
     rw [Nat.pow_succ 2 m]
     have hpos := Nat.two_pow_pos m
@@ -38,6 +41,9 @@ theorem fresh_length (p : Poly) (k : Nat) :
   apply Nat.lt_of_le_of_lt _ (Nat.pow_lt_pow_right (by decide : 1 < 2) hsmall)
   rw [Nat.pow_add 2 p.coeff ((m + 1) * p.degree), Nat.pow_mul 2 (m + 1) p.degree]
   exact Nat.mul_le_mul (Nat.le_of_lt Nat.lt_two_pow_self) (Nat.pow_le_pow_left hbase _)
+
+theorem fresh_length (p : Poly) (k : Nat) :
+    ∃ n > k, p.eval n < 2 ^ n := ⟨fresh p k,fresh_spec p k⟩
 
 def words : Nat → List Word
   | 0 => [[]]
@@ -68,15 +74,27 @@ theorem words_unique (n : Nat) : (words n).Nodup := by
     obtain ⟨b, _, rfl⟩ := List.mem_map.mp hy
     simp
 
+def missing (xs : List Word) (n : Nat) : Word :=
+  ((words n).find? fun w => decide (w ∉ xs)).getD []
+
+theorem missing_spec (xs : List Word) (n : Nat) (h : xs.length < 2 ^ n) :
+    (missing xs n).length = n ∧ missing xs n ∉ xs := by
+  unfold missing
+  cases he : (words n).find? (fun w => decide (w ∉ xs)) with
+  | some a =>
+    have hm := List.find?_some he
+    exact ⟨words_length (List.mem_of_find?_eq_some he),of_decide_eq_true hm⟩
+  | none =>
+    have sub : words n ⊆ xs := by
+      intro w hw
+      by_cases hmem : w ∈ xs
+      · exact hmem
+      · exact (List.find?_eq_none.mp he w hw (decide_eq_true hmem)).elim
+    have hle := (words_unique n).length_le_of_subset sub
+    rw [words_count] at hle
+    exact (Nat.not_le_of_gt h hle).elim
+
 theorem missing_word (xs : List Word) (n : Nat) (h : xs.length < 2 ^ n) :
-    ∃ w, w.length = n ∧ w ∉ xs := by
-  apply Classical.byContradiction
-  intro he
-  have sub : words n ⊆ xs := by
-    intro w hw
-    exact Classical.byContradiction (fun hn => he ⟨w, words_length hw, hn⟩)
-  have hle := (words_unique n).length_le_of_subset sub
-  rw [words_count] at hle
-  exact Nat.not_le_of_gt h hle
+    ∃ w, w.length = n ∧ w ∉ xs := ⟨missing xs n,missing_spec xs n h⟩
 
 end Audit.Separation
