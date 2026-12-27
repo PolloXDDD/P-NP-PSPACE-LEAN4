@@ -2,9 +2,9 @@
 
 [Índice](Indice.md) · [Auditoría](Auditoria.md) · [Derivación](Derivacion.md) · [Verificación](Verificacion.md)
 
-Lean extrajo 2049 firmas y examinó 7078 declaraciones locales. En 1177 firmas no hay argumentos externos de tipo proposición. Un teorema sin argumentos puede expresar una equivalencia o contener condiciones dentro de una conjunción. Su alcance lo determina el tipo completo.
+Lean extrajo 2093 firmas y examinó 7156 declaraciones locales. En 1188 firmas no hay argumentos externos de tipo proposición. Un teorema sin argumentos puede expresar una equivalencia o contener condiciones dentro de una conjunción. Su alcance lo determina el tipo completo.
 
-El inventario incluye 2028 enunciados declarados con `theorem` o `lemma`, 20 proyecciones de campos de prueba y el [resultado local de `unary_change`](firmas/Complementos.md#auditreductionunary_changezero_unary_false). Lean identifica las declaraciones por sus ubicaciones propias, antes de leer las consultas. Las otras 2477 constantes de teorema carecen de ubicación propia. Se revisan junto con las definiciones en el control global de axiomas.
+El inventario incluye 2066 enunciados declarados con `theorem` o `lemma`, 26 proyecciones de campos de prueba y el [resultado local de `unary_change`](firmas/Complementos.md#auditreductionunary_changezero_unary_false). Lean identifica las declaraciones por sus ubicaciones propias, antes de leer las consultas. Las otras 2488 constantes de teorema carecen de ubicación propia. Se revisan junto con las definiciones en el control global de axiomas.
 
 ## Cómo leer las fichas
 
@@ -111,6 +111,18 @@ La columna **fórmulas** detecta `Audit.Modal.Formula`. **Pᴼ** detecta `Audit.
 | [`Arbitrary.Refinement.four_signs_iff`](firmas/Refinement.md#auditarbitraryrefinementfour_signs_iff) | 0 | 65 | Sí | — | — | — |
 | [`Arbitrary.Refinement.signed_spec`](firmas/Refinement.md#auditarbitraryrefinementsigned_spec) | 0 | 191 | Sí | — | — | — |
 | [`Arbitrary.Refinement.signed_count`](firmas/Refinement.md#auditarbitraryrefinementsigned_count) | 0 | 1 | — | — | — | — |
+| [`Arbitrary.Refinement.source_preorder`](firmas/Refinement.md#auditarbitraryrefinementsource_preorder) | 1 | 3 | Sí | — | — | — |
+| [`Arbitrary.Refinement.source_positive`](firmas/Refinement.md#auditarbitraryrefinementsource_positive) | 1 | 1 | Sí | — | — | — |
+| [`Arbitrary.Refinement.source_negative`](firmas/Refinement.md#auditarbitraryrefinementsource_negative) | 1 | 5 | Sí | — | — | — |
+| [`Arbitrary.Refinement.selection_iff`](firmas/Refinement.md#auditarbitraryrefinementselection_iff) | 1 | 4 | Sí | — | — | — |
+| [`Arbitrary.Refinement.selection_goal`](firmas/Refinement.md#auditarbitraryrefinementselection_goal) | 1 | 8 | Sí | — | — | — |
+| [`Arbitrary.Refinement.source_realization`](firmas/Refinement.md#auditarbitraryrefinementsource_realization) | 2 | 46 | Sí | — | — | — |
+| [`Arbitrary.Refinement.remove_all_sources`](firmas/Refinement.md#auditarbitraryrefinementremove_all_sources) | 2 | 56 | Sí | — | — | — |
+| [`Arbitrary.Refinement.selectable_iff`](firmas/Refinement.md#auditarbitraryrefinementselectable_iff) | 0 | 206 | Sí | — | — | — |
+| [`Arbitrary.Refinement.independent_selection`](firmas/Refinement.md#auditarbitraryrefinementindependent_selection) | 1 | 224 | Sí | — | — | — |
+| [`Arbitrary.Refinement.source_profiles`](firmas/Refinement.md#auditarbitraryrefinementsource_profiles) | 0 | 226 | Sí | — | — | — |
+| [`Arbitrary.Refinement.source_spec`](firmas/Refinement.md#auditarbitraryrefinementsource_spec) | 0 | 234 | Sí | — | — | — |
+| [`Arbitrary.Refinement.source_count`](firmas/Refinement.md#auditarbitraryrefinementsource_count) | 0 | 1 | — | — | — | — |
 | [`Arbitrary.Probes.optimal`](firmas/Refinement.md#auditarbitraryprobesoptimal) | 0 | 57 | Sí | — | — | — |
 | [`Arbitrary.Probes.optimal_iff`](firmas/Refinement.md#auditarbitraryprobesoptimal_iff) | 0 | 54 | Sí | — | — | — |
 | [`Arbitrary.JointPatterns.modal_spec`](firmas/Arbitrary.md#auditarbitraryjointpatternsmodal_spec) | 0 | 146 | Sí | — | — | — |
@@ -181,7 +193,7 @@ La columna **fórmulas** detecta `Audit.Modal.Formula`. **Pᴼ** detecta `Audit.
 - [Modal](firmas/Modal.md) · 50
 - [QBF](firmas/QBF.md) · 46
 - [Reduction](firmas/Reduction.md) · 281
-- [Refinement](firmas/Refinement.md) · 220
+- [Refinement](firmas/Refinement.md) · 264
 - [Separation](firmas/Separation.md) · 48
 - [Transfer](firmas/Transfer.md) · 219
 - [Universal](firmas/Universal.md) · 70

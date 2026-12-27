@@ -2422,3 +2422,55 @@ import Audit
 #print axioms Audit.Arbitrary.Refinement.signed_spec
 #print axioms Audit.Arbitrary.Refinement.signed_unique
 #print axioms Audit.Arbitrary.Refinement.signed_count
+
+-- Audit/Arbitrary/Refinement/SourceRules.lean
+#print axioms Audit.Arbitrary.Refinement.source_preorder
+#print axioms Audit.Arbitrary.Refinement.source_positive
+#print axioms Audit.Arbitrary.Refinement.source_negative
+#print axioms Audit.Arbitrary.Refinement.from_A
+#print axioms Audit.Arbitrary.Refinement.from_B
+#print axioms Audit.Arbitrary.Refinement.article_disputed
+#print axioms Audit.Arbitrary.Refinement.barrier_disputed
+#print axioms Audit.Arbitrary.Refinement.table_disputed
+#print axioms Audit.Arbitrary.Refinement.unopposed_stable
+#print axioms Audit.Arbitrary.Refinement.cone_model
+#print axioms Audit.Arbitrary.Refinement.transport_formula
+#print axioms Audit.Arbitrary.Refinement.trim_system
+#print axioms Audit.Arbitrary.Refinement.trim_modal
+#print axioms Audit.Arbitrary.Refinement.trim_source
+#print axioms Audit.Arbitrary.Refinement.trim_disputed
+#print axioms Audit.Arbitrary.Refinement.trim_admits
+#print axioms Audit.Arbitrary.Refinement.trim_plan
+#print axioms Audit.Arbitrary.Refinement.selection_iff
+#print axioms Audit.Arbitrary.Refinement.selection_goal
+#print axioms Audit.Arbitrary.Refinement.source_realization
+#print axioms Audit.Arbitrary.Refinement.remove_all_sources
+
+-- Audit/Arbitrary/Refinement/Selection.lean
+#print axioms Audit.Arbitrary.Refinement.Record.exactSigns
+#print axioms Audit.Arbitrary.Refinement.record_iff
+#print axioms Audit.Arbitrary.Refinement.Record.trimmed
+#print axioms Audit.Arbitrary.Refinement.Record.sources
+#print axioms Audit.Arbitrary.Refinement.shared_source
+#print axioms Audit.Arbitrary.Refinement.island_source
+#print axioms Audit.Arbitrary.Refinement.unrestricted_source
+#print axioms Audit.Arbitrary.Refinement.selectable_live
+#print axioms Audit.Arbitrary.Refinement.selectable_inactive
+#print axioms Audit.Arbitrary.Refinement.selectable_iff
+#print axioms Audit.Arbitrary.Refinement.toZero_preorder
+#print axioms Audit.Arbitrary.Refinement.selects_toZero
+#print axioms Audit.Arbitrary.Refinement.independent_selection
+#print axioms Audit.Arbitrary.Refinement.source_profiles
+#print axioms Audit.Arbitrary.Refinement.source_spec
+#print axioms Audit.Arbitrary.Refinement.source_unique
+#print axioms Audit.Arbitrary.Refinement.source_count
+
+-- Otras declaraciones de teorema con ubicación propia en Lean
+
+-- Audit/Arbitrary/Refinement/Selection.lean
+#print axioms Audit.Arbitrary.Refinement.Record.system
+#print axioms Audit.Arbitrary.Refinement.Record.modal
+#print axioms Audit.Arbitrary.Refinement.Record.policy
+#print axioms Audit.Arbitrary.Refinement.Record.positive
+#print axioms Audit.Arbitrary.Refinement.Record.negative
+#print axioms Audit.Arbitrary.Refinement.Record.second

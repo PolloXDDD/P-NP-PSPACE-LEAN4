@@ -2820,3 +2820,579 @@ Audit.Arbitrary.Refinement.signed_count :
 ```
 
 **Direct references** [`Arbitrary.Refinement.modal_by_output`](Refinement.md#auditarbitraryrefinementmodal_by_output)
+
+## [Audit/Arbitrary/Refinement/SourceRules.lean](../../Audit/Arbitrary/Refinement/SourceRules.lean)
+
+### `Audit.Arbitrary.Refinement.source_preorder`
+
+[Proof](../../Audit/Arbitrary/Refinement/SourceRules.lean#L21) · [Axioms](../axiomas.txt#L2050) · Parameters 2 · Proof parameters 1 · Transitive theorems 3
+
+```lean
+Audit.Arbitrary.Refinement.source_preorder {R : Audit.Existence.Logic} (hs : Audit.Modal.System R) :
+  Audit.Arbitrary.Refinement.Preordered (Audit.Existence.Connects R)
+```
+
+**Direct references** [`Modal.System.consequence`](Complementos.md#auditmodalsystemconsequence) · [`Modal.Tarski.assumption`](Complementos.md#auditmodaltarskiassumption) · [`Modal.Tarski.cut`](Complementos.md#auditmodaltarskicut)
+
+### `Audit.Arbitrary.Refinement.source_positive`
+
+[Proof](../../Audit/Arbitrary/Refinement/SourceRules.lean#L27) · [Axioms](../axiomas.txt#L2051) · Parameters 5 · Proof parameters 1 · Transitive theorems 1
+
+```lean
+Audit.Arbitrary.Refinement.source_positive {R : Audit.Existence.Logic} {i j : Audit.Modal.World}
+  (hs : Audit.Modal.System R) (c : Audit.Argument.Comparison) :
+  R [Audit.Argument.equality i c] (Audit.Argument.equality j c) ↔ Audit.Existence.Connects R i j
+```
+
+**Direct references** [`Modal.System.substitution`](Complementos.md#auditmodalsystemsubstitution)
+
+### `Audit.Arbitrary.Refinement.source_negative`
+
+[Proof](../../Audit/Arbitrary/Refinement/SourceRules.lean#L31) · [Axioms](../axiomas.txt#L2052) · Parameters 5 · Proof parameters 1 · Transitive theorems 5
+
+```lean
+Audit.Arbitrary.Refinement.source_negative {R : Audit.Existence.Logic} {i j : Audit.Modal.World}
+  (hs : Audit.Modal.System R) (c : Audit.Argument.Comparison) :
+  R [Audit.Argument.separation i c] (Audit.Argument.separation j c) ↔ Audit.Existence.Connects R i j
+```
+
+**Direct references** [`Arbitrary.Refinement.cut_one`](Refinement.md#auditarbitraryrefinementcut_one) · [`Modal.System.consequence`](Complementos.md#auditmodalsystemconsequence) · [`Modal.System.extension`](Complementos.md#auditmodalsystemextension) · [`Modal.System.substitution`](Complementos.md#auditmodalsystemsubstitution) · [`Modal.Tarski.cut`](Complementos.md#auditmodaltarskicut)
+
+### `Audit.Arbitrary.Refinement.from_A`
+
+[Proof](../../Audit/Arbitrary/Refinement/SourceRules.lean#L47) · [Axioms](../axiomas.txt#L2053) · Parameters 3 · Proof parameters 2 · Transitive theorems 15
+
+```lean
+Audit.Arbitrary.Refinement.from_A {R : Audit.Existence.Logic} (hs : Audit.Modal.System R)
+  (h : Audit.Existence.Connects R Audit.Modal.World.A Audit.Modal.World.ordinary) :
+  R Audit.Argument.premises Audit.Argument.goal
+```
+
+**Direct references** [`Arbitrary.Refinement.first_assertion_test`](Refinement.md#auditarbitraryrefinementfirst_assertion_test) · [`Modal.System.consequence`](Complementos.md#auditmodalsystemconsequence) · [`Modal.Tarski.weakening`](Complementos.md#auditmodaltarskiweakening)
+
+### `Audit.Arbitrary.Refinement.from_B`
+
+[Proof](../../Audit/Arbitrary/Refinement/SourceRules.lean#L51) · [Axioms](../axiomas.txt#L2054) · Parameters 3 · Proof parameters 2 · Transitive theorems 14
+
+```lean
+Audit.Arbitrary.Refinement.from_B {R : Audit.Existence.Logic} (hs : Audit.Modal.System R)
+  (h : Audit.Existence.Connects R Audit.Modal.World.B Audit.Modal.World.ordinary) :
+  R Audit.Argument.premises
+    (Audit.Argument.separation Audit.Modal.World.ordinary Audit.Argument.Comparison.np)
+```
+
+**Direct references** [`Arbitrary.Refinement.first_objection_test`](Refinement.md#auditarbitraryrefinementfirst_objection_test) · [`Arbitrary.Refinement.source_negative`](Refinement.md#auditarbitraryrefinementsource_negative) · [`Modal.System.consequence`](Complementos.md#auditmodalsystemconsequence) · [`Modal.Tarski.weakening`](Complementos.md#auditmodaltarskiweakening)
+
+### `Audit.Arbitrary.Refinement.article_disputed`
+
+[Proof](../../Audit/Arbitrary/Refinement/SourceRules.lean#L65) · [Axioms](../axiomas.txt#L2055) · Parameters 0 · Proof parameters 0 · Transitive theorems 1
+
+```lean
+Audit.Arbitrary.Refinement.article_disputed : Audit.Arbitrary.Refinement.Disputed Audit.Argument.premises
+```
+
+**Direct references** [`Argument.choose_equality`](General.md#auditargumentchoose_equality)
+
+### `Audit.Arbitrary.Refinement.barrier_disputed`
+
+[Proof](../../Audit/Arbitrary/Refinement/SourceRules.lean#L68) · [Axioms](../axiomas.txt#L2056) · Parameters 0 · Proof parameters 0 · Transitive theorems 2
+
+```lean
+Audit.Arbitrary.Refinement.barrier_disputed : Audit.Arbitrary.Refinement.Disputed Audit.Argument.barrier
+```
+
+**Direct references** [`Argument.choose_A`](General.md#auditargumentchoose_a) · [`Argument.choose_B`](General.md#auditargumentchoose_b)
+
+### `Audit.Arbitrary.Refinement.table_disputed`
+
+[Proof](../../Audit/Arbitrary/Refinement/SourceRules.lean#L70) · [Axioms](../axiomas.txt#L2057) · Parameters 2 · Proof parameters 1 · Transitive theorems 4
+
+```lean
+Audit.Arbitrary.Refinement.table_disputed {T : Audit.Arbitrary.Table}
+  (h : Audit.Arbitrary.Refinement.Varies T) :
+  Audit.Arbitrary.Refinement.Disputed
+    (List.map Audit.Arbitrary.statement (Audit.Arbitrary.listing (Audit.Arbitrary.baseline T)))
+```
+
+**Direct references** [`Arbitrary.models_baseline`](Arbitrary.md#auditarbitrarymodels_baseline)
+
+### `Audit.Arbitrary.Refinement.unopposed_stable`
+
+[Proof](../../Audit/Arbitrary/Refinement/SourceRules.lean#L79) · [Axioms](../axiomas.txt#L2058) · Parameters 1 · Proof parameters 0 · Transitive theorems 4
+
+```lean
+Audit.Arbitrary.Refinement.unopposed_stable (r : Audit.Arbitrary.Transport.Arrows) :
+  Audit.Modal.Stable fun {U} => Audit.Arbitrary.Refinement.unopposed r
+```
+
+**Direct references** [`Arbitrary.Transport.stable`](Arbitrary.md#auditarbitrarytransportstable) · [`Modal.eval_subst`](General.md#auditmodaleval_subst)
+
+### `Audit.Arbitrary.Refinement.cone_model`
+
+[Proof](../../Audit/Arbitrary/Refinement/SourceRules.lean#L92) · [Axioms](../axiomas.txt#L2059) · Parameters 3 · Proof parameters 1 · Transitive theorems 4
+
+```lean
+Audit.Arbitrary.Refinement.cone_model {r : Audit.Arbitrary.Transport.Arrows}
+  (hr : Audit.Arbitrary.Refinement.Preordered r) (a : Audit.Modal.World) :
+  Audit.Arbitrary.Refinement.unopposed r (Audit.Arbitrary.Refinement.cone r a)
+```
+
+**Direct references** [`Arbitrary.Outputs.consistent_eval`](Arbitrary.md#auditarbitraryoutputsconsistent_eval) · [`Argument.triangle_universal`](General.md#auditargumenttriangle_universal) · [`Modal.Reports.below_eval`](Modal.md#auditmodalreportsbelow_eval)
+
+### `Audit.Arbitrary.Refinement.transport_formula`
+
+[Proof](../../Audit/Arbitrary/Refinement/SourceRules.lean#L99) · [Axioms](../axiomas.txt#L2060) · Parameters 7 · Proof parameters 2 · Transitive theorems 2
+
+```lean
+Audit.Arbitrary.Refinement.transport_formula {i j : Audit.Modal.World} {V : Type}
+  {M : Audit.Modal.Model V Audit.Argument.Comparison} (hu : Audit.Modal.Universal M.toFrame)
+  (h :
+    ∀ (c : Audit.Argument.Comparison), Audit.Modal.Reports.Below (M.val (M.name i) c) (M.val (M.name j) c))
+  (p : Audit.Argument.Statement) :
+  Audit.Modal.ValidIn M [Audit.Modal.Formula.atW i p] (Audit.Modal.Formula.atW j p)
+```
+
+**Direct references** [`Modal.Reports.below_eval`](Modal.md#auditmodalreportsbelow_eval)
+
+### `Audit.Arbitrary.Refinement.trim_system`
+
+[Proof](../../Audit/Arbitrary/Refinement/SourceRules.lean#L107) · [Axioms](../axiomas.txt#L2061) · Parameters 3 · Proof parameters 1 · Transitive theorems 15
+
+```lean
+Audit.Arbitrary.Refinement.trim_system {R : Audit.Existence.Logic} (hs : Audit.Modal.System R)
+  (r : Audit.Arbitrary.Transport.Arrows) : Audit.Modal.System (Audit.Arbitrary.Refinement.trim R r)
+```
+
+**Direct references** [`Arbitrary.Refinement.unopposed_stable`](Refinement.md#auditarbitraryrefinementunopposed_stable) · [`Modal.System.consequence`](Complementos.md#auditmodalsystemconsequence) · [`Modal.System.extension`](Complementos.md#auditmodalsystemextension) · [`Modal.System.nonexplosive`](Complementos.md#auditmodalsystemnonexplosive) · [`Modal.System.substitution`](Complementos.md#auditmodalsystemsubstitution) · [`Modal.Tarski.assumption`](Complementos.md#auditmodaltarskiassumption) · [`Modal.Tarski.cut`](Complementos.md#auditmodaltarskicut) · [`Modal.Tarski.weakening`](Complementos.md#auditmodaltarskiweakening) · [`Modal.semantic_subst`](Modal.md#auditmodalsemantic_subst) · [`Modal.semantic_tarski`](Modal.md#auditmodalsemantic_tarski)
+
+### `Audit.Arbitrary.Refinement.trim_modal`
+
+[Proof](../../Audit/Arbitrary/Refinement/SourceRules.lean#L118) · [Axioms](../axiomas.txt#L2062) · Parameters 3 · Proof parameters 1 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Refinement.trim_modal {R : Audit.Existence.Logic}
+  (hm : Audit.Modal.DistinguishesPossibility R) (r : Audit.Arbitrary.Transport.Arrows) :
+  Audit.Modal.DistinguishesPossibility (Audit.Arbitrary.Refinement.trim R r)
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Refinement.trim_source`
+
+[Proof](../../Audit/Arbitrary/Refinement/SourceRules.lean#L123) · [Axioms](../axiomas.txt#L2063) · Parameters 5 · Proof parameters 1 · Transitive theorems 6
+
+```lean
+Audit.Arbitrary.Refinement.trim_source {R : Audit.Existence.Logic} {i j : Audit.Modal.World}
+  {r : Audit.Arbitrary.Transport.Arrows} (hr : Audit.Arbitrary.Refinement.Preordered r) :
+  Audit.Existence.Connects (Audit.Arbitrary.Refinement.trim R r) i j ↔
+    Audit.Existence.Connects R i j ∧ r i j
+```
+
+**Direct references** [`Arbitrary.Refinement.cone_model`](Refinement.md#auditarbitraryrefinementcone_model) · [`Arbitrary.Refinement.transport_formula`](Refinement.md#auditarbitraryrefinementtransport_formula)
+
+### `Audit.Arbitrary.Refinement.trim_disputed`
+
+[Proof](../../Audit/Arbitrary/Refinement/SourceRules.lean#L132) · [Axioms](../axiomas.txt#L2064) · Parameters 5 · Proof parameters 1 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Refinement.trim_disputed {R : Audit.Existence.Logic} {Γ : List Audit.Argument.Statement}
+  (h : Audit.Arbitrary.Refinement.Disputed Γ) (r : Audit.Arbitrary.Transport.Arrows)
+  (p : Audit.Argument.Statement) : Audit.Arbitrary.Refinement.trim R r Γ p ↔ R Γ p
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Refinement.trim_admits`
+
+[Proof](../../Audit/Arbitrary/Refinement/SourceRules.lean#L137) · [Axioms](../axiomas.txt#L2065) · Parameters 6 · Proof parameters 2 · Transitive theorems 38
+
+```lean
+Audit.Arbitrary.Refinement.trim_admits.{u} {R : Audit.Existence.Logic} {T K : Audit.Arbitrary.Table}
+  (hs : Audit.Modal.System R) (r : Audit.Arbitrary.Transport.Arrows)
+  (hv : Audit.Arbitrary.Refinement.Varies T) :
+  Audit.Arbitrary.Admits (Audit.Arbitrary.instanceOf (Audit.Arbitrary.Refinement.trim R r)) T K ↔
+    Audit.Arbitrary.Admits (Audit.Arbitrary.instanceOf R) T K
+```
+
+**Direct references** [`Arbitrary.Refinement.table_disputed`](Refinement.md#auditarbitraryrefinementtable_disputed) · [`Arbitrary.Refinement.trim_disputed`](Refinement.md#auditarbitraryrefinementtrim_disputed) · [`Arbitrary.Refinement.trim_system`](Refinement.md#auditarbitraryrefinementtrim_system) · [`Arbitrary.admits_sequents`](Arbitrary.md#auditarbitraryadmits_sequents) · [`Arbitrary.instance_regular`](Arbitrary.md#auditarbitraryinstance_regular)
+
+### `Audit.Arbitrary.Refinement.trim_plan`
+
+[Proof](../../Audit/Arbitrary/Refinement/SourceRules.lean#L143) · [Axioms](../axiomas.txt#L2066) · Parameters 3 · Proof parameters 1 · Transitive theorems 50
+
+```lean
+Audit.Arbitrary.Refinement.trim_plan.{u} {R : Audit.Existence.Logic} (hs : Audit.Modal.System R)
+  (r : Audit.Arbitrary.Transport.Arrows) :
+  Audit.Arbitrary.Refinement.plan (Audit.Arbitrary.instanceOf (Audit.Arbitrary.Refinement.trim R r)) =
+    Audit.Arbitrary.Refinement.plan (Audit.Arbitrary.instanceOf R)
+```
+
+**Direct references** [`Arbitrary.Refinement.normal`](Refinement.md#auditarbitraryrefinementnormal) · [`Arbitrary.Refinement.plan_eq_iff`](Refinement.md#auditarbitraryrefinementplan_eq_iff) · [`Arbitrary.Refinement.plan_spec`](Refinement.md#auditarbitraryrefinementplan_spec) · [`Arbitrary.Refinement.trim_admits`](Refinement.md#auditarbitraryrefinementtrim_admits) · [`Arbitrary.scenario_opposed`](Arbitrary.md#auditarbitraryscenario_opposed)
+
+### `Audit.Arbitrary.Refinement.selection_iff`
+
+[Proof](../../Audit/Arbitrary/Refinement/SourceRules.lean#L151) · [Axioms](../axiomas.txt#L2067) · Parameters 3 · Proof parameters 1 · Transitive theorems 4
+
+```lean
+Audit.Arbitrary.Refinement.selection_iff {R : Audit.Existence.Logic} (hs : Audit.Modal.System R)
+  (c : Audit.Argument.Comparison) :
+  R Audit.Arbitrary.Refinement.selectedA (Audit.Argument.equality Audit.Modal.World.ordinary c) ↔
+    Audit.Existence.Connects R Audit.Modal.World.A Audit.Modal.World.ordinary
+```
+
+**Direct references** [`Arbitrary.Refinement.source_positive`](Refinement.md#auditarbitraryrefinementsource_positive) · [`Modal.System.consequence`](Complementos.md#auditmodalsystemconsequence) · [`Modal.System.substitution`](Complementos.md#auditmodalsystemsubstitution) · [`Modal.Tarski.weakening`](Complementos.md#auditmodaltarskiweakening)
+
+### `Audit.Arbitrary.Refinement.selection_goal`
+
+[Proof](../../Audit/Arbitrary/Refinement/SourceRules.lean#L162) · [Axioms](../axiomas.txt#L2068) · Parameters 2 · Proof parameters 1 · Transitive theorems 8
+
+```lean
+Audit.Arbitrary.Refinement.selection_goal {R : Audit.Existence.Logic} (hs : Audit.Modal.System R) :
+  R Audit.Arbitrary.Refinement.selectedA Audit.Argument.goal ↔
+    Audit.Existence.Connects R Audit.Modal.World.A Audit.Modal.World.ordinary
+```
+
+**Direct references** [`Arbitrary.Refinement.cut_one`](Refinement.md#auditarbitraryrefinementcut_one) · [`Arbitrary.Refinement.selection_iff`](Refinement.md#auditarbitraryrefinementselection_iff) · [`Modal.System.consequence`](Complementos.md#auditmodalsystemconsequence) · [`Modal.System.extension`](Complementos.md#auditmodalsystemextension) · [`Modal.Tarski.cut`](Complementos.md#auditmodaltarskicut)
+
+### `Audit.Arbitrary.Refinement.source_realization`
+
+[Proof](../../Audit/Arbitrary/Refinement/SourceRules.lean#L184) · [Axioms](../axiomas.txt#L2069) · Parameters 4 · Proof parameters 2 · Transitive theorems 46
+
+```lean
+Audit.Arbitrary.Refinement.source_realization.{u} {R : Audit.Existence.Logic} (hs : Audit.Modal.System R)
+  (hm : Audit.Modal.DistinguishesPossibility R) (r : Audit.Arbitrary.Transport.Arrows) :
+  (∃ S,
+      Audit.Modal.System S ∧
+        Audit.Modal.DistinguishesPossibility S ∧
+          (∀ (Γ : List (Audit.Modal.Formula Audit.Argument.Comparison))
+              (p : Audit.Modal.Formula Audit.Argument.Comparison), S Γ p → R Γ p) ∧
+            Audit.Arbitrary.Refinement.SameDisputes S R ∧
+              Audit.Arbitrary.Refinement.SameReadings S R ∧ Audit.Existence.Connects S = r) ↔
+    Audit.Arbitrary.Refinement.Preordered r ∧
+      ∀ (i j : Audit.Modal.World), r i j → Audit.Existence.Connects R i j
+```
+
+**Direct references** [`Arbitrary.Refinement.source_preorder`](Refinement.md#auditarbitraryrefinementsource_preorder) · [`Arbitrary.Refinement.trim_admits`](Refinement.md#auditarbitraryrefinementtrim_admits) · [`Arbitrary.Refinement.trim_disputed`](Refinement.md#auditarbitraryrefinementtrim_disputed) · [`Arbitrary.Refinement.trim_modal`](Refinement.md#auditarbitraryrefinementtrim_modal) · [`Arbitrary.Refinement.trim_source`](Refinement.md#auditarbitraryrefinementtrim_source) · [`Arbitrary.Refinement.trim_system`](Refinement.md#auditarbitraryrefinementtrim_system)
+
+### `Audit.Arbitrary.Refinement.remove_all_sources`
+
+[Proof](../../Audit/Arbitrary/Refinement/SourceRules.lean#L200) · [Axioms](../axiomas.txt#L2070) · Parameters 3 · Proof parameters 2 · Transitive theorems 56
+
+```lean
+Audit.Arbitrary.Refinement.remove_all_sources.{u} {R : Audit.Existence.Logic} (hs : Audit.Modal.System R)
+  (hm : Audit.Modal.DistinguishesPossibility R) :
+  ∃ S,
+    Audit.Modal.System S ∧
+      Audit.Modal.DistinguishesPossibility S ∧
+        Audit.Arbitrary.Refinement.SameDisputes S R ∧
+          Audit.Arbitrary.Refinement.SameReadings S R ∧
+            Audit.Existence.Connects S = Eq ∧
+              (∀ (p : Audit.Modal.Formula Audit.Argument.Comparison),
+                  S Audit.Argument.premises p ↔ R Audit.Argument.premises p) ∧
+                (∀ (p : Audit.Modal.Formula Audit.Argument.Comparison),
+                    S Audit.Argument.barrier p ↔ R Audit.Argument.barrier p) ∧
+                  (∀ (c : Audit.Argument.Comparison),
+                      ¬S Audit.Arbitrary.Refinement.selectedA
+                          (Audit.Argument.equality Audit.Modal.World.ordinary c)) ∧
+                    ¬S [Audit.Argument.separation Audit.Modal.World.B Audit.Argument.Comparison.np]
+                        (Audit.Argument.separation Audit.Modal.World.ordinary Audit.Argument.Comparison.np)
+```
+
+**Direct references** [`Arbitrary.Refinement.article_disputed`](Refinement.md#auditarbitraryrefinementarticle_disputed) · [`Arbitrary.Refinement.barrier_disputed`](Refinement.md#auditarbitraryrefinementbarrier_disputed) · [`Arbitrary.Refinement.selection_iff`](Refinement.md#auditarbitraryrefinementselection_iff) · [`Arbitrary.Refinement.source_negative`](Refinement.md#auditarbitraryrefinementsource_negative) · [`Arbitrary.Refinement.source_preorder`](Refinement.md#auditarbitraryrefinementsource_preorder) · [`Arbitrary.Refinement.source_realization`](Refinement.md#auditarbitraryrefinementsource_realization)
+
+## [Audit/Arbitrary/Refinement/Selection.lean](../../Audit/Arbitrary/Refinement/Selection.lean)
+
+### `Audit.Arbitrary.Refinement.Record.exactSigns`
+
+[Proof](../../Audit/Arbitrary/Refinement/Selection.lean#L24) · [Axioms](../axiomas.txt#L2071) · Parameters 6 · Proof parameters 1 · Transitive theorems 17
+
+```lean
+Audit.Arbitrary.Refinement.Record.exactSigns.{u} {R : Audit.Existence.Logic}
+  {x : Audit.Arbitrary.Refinement.Plan} {G H J : Prop} (h : Audit.Arbitrary.Refinement.Record R x G H J) :
+  Audit.Arbitrary.Refinement.FourSigns x G G H J
+```
+
+**Direct references** [`Arbitrary.Refinement.Record.modal`](Refinement.md#auditarbitraryrefinementrecordmodal) · [`Arbitrary.Refinement.Record.negative`](Refinement.md#auditarbitraryrefinementrecordnegative) · [`Arbitrary.Refinement.Record.policy`](Refinement.md#auditarbitraryrefinementrecordpolicy) · [`Arbitrary.Refinement.Record.positive`](Refinement.md#auditarbitraryrefinementrecordpositive) · [`Arbitrary.Refinement.Record.second`](Refinement.md#auditarbitraryrefinementrecordsecond) · [`Arbitrary.Refinement.Record.system`](Refinement.md#auditarbitraryrefinementrecordsystem) · [`Arbitrary.Refinement.each_iff_goal`](Refinement.md#auditarbitraryrefinementeach_iff_goal)
+
+### `Audit.Arbitrary.Refinement.record_iff`
+
+[Proof](../../Audit/Arbitrary/Refinement/Selection.lean#L28) · [Axioms](../axiomas.txt#L2072) · Parameters 4 · Proof parameters 0 · Transitive theorems 18
+
+```lean
+Audit.Arbitrary.Refinement.record_iff.{u} {x : Audit.Arbitrary.Refinement.Plan} {G H J : Prop} :
+  Audit.Arbitrary.Refinement.FourSigns x G G H J ↔ ∃ R, Audit.Arbitrary.Refinement.Record R x G H J
+```
+
+**Direct references** [`Arbitrary.Refinement.Record.exactSigns`](Refinement.md#auditarbitraryrefinementrecordexactsigns) · [`Arbitrary.Refinement.each_iff_goal`](Refinement.md#auditarbitraryrefinementeach_iff_goal)
+
+### `Audit.Arbitrary.Refinement.Record.trimmed`
+
+[Proof](../../Audit/Arbitrary/Refinement/Selection.lean#L33) · [Axioms](../axiomas.txt#L2073) · Parameters 7 · Proof parameters 1 · Transitive theorems 60
+
+```lean
+Audit.Arbitrary.Refinement.Record.trimmed.{u} {R : Audit.Existence.Logic}
+  {x : Audit.Arbitrary.Refinement.Plan} {G H J : Prop} (h : Audit.Arbitrary.Refinement.Record R x G H J)
+  (r : Audit.Arbitrary.Transport.Arrows) :
+  Audit.Arbitrary.Refinement.Record (Audit.Arbitrary.Refinement.trim R r) x G H J
+```
+
+**Direct references** [`Arbitrary.Refinement.Record.modal`](Refinement.md#auditarbitraryrefinementrecordmodal) · [`Arbitrary.Refinement.Record.negative`](Refinement.md#auditarbitraryrefinementrecordnegative) · [`Arbitrary.Refinement.Record.policy`](Refinement.md#auditarbitraryrefinementrecordpolicy) · [`Arbitrary.Refinement.Record.positive`](Refinement.md#auditarbitraryrefinementrecordpositive) · [`Arbitrary.Refinement.Record.second`](Refinement.md#auditarbitraryrefinementrecordsecond) · [`Arbitrary.Refinement.Record.system`](Refinement.md#auditarbitraryrefinementrecordsystem) · [`Arbitrary.Refinement.article_disputed`](Refinement.md#auditarbitraryrefinementarticle_disputed) · [`Arbitrary.Refinement.trim_disputed`](Refinement.md#auditarbitraryrefinementtrim_disputed) · [`Arbitrary.Refinement.trim_modal`](Refinement.md#auditarbitraryrefinementtrim_modal) · [`Arbitrary.Refinement.trim_plan`](Refinement.md#auditarbitraryrefinementtrim_plan) · [`Arbitrary.Refinement.trim_system`](Refinement.md#auditarbitraryrefinementtrim_system)
+
+### `Audit.Arbitrary.Refinement.Record.sources`
+
+[Proof](../../Audit/Arbitrary/Refinement/Selection.lean#L40) · [Axioms](../axiomas.txt#L2074) · Parameters 6 · Proof parameters 1 · Transitive theorems 25
+
+```lean
+Audit.Arbitrary.Refinement.Record.sources.{u} {R : Audit.Existence.Logic}
+  {x : Audit.Arbitrary.Refinement.Plan} {G H J : Prop} (h : Audit.Arbitrary.Refinement.Record R x G H J) :
+  (Audit.Existence.Connects R Audit.Modal.World.A Audit.Modal.World.ordinary → G) ∧
+    (Audit.Existence.Connects R Audit.Modal.World.B Audit.Modal.World.ordinary → H)
+```
+
+**Direct references** [`Arbitrary.Refinement.Record.negative`](Refinement.md#auditarbitraryrefinementrecordnegative) · [`Arbitrary.Refinement.Record.positive`](Refinement.md#auditarbitraryrefinementrecordpositive) · [`Arbitrary.Refinement.Record.system`](Refinement.md#auditarbitraryrefinementrecordsystem) · [`Arbitrary.Refinement.from_A`](Refinement.md#auditarbitraryrefinementfrom_a) · [`Arbitrary.Refinement.from_B`](Refinement.md#auditarbitraryrefinementfrom_b)
+
+### `Audit.Arbitrary.Refinement.shared_source`
+
+[Proof](../../Audit/Arbitrary/Refinement/Selection.lean#L45) · [Axioms](../axiomas.txt#L2075) · Parameters 4 · Proof parameters 1 · Transitive theorems 3
+
+```lean
+Audit.Arbitrary.Refinement.shared_source {x : Audit.Arbitrary.Refinement.Plan} {i j : Audit.Modal.World}
+  (h : ∀ (s : Audit.Arbitrary.Scenario), x.live s → Audit.Arbitrary.Refinement.arrow x s i j) :
+  Audit.Existence.Connects (Audit.Arbitrary.Refinement.logic x) i j
+```
+
+**Direct references** [`Arbitrary.Refinement.transport_formula`](Refinement.md#auditarbitraryrefinementtransport_formula)
+
+### `Audit.Arbitrary.Refinement.island_source`
+
+[Proof](../../Audit/Arbitrary/Refinement/Selection.lean#L50) · [Axioms](../axiomas.txt#L2076) · Parameters 2 · Proof parameters 0 · Transitive theorems 4
+
+```lean
+Audit.Arbitrary.Refinement.island_source (i j : Audit.Modal.World) :
+  Audit.Existence.Connects Audit.Arbitrary.Refinement.islandLogic i j
+```
+
+**Direct references** [`Arbitrary.Refinement.isolated_eval`](Refinement.md#auditarbitraryrefinementisolated_eval) · [`Arbitrary.Refinement.transport_formula`](Refinement.md#auditarbitraryrefinementtransport_formula)
+
+### `Audit.Arbitrary.Refinement.unrestricted_source`
+
+[Proof](../../Audit/Arbitrary/Refinement/Selection.lean#L55) · [Axioms](../axiomas.txt#L2077) · Parameters 4 · Proof parameters 1 · Transitive theorems 3
+
+```lean
+Audit.Arbitrary.Refinement.unrestricted_source {i j : Audit.Modal.World}
+  {r : Audit.Arbitrary.Transport.Arrows} (h : r i j) :
+  Audit.Existence.Connects (Audit.Modal.Consequence fun {U} => Audit.Arbitrary.Transport.models r) i j
+```
+
+**Direct references** [`Arbitrary.Refinement.transport_formula`](Refinement.md#auditarbitraryrefinementtransport_formula)
+
+### `Audit.Arbitrary.Refinement.selectable_live`
+
+[Proof](../../Audit/Arbitrary/Refinement/Selection.lean#L62) · [Axioms](../axiomas.txt#L2078) · Parameters 9 · Proof parameters 5 · Transitive theorems 136
+
+```lean
+Audit.Arbitrary.Refinement.selectable_live.{u} {x : Audit.Arbitrary.Refinement.Plan} {G H J : Prop}
+  (hx : Audit.Arbitrary.Refinement.ModalPlan x) (h : Audit.Arbitrary.Refinement.Bounds x G H)
+  (he : Audit.Arbitrary.Refinement.Extra x G H J) (hl : ¬Audit.Arbitrary.Refinement.Inactive x)
+  (ho : G ∨ H) : Audit.Arbitrary.Refinement.Selectable x G H J
+```
+
+**Direct references** [`Arbitrary.Outputs.lower_iff`](Arbitrary.md#auditarbitraryoutputslower_iff) · [`Arbitrary.Outputs.upper_iff`](Arbitrary.md#auditarbitraryoutputsupper_iff) · [`Arbitrary.Refinement.clean_iff`](Refinement.md#auditarbitraryrefinementclean_iff) · [`Arbitrary.Refinement.from_A`](Refinement.md#auditarbitraryrefinementfrom_a) · [`Arbitrary.Refinement.from_B`](Refinement.md#auditarbitraryrefinementfrom_b) · [`Arbitrary.Refinement.inactive_of_source`](Refinement.md#auditarbitraryrefinementinactive_of_source) · [`Arbitrary.Refinement.logic_system`](Refinement.md#auditarbitraryrefinementlogic_system) · [`Arbitrary.Refinement.modal_adequate`](Refinement.md#auditarbitraryrefinementmodal_adequate) · [`Arbitrary.Refinement.model_plan`](Refinement.md#auditarbitraryrefinementmodel_plan) · [`Arbitrary.Refinement.output_arrows`](Refinement.md#auditarbitraryrefinementoutput_arrows) · [`Arbitrary.Refinement.second_objection_forces`](Refinement.md#auditarbitraryrefinementsecond_objection_forces) · [`Arbitrary.Refinement.shared_source`](Refinement.md#auditarbitraryrefinementshared_source)
+
+### `Audit.Arbitrary.Refinement.selectable_inactive`
+
+[Proof](../../Audit/Arbitrary/Refinement/Selection.lean#L91) · [Axioms](../axiomas.txt#L2079) · Parameters 8 · Proof parameters 4 · Transitive theorems 68
+
+```lean
+Audit.Arbitrary.Refinement.selectable_inactive.{u} {x : Audit.Arbitrary.Refinement.Plan} {G H J : Prop}
+  (hx : x.Normal) (hl : Audit.Arbitrary.Refinement.Inactive x) (hg : G)
+  (he : Audit.Arbitrary.Refinement.Extra x G H J) : Audit.Arbitrary.Refinement.Selectable x G H J
+```
+
+**Direct references** [`Arbitrary.Outputs.broadcast_block`](Arbitrary.md#auditarbitraryoutputsbroadcast_block) · [`Arbitrary.Outputs.broadcast_negative_fails`](Arbitrary.md#auditarbitraryoutputsbroadcast_negative_fails) · [`Arbitrary.Outputs.broadcast_positive`](Arbitrary.md#auditarbitraryoutputsbroadcast_positive) · [`Arbitrary.Refinement.agreement_answers`](Refinement.md#auditarbitraryrefinementagreement_answers) · [`Arbitrary.Refinement.inactive_eq`](Refinement.md#auditarbitraryrefinementinactive_eq) · [`Arbitrary.Refinement.inactive_of_source`](Refinement.md#auditarbitraryrefinementinactive_of_source) · [`Arbitrary.Refinement.island_second`](Refinement.md#auditarbitraryrefinementisland_second) · [`Arbitrary.Refinement.island_source`](Refinement.md#auditarbitraryrefinementisland_source) · [`Arbitrary.Refinement.island_system`](Refinement.md#auditarbitraryrefinementisland_system) · [`Arbitrary.Refinement.normal`](Refinement.md#auditarbitraryrefinementnormal) · [`Arbitrary.Refinement.second_objection_forces`](Refinement.md#auditarbitraryrefinementsecond_objection_forces) · [`Arbitrary.Refinement.unrestricted_source`](Refinement.md#auditarbitraryrefinementunrestricted_source) · [`Arbitrary.Transport.realize`](Arbitrary.md#auditarbitrarytransportrealize)
+
+### `Audit.Arbitrary.Refinement.selectable_iff`
+
+[Proof](../../Audit/Arbitrary/Refinement/Selection.lean#L111) · [Axioms](../axiomas.txt#L2080) · Parameters 4 · Proof parameters 0 · Transitive theorems 206
+
+```lean
+Audit.Arbitrary.Refinement.selectable_iff.{u} {x : Audit.Arbitrary.Refinement.Plan} {G H J : Prop} :
+  Audit.Arbitrary.Refinement.Selectable x G H J ↔ Audit.Arbitrary.Refinement.FourSigns x G G H J
+```
+
+**Direct references** [`Arbitrary.Refinement.Record.exactSigns`](Refinement.md#auditarbitraryrefinementrecordexactsigns) · [`Arbitrary.Refinement.four_signs_iff`](Refinement.md#auditarbitraryrefinementfour_signs_iff) · [`Arbitrary.Refinement.modal_joint_iff`](Refinement.md#auditarbitraryrefinementmodal_joint_iff) · [`Arbitrary.Refinement.record_iff`](Refinement.md#auditarbitraryrefinementrecord_iff) · [`Arbitrary.Refinement.selectable_inactive`](Refinement.md#auditarbitraryrefinementselectable_inactive) · [`Arbitrary.Refinement.selectable_live`](Refinement.md#auditarbitraryrefinementselectable_live)
+
+### `Audit.Arbitrary.Refinement.toZero_preorder`
+
+[Proof](../../Audit/Arbitrary/Refinement/Selection.lean#L127) · [Axioms](../axiomas.txt#L2081) · Parameters 2 · Proof parameters 0 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Refinement.toZero_preorder (A B : Prop) :
+  Audit.Arbitrary.Refinement.Preordered (Audit.Arbitrary.Refinement.toZero A B)
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Refinement.selects_toZero`
+
+[Proof](../../Audit/Arbitrary/Refinement/Selection.lean#L141) · [Axioms](../axiomas.txt#L2082) · Parameters 5 · Proof parameters 2 · Transitive theorems 10
+
+```lean
+Audit.Arbitrary.Refinement.selects_toZero {R : Audit.Existence.Logic} {A B : Prop}
+  (hs : Audit.Modal.System R) (he : Audit.Existence.Connects R = Audit.Arbitrary.Refinement.toZero A B) :
+  Audit.Arbitrary.Refinement.Selects R A B
+```
+
+**Direct references** [`Arbitrary.Refinement.selection_goal`](Refinement.md#auditarbitraryrefinementselection_goal) · [`Arbitrary.Refinement.source_negative`](Refinement.md#auditarbitraryrefinementsource_negative)
+
+### `Audit.Arbitrary.Refinement.independent_selection`
+
+[Proof](../../Audit/Arbitrary/Refinement/Selection.lean#L148) · [Axioms](../axiomas.txt#L2083) · Parameters 5 · Proof parameters 1 · Transitive theorems 224
+
+```lean
+Audit.Arbitrary.Refinement.independent_selection.{u} {x : Audit.Arbitrary.Refinement.Plan} {G H J : Prop}
+  (h : Audit.Arbitrary.Refinement.FourSigns x G G H J) :
+  ∃ R,
+    Audit.Arbitrary.Refinement.Record R x G H J ∧
+      ∀ (A B : Prop),
+        (A → G) →
+          (B → H) →
+            ∃ S,
+              Audit.Arbitrary.Refinement.Record S x G H J ∧
+                Audit.Arbitrary.Refinement.SameDisputes S R ∧
+                  Audit.Arbitrary.Refinement.SameReadings S R ∧
+                    Audit.Existence.Connects S = Audit.Arbitrary.Refinement.toZero A B ∧
+                      Audit.Arbitrary.Refinement.Selects S A B
+```
+
+**Direct references** [`Arbitrary.Refinement.Record.system`](Refinement.md#auditarbitraryrefinementrecordsystem) · [`Arbitrary.Refinement.Record.trimmed`](Refinement.md#auditarbitraryrefinementrecordtrimmed) · [`Arbitrary.Refinement.selectable_iff`](Refinement.md#auditarbitraryrefinementselectable_iff) · [`Arbitrary.Refinement.selects_toZero`](Refinement.md#auditarbitraryrefinementselects_tozero) · [`Arbitrary.Refinement.source_preorder`](Refinement.md#auditarbitraryrefinementsource_preorder) · [`Arbitrary.Refinement.toZero_preorder`](Refinement.md#auditarbitraryrefinementtozero_preorder) · [`Arbitrary.Refinement.trim_admits`](Refinement.md#auditarbitraryrefinementtrim_admits) · [`Arbitrary.Refinement.trim_disputed`](Refinement.md#auditarbitraryrefinementtrim_disputed) · [`Arbitrary.Refinement.trim_source`](Refinement.md#auditarbitraryrefinementtrim_source) · [`Arbitrary.Refinement.trim_system`](Refinement.md#auditarbitraryrefinementtrim_system)
+
+### `Audit.Arbitrary.Refinement.source_profiles`
+
+[Proof](../../Audit/Arbitrary/Refinement/Selection.lean#L170) · [Axioms](../axiomas.txt#L2084) · Parameters 6 · Proof parameters 0 · Transitive theorems 226
+
+```lean
+Audit.Arbitrary.Refinement.source_profiles.{u} (x : Audit.Arbitrary.Refinement.Plan) (G H J A B : Prop) :
+  Audit.Arbitrary.Refinement.SourceProfile x G H J A B ↔
+    Audit.Arbitrary.Refinement.FourSigns x G G H J ∧ (A → G) ∧ (B → H)
+```
+
+**Direct references** [`Arbitrary.Refinement.Record.exactSigns`](Refinement.md#auditarbitraryrefinementrecordexactsigns) · [`Arbitrary.Refinement.Record.sources`](Refinement.md#auditarbitraryrefinementrecordsources) · [`Arbitrary.Refinement.Record.system`](Refinement.md#auditarbitraryrefinementrecordsystem) · [`Arbitrary.Refinement.independent_selection`](Refinement.md#auditarbitraryrefinementindependent_selection) · [`Arbitrary.Refinement.selection_goal`](Refinement.md#auditarbitraryrefinementselection_goal) · [`Arbitrary.Refinement.source_negative`](Refinement.md#auditarbitraryrefinementsource_negative)
+
+### `Audit.Arbitrary.Refinement.source_spec`
+
+[Proof](../../Audit/Arbitrary/Refinement/Selection.lean#L184) · [Axioms](../axiomas.txt#L2085) · Parameters 6 · Proof parameters 0 · Transitive theorems 234
+
+```lean
+Audit.Arbitrary.Refinement.source_spec.{u} (c : Audit.Arbitrary.Refinement.Code) (g h j a b : Bool) :
+  c ∈ Audit.Arbitrary.Refinement.sourceCodes g h j a b ↔
+    Audit.Arbitrary.Refinement.SourceProfile c.decode (g = Bool.true) (h = Bool.true) (j = Bool.true)
+      (a = Bool.true) (b = Bool.true)
+```
+
+**Direct references** [`Arbitrary.Refinement.signed_spec`](Refinement.md#auditarbitraryrefinementsigned_spec) · [`Arbitrary.Refinement.source_profiles`](Refinement.md#auditarbitraryrefinementsource_profiles)
+
+### `Audit.Arbitrary.Refinement.source_unique`
+
+[Proof](../../Audit/Arbitrary/Refinement/Selection.lean#L195) · [Axioms](../axiomas.txt#L2086) · Parameters 5 · Proof parameters 0 · Transitive theorems 5
+
+```lean
+Audit.Arbitrary.Refinement.source_unique (g h j a b : Bool) :
+  (Audit.Arbitrary.Refinement.sourceCodes g h j a b).Nodup
+```
+
+**Direct references** [`Arbitrary.Refinement.signed_unique`](Refinement.md#auditarbitraryrefinementsigned_unique)
+
+### `Audit.Arbitrary.Refinement.source_count`
+
+[Proof](../../Audit/Arbitrary/Refinement/Selection.lean#L205) · [Axioms](../axiomas.txt#L2087) · Parameters 0 · Proof parameters 0 · Transitive theorems 1
+
+```lean
+Audit.Arbitrary.Refinement.source_count :
+  Audit.Arbitrary.Refinement.sourceBreakdown Bool.false = [23, 4, 14, 12] ∧
+    Audit.Arbitrary.Refinement.sourceBreakdown Bool.true = [0, 0, 0, 4] ∧
+      (Audit.Arbitrary.Refinement.sourceBreakdown Bool.false).sum +
+          (Audit.Arbitrary.Refinement.sourceBreakdown Bool.true).sum =
+        57
+```
+
+**Direct references** [`Arbitrary.Refinement.modal_by_output`](Refinement.md#auditarbitraryrefinementmodal_by_output)
+
+### `Audit.Arbitrary.Refinement.Record.system`
+
+[Projection](../../Audit/Arbitrary/Refinement/Selection.lean#L17) · [Axioms](../axiomas.txt#L2088) · Parameters 6 · Proof parameters 1 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Refinement.Record.system.{u} {R : Audit.Existence.Logic}
+  {x : Audit.Arbitrary.Refinement.Plan} {G H J : Prop}
+  (self : Audit.Arbitrary.Refinement.Record R x G H J) : Audit.Modal.System R
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Refinement.Record.modal`
+
+[Projection](../../Audit/Arbitrary/Refinement/Selection.lean#L18) · [Axioms](../axiomas.txt#L2089) · Parameters 6 · Proof parameters 1 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Refinement.Record.modal.{u} {R : Audit.Existence.Logic}
+  {x : Audit.Arbitrary.Refinement.Plan} {G H J : Prop}
+  (self : Audit.Arbitrary.Refinement.Record R x G H J) : Audit.Modal.DistinguishesPossibility R
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Refinement.Record.policy`
+
+[Projection](../../Audit/Arbitrary/Refinement/Selection.lean#L19) · [Axioms](../axiomas.txt#L2090) · Parameters 6 · Proof parameters 1 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Refinement.Record.policy.{u} {R : Audit.Existence.Logic}
+  {x : Audit.Arbitrary.Refinement.Plan} {G H J : Prop}
+  (self : Audit.Arbitrary.Refinement.Record R x G H J) :
+  Audit.Arbitrary.Refinement.plan (Audit.Arbitrary.instanceOf R) = x
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Refinement.Record.positive`
+
+[Projection](../../Audit/Arbitrary/Refinement/Selection.lean#L20) · [Axioms](../axiomas.txt#L2091) · Parameters 6 · Proof parameters 1 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Refinement.Record.positive.{u} {R : Audit.Existence.Logic}
+  {x : Audit.Arbitrary.Refinement.Plan} {G H J : Prop}
+  (self : Audit.Arbitrary.Refinement.Record R x G H J) : R Audit.Argument.premises Audit.Argument.goal ↔ G
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Refinement.Record.negative`
+
+[Projection](../../Audit/Arbitrary/Refinement/Selection.lean#L21) · [Axioms](../axiomas.txt#L2092) · Parameters 6 · Proof parameters 1 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Refinement.Record.negative.{u} {R : Audit.Existence.Logic}
+  {x : Audit.Arbitrary.Refinement.Plan} {G H J : Prop}
+  (self : Audit.Arbitrary.Refinement.Record R x G H J) :
+  R Audit.Argument.premises
+      (Audit.Argument.separation Audit.Modal.World.ordinary Audit.Argument.Comparison.np) ↔
+    H
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Refinement.Record.second`
+
+[Projection](../../Audit/Arbitrary/Refinement/Selection.lean#L22) · [Axioms](../axiomas.txt#L2093) · Parameters 6 · Proof parameters 1 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Refinement.Record.second.{u} {R : Audit.Existence.Logic}
+  {x : Audit.Arbitrary.Refinement.Plan} {G H J : Prop}
+  (self : Audit.Arbitrary.Refinement.Record R x G H J) :
+  R Audit.Argument.premises
+      (Audit.Argument.separation Audit.Modal.World.ordinary Audit.Argument.Comparison.space) ↔
+    J
+```
+
+No direct references to other indexed theorems.

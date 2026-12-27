@@ -321,3 +321,16 @@ open Audit
 #check Arbitrary.Refinement.four_signs_iff
 #check Arbitrary.Refinement.signed_spec
 #check Arbitrary.Refinement.signed_count
+
+#check Arbitrary.Refinement.source_preorder
+#check Arbitrary.Refinement.source_positive
+#check Arbitrary.Refinement.source_negative
+#check Arbitrary.Refinement.selection_iff
+#check Arbitrary.Refinement.selection_goal
+#check Arbitrary.Refinement.source_realization
+#check Arbitrary.Refinement.remove_all_sources
+#check Arbitrary.Refinement.selectable_iff
+#check Arbitrary.Refinement.independent_selection
+#check Arbitrary.Refinement.source_profiles
+#check Arbitrary.Refinement.source_spec
+#check Arbitrary.Refinement.source_count

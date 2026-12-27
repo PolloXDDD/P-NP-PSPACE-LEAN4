@@ -93,6 +93,8 @@ How can a single system interpret the three possible ordinary cases? Lean proves
 
 The [source-selection audit](docs/SourceSelection.md) tests the two displayed equalities separately. With uniform formula substitution, either positive derivation from the article’s premises yields both. The proof uses the disagreement between A and B. An objection to the second equality would trivialize every named point under disagreement. Lean classifies [all four signed answers](Audit/Arbitrary/Refinement/FourSigns.lean) together with the policy responses in **36 profiles**.
 
+**Can the proof simply choose A and drop B?** [Lean separates the two inferences](docs/SourceSelection.md). A second system can preserve every consequence of the original three premises while removing all unconditional rules between distinct names. Including both single-source tests gives [57 profiles](Audit/Arbitrary/Refinement/Selection.lean).
+
 ### What one system can report
 
 The [policy audit](docs/Certification.md) asks which objections must certify falsity. The coarse test uses just the permissive and strict policies. A full response map answers every policy in each of the three hypothetical scenarios. The joint columns also record whether the same system derives both equalities together and whether it derives the objection to P = NP.
@@ -156,6 +158,7 @@ import Audit
 #check Audit.Arbitrary.JointPatterns.by_output
 #check Audit.Arbitrary.Probes.optimal
 #print axioms Audit.Arbitrary.Probes.optimal
+#check Audit.Arbitrary.Refinement.independent_selection
 #check Audit.Arbitrary.Refinement.modal_joint_iff
 #check Audit.Arbitrary.Refinement.modal_adaptive
 #check Audit.Arbitrary.Refinement.modal_exact

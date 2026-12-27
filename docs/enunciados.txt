@@ -1186,3 +1186,59 @@ Audit.Arbitrary.Refinement.signed_spec.{u} (b : Arbitrary.Refinement.Code) (p q 
     Arbitrary.Refinement.FourSigns b.decode (p = true) (q = true) (h = true) (j = true)
 Audit.Arbitrary.Refinement.signed_count :
   (Arbitrary.Refinement.signBreakdown false).sum + (Arbitrary.Refinement.signBreakdown true).sum = 36
+Audit.Arbitrary.Refinement.source_preorder {R : Existence.Logic} (hs : Modal.System R) :
+  Arbitrary.Refinement.Preordered (Existence.Connects R)
+Audit.Arbitrary.Refinement.source_positive {R : Existence.Logic} {i j : Modal.World} (hs : Modal.System R)
+  (c : Argument.Comparison) : R [Argument.equality i c] (Argument.equality j c) ↔ Existence.Connects R i j
+Audit.Arbitrary.Refinement.source_negative {R : Existence.Logic} {i j : Modal.World} (hs : Modal.System R)
+  (c : Argument.Comparison) : R [Argument.separation i c] (Argument.separation j c) ↔ Existence.Connects R i j
+Audit.Arbitrary.Refinement.selection_iff {R : Existence.Logic} (hs : Modal.System R) (c : Argument.Comparison) :
+  R Arbitrary.Refinement.selectedA (Argument.equality Modal.World.ordinary c) ↔
+    Existence.Connects R Modal.World.A Modal.World.ordinary
+Audit.Arbitrary.Refinement.selection_goal {R : Existence.Logic} (hs : Modal.System R) :
+  R Arbitrary.Refinement.selectedA Argument.goal ↔ Existence.Connects R Modal.World.A Modal.World.ordinary
+Audit.Arbitrary.Refinement.source_realization.{u} {R : Existence.Logic} (hs : Modal.System R)
+  (hm : Modal.DistinguishesPossibility R) (r : Arbitrary.Transport.Arrows) :
+  (∃ S,
+      Modal.System S ∧
+        Modal.DistinguishesPossibility S ∧
+          (∀ (Γ : List (Modal.Formula Argument.Comparison)) (p : Modal.Formula Argument.Comparison), S Γ p → R Γ p) ∧
+            Arbitrary.Refinement.SameDisputes S R ∧ Arbitrary.Refinement.SameReadings S R ∧ Existence.Connects S = r) ↔
+    Arbitrary.Refinement.Preordered r ∧ ∀ (i j : Modal.World), r i j → Existence.Connects R i j
+Audit.Arbitrary.Refinement.remove_all_sources.{u} {R : Existence.Logic} (hs : Modal.System R)
+  (hm : Modal.DistinguishesPossibility R) :
+  ∃ S,
+    Modal.System S ∧
+      Modal.DistinguishesPossibility S ∧
+        Arbitrary.Refinement.SameDisputes S R ∧
+          Arbitrary.Refinement.SameReadings S R ∧
+            Existence.Connects S = Eq ∧
+              (∀ (p : Modal.Formula Argument.Comparison), S Argument.premises p ↔ R Argument.premises p) ∧
+                (∀ (p : Modal.Formula Argument.Comparison), S Argument.barrier p ↔ R Argument.barrier p) ∧
+                  (∀ (c : Argument.Comparison),
+                      ¬S Arbitrary.Refinement.selectedA (Argument.equality Modal.World.ordinary c)) ∧
+                    ¬S [Argument.separation Modal.World.B Argument.Comparison.np]
+                        (Argument.separation Modal.World.ordinary Argument.Comparison.np)
+Audit.Arbitrary.Refinement.selectable_iff.{u} {x : Arbitrary.Refinement.Plan} {G H J : Prop} :
+  Arbitrary.Refinement.Selectable x G H J ↔ Arbitrary.Refinement.FourSigns x G G H J
+Audit.Arbitrary.Refinement.independent_selection.{u} {x : Arbitrary.Refinement.Plan} {G H J : Prop}
+  (h : Arbitrary.Refinement.FourSigns x G G H J) :
+  ∃ R,
+    Arbitrary.Refinement.Record R x G H J ∧
+      ∀ (A B : Prop),
+        (A → G) →
+          (B → H) →
+            ∃ S,
+              Arbitrary.Refinement.Record S x G H J ∧
+                Arbitrary.Refinement.SameDisputes S R ∧
+                  Arbitrary.Refinement.SameReadings S R ∧
+                    Existence.Connects S = Arbitrary.Refinement.toZero A B ∧ Arbitrary.Refinement.Selects S A B
+Audit.Arbitrary.Refinement.source_profiles.{u} (x : Arbitrary.Refinement.Plan) (G H J A B : Prop) :
+  Arbitrary.Refinement.SourceProfile x G H J A B ↔ Arbitrary.Refinement.FourSigns x G G H J ∧ (A → G) ∧ (B → H)
+Audit.Arbitrary.Refinement.source_spec.{u} (c : Arbitrary.Refinement.Code) (g h j a b : Bool) :
+  c ∈ Arbitrary.Refinement.sourceCodes g h j a b ↔
+    Arbitrary.Refinement.SourceProfile c.decode (g = true) (h = true) (j = true) (a = true) (b = true)
+Audit.Arbitrary.Refinement.source_count :
+  Arbitrary.Refinement.sourceBreakdown false = [23, 4, 14, 12] ∧
+    Arbitrary.Refinement.sourceBreakdown true = [0, 0, 0, 4] ∧
+      (Arbitrary.Refinement.sourceBreakdown false).sum + (Arbitrary.Refinement.sourceBreakdown true).sum = 57

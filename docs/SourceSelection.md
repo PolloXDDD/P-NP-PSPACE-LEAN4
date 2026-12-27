@@ -41,3 +41,40 @@ The [joint classification](Certification.md) used $G$ for derivability of the co
 [`four_signs_iff`](../Audit/Arbitrary/Refinement/FourSigns.lean) proves that the two separate positive answers coincide. Any of the 35 joint modal profiles can occur with $J$ false. Exactly one can also occur with $J$ true. It requires $G$ and $H$ true and all three scenarios unavailable. The two constructions in [`NamedTriviality.lean`](../Audit/Arbitrary/Refinement/NamedTriviality.lean) realize both answers in that case. [`signed_spec`, `signed_unique` and `signed_count`](../Audit/Arbitrary/Refinement/FourSigns.lean) verify **36 distinct profiles**.
 
 All these results concern rules for transmitting support in the object language. Agreement of the two positive derivability answers uses substitution. It gives no identification of the ordinary complexity classes and no method for removing an oracle from a computation.
+
+## Does A alone suffice?
+
+Let $E_A=[@_A q,@_A p]$. Direct transmission from $i$ to $j$, written $i\to_R j$, means that $@_i r\vdash_R @_j r$ for **every** formula $r$. This relation includes all identity edges and is transitive by cut. It concerns the transfer of information between names. The accessibility relation interpreting $\Box$ and $\Diamond$ is a separate object.
+
+[`selection_iff` and `selection_goal`](../Audit/Arbitrary/Refinement/SourceRules.lean) prove that either single positive conclusion, or their conjunction, follows from $E_A$ exactly when $A\to_R 0$. Indeed, identifying the two letters by substitution and removing duplicate assumptions gives the universal rule. Likewise the single sequent $\neg @_B p\vdash_R\neg @_0 p$ is equivalent to $B\to_R 0$. Substituting a negated formula and then removing the double negation recovers the positive rule.
+
+A proof from the full context $\Gamma$ therefore leaves a precise question about deleting a premise. Does that same system support the corresponding inference without the opposing report?
+
+### A preservation theorem
+
+Call a context **disputed** if base entailment already supplies $@_i r$ and $\neg @_j r$ for some names and formula. This includes $D$ and $\Gamma$. A truth table **varies** when some comparison is true at one name and false at another. All opposed tables vary.
+
+[`source_realization`](../Audit/Arbitrary/Refinement/SourceRules.lean) starts with **any** structural system $R$ with genuine modality. Consider weaker structural systems that preserve genuine modality, every consequence from every disputed context, and every policy reading for every varying table. Their possible direct transmission relations are **exactly all preorders contained in** $\to_R$. A preorder is a reflexive transitive relation.
+
+To realize a specified preorder $r$, intersect $R$ with a semantic consequence relation. Its models respect $r$ and never support a formula at one name and its objection at any name. No disputed context has a point in this extra family. Intersecting therefore leaves all consequences from such a context unchanged. For a missing edge $i\to j$, a three-point model assigns each letter positive support precisely on the upward set of $i$ in $r$, with no negative support. The base information order places every point below $i$. By monotonicity and consistency at $i$, the model has no disagreement even after formula substitution. This model refutes direct transmission to $j$.
+
+In particular, [`remove_all_sources`](../Audit/Arbitrary/Refinement/SourceRules.lean) can erase **every** direct edge between distinct names while preserving the entire theory of the article’s premises. This is a construction of a second system. It does not delete a rule from a fixed calculus while claiming the two calculi agree on every context.
+
+### Exact joint result
+
+Write $a$ for derivability of the joint goal from $E_A$ alone and $b$ for derivability of the first objection from B alone. For any feasible signed profile, [`source_profiles`](../Audit/Arbitrary/Refinement/Selection.lean) proves that the only additional restrictions are
+
+$$a\Rightarrow G,\qquad b\Rightarrow H.$$
+
+[`independent_selection`](../Audit/Arbitrary/Refinement/Selection.lean) proves more. One can first choose **one** realizing system for the profile, then independently keep or remove the available direct transmissions. All the resulting systems agree on every disputed context and every varying table. The order of the quantifiers matters. This supplies witnesses for the profile without promising that an arbitrary existing realizer admits new rules.
+
+| Signed answers | Profiles before choosing sources | Choices per profile | Profiles after choosing sources |
+| --- | ---: | ---: | ---: |
+| Neither $G$ nor $H$ | 23 | 1 | 23 |
+| $G$ alone | 2 | 2 | 4 |
+| $H$ alone | 7 | 2 | 14 |
+| $G,H$ with $J$ absent | 3 | 4 | 12 |
+| $G,H,J$ | 1 | 4 | 4 |
+| **Total** | **36** | | **57** |
+
+[`source_spec`, `source_unique` and `source_count`](../Audit/Arbitrary/Refinement/Selection.lean) check the classification, absence of duplicates and arithmetic. These are counts of observable profiles. Distinct calculi may realize the same profile. All positive answers here concern object-language derivability. The separate requirement that an ordinary assertion express a true statement about machines remains in force.
