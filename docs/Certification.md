@@ -94,6 +94,24 @@ The first row also counts all possible response maps when outputs are ignored. T
 
 The old counts of 44, 27 and 22 refer to a coarser choice of observations. The last column of the old table assumes full modal substitution. Regularity plus letter maps is a weaker assumption. No count in this table indicates the probability or the actual truth of an ordinary complexity claim.
 
+## Exactly ten adaptive questions
+
+A fixed list asks every question regardless of earlier answers. In an adaptive interview each answer selects the next question. [`Identifies n C`](../Audit/Arbitrary/Refinement/Questions.lean) represents a binary question tree of depth at most $n$ for a class of response functions $C$. A leaf must determine the response to every policy in every scenario. A branch may ask any policy question, including a set of several entries.
+
+[`adaptive_iff`](../Audit/Arbitrary/Refinement/Search.lean) proves that such a tree exists exactly when $n\ge 10$. The result holds both for arbitrary nonexplosive systems and for the regular witnesses with genuine modality that derive neither output. The proof gives a computable strategy on the finite set of profiles. It takes the answer to each question as input. Computing the answers from an arbitrary language is outside its scope.
+
+### Why nine cannot work
+
+* Every possible question has a representative among three scenarios times sixteen masks. The two B entries are false in each scenario. Deleting them preserves the answer by [`pack_spec`](../Audit/Arbitrary/Refinement/Questions.lean). The masks need not be distinct after normalization.
+* A tree of depth eight can distinguish at most $2^8=256$ different response maps. [`capacity`](../Audit/Arbitrary/Refinement/Questions.lean) proves this by induction, with the two children partitioning the candidate list.
+* [`sharp_first`](../Audit/Arbitrary/Refinement/Lower.lean) verifies that for every first question, one answer leaves at least **259** candidates. This rules out depth nine even though $479<512$.
+
+### Why ten suffice
+
+For each of the twelve basic questions, count the candidates on its smaller branch. Choose the highest score, breaking ties by the order of `basic`. Keep only candidates consistent with the answer and repeat. The first question is whether 10 allows certification at $(0,p)$. The two branches have 259 and 220 possibilities. This attains the first-split bound exactly.
+
+[`succeeds_sound`](../Audit/Arbitrary/Refinement/Search.lean) proves that the recursive check guarantees identification, and `greedy_ten` checks every branch to depth ten by reduction. Both `sharp_first` and `greedy_ten` have empty axiom reports. The optimality claim concerns this question family and these observable profiles.
+
 ## Verification
 
 Run `lake build` and `bash scripts/verify.sh` with the pinned Lean toolchain. The [theorem index](Indice.md) links the declarations to their types and individual [axiom reports](axiomas.txt). The checks in [`scope.py`](../scripts/scope.py) reject a dependency of the logical bounds on the machine definitions.

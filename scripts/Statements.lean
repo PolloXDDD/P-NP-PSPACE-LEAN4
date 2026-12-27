@@ -266,3 +266,12 @@ open Audit
 #check Arbitrary.Refinement.policy_counts
 #check Arbitrary.Refinement.policy_by_output
 #check Arbitrary.Refinement.joint_counts
+
+#check Arbitrary.Refinement.pack_spec
+#check Arbitrary.Refinement.capacity
+#check Arbitrary.Refinement.sharp_first
+#check Arbitrary.Refinement.nine_impossible
+#check Arbitrary.Refinement.succeeds_sound
+#check Arbitrary.Refinement.first_choice
+#check Arbitrary.Refinement.greedy_ten
+#check Arbitrary.Refinement.adaptive_iff

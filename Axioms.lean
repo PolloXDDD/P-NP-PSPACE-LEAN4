@@ -2267,3 +2267,33 @@ import Audit
 #print axioms Audit.Arbitrary.Refinement.policy_counts
 #print axioms Audit.Arbitrary.Refinement.policy_by_output
 #print axioms Audit.Arbitrary.Refinement.joint_counts
+
+-- Audit/Arbitrary/Refinement/Questions.lean
+#print axioms Audit.Arbitrary.Refinement.answer_spec
+#print axioms Audit.Arbitrary.Refinement.pack_entry
+#print axioms Audit.Arbitrary.Refinement.pack_spec
+#print axioms Audit.Arbitrary.Refinement.mem_masks
+#print axioms Audit.Arbitrary.Refinement.mem_questions
+#print axioms Audit.Arbitrary.Refinement.sizes
+#print axioms Audit.Arbitrary.Refinement.Identifies.restrict
+#print axioms Audit.Arbitrary.Refinement.within_yes
+#print axioms Audit.Arbitrary.Refinement.within_no
+#print axioms Audit.Arbitrary.Refinement.leaf_bound
+#print axioms Audit.Arbitrary.Refinement.capacity
+
+-- Audit/Arbitrary/Refinement/Lower.lean
+#print axioms Audit.Arbitrary.Refinement.obstructed_spec
+#print axioms Audit.Arbitrary.Refinement.first_split
+#print axioms Audit.Arbitrary.Refinement.Identifies.pad
+#print axioms Audit.Arbitrary.Refinement.sharp_first
+#print axioms Audit.Arbitrary.Refinement.unbalanced
+#print axioms Audit.Arbitrary.Refinement.nine_impossible
+#print axioms Audit.Arbitrary.Refinement.adaptive_lower
+
+-- Audit/Arbitrary/Refinement/Search.lean
+#print axioms Audit.Arbitrary.Refinement.singleton_tree
+#print axioms Audit.Arbitrary.Refinement.succeeds_sound
+#print axioms Audit.Arbitrary.Refinement.first_choice
+#print axioms Audit.Arbitrary.Refinement.greedy_ten
+#print axioms Audit.Arbitrary.Refinement.ten_suffice
+#print axioms Audit.Arbitrary.Refinement.adaptive_iff

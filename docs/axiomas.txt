@@ -1920,3 +1920,27 @@
 'Audit.Arbitrary.Refinement.policy_counts' does not depend on any axioms
 'Audit.Arbitrary.Refinement.policy_by_output' does not depend on any axioms
 'Audit.Arbitrary.Refinement.joint_counts' does not depend on any axioms
+'Audit.Arbitrary.Refinement.answer_spec' depends on axioms: [propext]
+'Audit.Arbitrary.Refinement.pack_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.pack_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.mem_masks' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Refinement.mem_questions' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Refinement.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.Identifies.restrict' does not depend on any axioms
+'Audit.Arbitrary.Refinement.within_yes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.within_no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.leaf_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.obstructed_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.first_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.Identifies.pad' does not depend on any axioms
+'Audit.Arbitrary.Refinement.sharp_first' does not depend on any axioms
+'Audit.Arbitrary.Refinement.unbalanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.nine_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.adaptive_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.singleton_tree' depends on axioms: [propext]
+'Audit.Arbitrary.Refinement.succeeds_sound' depends on axioms: [propext]
+'Audit.Arbitrary.Refinement.first_choice' does not depend on any axioms
+'Audit.Arbitrary.Refinement.greedy_ten' does not depend on any axioms
+'Audit.Arbitrary.Refinement.ten_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.adaptive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

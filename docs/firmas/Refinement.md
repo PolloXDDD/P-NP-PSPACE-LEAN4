@@ -1170,3 +1170,304 @@ Audit.Arbitrary.Refinement.joint_counts :
 ```
 
 **Direct references** [`Arbitrary.Refinement.policy_by_output`](Refinement.md#auditarbitraryrefinementpolicy_by_output)
+
+## [Audit/Arbitrary/Refinement/Questions.lean](../../Audit/Arbitrary/Refinement/Questions.lean)
+
+### `Audit.Arbitrary.Refinement.answer_spec`
+
+[Proof](../../Audit/Arbitrary/Refinement/Questions.lean#L25) · [Axioms](../axiomas.txt#L1923) · Parameters 2 · Proof parameters 0 · Transitive theorems 2
+
+```lean
+Audit.Arbitrary.Refinement.answer_spec (q : Audit.Arbitrary.Refinement.Question)
+  (b : Audit.Arbitrary.Refinement.Code) :
+  Audit.Arbitrary.Refinement.answer q b = Bool.true ↔
+    b.decode.accepts (Audit.Arbitrary.Refinement.asQuery q)
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Refinement.pack_entry`
+
+[Proof](../../Audit/Arbitrary/Refinement/Questions.lean#L50) · [Axioms](../axiomas.txt#L1924) · Parameters 4 · Proof parameters 1 · Transitive theorems 1
+
+```lean
+Audit.Arbitrary.Refinement.pack_entry (q : Audit.Arbitrary.Probes.Query) (i : Audit.Modal.World)
+  (c : Audit.Argument.Comparison) (ht : q.fst.table i c) :
+  (Audit.Arbitrary.Refinement.asQuery (Audit.Arbitrary.Refinement.pack q)).snd i c ↔ q.snd i c
+```
+
+**Direct references** [`Arbitrary.Refinement.truthBit_spec`](Refinement.md#auditarbitraryrefinementtruthbit_spec)
+
+### `Audit.Arbitrary.Refinement.pack_spec`
+
+[Proof](../../Audit/Arbitrary/Refinement/Questions.lean#L56) · [Axioms](../axiomas.txt#L1925) · Parameters 2 · Proof parameters 0 · Transitive theorems 5
+
+```lean
+Audit.Arbitrary.Refinement.pack_spec (q : Audit.Arbitrary.Probes.Query)
+  (b : Audit.Arbitrary.Refinement.Code) :
+  Audit.Arbitrary.Refinement.answer (Audit.Arbitrary.Refinement.pack q) b = Bool.true ↔ b.decode.accepts q
+```
+
+**Direct references** [`Arbitrary.Refinement.answer_spec`](Refinement.md#auditarbitraryrefinementanswer_spec) · [`Arbitrary.Refinement.pack_entry`](Refinement.md#auditarbitraryrefinementpack_entry)
+
+### `Audit.Arbitrary.Refinement.mem_masks`
+
+[Proof](../../Audit/Arbitrary/Refinement/Questions.lean#L64) · [Axioms](../axiomas.txt#L1926) · Parameters 1 · Proof parameters 0 · Transitive theorems 1
+
+```lean
+Audit.Arbitrary.Refinement.mem_masks (m : Audit.Arbitrary.Refinement.Four) :
+  m ∈ Audit.Arbitrary.Refinement.masks
+```
+
+**Direct references** [`Arbitrary.Refinement.mem_options₄`](Refinement.md#auditarbitraryrefinementmem_options₄)
+
+### `Audit.Arbitrary.Refinement.mem_questions`
+
+[Proof](../../Audit/Arbitrary/Refinement/Questions.lean#L70) · [Axioms](../axiomas.txt#L1927) · Parameters 1 · Proof parameters 0 · Transitive theorems 2
+
+```lean
+Audit.Arbitrary.Refinement.mem_questions (q : Audit.Arbitrary.Refinement.Question) :
+  q ∈ Audit.Arbitrary.Refinement.questions
+```
+
+**Direct references** [`Arbitrary.Refinement.mem_masks`](Refinement.md#auditarbitraryrefinementmem_masks)
+
+### `Audit.Arbitrary.Refinement.sizes`
+
+[Proof](../../Audit/Arbitrary/Refinement/Questions.lean#L77) · [Axioms](../axiomas.txt#L1928) · Parameters 2 · Proof parameters 0 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Refinement.sizes (q : Audit.Arbitrary.Refinement.Question)
+  (xs : List Audit.Arbitrary.Refinement.Code) :
+  (Audit.Arbitrary.Refinement.yes q xs).length + (Audit.Arbitrary.Refinement.no q xs).length = xs.length
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Refinement.Identifies.restrict`
+
+[Proof](../../Audit/Arbitrary/Refinement/Questions.lean#L93) · [Axioms](../axiomas.txt#L1929) · Parameters 5 · Proof parameters 2 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Refinement.Identifies.restrict {n : Nat} {C D : Audit.Arbitrary.Probes.Answer → Prop}
+  (h : Audit.Arbitrary.Refinement.Identifies n C) (sub : ∀ (a : Audit.Arbitrary.Probes.Answer), D a → C a) :
+  Audit.Arbitrary.Refinement.Identifies n D
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Refinement.within_yes`
+
+[Proof](../../Audit/Arbitrary/Refinement/Questions.lean#L103) · [Axioms](../axiomas.txt#L1930) · Parameters 4 · Proof parameters 1 · Transitive theorems 6
+
+```lean
+Audit.Arbitrary.Refinement.within_yes {xs : List Audit.Arbitrary.Refinement.Code}
+  {C : Audit.Arbitrary.Probes.Answer → Prop} (h : Audit.Arbitrary.Refinement.Within xs C)
+  (q : Audit.Arbitrary.Probes.Query) :
+  Audit.Arbitrary.Refinement.Within (Audit.Arbitrary.Refinement.yes (Audit.Arbitrary.Refinement.pack q) xs)
+    fun a => C a ∧ a q
+```
+
+**Direct references** [`Arbitrary.Refinement.pack_spec`](Refinement.md#auditarbitraryrefinementpack_spec)
+
+### `Audit.Arbitrary.Refinement.within_no`
+
+[Proof](../../Audit/Arbitrary/Refinement/Questions.lean#L109) · [Axioms](../axiomas.txt#L1931) · Parameters 4 · Proof parameters 1 · Transitive theorems 6
+
+```lean
+Audit.Arbitrary.Refinement.within_no {xs : List Audit.Arbitrary.Refinement.Code}
+  {C : Audit.Arbitrary.Probes.Answer → Prop} (h : Audit.Arbitrary.Refinement.Within xs C)
+  (q : Audit.Arbitrary.Probes.Query) :
+  Audit.Arbitrary.Refinement.Within (Audit.Arbitrary.Refinement.no (Audit.Arbitrary.Refinement.pack q) xs)
+    fun a => C a ∧ ¬a q
+```
+
+**Direct references** [`Arbitrary.Refinement.pack_spec`](Refinement.md#auditarbitraryrefinementpack_spec)
+
+### `Audit.Arbitrary.Refinement.leaf_bound`
+
+[Proof](../../Audit/Arbitrary/Refinement/Questions.lean#L115) · [Axioms](../axiomas.txt#L1932) · Parameters 5 · Proof parameters 3 · Transitive theorems 8
+
+```lean
+Audit.Arbitrary.Refinement.leaf_bound {xs : List Audit.Arbitrary.Refinement.Code}
+  {C : Audit.Arbitrary.Probes.Answer → Prop}
+  (unique : ∀ (a b : Audit.Arbitrary.Probes.Answer), C a → C b → a = b) (hd : xs.Nodup)
+  (hw : Audit.Arbitrary.Refinement.Within xs C) : xs.length ≤ 1
+```
+
+**Direct references** [`Arbitrary.Refinement.code_ext`](Refinement.md#auditarbitraryrefinementcode_ext)
+
+### `Audit.Arbitrary.Refinement.capacity`
+
+[Proof](../../Audit/Arbitrary/Refinement/Questions.lean#L126) · [Axioms](../axiomas.txt#L1933) · Parameters 6 · Proof parameters 3 · Transitive theorems 17
+
+```lean
+Audit.Arbitrary.Refinement.capacity {n : Nat} {C : Audit.Arbitrary.Probes.Answer → Prop}
+  (h : Audit.Arbitrary.Refinement.Identifies n C) (xs : List Audit.Arbitrary.Refinement.Code)
+  (hd : xs.Nodup) (hw : Audit.Arbitrary.Refinement.Within xs C) : xs.length ≤ 2 ^ n
+```
+
+**Direct references** [`Arbitrary.Refinement.leaf_bound`](Refinement.md#auditarbitraryrefinementleaf_bound) · [`Arbitrary.Refinement.sizes`](Refinement.md#auditarbitraryrefinementsizes) · [`Arbitrary.Refinement.within_no`](Refinement.md#auditarbitraryrefinementwithin_no) · [`Arbitrary.Refinement.within_yes`](Refinement.md#auditarbitraryrefinementwithin_yes)
+
+## [Audit/Arbitrary/Refinement/Lower.lean](../../Audit/Arbitrary/Refinement/Lower.lean)
+
+### `Audit.Arbitrary.Refinement.obstructed_spec`
+
+[Proof](../../Audit/Arbitrary/Refinement/Lower.lean#L21) · [Axioms](../axiomas.txt#L1934) · Parameters 2 · Proof parameters 0 · Transitive theorems 4
+
+```lean
+Audit.Arbitrary.Refinement.obstructed_spec {xs : List Audit.Arbitrary.Refinement.Code} {limit : Nat} :
+  Audit.Arbitrary.Refinement.obstructed xs limit = Bool.true ↔
+    ∀ (q : Audit.Arbitrary.Refinement.Question),
+      limit < (Audit.Arbitrary.Refinement.yes q xs).length ∨
+        limit < (Audit.Arbitrary.Refinement.no q xs).length
+```
+
+**Direct references** [`Arbitrary.Refinement.sizes`](Refinement.md#auditarbitraryrefinementsizes)
+
+### `Audit.Arbitrary.Refinement.first_split`
+
+[Proof](../../Audit/Arbitrary/Refinement/Lower.lean#L27) · [Axioms](../axiomas.txt#L1935) · Parameters 7 · Proof parameters 4 · Transitive theorems 22
+
+```lean
+Audit.Arbitrary.Refinement.first_split {xs : List Audit.Arbitrary.Refinement.Code}
+  {C : Audit.Arbitrary.Probes.Answer → Prop} {n : Nat} (hd : xs.Nodup)
+  (hw : Audit.Arbitrary.Refinement.Within xs C) (many : 1 < xs.length)
+  (h : Audit.Arbitrary.Refinement.obstructed xs (2 ^ n) = Bool.true) :
+  ¬Audit.Arbitrary.Refinement.Identifies (n + 1) C
+```
+
+**Direct references** [`Arbitrary.Refinement.capacity`](Refinement.md#auditarbitraryrefinementcapacity) · [`Arbitrary.Refinement.leaf_bound`](Refinement.md#auditarbitraryrefinementleaf_bound) · [`Arbitrary.Refinement.obstructed_spec`](Refinement.md#auditarbitraryrefinementobstructed_spec) · [`Arbitrary.Refinement.within_no`](Refinement.md#auditarbitraryrefinementwithin_no) · [`Arbitrary.Refinement.within_yes`](Refinement.md#auditarbitraryrefinementwithin_yes)
+
+### `Audit.Arbitrary.Refinement.Identifies.pad`
+
+[Proof](../../Audit/Arbitrary/Refinement/Lower.lean#L38) · [Axioms](../axiomas.txt#L1936) · Parameters 5 · Proof parameters 2 · Transitive theorems 1
+
+```lean
+Audit.Arbitrary.Refinement.Identifies.pad {C : Audit.Arbitrary.Probes.Answer → Prop} {n m : Nat}
+  (h : Audit.Arbitrary.Refinement.Identifies n C) (k : n ≤ m) : Audit.Arbitrary.Refinement.Identifies m C
+```
+
+**Direct references** [`Arbitrary.Refinement.Identifies.restrict`](Refinement.md#auditarbitraryrefinementidentifiesrestrict)
+
+### `Audit.Arbitrary.Refinement.sharp_first`
+
+[Proof](../../Audit/Arbitrary/Refinement/Lower.lean#L48) · [Axioms](../axiomas.txt#L1937) · Parameters 0 · Proof parameters 0 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Refinement.sharp_first :
+  Audit.Arbitrary.Refinement.obstructed Audit.Arbitrary.Refinement.plainCodes 258 = Bool.true ∧
+    (Audit.Arbitrary.Refinement.yes
+          (Audit.Arbitrary.Scenario.npOnly, Bool.false, Bool.false, Bool.true, Bool.false)
+          Audit.Arbitrary.Refinement.plainCodes).length =
+      259
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Refinement.unbalanced`
+
+[Proof](../../Audit/Arbitrary/Refinement/Lower.lean#L51) · [Axioms](../axiomas.txt#L1938) · Parameters 0 · Proof parameters 0 · Transitive theorems 6
+
+```lean
+Audit.Arbitrary.Refinement.unbalanced :
+  Audit.Arbitrary.Refinement.obstructed Audit.Arbitrary.Refinement.plainCodes 256 = Bool.true
+```
+
+**Direct references** [`Arbitrary.Refinement.obstructed_spec`](Refinement.md#auditarbitraryrefinementobstructed_spec) · [`Arbitrary.Refinement.sharp_first`](Refinement.md#auditarbitraryrefinementsharp_first)
+
+### `Audit.Arbitrary.Refinement.nine_impossible`
+
+[Proof](../../Audit/Arbitrary/Refinement/Lower.lean#L57) · [Axioms](../axiomas.txt#L1939) · Parameters 0 · Proof parameters 0 · Transitive theorems 100
+
+```lean
+Audit.Arbitrary.Refinement.nine_impossible.{u} :
+  ¬Audit.Arbitrary.Refinement.Identifies 9 Audit.Arbitrary.Probes.quietRegular
+```
+
+**Direct references** [`Arbitrary.Refinement.first_split`](Refinement.md#auditarbitraryrefinementfirst_split) · [`Arbitrary.Refinement.plain_answers`](Refinement.md#auditarbitraryrefinementplain_answers) · [`Arbitrary.Refinement.policy_counts`](Refinement.md#auditarbitraryrefinementpolicy_counts) · [`Arbitrary.Refinement.quiet_iff`](Refinement.md#auditarbitraryrefinementquiet_iff) · [`Arbitrary.Refinement.unbalanced`](Refinement.md#auditarbitraryrefinementunbalanced) · [`Arbitrary.Refinement.unique_codes`](Refinement.md#auditarbitraryrefinementunique_codes)
+
+### `Audit.Arbitrary.Refinement.adaptive_lower`
+
+[Proof](../../Audit/Arbitrary/Refinement/Lower.lean#L63) · [Axioms](../axiomas.txt#L1940) · Parameters 2 · Proof parameters 1 · Transitive theorems 103
+
+```lean
+Audit.Arbitrary.Refinement.adaptive_lower.{u} {n : Nat}
+  (h : Audit.Arbitrary.Refinement.Identifies n Audit.Arbitrary.Probes.quietRegular) : 10 ≤ n
+```
+
+**Direct references** [`Arbitrary.Refinement.Identifies.pad`](Refinement.md#auditarbitraryrefinementidentifiespad) · [`Arbitrary.Refinement.nine_impossible`](Refinement.md#auditarbitraryrefinementnine_impossible)
+
+## [Audit/Arbitrary/Refinement/Search.lean](../../Audit/Arbitrary/Refinement/Search.lean)
+
+### `Audit.Arbitrary.Refinement.singleton_tree`
+
+[Proof](../../Audit/Arbitrary/Refinement/Search.lean#L48) · [Axioms](../axiomas.txt#L1941) · Parameters 3 · Proof parameters 1 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Refinement.singleton_tree (n : Nat) {xs : List Audit.Arbitrary.Refinement.Code}
+  (h : xs.length ≤ 1) : Audit.Arbitrary.Refinement.Identifies n (Audit.Arbitrary.Refinement.ResponseIn xs)
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Refinement.succeeds_sound`
+
+[Proof](../../Audit/Arbitrary/Refinement/Search.lean#L57) · [Axioms](../axiomas.txt#L1942) · Parameters 4 · Proof parameters 1 · Transitive theorems 5
+
+```lean
+Audit.Arbitrary.Refinement.succeeds_sound (pool : List Audit.Arbitrary.Refinement.Question) (n : Nat)
+  (xs : List Audit.Arbitrary.Refinement.Code)
+  (h : Audit.Arbitrary.Refinement.succeeds pool n xs = Bool.true) :
+  Audit.Arbitrary.Refinement.Identifies n (Audit.Arbitrary.Refinement.ResponseIn xs)
+```
+
+**Direct references** [`Arbitrary.Refinement.Identifies.restrict`](Refinement.md#auditarbitraryrefinementidentifiesrestrict) · [`Arbitrary.Refinement.answer_spec`](Refinement.md#auditarbitraryrefinementanswer_spec) · [`Arbitrary.Refinement.singleton_tree`](Refinement.md#auditarbitraryrefinementsingleton_tree)
+
+### `Audit.Arbitrary.Refinement.first_choice`
+
+[Proof](../../Audit/Arbitrary/Refinement/Search.lean#L78) · [Axioms](../axiomas.txt#L1943) · Parameters 0 · Proof parameters 0 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Refinement.first_choice :
+  Audit.Arbitrary.Refinement.choose Audit.Arbitrary.Refinement.basic Audit.Arbitrary.Refinement.plainCodes =
+    (Audit.Arbitrary.Scenario.npOnly, Audit.Arbitrary.Refinement.firstOrdinary)
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Refinement.greedy_ten`
+
+[Proof](../../Audit/Arbitrary/Refinement/Search.lean#L83) · [Axioms](../axiomas.txt#L1944) · Parameters 0 · Proof parameters 0 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Refinement.greedy_ten :
+  Audit.Arbitrary.Refinement.succeeds Audit.Arbitrary.Refinement.basic 10
+      Audit.Arbitrary.Refinement.plainCodes =
+    Bool.true
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Refinement.ten_suffice`
+
+[Proof](../../Audit/Arbitrary/Refinement/Search.lean#L85) · [Axioms](../axiomas.txt#L1945) · Parameters 0 · Proof parameters 0 · Transitive theorems 90
+
+```lean
+Audit.Arbitrary.Refinement.ten_suffice.{u} :
+  Audit.Arbitrary.Refinement.Identifies 10 Audit.Arbitrary.Probes.arbitrary
+```
+
+**Direct references** [`Arbitrary.Refinement.Identifies.restrict`](Refinement.md#auditarbitraryrefinementidentifiesrestrict) · [`Arbitrary.Refinement.greedy_ten`](Refinement.md#auditarbitraryrefinementgreedy_ten) · [`Arbitrary.Refinement.plain_complete`](Refinement.md#auditarbitraryrefinementplain_complete) · [`Arbitrary.Refinement.succeeds_sound`](Refinement.md#auditarbitraryrefinementsucceeds_sound)
+
+### `Audit.Arbitrary.Refinement.adaptive_iff`
+
+[Proof](../../Audit/Arbitrary/Refinement/Search.lean#L89) · [Axioms](../axiomas.txt#L1946) · Parameters 1 · Proof parameters 0 · Transitive theorems 111
+
+```lean
+Audit.Arbitrary.Refinement.adaptive_iff.{u} (n : Nat) :
+  (Audit.Arbitrary.Refinement.Identifies n Audit.Arbitrary.Probes.arbitrary ↔ 10 ≤ n) ∧
+    (Audit.Arbitrary.Refinement.Identifies n Audit.Arbitrary.Probes.quietRegular ↔ 10 ≤ n)
+```
+
+**Direct references** [`Arbitrary.Probes.quiet_arbitrary`](Refinement.md#auditarbitraryprobesquiet_arbitrary) · [`Arbitrary.Refinement.Identifies.pad`](Refinement.md#auditarbitraryrefinementidentifiespad) · [`Arbitrary.Refinement.Identifies.restrict`](Refinement.md#auditarbitraryrefinementidentifiesrestrict) · [`Arbitrary.Refinement.adaptive_lower`](Refinement.md#auditarbitraryrefinementadaptive_lower) · [`Arbitrary.Refinement.ten_suffice`](Refinement.md#auditarbitraryrefinementten_suffice)

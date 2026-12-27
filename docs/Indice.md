@@ -1,6 +1,6 @@
 # Índice de teoremas
 
-Cada uno de los 1922 nombres enlaza con su declaración. Las columnas siguientes llevan al tipo con sus dependencias y al informe de axiomas.
+Cada uno de los 1946 nombres enlaza con su declaración. Las columnas siguientes llevan al tipo con sus dependencias y al informe de axiomas.
 
 Las primeras entradas corresponden a los enunciados con `theorem` o `lemma`. Las [declaraciones complementarias](firmas/Complementos.md) incluyen las proyecciones de prueba y los resultados locales que Lean registra con ubicación propia.
 
@@ -2784,3 +2784,42 @@ Las primeras entradas corresponden a los enunciados con `theorem` o `lemma`. Las
 | [`Audit.Arbitrary.Refinement.policy_counts`](../Audit/Arbitrary/Refinement/Counts.lean#L14) | [Signature](firmas/Refinement.md#auditarbitraryrefinementpolicy_counts) | [∅](axiomas.txt#L1920) |
 | [`Audit.Arbitrary.Refinement.policy_by_output`](../Audit/Arbitrary/Refinement/Counts.lean#L17) | [Signature](firmas/Refinement.md#auditarbitraryrefinementpolicy_by_output) | [∅](axiomas.txt#L1921) |
 | [`Audit.Arbitrary.Refinement.joint_counts`](../Audit/Arbitrary/Refinement/Counts.lean#L22) | [Signature](firmas/Refinement.md#auditarbitraryrefinementjoint_counts) | [∅](axiomas.txt#L1922) |
+
+## [Audit/Arbitrary/Refinement/Questions.lean](../Audit/Arbitrary/Refinement/Questions.lean)
+
+| Theorem | Scope | Axioms |
+| --- | --- | --- |
+| [`Audit.Arbitrary.Refinement.answer_spec`](../Audit/Arbitrary/Refinement/Questions.lean#L25) | [Signature](firmas/Refinement.md#auditarbitraryrefinementanswer_spec) | [P](axiomas.txt#L1923) |
+| [`Audit.Arbitrary.Refinement.pack_entry`](../Audit/Arbitrary/Refinement/Questions.lean#L50) | [Signature](firmas/Refinement.md#auditarbitraryrefinementpack_entry) | [P C Q](axiomas.txt#L1924) |
+| [`Audit.Arbitrary.Refinement.pack_spec`](../Audit/Arbitrary/Refinement/Questions.lean#L56) | [Signature](firmas/Refinement.md#auditarbitraryrefinementpack_spec) | [P C Q](axiomas.txt#L1925) |
+| [`Audit.Arbitrary.Refinement.mem_masks`](../Audit/Arbitrary/Refinement/Questions.lean#L64) | [Signature](firmas/Refinement.md#auditarbitraryrefinementmem_masks) | [P Q](axiomas.txt#L1926) |
+| [`Audit.Arbitrary.Refinement.mem_questions`](../Audit/Arbitrary/Refinement/Questions.lean#L70) | [Signature](firmas/Refinement.md#auditarbitraryrefinementmem_questions) | [P Q](axiomas.txt#L1927) |
+| [`Audit.Arbitrary.Refinement.sizes`](../Audit/Arbitrary/Refinement/Questions.lean#L77) | [Signature](firmas/Refinement.md#auditarbitraryrefinementsizes) | [P C Q](axiomas.txt#L1928) |
+| [`Audit.Arbitrary.Refinement.Identifies.restrict`](../Audit/Arbitrary/Refinement/Questions.lean#L93) | [Signature](firmas/Refinement.md#auditarbitraryrefinementidentifiesrestrict) | [∅](axiomas.txt#L1929) |
+| [`Audit.Arbitrary.Refinement.within_yes`](../Audit/Arbitrary/Refinement/Questions.lean#L103) | [Signature](firmas/Refinement.md#auditarbitraryrefinementwithin_yes) | [P C Q](axiomas.txt#L1930) |
+| [`Audit.Arbitrary.Refinement.within_no`](../Audit/Arbitrary/Refinement/Questions.lean#L109) | [Signature](firmas/Refinement.md#auditarbitraryrefinementwithin_no) | [P C Q](axiomas.txt#L1931) |
+| [`Audit.Arbitrary.Refinement.leaf_bound`](../Audit/Arbitrary/Refinement/Questions.lean#L115) | [Signature](firmas/Refinement.md#auditarbitraryrefinementleaf_bound) | [P C Q](axiomas.txt#L1932) |
+| [`Audit.Arbitrary.Refinement.capacity`](../Audit/Arbitrary/Refinement/Questions.lean#L126) | [Signature](firmas/Refinement.md#auditarbitraryrefinementcapacity) | [P C Q](axiomas.txt#L1933) |
+
+## [Audit/Arbitrary/Refinement/Lower.lean](../Audit/Arbitrary/Refinement/Lower.lean)
+
+| Theorem | Scope | Axioms |
+| --- | --- | --- |
+| [`Audit.Arbitrary.Refinement.obstructed_spec`](../Audit/Arbitrary/Refinement/Lower.lean#L21) | [Signature](firmas/Refinement.md#auditarbitraryrefinementobstructed_spec) | [P C Q](axiomas.txt#L1934) |
+| [`Audit.Arbitrary.Refinement.first_split`](../Audit/Arbitrary/Refinement/Lower.lean#L27) | [Signature](firmas/Refinement.md#auditarbitraryrefinementfirst_split) | [P C Q](axiomas.txt#L1935) |
+| [`Audit.Arbitrary.Refinement.Identifies.pad`](../Audit/Arbitrary/Refinement/Lower.lean#L38) | [Signature](firmas/Refinement.md#auditarbitraryrefinementidentifiespad) | [∅](axiomas.txt#L1936) |
+| [`Audit.Arbitrary.Refinement.sharp_first`](../Audit/Arbitrary/Refinement/Lower.lean#L48) | [Signature](firmas/Refinement.md#auditarbitraryrefinementsharp_first) | [∅](axiomas.txt#L1937) |
+| [`Audit.Arbitrary.Refinement.unbalanced`](../Audit/Arbitrary/Refinement/Lower.lean#L51) | [Signature](firmas/Refinement.md#auditarbitraryrefinementunbalanced) | [P C Q](axiomas.txt#L1938) |
+| [`Audit.Arbitrary.Refinement.nine_impossible`](../Audit/Arbitrary/Refinement/Lower.lean#L57) | [Signature](firmas/Refinement.md#auditarbitraryrefinementnine_impossible) | [P C Q](axiomas.txt#L1939) |
+| [`Audit.Arbitrary.Refinement.adaptive_lower`](../Audit/Arbitrary/Refinement/Lower.lean#L63) | [Signature](firmas/Refinement.md#auditarbitraryrefinementadaptive_lower) | [P C Q](axiomas.txt#L1940) |
+
+## [Audit/Arbitrary/Refinement/Search.lean](../Audit/Arbitrary/Refinement/Search.lean)
+
+| Theorem | Scope | Axioms |
+| --- | --- | --- |
+| [`Audit.Arbitrary.Refinement.singleton_tree`](../Audit/Arbitrary/Refinement/Search.lean#L48) | [Signature](firmas/Refinement.md#auditarbitraryrefinementsingleton_tree) | [P](axiomas.txt#L1941) |
+| [`Audit.Arbitrary.Refinement.succeeds_sound`](../Audit/Arbitrary/Refinement/Search.lean#L57) | [Signature](firmas/Refinement.md#auditarbitraryrefinementsucceeds_sound) | [P](axiomas.txt#L1942) |
+| [`Audit.Arbitrary.Refinement.first_choice`](../Audit/Arbitrary/Refinement/Search.lean#L78) | [Signature](firmas/Refinement.md#auditarbitraryrefinementfirst_choice) | [∅](axiomas.txt#L1943) |
+| [`Audit.Arbitrary.Refinement.greedy_ten`](../Audit/Arbitrary/Refinement/Search.lean#L83) | [Signature](firmas/Refinement.md#auditarbitraryrefinementgreedy_ten) | [∅](axiomas.txt#L1944) |
+| [`Audit.Arbitrary.Refinement.ten_suffice`](../Audit/Arbitrary/Refinement/Search.lean#L85) | [Signature](firmas/Refinement.md#auditarbitraryrefinementten_suffice) | [P C Q](axiomas.txt#L1945) |
+| [`Audit.Arbitrary.Refinement.adaptive_iff`](../Audit/Arbitrary/Refinement/Search.lean#L89) | [Signature](firmas/Refinement.md#auditarbitraryrefinementadaptive_iff) | [P C Q](axiomas.txt#L1946) |

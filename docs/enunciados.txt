@@ -1034,3 +1034,25 @@ Audit.Arbitrary.Refinement.joint_counts :
   (Arbitrary.Refinement.breakdown Arbitrary.Refinement.plainJoint).sum = 633 ∧
     (Arbitrary.Refinement.breakdown Arbitrary.Refinement.atomicJoint).sum = 54 ∧
       (Arbitrary.Refinement.breakdown Arbitrary.Refinement.regularJoint).sum = 52
+Audit.Arbitrary.Refinement.pack_spec (q : Arbitrary.Probes.Query) (b : Arbitrary.Refinement.Code) :
+  Arbitrary.Refinement.answer (Arbitrary.Refinement.pack q) b = true ↔ b.decode.accepts q
+Audit.Arbitrary.Refinement.capacity {n : Nat} {C : Arbitrary.Probes.Answer → Prop}
+  (h : Arbitrary.Refinement.Identifies n C) (xs : List Arbitrary.Refinement.Code) (hd : xs.Nodup)
+  (hw : Arbitrary.Refinement.Within xs C) : xs.length ≤ 2 ^ n
+Audit.Arbitrary.Refinement.sharp_first :
+  Arbitrary.Refinement.obstructed Arbitrary.Refinement.plainCodes 258 = true ∧
+    (Arbitrary.Refinement.yes (Arbitrary.Scenario.npOnly, false, false, true, false)
+          Arbitrary.Refinement.plainCodes).length =
+      259
+Audit.Arbitrary.Refinement.nine_impossible.{u} : ¬Arbitrary.Refinement.Identifies 9 Arbitrary.Probes.quietRegular
+Audit.Arbitrary.Refinement.succeeds_sound (pool : List Arbitrary.Refinement.Question) (n : Nat)
+  (xs : List Arbitrary.Refinement.Code) (h : Arbitrary.Refinement.succeeds pool n xs = true) :
+  Arbitrary.Refinement.Identifies n (Arbitrary.Refinement.ResponseIn xs)
+Audit.Arbitrary.Refinement.first_choice :
+  Arbitrary.Refinement.choose Arbitrary.Refinement.basic Arbitrary.Refinement.plainCodes =
+    (Arbitrary.Scenario.npOnly, Arbitrary.Refinement.firstOrdinary)
+Audit.Arbitrary.Refinement.greedy_ten :
+  Arbitrary.Refinement.succeeds Arbitrary.Refinement.basic 10 Arbitrary.Refinement.plainCodes = true
+Audit.Arbitrary.Refinement.adaptive_iff.{u} (n : Nat) :
+  (Arbitrary.Refinement.Identifies n Arbitrary.Probes.arbitrary ↔ 10 ≤ n) ∧
+    (Arbitrary.Refinement.Identifies n Arbitrary.Probes.quietRegular ↔ 10 ≤ n)
