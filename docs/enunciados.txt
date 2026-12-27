@@ -739,3 +739,27 @@ Audit.Arbitrary.negative_hull_iff.{u} :
               Arbitrary.least S Arbitrary.actual (S.eqAt i c) → Arbitrary.actual i c) ∧
             ∀ (i : Modal.World) (c : Argument.Comparison), Arbitrary.safe S Arbitrary.actual i c) ↔
     Machine.P ≠ Machine.NP
+Audit.Arbitrary.literal_equivalence.{u, v} {L : Type u} {M : Type v} {S : Arbitrary.Language L}
+  {R : Arbitrary.Language M} (hs : Arbitrary.Regular S) (hr : Arbitrary.Regular R) :
+  (∀ (X : Arbitrary.Row), Arbitrary.Realizes S X ↔ Arbitrary.Realizes R X) ↔
+    ∀ (Γ : List Arbitrary.Literal) (a : Arbitrary.Literal),
+      S.derives (List.map (Arbitrary.form S) Γ) (Arbitrary.form S a) ↔
+        R.derives (List.map (Arbitrary.form R) Γ) (Arbitrary.form R a)
+Audit.Arbitrary.representation_iff.{u} (C : Arbitrary.Row → Prop) :
+  Arbitrary.Moore C ↔
+    ∃ R,
+      Modal.Tarski R ∧
+        (∀ ⦃Γ : List (Modal.Formula Argument.Comparison)⦄ ⦃p : Modal.Formula Argument.Comparison⦄,
+            Modal.Entails Γ p → R Γ p) ∧
+          Modal.Paraconsistent R ∧
+            Modal.DistinguishesPossibility R ∧
+              ∀ (X : Arbitrary.Row), Arbitrary.Realizes (Arbitrary.instanceOf R) X ↔ C X
+Audit.Arbitrary.eliminate_hidden.{u, v} {L : Type u} (S : Arbitrary.Language L) :
+  ∃ R,
+    Modal.Tarski R ∧
+      (∀ ⦃Γ : List (Modal.Formula Argument.Comparison)⦄ ⦃p : Modal.Formula Argument.Comparison⦄,
+          Modal.Entails Γ p → R Γ p) ∧
+        Modal.Paraconsistent R ∧
+          Modal.DistinguishesPossibility R ∧
+            (∀ (X : Arbitrary.Row), Arbitrary.Realizes (Arbitrary.instanceOf R) X ↔ Arbitrary.Realizes S X) ∧
+              ∀ (T K : Arbitrary.Table), Arbitrary.Admits (Arbitrary.instanceOf R) T K ↔ Arbitrary.Admits S T K

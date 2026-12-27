@@ -179,3 +179,6 @@ open Audit
 #check Arbitrary.finite_test
 #check Arbitrary.positive_hull_iff
 #check Arbitrary.negative_hull_iff
+#check Arbitrary.literal_equivalence
+#check Arbitrary.representation_iff
+#check Arbitrary.eliminate_hidden

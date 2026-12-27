@@ -1851,3 +1851,34 @@ import Audit
 #print axioms Audit.Arbitrary.finite_support
 #print axioms Audit.Arbitrary.compactness
 #print axioms Audit.Arbitrary.finite_obstruction
+
+-- Audit/Arbitrary/Interface.lean
+#print axioms Audit.Arbitrary.visible_iff
+#print axioms Audit.Arbitrary.realizes_iff
+#print axioms Audit.Arbitrary.realizes_moore
+#print axioms Audit.Arbitrary.admits_rows
+#print axioms Audit.Arbitrary.admits_congr
+#print axioms Audit.Arbitrary.regular_iff
+#print axioms Audit.Arbitrary.instance_regular_of
+#print axioms Audit.Arbitrary.instance_regular
+#print axioms Audit.Arbitrary.literal_iff
+#print axioms Audit.Arbitrary.literals_complete
+#print axioms Audit.Arbitrary.literals_size
+#print axioms Audit.Arbitrary.mem_listing
+#print axioms Audit.Arbitrary.listing_test
+#print axioms Audit.Arbitrary.literal_equivalence
+
+-- Audit/Arbitrary/Representation.lean
+#print axioms Audit.Arbitrary.form_down
+#print axioms Audit.Arbitrary.signs_iff
+#print axioms Audit.Arbitrary.closed_point
+#print axioms Audit.Arbitrary.realizes_point
+#print axioms Audit.Arbitrary.signs_display
+#print axioms Audit.Arbitrary.canonical_extends
+#print axioms Audit.Arbitrary.canonical_regular
+#print axioms Audit.Arbitrary.Moore.top
+#print axioms Audit.Arbitrary.canonical_modal
+#print axioms Audit.Arbitrary.canonical_literal
+#print axioms Audit.Arbitrary.canonical_iff
+#print axioms Audit.Arbitrary.representation_iff
+#print axioms Audit.Arbitrary.eliminate_hidden

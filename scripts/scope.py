@@ -21,6 +21,7 @@ MAIN = [
 LOGIC = [
     'Modal.non_explosion', 'Modal.adequacy', 'Modal.Reports.adequacy',
     'Arbitrary.finite_obstruction', 'Arbitrary.certification_iff', 'Arbitrary.joint_certification',
+    'Arbitrary.literal_equivalence', 'Arbitrary.representation_iff', 'Arbitrary.eliminate_hidden',
     'Reduction.Inbox.explicit_derivation', 'Reduction.Inbox.no_explosion_after_delivery',
     'Reduction.Inbox.optimal', 'Reduction.Inbox.exact_joint',
     'Reduction.Equivalence.independent_readings', 'Reduction.Equivalence.return_objection',
