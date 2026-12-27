@@ -363,3 +363,14 @@ open Audit
 #check Arbitrary.Observation.regular_alias
 #check Arbitrary.Observation.regular_image
 #check Arbitrary.Observation.quotient_matters
+
+#check Arbitrary.Observation.place_name
+#check Arbitrary.Observation.directional_iff
+#check Arbitrary.Observation.name_alias
+#check Arbitrary.Observation.equality_in_factor
+#check Arbitrary.Observation.choose_vs_identify
+#check Arbitrary.Observation.two_calculi
+#check Arbitrary.Observation.exchanged_reading
+#check Arbitrary.Observation.network_reports
+#check Arbitrary.Observation.backward_clear
+#check Arbitrary.Observation.network_limit

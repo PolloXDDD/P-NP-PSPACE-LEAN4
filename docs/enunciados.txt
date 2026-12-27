@@ -1411,3 +1411,57 @@ Audit.Arbitrary.Observation.quotient_matters :
       Arbitrary.Observation.views
           (Arbitrary.Observation.bare (Arbitrary.Observation.direct Arbitrary.Observation.merged)) ≠
         Arbitrary.Observation.views Arbitrary.Observation.merged
+Audit.Arbitrary.Observation.place_name {f : Arbitrary.Observation.Term → Arbitrary.Observation.Term}
+  (hf : Arbitrary.Observation.Position f) (c : Argument.Comparison) :
+  ∃ r,
+    ∀ (i : Modal.World) {W : Type} (N : Modal.Model W Argument.Comparison) (w : W),
+      Modal.eval N w (Arbitrary.Observation.formula (f (Arbitrary.Observation.Term.claim i c))) =
+        Modal.eval N (N.name i) r
+Audit.Arbitrary.Observation.directional_iff.{u} {R : Existence.Logic} {i j : Modal.World} (hs : Modal.System R)
+  (c : Argument.Comparison) :
+  (∀ (f : Arbitrary.Observation.Term → Arbitrary.Observation.Term),
+      Arbitrary.Observation.Position f →
+        Arbitrary.Observation.direct (Arbitrary.instanceOf R) [f (Arbitrary.Observation.Term.claim i c)]
+          (f (Arbitrary.Observation.Term.claim j c))) ↔
+    Existence.Connects R i j
+Audit.Arbitrary.Observation.name_alias.{u} {R : Existence.Logic} {i j : Modal.World} (hs : Modal.System R)
+  (c : Argument.Comparison) :
+  Arbitrary.Observation.Alias (Arbitrary.Observation.views (Arbitrary.instanceOf R))
+      (Arbitrary.Observation.direct (Arbitrary.instanceOf R)) (Arbitrary.Observation.Term.claim i c)
+      (Arbitrary.Observation.Term.claim j c) ↔
+    Existence.Connects R i j ∧ Existence.Connects R j i
+Audit.Arbitrary.Observation.equality_in_factor.{u} {R : Existence.Logic} {i j : Modal.World} (hs : Modal.System R)
+  (c : Argument.Comparison) :
+  have S := Arbitrary.instanceOf R;
+  have U := Arbitrary.Observation.factor (Arbitrary.Observation.views S) (Arbitrary.Observation.direct S);
+  U.eqAt i c = U.eqAt j c ↔ Existence.Connects R i j ∧ Existence.Connects R j i
+Audit.Arbitrary.Observation.choose_vs_identify.{u} {R : Existence.Logic} (hs : Modal.System R)
+  (c : Argument.Comparison) :
+  Arbitrary.Observation.Alias (Arbitrary.Observation.views (Arbitrary.instanceOf R))
+      (Arbitrary.Observation.direct (Arbitrary.instanceOf R)) (Arbitrary.Observation.Term.claim Modal.World.A c)
+      (Arbitrary.Observation.Term.claim Modal.World.ordinary c) ↔
+    R Arbitrary.Refinement.selectedA Argument.goal ∧
+      R [Argument.equality Modal.World.ordinary c] (Argument.equality Modal.World.A c)
+Audit.Arbitrary.Observation.two_calculi (c : Argument.Comparison) :
+  Reduction.Inbox.Derives Arbitrary.Refinement.selectedA Argument.goal ∧
+    Reduction.Identification.Derives Arbitrary.Refinement.selectedA Argument.goal ∧
+      ¬Arbitrary.Observation.Exchange Reduction.Inbox.Derives Modal.World.A Modal.World.ordinary c ∧
+        Arbitrary.Observation.Exchange Reduction.Identification.Derives Modal.World.A Modal.World.ordinary c
+Audit.Arbitrary.Observation.exchanged_reading.{u} {R : Existence.Logic} {i j : Modal.World} {T K : Arbitrary.Table}
+  (h : Arbitrary.Observation.Exchange R i j Argument.Comparison.np) (hs : Modal.System R)
+  (hr : Arbitrary.Admits (Arbitrary.instanceOf R) T K) (c : Argument.Comparison) :
+  (T i c ↔ T j c) ∧
+    (Arbitrary.Admits (Arbitrary.instanceOf R) T (Arbitrary.Probes.single i c) ↔
+      Arbitrary.Admits (Arbitrary.instanceOf R) T (Arbitrary.Probes.single j c))
+Audit.Arbitrary.Observation.network_reports.{u} {x : Arbitrary.Refinement.Plan} {G H J : Prop} (ho : G ∨ H)
+  (r : Arbitrary.Transport.Arrows) :
+  Arbitrary.Observation.Network x G H J r ↔
+    Arbitrary.Refinement.FourSigns x G G H J ∧
+      Arbitrary.Refinement.Preordered r ∧ ∀ (i j : Modal.World), r i j → Arbitrary.Observation.Permitted x G H i j
+Audit.Arbitrary.Observation.backward_clear.{u} {R : Existence.Logic} (hs : Modal.System R)
+  (h : Existence.Connects R Modal.World.B Modal.World.A)
+  (nh : ¬R Argument.premises (Argument.separation Modal.World.ordinary Argument.Comparison.np)) :
+  Arbitrary.Observation.ClearZero (Arbitrary.Refinement.plan (Arbitrary.instanceOf R))
+Audit.Arbitrary.Observation.network_limit.{u} {x : Arbitrary.Refinement.Plan} {G H J : Prop} {i j : Modal.World}
+  {R : Existence.Logic} (k : Arbitrary.Refinement.Record R x G H J) (h : Existence.Connects R i j) :
+  Arbitrary.Observation.Limit x G H i j

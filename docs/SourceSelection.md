@@ -78,3 +78,33 @@ $$a\Rightarrow G,\qquad b\Rightarrow H.$$
 | **Total** | **36** | | **57** |
 
 [`source_spec`, `source_unique` and `source_count`](../Audit/Arbitrary/Refinement/Selection.lean) check the classification, absence of duplicates and arithmetic. These are counts of observable profiles. Distinct calculi may realize the same profile. All positive answers here concern object-language derivability. The separate requirement that an ordinary assertion express a true statement about machines remains in force.
+
+## Can the oracle name be replaced by 0?
+
+The [observations](Observations.md) are all expressions formed from six named comparisons using negation and conjunction. A context $f$ has one marked occurrence at any depth. For each comparison $c$, [`directional_iff`](../Audit/Arbitrary/Observation/Names.lean) gives
+
+$$i\to_R j\quad\Longleftrightarrow\quad
+\forall f,\quad f(@_i c)\vdash_R f(@_j c).$$
+
+The proof moves just the selected name outside a single modal formula. The other subexpressions keep their original names. The equality used in this step includes both signs. Since the inference $i\to_R j$ transfers arbitrary formulas, it applies even when the selected occurrence is inside a negation.
+
+[`name_alias` and `equality_in_factor`](../Audit/Arbitrary/Observation/Names.lean) now give an exact test for identifying two named comparisons in the canonical quotient. Transmission must hold **in both directions**. The test on one comparison also decides the other. [`choose_vs_identify`](../Audit/Arbitrary/Observation/Names.lean) specializes the criterion to the manuscript.
+
+| Test | Inbox | Identification |
+| --- | --- | --- |
+| Choose A alone and derive the joint goal | Yes | Yes |
+| Exchange A and 0 in all visible expressions | No | Yes |
+
+[`two_calculi`](../Audit/Arbitrary/Observation/Names.lean) checks this difference using the two actual proof systems. The term quotient concerns the exposed object-language expressions. It neither compares computational traces nor identifies the oracles themselves.
+
+## Which transmissions can coexist?
+
+The ordinary name, A and B give six possible directed edges between distinct names. For a live scenario, its least signed row records all assertions required by the table and all objections forced by closure. [`source_shared`](../Audit/Arbitrary/Observation/Networks.lean) proves that every direct edge must carry both signs forward in **all** these rows.
+
+If $G$ or $H$ holds, [`network_reports`](../Audit/Arbitrary/Observation/Networks.lean) proves a complete test. Start with one feasible four-sign profile. Choose any reflexive transitive relation preserving the least rows. In the positive-only case, exclude nonidentity edges leaving B. Every remaining relation occurs exactly as the direct transmission relation of one modal system realizing the profile.
+
+The last restriction has a proof independent of any counting argument. Transmission from B to 0 gives $H$ directly. Transmission from B to A places both signs of $p$ at A. Using $p\land\neg p$ in the guarded positive rule again gives $H$.
+
+### When neither report is available
+
+[`backward_clear`](../Audit/Arbitrary/Observation/Backward.lean) supplies an additional necessary test. Suppose $B\to_R A$ and $H$ fails. In every live scenario, every true ordinary entry must allow certification. Replace each letter by $p\lor @_A p$ for a true ordinary entry and by $p\land @_A p$ for a false entry. The two signs at A supply the required support at 0 in either case. A forced objection at a true entry would force the missing objection to $p$ at 0.

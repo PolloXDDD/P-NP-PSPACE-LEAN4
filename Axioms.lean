@@ -2454,6 +2454,7 @@ import Audit
 #print axioms Audit.Arbitrary.Refinement.shared_source
 #print axioms Audit.Arbitrary.Refinement.island_source
 #print axioms Audit.Arbitrary.Refinement.unrestricted_source
+#print axioms Audit.Arbitrary.Refinement.live_choice
 #print axioms Audit.Arbitrary.Refinement.selectable_live
 #print axioms Audit.Arbitrary.Refinement.selectable_inactive
 #print axioms Audit.Arbitrary.Refinement.selectable_iff
@@ -2572,3 +2573,33 @@ import Audit
 #print axioms Audit.Arbitrary.Observation.regular_image
 #print axioms Audit.Arbitrary.Observation.merged_covered
 #print axioms Audit.Arbitrary.Observation.quotient_matters
+
+-- Audit/Arbitrary/Observation/Names.lean
+#print axioms Audit.Arbitrary.Observation.down
+#print axioms Audit.Arbitrary.Observation.at_any
+#print axioms Audit.Arbitrary.Observation.place_name
+#print axioms Audit.Arbitrary.Observation.position_transfer
+#print axioms Audit.Arbitrary.Observation.directional_iff
+#print axioms Audit.Arbitrary.Observation.name_alias
+#print axioms Audit.Arbitrary.Observation.equality_in_factor
+#print axioms Audit.Arbitrary.Observation.choose_vs_identify
+#print axioms Audit.Arbitrary.Observation.source_of_exact
+#print axioms Audit.Arbitrary.Observation.inbox_sources
+#print axioms Audit.Arbitrary.Observation.identified_sources
+#print axioms Audit.Arbitrary.Observation.two_calculi
+#print axioms Audit.Arbitrary.Observation.exchanged_reading
+
+-- Audit/Arbitrary/Observation/Networks.lean
+#print axioms Audit.Arbitrary.Observation.source_shared
+#print axioms Audit.Arbitrary.Observation.backward_objection
+#print axioms Audit.Arbitrary.Observation.network_bound
+#print axioms Audit.Arbitrary.Observation.oneWay_fails
+#print axioms Audit.Arbitrary.Observation.maximum_idle
+#print axioms Audit.Arbitrary.Observation.maximum_reports
+#print axioms Audit.Arbitrary.Observation.network_of_maximum
+#print axioms Audit.Arbitrary.Observation.network_reports
+
+-- Audit/Arbitrary/Observation/Backward.lean
+#print axioms Audit.Arbitrary.Observation.check_signs
+#print axioms Audit.Arbitrary.Observation.backward_clear
+#print axioms Audit.Arbitrary.Observation.network_limit

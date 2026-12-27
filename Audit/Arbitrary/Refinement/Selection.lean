@@ -59,15 +59,17 @@ theorem unrestricted_source {r : Transport.Arrows} (h : r i j) :
 def Selectable (x : Plan) (G H J : Prop) : Prop :=
   ∃ R, Record.{u} R x G H J ∧ (G → Connects R .A .ordinary) ∧ (H → Connects R .B .ordinary)
 
-theorem selectable_live (hx : ModalPlan x) (h : Bounds x G H) (he : Extra x G H J)
-    (hl : ¬ Inactive x) (ho : G ∨ H) : Selectable.{u} x G H J := by
+theorem live_choice (hx : ModalPlan x) (h : Bounds x G H) (he : Extra x G H J)
+    (hl : ¬ Inactive x) (ho : G ∨ H) :
+    Record.{u} (logic x) x G H J ∧ (G → Connects (logic x) .A .ordinary) ∧
+    (H → Connects (logic x) .B .ordinary) := by
   obtain ⟨hs,hm⟩ := logic_system x
   have hp := model_plan.{u} hx.1.1 (modal_adequate hx)
   have a : G → Connects (logic x) .A .ordinary :=
     fun g => shared_source fun s k => (output_arrows h s k).1 g
   have b : H → Connects (logic x) .B .ordinary :=
     fun k => shared_source fun s l => (output_arrows h s l).2 k
-  refine ⟨_,⟨hs,hm,hp,⟨?_,fun g => from_A hs (a g)⟩,⟨?_,fun k => from_B hs (b k)⟩,?_⟩,a,b⟩
+  refine ⟨⟨hs,hm,hp,⟨?_,fun g => from_A hs (a g)⟩,⟨?_,fun k => from_B hs (b k)⟩,?_⟩,a,b⟩
   · intro hg
     apply Classical.byContradiction
     intro ng
@@ -87,6 +89,10 @@ theorem selectable_live (hx : ModalPlan x) (h : Bounds x G H) (he : Extra x G H 
   · refine iff_of_false (fun k => hl ?_) fun j => hl (he j).2.2
     rw [← hp]
     exact inactive_of_source (second_objection_forces hs k).2.2
+
+theorem selectable_live (hx : ModalPlan x) (h : Bounds x G H) (he : Extra x G H J)
+    (hl : ¬ Inactive x) (ho : G ∨ H) : Selectable.{u} x G H J :=
+  ⟨_,live_choice hx h he hl ho⟩
 
 theorem selectable_inactive (hx : x.Normal) (hl : Inactive x) (hg : G)
     (he : Extra x G H J) : Selectable.{u} x G H J := by
