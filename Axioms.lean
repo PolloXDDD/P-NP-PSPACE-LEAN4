@@ -2350,3 +2350,37 @@ import Audit
 #print axioms Audit.Arbitrary.Refinement.modal_membership
 #print axioms Audit.Arbitrary.Refinement.modal_distinct
 #print axioms Audit.Arbitrary.Refinement.independent
+
+-- Audit/Arbitrary/Refinement/ModalJoint.lean
+#print axioms Audit.Arbitrary.Refinement.clean_iff
+#print axioms Audit.Arbitrary.Refinement.modal_bounds
+#print axioms Audit.Arbitrary.Refinement.output_arrows
+#print axioms Audit.Arbitrary.Refinement.model_demands
+#print axioms Audit.Arbitrary.Refinement.silence_plan
+#print axioms Audit.Arbitrary.Refinement.no_reading_case
+#print axioms Audit.Arbitrary.Refinement.modal_joint_iff
+#print axioms Audit.Arbitrary.Refinement.modal_joint
+#print axioms Audit.Arbitrary.Refinement.modal_unique
+#print axioms Audit.Arbitrary.Refinement.modal_by_output
+#print axioms Audit.Arbitrary.Refinement.modal_joint_count
+
+-- Audit/Arbitrary/Refinement/Projection.lean
+#print axioms Audit.Arbitrary.Refinement.coarse_get
+#print axioms Audit.Arbitrary.Refinement.coarse_live
+#print axioms Audit.Arbitrary.Refinement.coarse_clean
+#print axioms Audit.Arbitrary.Refinement.coarse_spectra
+#print axioms Audit.Arbitrary.Refinement.coarse_unique
+#print axioms Audit.Arbitrary.Refinement.forget_plain
+#print axioms Audit.Arbitrary.Refinement.forget_letters
+#print axioms Audit.Arbitrary.Refinement.forget_modal
+#print axioms Audit.Arbitrary.Refinement.regular_preimages
+#print axioms Audit.Arbitrary.Refinement.forget_regular
+
+-- Audit/Arbitrary/Refinement/ModalTests.lean
+#print axioms Audit.Arbitrary.Refinement.modal_sub
+#print axioms Audit.Arbitrary.Refinement.modal_codes
+#print axioms Audit.Arbitrary.Refinement.modal_all
+#print axioms Audit.Arbitrary.Refinement.modal_quiet_iff
+#print axioms Audit.Arbitrary.Refinement.modal_test_certificate
+#print axioms Audit.Arbitrary.Refinement.modal_fixed
+#print axioms Audit.Arbitrary.Refinement.modal_adaptive

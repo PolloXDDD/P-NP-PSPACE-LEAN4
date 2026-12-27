@@ -75,7 +75,8 @@ REFINEMENTS = ['Probes', 'PolicyMap', 'Realizers', 'Regularity',
                'Codes', 'Filters', 'Counts',
                'Questions', 'Lower', 'Search',
                'Panel', 'Letters',
-               'ModalLimits', 'ModalModels', 'ModalClassification']
+               'ModalLimits', 'ModalModels', 'ModalClassification',
+               'ModalJoint', 'Projection', 'ModalTests']
 
 
 def report_order(rec):

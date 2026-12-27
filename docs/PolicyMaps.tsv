@@ -1,0 +1,480 @@
+00	10	11	Letter maps	Regular with letter maps	Full modal	Arbitrary
+-	-	-	Neither, G, H, Both	Neither, G, H, Both	Neither, G, Both	Neither, G, H, Both
+-	-	0000	Neither, G, H, Both	Neither, H, Both	Neither, Both	Neither, G, H, Both
+-	-	0001	-	-	-	Neither, G, H, Both
+-	-	0010	-	-	-	Neither, G
+-	-	0011	Neither, G	Neither, G	-	Neither, G
+-	-	0100	-	-	-	Neither, G, H, Both
+-	-	0101	-	-	-	Neither, G, H, Both
+-	-	0110	-	-	-	Neither, G
+-	-	0111	-	-	-	Neither, G
+-	-	1000	-	-	-	Neither, G, H, Both
+-	-	1001	-	-	-	Neither, G, H, Both
+-	-	1010	-	-	-	Neither, G
+-	-	1011	-	-	-	Neither, G
+-	-	1100	Neither, G, H, Both	Neither, H, Both	Neither, Both	Neither, G, H, Both
+-	-	1101	-	-	-	Neither, G, H, Both
+-	-	1110	-	-	-	Neither, G
+-	-	1111	Neither, G	Neither, G	Neither, G	Neither, G
+-	000	-	-	-	-	Neither, H
+-	000	0000	-	-	-	Neither, H
+-	000	0001	-	-	-	Neither, H
+-	000	0011	-	-	-	Neither
+-	000	0101	-	-	-	Neither, H
+-	000	0111	-	-	-	Neither
+-	000	1001	-	-	-	Neither, H
+-	000	1011	-	-	-	Neither
+-	000	1101	-	-	-	Neither, H
+-	000	1111	-	-	-	Neither
+-	001	-	-	-	-	Neither
+-	001	0000	-	-	-	Neither
+-	001	0001	-	-	-	Neither
+-	001	0010	-	-	-	Neither
+-	001	0011	-	-	-	Neither
+-	001	0101	-	-	-	Neither
+-	001	0111	-	-	-	Neither
+-	001	1001	-	-	-	Neither
+-	001	1011	-	-	-	Neither
+-	001	1101	-	-	-	Neither
+-	001	1111	-	-	-	Neither
+-	010	-	-	-	-	Neither, H
+-	010	0000	-	-	-	Neither, H
+-	010	0001	-	-	-	Neither, H
+-	010	0011	-	-	-	Neither
+-	010	0100	-	-	-	Neither, H
+-	010	0101	-	-	-	Neither, H
+-	010	0111	-	-	-	Neither
+-	010	1001	-	-	-	Neither, H
+-	010	1011	-	-	-	Neither
+-	010	1101	-	-	-	Neither, H
+-	010	1111	-	-	-	Neither
+-	011	-	-	-	-	Neither
+-	011	0000	-	-	-	Neither
+-	011	0001	-	-	-	Neither
+-	011	0010	-	-	-	Neither
+-	011	0011	-	-	-	Neither
+-	011	0100	-	-	-	Neither
+-	011	0101	-	-	-	Neither
+-	011	0110	-	-	-	Neither
+-	011	0111	-	-	-	Neither
+-	011	1001	-	-	-	Neither
+-	011	1011	-	-	-	Neither
+-	011	1101	-	-	-	Neither
+-	011	1111	-	-	-	Neither
+-	100	-	-	-	-	Neither, H
+-	100	0000	-	-	-	Neither, H
+-	100	0001	-	-	-	Neither, H
+-	100	0011	-	-	-	Neither
+-	100	0101	-	-	-	Neither, H
+-	100	0111	-	-	-	Neither
+-	100	1000	-	-	-	Neither, H
+-	100	1001	-	-	-	Neither, H
+-	100	1011	-	-	-	Neither
+-	100	1101	-	-	-	Neither, H
+-	100	1111	-	-	-	Neither
+-	101	-	-	-	-	Neither
+-	101	0000	-	-	-	Neither
+-	101	0001	-	-	-	Neither
+-	101	0010	-	-	-	Neither
+-	101	0011	-	-	-	Neither
+-	101	0101	-	-	-	Neither
+-	101	0111	-	-	-	Neither
+-	101	1000	-	-	-	Neither
+-	101	1001	-	-	-	Neither
+-	101	1010	-	-	-	Neither
+-	101	1011	-	-	-	Neither
+-	101	1101	-	-	-	Neither
+-	101	1111	-	-	-	Neither
+-	110	-	-	-	-	Neither, H
+-	110	0000	-	-	-	Neither, H
+-	110	0001	-	-	-	Neither, H
+-	110	0011	-	-	-	Neither
+-	110	0100	-	-	-	Neither, H
+-	110	0101	-	-	-	Neither, H
+-	110	0111	-	-	-	Neither
+-	110	1000	-	-	-	Neither, H
+-	110	1001	-	-	-	Neither, H
+-	110	1011	-	-	-	Neither
+-	110	1100	-	-	-	Neither, H
+-	110	1101	-	-	-	Neither, H
+-	110	1111	-	-	-	Neither
+-	111	-	-	-	-	Neither
+-	111	0000	-	-	-	Neither
+-	111	0001	-	-	-	Neither
+-	111	0010	-	-	-	Neither
+-	111	0011	-	-	-	Neither
+-	111	0100	-	-	-	Neither
+-	111	0101	-	-	-	Neither
+-	111	0110	-	-	-	Neither
+-	111	0111	-	-	-	Neither
+-	111	1000	-	-	-	Neither
+-	111	1001	-	-	-	Neither
+-	111	1010	-	-	-	Neither
+-	111	1011	-	-	-	Neither
+-	111	1100	-	-	-	Neither
+-	111	1101	-	-	-	Neither
+-	111	1110	-	-	-	Neither
+-	111	1111	-	-	-	Neither
+00	-	-	Neither, H	Neither, H	Neither, H	Neither, H
+00	-	0000	Neither, H	Neither, H	-	Neither, H
+00	-	0001	-	-	-	Neither, H
+00	-	0010	-	-	-	Neither
+00	-	0011	Neither	Neither	-	Neither
+00	-	0101	-	-	-	Neither, H
+00	-	0110	-	-	-	Neither
+00	-	0111	-	-	-	Neither
+00	-	1001	-	-	-	Neither, H
+00	-	1010	-	-	-	Neither
+00	-	1011	-	-	-	Neither
+00	-	1101	-	-	-	Neither, H
+00	-	1110	-	-	-	Neither
+00	-	1111	Neither	Neither	Neither	Neither
+00	000	-	-	-	-	Neither, H
+00	000	0000	Neither, H	Neither, H	Neither, H	Neither, H
+00	000	0001	-	-	-	Neither, H
+00	000	0011	Neither	Neither	-	Neither
+00	000	0101	-	-	-	Neither, H
+00	000	0111	-	-	-	Neither
+00	000	1001	-	-	-	Neither, H
+00	000	1011	-	-	-	Neither
+00	000	1101	-	-	-	Neither, H
+00	000	1111	Neither	Neither	Neither	Neither
+00	001	-	-	-	-	Neither
+00	001	0000	-	-	-	Neither
+00	001	0001	-	-	-	Neither
+00	001	0010	-	-	-	Neither
+00	001	0011	Neither	Neither	Neither	Neither
+00	001	0101	-	-	-	Neither
+00	001	0111	-	-	-	Neither
+00	001	1001	-	-	-	Neither
+00	001	1011	-	-	-	Neither
+00	001	1101	-	-	-	Neither
+00	001	1111	Neither	Neither	Neither	Neither
+00	011	-	-	-	-	Neither
+00	011	0000	-	-	-	Neither
+00	011	0001	-	-	-	Neither
+00	011	0010	-	-	-	Neither
+00	011	0011	-	-	-	Neither
+00	011	0101	-	-	-	Neither
+00	011	0110	-	-	-	Neither
+00	011	0111	-	-	-	Neither
+00	011	1001	-	-	-	Neither
+00	011	1011	-	-	-	Neither
+00	011	1101	-	-	-	Neither
+00	011	1111	-	-	-	Neither
+00	101	-	-	-	-	Neither
+00	101	0000	-	-	-	Neither
+00	101	0001	-	-	-	Neither
+00	101	0010	-	-	-	Neither
+00	101	0011	-	-	-	Neither
+00	101	0101	-	-	-	Neither
+00	101	0111	-	-	-	Neither
+00	101	1001	-	-	-	Neither
+00	101	1010	-	-	-	Neither
+00	101	1011	-	-	-	Neither
+00	101	1101	-	-	-	Neither
+00	101	1111	Neither	Neither	Neither	Neither
+00	111	-	-	-	-	Neither
+00	111	0000	-	-	-	Neither
+00	111	0001	-	-	-	Neither
+00	111	0010	-	-	-	Neither
+00	111	0011	-	-	-	Neither
+00	111	0101	-	-	-	Neither
+00	111	0110	-	-	-	Neither
+00	111	0111	-	-	-	Neither
+00	111	1001	-	-	-	Neither
+00	111	1010	-	-	-	Neither
+00	111	1011	-	-	-	Neither
+00	111	1101	-	-	-	Neither
+00	111	1110	-	-	-	Neither
+00	111	1111	-	-	-	Neither
+01	-	-	-	-	-	Neither, H
+01	-	0000	-	-	-	Neither, H
+01	-	0001	-	-	-	Neither, H
+01	-	0010	-	-	-	Neither
+01	-	0011	-	-	-	Neither
+01	-	0100	-	-	-	Neither, H
+01	-	0101	-	-	-	Neither, H
+01	-	0110	-	-	-	Neither
+01	-	0111	-	-	-	Neither
+01	-	1001	-	-	-	Neither, H
+01	-	1010	-	-	-	Neither
+01	-	1011	-	-	-	Neither
+01	-	1101	-	-	-	Neither, H
+01	-	1110	-	-	-	Neither
+01	-	1111	-	-	-	Neither
+01	000	-	-	-	-	Neither, H
+01	000	0000	-	-	-	Neither, H
+01	000	0001	-	-	-	Neither, H
+01	000	0011	-	-	-	Neither
+01	000	0101	-	-	-	Neither, H
+01	000	0111	-	-	-	Neither
+01	000	1001	-	-	-	Neither, H
+01	000	1011	-	-	-	Neither
+01	000	1101	-	-	-	Neither, H
+01	000	1111	-	-	-	Neither
+01	001	-	-	-	-	Neither
+01	001	0000	-	-	-	Neither
+01	001	0001	-	-	-	Neither
+01	001	0010	-	-	-	Neither
+01	001	0011	-	-	-	Neither
+01	001	0101	-	-	-	Neither
+01	001	0111	-	-	-	Neither
+01	001	1001	-	-	-	Neither
+01	001	1011	-	-	-	Neither
+01	001	1101	-	-	-	Neither
+01	001	1111	-	-	-	Neither
+01	010	-	-	-	-	Neither, H
+01	010	0000	-	-	-	Neither, H
+01	010	0001	-	-	-	Neither, H
+01	010	0011	-	-	-	Neither
+01	010	0100	-	-	-	Neither, H
+01	010	0101	-	-	-	Neither, H
+01	010	0111	-	-	-	Neither
+01	010	1001	-	-	-	Neither, H
+01	010	1011	-	-	-	Neither
+01	010	1101	-	-	-	Neither, H
+01	010	1111	-	-	-	Neither
+01	011	-	-	-	-	Neither
+01	011	0000	-	-	-	Neither
+01	011	0001	-	-	-	Neither
+01	011	0010	-	-	-	Neither
+01	011	0011	-	-	-	Neither
+01	011	0100	-	-	-	Neither
+01	011	0101	-	-	-	Neither
+01	011	0110	-	-	-	Neither
+01	011	0111	-	-	-	Neither
+01	011	1001	-	-	-	Neither
+01	011	1011	-	-	-	Neither
+01	011	1101	-	-	-	Neither
+01	011	1111	-	-	-	Neither
+01	101	-	-	-	-	Neither
+01	101	0000	-	-	-	Neither
+01	101	0001	-	-	-	Neither
+01	101	0010	-	-	-	Neither
+01	101	0011	-	-	-	Neither
+01	101	0101	-	-	-	Neither
+01	101	0111	-	-	-	Neither
+01	101	1001	-	-	-	Neither
+01	101	1010	-	-	-	Neither
+01	101	1011	-	-	-	Neither
+01	101	1101	-	-	-	Neither
+01	101	1111	-	-	-	Neither
+01	111	-	-	-	-	Neither
+01	111	0000	-	-	-	Neither
+01	111	0001	-	-	-	Neither
+01	111	0010	-	-	-	Neither
+01	111	0011	-	-	-	Neither
+01	111	0100	-	-	-	Neither
+01	111	0101	-	-	-	Neither
+01	111	0110	-	-	-	Neither
+01	111	0111	-	-	-	Neither
+01	111	1001	-	-	-	Neither
+01	111	1010	-	-	-	Neither
+01	111	1011	-	-	-	Neither
+01	111	1101	-	-	-	Neither
+01	111	1110	-	-	-	Neither
+01	111	1111	-	-	-	Neither
+10	-	-	-	-	-	Neither, H
+10	-	0000	-	-	-	Neither, H
+10	-	0001	-	-	-	Neither, H
+10	-	0010	-	-	-	Neither
+10	-	0011	-	-	-	Neither
+10	-	0101	-	-	-	Neither, H
+10	-	0110	-	-	-	Neither
+10	-	0111	-	-	-	Neither
+10	-	1000	-	-	-	Neither, H
+10	-	1001	-	-	-	Neither, H
+10	-	1010	-	-	-	Neither
+10	-	1011	-	-	-	Neither
+10	-	1101	-	-	-	Neither, H
+10	-	1110	-	-	-	Neither
+10	-	1111	-	-	-	Neither
+10	000	-	-	-	-	Neither, H
+10	000	0000	-	-	-	Neither, H
+10	000	0001	-	-	-	Neither, H
+10	000	0011	-	-	-	Neither
+10	000	0101	-	-	-	Neither, H
+10	000	0111	-	-	-	Neither
+10	000	1001	-	-	-	Neither, H
+10	000	1011	-	-	-	Neither
+10	000	1101	-	-	-	Neither, H
+10	000	1111	-	-	-	Neither
+10	001	-	-	-	-	Neither
+10	001	0000	-	-	-	Neither
+10	001	0001	-	-	-	Neither
+10	001	0010	-	-	-	Neither
+10	001	0011	-	-	-	Neither
+10	001	0101	-	-	-	Neither
+10	001	0111	-	-	-	Neither
+10	001	1001	-	-	-	Neither
+10	001	1011	-	-	-	Neither
+10	001	1101	-	-	-	Neither
+10	001	1111	-	-	-	Neither
+10	011	-	-	-	-	Neither
+10	011	0000	-	-	-	Neither
+10	011	0001	-	-	-	Neither
+10	011	0010	-	-	-	Neither
+10	011	0011	-	-	-	Neither
+10	011	0101	-	-	-	Neither
+10	011	0110	-	-	-	Neither
+10	011	0111	-	-	-	Neither
+10	011	1001	-	-	-	Neither
+10	011	1011	-	-	-	Neither
+10	011	1101	-	-	-	Neither
+10	011	1111	-	-	-	Neither
+10	100	-	-	-	-	Neither, H
+10	100	0000	-	-	-	Neither, H
+10	100	0001	-	-	-	Neither, H
+10	100	0011	-	-	-	Neither
+10	100	0101	-	-	-	Neither, H
+10	100	0111	-	-	-	Neither
+10	100	1000	-	-	-	Neither, H
+10	100	1001	-	-	-	Neither, H
+10	100	1011	-	-	-	Neither
+10	100	1101	-	-	-	Neither, H
+10	100	1111	-	-	-	Neither
+10	101	-	-	-	-	Neither
+10	101	0000	-	-	-	Neither
+10	101	0001	-	-	-	Neither
+10	101	0010	-	-	-	Neither
+10	101	0011	-	-	-	Neither
+10	101	0101	-	-	-	Neither
+10	101	0111	-	-	-	Neither
+10	101	1000	-	-	-	Neither
+10	101	1001	-	-	-	Neither
+10	101	1010	-	-	-	Neither
+10	101	1011	-	-	-	Neither
+10	101	1101	-	-	-	Neither
+10	101	1111	-	-	-	Neither
+10	111	-	-	-	-	Neither
+10	111	0000	-	-	-	Neither
+10	111	0001	-	-	-	Neither
+10	111	0010	-	-	-	Neither
+10	111	0011	-	-	-	Neither
+10	111	0101	-	-	-	Neither
+10	111	0110	-	-	-	Neither
+10	111	0111	-	-	-	Neither
+10	111	1000	-	-	-	Neither
+10	111	1001	-	-	-	Neither
+10	111	1010	-	-	-	Neither
+10	111	1011	-	-	-	Neither
+10	111	1101	-	-	-	Neither
+10	111	1110	-	-	-	Neither
+10	111	1111	-	-	-	Neither
+11	-	-	Neither, H	Neither, H	Neither, H	Neither, H
+11	-	0000	Neither, H	Neither, H	Neither, H	Neither, H
+11	-	0001	-	-	-	Neither, H
+11	-	0010	-	-	-	Neither
+11	-	0011	Neither	Neither	-	Neither
+11	-	0100	-	-	-	Neither, H
+11	-	0101	-	-	-	Neither, H
+11	-	0110	-	-	-	Neither
+11	-	0111	-	-	-	Neither
+11	-	1000	-	-	-	Neither, H
+11	-	1001	-	-	-	Neither, H
+11	-	1010	-	-	-	Neither
+11	-	1011	-	-	-	Neither
+11	-	1100	Neither, H	Neither, H	Neither, H	Neither, H
+11	-	1101	-	-	-	Neither, H
+11	-	1110	-	-	-	Neither
+11	-	1111	Neither	Neither	Neither	Neither
+11	000	-	-	-	-	Neither, H
+11	000	0000	Neither, H	Neither, H	Neither, H	Neither, H
+11	000	0001	-	-	-	Neither, H
+11	000	0011	Neither	Neither	-	Neither
+11	000	0101	-	-	-	Neither, H
+11	000	0111	-	-	-	Neither
+11	000	1001	-	-	-	Neither, H
+11	000	1011	-	-	-	Neither
+11	000	1101	-	-	-	Neither, H
+11	000	1111	Neither	Neither	Neither	Neither
+11	001	-	-	-	-	Neither
+11	001	0000	-	-	-	Neither
+11	001	0001	-	-	-	Neither
+11	001	0010	-	-	-	Neither
+11	001	0011	Neither	Neither	Neither	Neither
+11	001	0101	-	-	-	Neither
+11	001	0111	-	-	-	Neither
+11	001	1001	-	-	-	Neither
+11	001	1011	-	-	-	Neither
+11	001	1101	-	-	-	Neither
+11	001	1111	Neither	Neither	Neither	Neither
+11	010	-	-	-	-	Neither, H
+11	010	0000	Neither, H	Neither, H	-	Neither, H
+11	010	0001	-	-	-	Neither, H
+11	010	0011	Neither	Neither	-	Neither
+11	010	0100	-	-	-	Neither, H
+11	010	0101	-	-	-	Neither, H
+11	010	0111	-	-	-	Neither
+11	010	1001	-	-	-	Neither, H
+11	010	1011	-	-	-	Neither
+11	010	1101	-	-	-	Neither, H
+11	010	1111	Neither	Neither	-	Neither
+11	011	-	-	-	-	Neither
+11	011	0000	-	-	-	Neither
+11	011	0001	-	-	-	Neither
+11	011	0010	-	-	-	Neither
+11	011	0011	Neither	Neither	-	Neither
+11	011	0100	-	-	-	Neither
+11	011	0101	-	-	-	Neither
+11	011	0110	-	-	-	Neither
+11	011	0111	-	-	-	Neither
+11	011	1001	-	-	-	Neither
+11	011	1011	-	-	-	Neither
+11	011	1101	-	-	-	Neither
+11	011	1111	Neither	Neither	-	Neither
+11	100	-	-	-	-	Neither, H
+11	100	0000	-	-	-	Neither, H
+11	100	0001	-	-	-	Neither, H
+11	100	0011	-	-	-	Neither
+11	100	0101	-	-	-	Neither, H
+11	100	0111	-	-	-	Neither
+11	100	1000	-	-	-	Neither, H
+11	100	1001	-	-	-	Neither, H
+11	100	1011	-	-	-	Neither
+11	100	1101	-	-	-	Neither, H
+11	100	1111	-	-	-	Neither
+11	101	-	-	-	-	Neither
+11	101	0000	-	-	-	Neither
+11	101	0001	-	-	-	Neither
+11	101	0010	-	-	-	Neither
+11	101	0011	-	-	-	Neither
+11	101	0101	-	-	-	Neither
+11	101	0111	-	-	-	Neither
+11	101	1000	-	-	-	Neither
+11	101	1001	-	-	-	Neither
+11	101	1010	-	-	-	Neither
+11	101	1011	-	-	-	Neither
+11	101	1101	-	-	-	Neither
+11	101	1111	Neither	Neither	Neither	Neither
+11	110	-	-	-	-	Neither, H
+11	110	0000	-	-	-	Neither, H
+11	110	0001	-	-	-	Neither, H
+11	110	0011	-	-	-	Neither
+11	110	0100	-	-	-	Neither, H
+11	110	0101	-	-	-	Neither, H
+11	110	0111	-	-	-	Neither
+11	110	1000	-	-	-	Neither, H
+11	110	1001	-	-	-	Neither, H
+11	110	1011	-	-	-	Neither
+11	110	1100	Neither, H	Neither, H	Neither, H	Neither, H
+11	110	1101	-	-	-	Neither, H
+11	110	1111	Neither	Neither	Neither	Neither
+11	111	-	-	-	-	Neither
+11	111	0000	-	-	-	Neither
+11	111	0001	-	-	-	Neither
+11	111	0010	-	-	-	Neither
+11	111	0011	-	-	-	Neither
+11	111	0100	-	-	-	Neither
+11	111	0101	-	-	-	Neither
+11	111	0110	-	-	-	Neither
+11	111	0111	-	-	-	Neither
+11	111	1000	-	-	-	Neither
+11	111	1001	-	-	-	Neither
+11	111	1010	-	-	-	Neither
+11	111	1011	-	-	-	Neither
+11	111	1100	-	-	-	Neither
+11	111	1101	-	-	-	Neither
+11	111	1110	-	-	-	Neither
+11	111	1111	Neither	Neither	Neither	Neither

@@ -294,3 +294,14 @@ open Audit
 #check Arbitrary.Refinement.modal_membership
 #check Arbitrary.Refinement.modal_distinct
 #check Arbitrary.Refinement.independent
+
+#check Arbitrary.Refinement.modal_joint_iff
+#check Arbitrary.Refinement.modal_joint
+#check Arbitrary.Refinement.modal_by_output
+#check Arbitrary.Refinement.modal_joint_count
+#check Arbitrary.Refinement.forget_plain
+#check Arbitrary.Refinement.forget_letters
+#check Arbitrary.Refinement.forget_regular
+#check Arbitrary.Refinement.forget_modal
+#check Arbitrary.Refinement.modal_fixed
+#check Arbitrary.Refinement.modal_adaptive

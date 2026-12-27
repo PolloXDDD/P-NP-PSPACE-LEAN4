@@ -1987,3 +1987,31 @@
 'Audit.Arbitrary.Refinement.modal_membership' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.Refinement.modal_distinct' depends on axioms: [propext, Quot.sound]
 'Audit.Arbitrary.Refinement.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.clean_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.modal_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.output_arrows' does not depend on any axioms
+'Audit.Arbitrary.Refinement.model_demands' does not depend on any axioms
+'Audit.Arbitrary.Refinement.silence_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.no_reading_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.modal_joint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.modal_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.modal_unique' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Refinement.modal_by_output' does not depend on any axioms
+'Audit.Arbitrary.Refinement.modal_joint_count' does not depend on any axioms
+'Audit.Arbitrary.Refinement.coarse_get' does not depend on any axioms
+'Audit.Arbitrary.Refinement.coarse_live' does not depend on any axioms
+'Audit.Arbitrary.Refinement.coarse_clean' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Refinement.coarse_spectra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.coarse_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.forget_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.forget_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.forget_modal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.regular_preimages' does not depend on any axioms
+'Audit.Arbitrary.Refinement.forget_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.modal_sub' does not depend on any axioms
+'Audit.Arbitrary.Refinement.modal_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.modal_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.modal_quiet_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.modal_test_certificate' does not depend on any axioms
+'Audit.Arbitrary.Refinement.modal_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.modal_adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]

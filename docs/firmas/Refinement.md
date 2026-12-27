@@ -2027,3 +2027,361 @@ Audit.Arbitrary.Refinement.independent :
 ```
 
 **Direct references** [`Arbitrary.Refinement.atomic_spec`](Refinement.md#auditarbitraryrefinementatomic_spec)
+
+## [Audit/Arbitrary/Refinement/ModalJoint.lean](../../Audit/Arbitrary/Refinement/ModalJoint.lean)
+
+### `Audit.Arbitrary.Refinement.clean_iff`
+
+[Proof](../../Audit/Arbitrary/Refinement/ModalJoint.lean#L25) · [Axioms](../axiomas.txt#L1990) · Parameters 3 · Proof parameters 0 · Transitive theorems 10
+
+```lean
+Audit.Arbitrary.Refinement.clean_iff.{u} {L : Type u} {S : Audit.Arbitrary.Language L}
+  (s : Audit.Arbitrary.Scenario) :
+  Audit.Arbitrary.Admits S s.table Audit.Arbitrary.strict ↔
+    (Audit.Arbitrary.Refinement.plan S).live s ∧
+      Audit.Arbitrary.Refinement.Clean (Audit.Arbitrary.Refinement.plan S) s
+```
+
+**Direct references** [`Arbitrary.Refinement.plan_spec`](Refinement.md#auditarbitraryrefinementplan_spec)
+
+### `Audit.Arbitrary.Refinement.modal_bounds`
+
+[Proof](../../Audit/Arbitrary/Refinement/ModalJoint.lean#L32) · [Axioms](../axiomas.txt#L1991) · Parameters 5 · Proof parameters 2 · Transitive theorems 45
+
+```lean
+Audit.Arbitrary.Refinement.modal_bounds.{u} {G H : Prop} {R : Audit.Existence.Logic}
+  (hs : Audit.Modal.System R) (ho : Audit.Arbitrary.Requests.Outputs (Audit.Arbitrary.instanceOf R) G H) :
+  Audit.Arbitrary.Refinement.Bounds (Audit.Arbitrary.Refinement.plan (Audit.Arbitrary.instanceOf R)) G H
+```
+
+**Direct references** [`Arbitrary.Outputs.lower_of_negative_only`](Arbitrary.md#auditarbitraryoutputslower_of_negative_only) · [`Arbitrary.Outputs.no_false_source`](Arbitrary.md#auditarbitraryoutputsno_false_source) · [`Arbitrary.Outputs.upper_of_positive_only`](Arbitrary.md#auditarbitraryoutputsupper_of_positive_only) · [`Arbitrary.Refinement.all_maps`](Refinement.md#auditarbitraryrefinementall_maps) · [`Arbitrary.Refinement.clean_iff`](Refinement.md#auditarbitraryrefinementclean_iff) · [`Arbitrary.Refinement.demanded`](Refinement.md#auditarbitraryrefinementdemanded) · [`Arbitrary.Requests.Outputs.demands`](Arbitrary.md#auditarbitraryrequestsoutputsdemands) · [`Arbitrary.system_reindexes`](Arbitrary.md#auditarbitrarysystem_reindexes)
+
+### `Audit.Arbitrary.Refinement.output_arrows`
+
+[Proof](../../Audit/Arbitrary/Refinement/ModalJoint.lean#L43) · [Axioms](../axiomas.txt#L1992) · Parameters 6 · Proof parameters 2 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Refinement.output_arrows {x : Audit.Arbitrary.Refinement.Plan} {G H : Prop}
+  (h : Audit.Arbitrary.Refinement.Bounds x G H) (s : Audit.Arbitrary.Scenario) (hs : x.live s) :
+  (G → Audit.Arbitrary.Refinement.arrow x s Audit.Modal.World.A Audit.Modal.World.ordinary) ∧
+    (H → Audit.Arbitrary.Refinement.arrow x s Audit.Modal.World.B Audit.Modal.World.ordinary)
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Refinement.model_demands`
+
+[Proof](../../Audit/Arbitrary/Refinement/ModalJoint.lean#L56) · [Axioms](../axiomas.txt#L1993) · Parameters 4 · Proof parameters 1 · Transitive theorems 1
+
+```lean
+Audit.Arbitrary.Refinement.model_demands.{u} {x : Audit.Arbitrary.Refinement.Plan} {G H : Prop}
+  (h : Audit.Arbitrary.Refinement.Bounds x G H) :
+  Audit.Arbitrary.Requests.Demands (Audit.Arbitrary.instanceOf (Audit.Arbitrary.Refinement.logic x)) G H
+```
+
+**Direct references** [`Arbitrary.Refinement.output_arrows`](Refinement.md#auditarbitraryrefinementoutput_arrows)
+
+### `Audit.Arbitrary.Refinement.silence_plan`
+
+[Proof](../../Audit/Arbitrary/Refinement/ModalJoint.lean#L71) · [Axioms](../axiomas.txt#L1994) · Parameters 2 · Proof parameters 1 · Transitive theorems 46
+
+```lean
+Audit.Arbitrary.Refinement.silence_plan.{u} {R : Audit.Existence.Logic} (hs : Audit.Modal.System R) :
+  Audit.Arbitrary.Refinement.plan (Audit.Arbitrary.instanceOf (Audit.Arbitrary.Outputs.silence R)) =
+    Audit.Arbitrary.Refinement.plan (Audit.Arbitrary.instanceOf R)
+```
+
+**Direct references** [`Arbitrary.Outputs.silence_iff`](Arbitrary.md#auditarbitraryoutputssilence_iff) · [`Arbitrary.Refinement.normal`](Refinement.md#auditarbitraryrefinementnormal) · [`Arbitrary.Refinement.plan_eq_iff`](Refinement.md#auditarbitraryrefinementplan_eq_iff) · [`Arbitrary.Refinement.plan_spec`](Refinement.md#auditarbitraryrefinementplan_spec) · [`Arbitrary.scenario_opposed`](Arbitrary.md#auditarbitraryscenario_opposed)
+
+### `Audit.Arbitrary.Refinement.no_reading_case`
+
+[Proof](../../Audit/Arbitrary/Refinement/ModalJoint.lean#L76) · [Axioms](../axiomas.txt#L1995) · Parameters 8 · Proof parameters 5 · Transitive theorems 44
+
+```lean
+Audit.Arbitrary.Refinement.no_reading_case.{u} {x : Audit.Arbitrary.Refinement.Plan} {G H : Prop}
+  (hx : Audit.Arbitrary.Refinement.ModalPlan x) (h : Audit.Arbitrary.Refinement.Bounds x G H) (hg : G)
+  (hn : ¬H) (hu : ¬x.live Audit.Arbitrary.Scenario.both) : Audit.Arbitrary.Refinement.ModalExact x G H
+```
+
+**Direct references** [`Arbitrary.Outputs.broadcast_block`](Arbitrary.md#auditarbitraryoutputsbroadcast_block) · [`Arbitrary.Outputs.broadcast_negative_fails`](Arbitrary.md#auditarbitraryoutputsbroadcast_negative_fails) · [`Arbitrary.Outputs.broadcast_positive`](Arbitrary.md#auditarbitraryoutputsbroadcast_positive) · [`Arbitrary.Outputs.no_false_source`](Arbitrary.md#auditarbitraryoutputsno_false_source) · [`Arbitrary.Refinement.plan_eq_iff`](Refinement.md#auditarbitraryrefinementplan_eq_iff) · [`Arbitrary.Transport.realize`](Arbitrary.md#auditarbitrarytransportrealize)
+
+### `Audit.Arbitrary.Refinement.modal_joint_iff`
+
+[Proof](../../Audit/Arbitrary/Refinement/ModalJoint.lean#L86) · [Axioms](../axiomas.txt#L1996) · Parameters 3 · Proof parameters 0 · Transitive theorems 163
+
+```lean
+Audit.Arbitrary.Refinement.modal_joint_iff.{u} (x : Audit.Arbitrary.Refinement.Plan) (G H : Prop) :
+  Audit.Arbitrary.Refinement.ModalExact x G H ↔
+    Audit.Arbitrary.Refinement.ModalPlan x ∧ Audit.Arbitrary.Refinement.Bounds x G H
+```
+
+**Direct references** [`Arbitrary.Outputs.lower_iff`](Arbitrary.md#auditarbitraryoutputslower_iff) · [`Arbitrary.Outputs.silence_modal`](Arbitrary.md#auditarbitraryoutputssilence_modal) · [`Arbitrary.Outputs.silence_outputs`](Arbitrary.md#auditarbitraryoutputssilence_outputs) · [`Arbitrary.Outputs.silence_system`](Arbitrary.md#auditarbitraryoutputssilence_system) · [`Arbitrary.Outputs.upper_iff`](Arbitrary.md#auditarbitraryoutputsupper_iff) · [`Arbitrary.Refinement.clean_iff`](Refinement.md#auditarbitraryrefinementclean_iff) · [`Arbitrary.Refinement.logic_system`](Refinement.md#auditarbitraryrefinementlogic_system) · [`Arbitrary.Refinement.modal_adequate`](Refinement.md#auditarbitraryrefinementmodal_adequate) · [`Arbitrary.Refinement.modal_bounds`](Refinement.md#auditarbitraryrefinementmodal_bounds) · [`Arbitrary.Refinement.modal_necessary`](Refinement.md#auditarbitraryrefinementmodal_necessary) · [`Arbitrary.Refinement.model_demands`](Refinement.md#auditarbitraryrefinementmodel_demands) · [`Arbitrary.Refinement.model_plan`](Refinement.md#auditarbitraryrefinementmodel_plan) · [`Arbitrary.Refinement.no_reading_case`](Refinement.md#auditarbitraryrefinementno_reading_case) · [`Arbitrary.Refinement.silence_plan`](Refinement.md#auditarbitraryrefinementsilence_plan)
+
+### `Audit.Arbitrary.Refinement.modal_joint`
+
+[Proof](../../Audit/Arbitrary/Refinement/ModalJoint.lean#L120) · [Axioms](../axiomas.txt#L1997) · Parameters 3 · Proof parameters 0 · Transitive theorems 165
+
+```lean
+Audit.Arbitrary.Refinement.modal_joint.{u} (g h : Bool) (b : Audit.Arbitrary.Refinement.Code) :
+  b ∈ Audit.Arbitrary.Refinement.modalJoint g h ↔
+    Audit.Arbitrary.Refinement.ModalExact b.decode (g = Bool.true) (h = Bool.true)
+```
+
+**Direct references** [`Arbitrary.Refinement.in_modal`](Refinement.md#auditarbitraryrefinementin_modal) · [`Arbitrary.Refinement.modal_joint_iff`](Refinement.md#auditarbitraryrefinementmodal_joint_iff)
+
+### `Audit.Arbitrary.Refinement.modal_unique`
+
+[Proof](../../Audit/Arbitrary/Refinement/ModalJoint.lean#L126) · [Axioms](../axiomas.txt#L1998) · Parameters 2 · Proof parameters 0 · Transitive theorems 3
+
+```lean
+Audit.Arbitrary.Refinement.modal_unique (g h : Bool) : (Audit.Arbitrary.Refinement.modalJoint g h).Nodup
+```
+
+**Direct references** [`Arbitrary.Refinement.modal_distinct`](Refinement.md#auditarbitraryrefinementmodal_distinct)
+
+### `Audit.Arbitrary.Refinement.modal_by_output`
+
+[Proof](../../Audit/Arbitrary/Refinement/ModalJoint.lean#L131) · [Axioms](../axiomas.txt#L1999) · Parameters 0 · Proof parameters 0 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Refinement.modal_by_output :
+  Audit.Arbitrary.Refinement.breakdown Audit.Arbitrary.Refinement.modalJoint = [23, 2, 7, 3]
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Refinement.modal_joint_count`
+
+[Proof](../../Audit/Arbitrary/Refinement/ModalJoint.lean#L133) · [Axioms](../axiomas.txt#L2000) · Parameters 0 · Proof parameters 0 · Transitive theorems 1
+
+```lean
+Audit.Arbitrary.Refinement.modal_joint_count :
+  (Audit.Arbitrary.Refinement.breakdown Audit.Arbitrary.Refinement.modalJoint).sum = 35
+```
+
+**Direct references** [`Arbitrary.Refinement.modal_by_output`](Refinement.md#auditarbitraryrefinementmodal_by_output)
+
+## [Audit/Arbitrary/Refinement/Projection.lean](../../Audit/Arbitrary/Refinement/Projection.lean)
+
+### `Audit.Arbitrary.Refinement.coarse_get`
+
+[Proof](../../Audit/Arbitrary/Refinement/Projection.lean#L22) · [Axioms](../axiomas.txt#L2001) · Parameters 2 · Proof parameters 0 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Refinement.coarse_get (b : Audit.Arbitrary.Refinement.Code) (s : Audit.Arbitrary.Scenario) :
+  (Audit.Arbitrary.Refinement.coarse b).get s = Audit.Arbitrary.Refinement.coarseStatus b s
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Refinement.coarse_live`
+
+[Proof](../../Audit/Arbitrary/Refinement/Projection.lean#L25) · [Axioms](../axiomas.txt#L2002) · Parameters 2 · Proof parameters 0 · Transitive theorems 1
+
+```lean
+Audit.Arbitrary.Refinement.coarse_live (b : Audit.Arbitrary.Refinement.Code)
+  (s : Audit.Arbitrary.Scenario) : (Audit.Arbitrary.Refinement.coarse b).W s ↔ b.decode.live s
+```
+
+**Direct references** [`Arbitrary.Refinement.coarse_get`](Refinement.md#auditarbitraryrefinementcoarse_get)
+
+### `Audit.Arbitrary.Refinement.coarse_clean`
+
+[Proof](../../Audit/Arbitrary/Refinement/Projection.lean#L30) · [Axioms](../axiomas.txt#L2003) · Parameters 2 · Proof parameters 0 · Transitive theorems 7
+
+```lean
+Audit.Arbitrary.Refinement.coarse_clean (b : Audit.Arbitrary.Refinement.Code)
+  (s : Audit.Arbitrary.Scenario) :
+  (Audit.Arbitrary.Refinement.coarse b).C s ↔ b.decode.live s ∧ Audit.Arbitrary.Refinement.Clean b.decode s
+```
+
+**Direct references** [`Arbitrary.Refinement.clean_spec`](Refinement.md#auditarbitraryrefinementclean_spec) · [`Arbitrary.Refinement.coarse_get`](Refinement.md#auditarbitraryrefinementcoarse_get)
+
+### `Audit.Arbitrary.Refinement.coarse_spectra`
+
+[Proof](../../Audit/Arbitrary/Refinement/Projection.lean#L38) · [Axioms](../axiomas.txt#L2004) · Parameters 4 · Proof parameters 1 · Transitive theorems 20
+
+```lean
+Audit.Arbitrary.Refinement.coarse_spectra.{u} {L : Type u} {S : Audit.Arbitrary.Language L}
+  {b : Audit.Arbitrary.Refinement.Code} (h : Audit.Arbitrary.Refinement.plan S = b.decode) :
+  Audit.Arbitrary.HasSpectra S (Audit.Arbitrary.Refinement.coarse b).W
+    (Audit.Arbitrary.Refinement.coarse b).C
+```
+
+**Direct references** [`Arbitrary.Refinement.clean_iff`](Refinement.md#auditarbitraryrefinementclean_iff) · [`Arbitrary.Refinement.coarse_clean`](Refinement.md#auditarbitraryrefinementcoarse_clean) · [`Arbitrary.Refinement.coarse_live`](Refinement.md#auditarbitraryrefinementcoarse_live)
+
+### `Audit.Arbitrary.Refinement.coarse_unique`
+
+[Proof](../../Audit/Arbitrary/Refinement/Projection.lean#L47) · [Axioms](../axiomas.txt#L2005) · Parameters 6 · Proof parameters 2 · Transitive theorems 23
+
+```lean
+Audit.Arbitrary.Refinement.coarse_unique.{u} {L : Type u} {S : Audit.Arbitrary.Language L}
+  {b : Audit.Arbitrary.Refinement.Code} {p : Audit.Arbitrary.JointPatterns.Profile}
+  (h : Audit.Arbitrary.Refinement.plan S = b.decode)
+  (k : Audit.Arbitrary.HasSpectra S p.readings.W p.readings.C) :
+  Audit.Arbitrary.Refinement.coarse b = p.readings
+```
+
+**Direct references** [`Arbitrary.Patterns.pattern_ext`](Arbitrary.md#auditarbitrarypatternspattern_ext) · [`Arbitrary.Refinement.coarse_spectra`](Refinement.md#auditarbitraryrefinementcoarse_spectra)
+
+### `Audit.Arbitrary.Refinement.forget_plain`
+
+[Proof](../../Audit/Arbitrary/Refinement/Projection.lean#L53) · [Axioms](../axiomas.txt#L2006) · Parameters 1 · Proof parameters 0 · Transitive theorems 110
+
+```lean
+Audit.Arbitrary.Refinement.forget_plain (p : Audit.Arbitrary.JointPatterns.Profile) :
+  p ∈ Audit.Arbitrary.JointPatterns.arbitrary ↔
+    ∃ b,
+      b ∈ Audit.Arbitrary.Refinement.plainJoint p.positive p.negative ∧
+        Audit.Arbitrary.Refinement.coarse b = p.readings
+```
+
+**Direct references** [`Arbitrary.JointPatterns.arbitrary_spec`](Arbitrary.md#auditarbitraryjointpatternsarbitrary_spec) · [`Arbitrary.Refinement.coarse_spectra`](Refinement.md#auditarbitraryrefinementcoarse_spectra) · [`Arbitrary.Refinement.coarse_unique`](Refinement.md#auditarbitraryrefinementcoarse_unique) · [`Arbitrary.Refinement.decode_encode`](Refinement.md#auditarbitraryrefinementdecode_encode) · [`Arbitrary.Refinement.normal`](Refinement.md#auditarbitraryrefinementnormal) · [`Arbitrary.Refinement.plain_joint`](Refinement.md#auditarbitraryrefinementplain_joint)
+
+### `Audit.Arbitrary.Refinement.forget_letters`
+
+[Proof](../../Audit/Arbitrary/Refinement/Projection.lean#L65) · [Axioms](../axiomas.txt#L2007) · Parameters 1 · Proof parameters 0 · Transitive theorems 124
+
+```lean
+Audit.Arbitrary.Refinement.forget_letters (p : Audit.Arbitrary.JointPatterns.Profile) :
+  p ∈ Audit.Arbitrary.JointPatterns.reindex ↔
+    ∃ b,
+      b ∈ Audit.Arbitrary.Refinement.atomicJoint p.positive p.negative ∧
+        Audit.Arbitrary.Refinement.coarse b = p.readings
+```
+
+**Direct references** [`Arbitrary.JointPatterns.reindex_spec`](Arbitrary.md#auditarbitraryjointpatternsreindex_spec) · [`Arbitrary.Refinement.atomic_joint`](Refinement.md#auditarbitraryrefinementatomic_joint) · [`Arbitrary.Refinement.coarse_spectra`](Refinement.md#auditarbitraryrefinementcoarse_spectra) · [`Arbitrary.Refinement.coarse_unique`](Refinement.md#auditarbitraryrefinementcoarse_unique) · [`Arbitrary.Refinement.decode_encode`](Refinement.md#auditarbitraryrefinementdecode_encode) · [`Arbitrary.Refinement.normal`](Refinement.md#auditarbitraryrefinementnormal)
+
+### `Audit.Arbitrary.Refinement.forget_modal`
+
+[Proof](../../Audit/Arbitrary/Refinement/Projection.lean#L77) · [Axioms](../axiomas.txt#L2008) · Parameters 1 · Proof parameters 0 · Transitive theorems 222
+
+```lean
+Audit.Arbitrary.Refinement.forget_modal (p : Audit.Arbitrary.JointPatterns.Profile) :
+  p ∈ Audit.Arbitrary.JointPatterns.modal ↔
+    ∃ b,
+      b ∈ Audit.Arbitrary.Refinement.modalJoint p.positive p.negative ∧
+        Audit.Arbitrary.Refinement.coarse b = p.readings
+```
+
+**Direct references** [`Arbitrary.JointPatterns.modal_spec`](Arbitrary.md#auditarbitraryjointpatternsmodal_spec) · [`Arbitrary.Refinement.coarse_spectra`](Refinement.md#auditarbitraryrefinementcoarse_spectra) · [`Arbitrary.Refinement.coarse_unique`](Refinement.md#auditarbitraryrefinementcoarse_unique) · [`Arbitrary.Refinement.decode_encode`](Refinement.md#auditarbitraryrefinementdecode_encode) · [`Arbitrary.Refinement.modal_joint`](Refinement.md#auditarbitraryrefinementmodal_joint) · [`Arbitrary.Refinement.normal`](Refinement.md#auditarbitraryrefinementnormal)
+
+### `Audit.Arbitrary.Refinement.regular_preimages`
+
+[Proof](../../Audit/Arbitrary/Refinement/Projection.lean#L92) · [Axioms](../axiomas.txt#L2009) · Parameters 0 · Proof parameters 0 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Refinement.regular_preimages :
+  (Audit.Arbitrary.JointPatterns.reindex.all fun p =>
+      (Audit.Arbitrary.Refinement.regularJoint p.positive p.negative).any fun b =>
+        Audit.Arbitrary.Refinement.coarse b == p.readings) =
+    Bool.true
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Refinement.forget_regular`
+
+[Proof](../../Audit/Arbitrary/Refinement/Projection.lean#L97) · [Axioms](../axiomas.txt#L2010) · Parameters 1 · Proof parameters 0 · Transitive theorems 126
+
+```lean
+Audit.Arbitrary.Refinement.forget_regular (p : Audit.Arbitrary.JointPatterns.Profile) :
+  p ∈ Audit.Arbitrary.JointPatterns.reindex ↔
+    ∃ b,
+      b ∈ Audit.Arbitrary.Refinement.regularJoint p.positive p.negative ∧
+        Audit.Arbitrary.Refinement.coarse b = p.readings
+```
+
+**Direct references** [`Arbitrary.Refinement.forget_letters`](Refinement.md#auditarbitraryrefinementforget_letters) · [`Arbitrary.Refinement.regular_preimages`](Refinement.md#auditarbitraryrefinementregular_preimages)
+
+## [Audit/Arbitrary/Refinement/ModalTests.lean](../../Audit/Arbitrary/Refinement/ModalTests.lean)
+
+### `Audit.Arbitrary.Refinement.modal_sub`
+
+[Proof](../../Audit/Arbitrary/Refinement/ModalTests.lean#L22) · [Axioms](../axiomas.txt#L2011) · Parameters 2 · Proof parameters 1 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Refinement.modal_sub.{u} {a : Audit.Arbitrary.Probes.Answer}
+  (h : Audit.Arbitrary.Refinement.modalQuiet a) : Audit.Arbitrary.Refinement.modalClass a
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Refinement.modal_codes`
+
+[Proof](../../Audit/Arbitrary/Refinement/ModalTests.lean#L26) · [Axioms](../axiomas.txt#L2012) · Parameters 2 · Proof parameters 1 · Transitive theorems 126
+
+```lean
+Audit.Arbitrary.Refinement.modal_codes.{u} (a : Audit.Arbitrary.Probes.Answer)
+  (h : Audit.Arbitrary.Refinement.modalClass a) :
+  Audit.Arbitrary.Refinement.ResponseIn Audit.Arbitrary.Refinement.modalCodes a
+```
+
+**Direct references** [`Arbitrary.Refinement.encodable`](Refinement.md#auditarbitraryrefinementencodable) · [`Arbitrary.Refinement.modal_membership`](Refinement.md#auditarbitraryrefinementmodal_membership)
+
+### `Audit.Arbitrary.Refinement.modal_all`
+
+[Proof](../../Audit/Arbitrary/Refinement/ModalTests.lean#L31) · [Axioms](../axiomas.txt#L2013) · Parameters 0 · Proof parameters 0 · Transitive theorems 137
+
+```lean
+Audit.Arbitrary.Refinement.modal_all.{u} :
+  Audit.Arbitrary.Refinement.Within Audit.Arbitrary.Refinement.modalCodes
+    Audit.Arbitrary.Refinement.modalQuiet
+```
+
+**Direct references** [`Arbitrary.Outputs.silence_modal`](Arbitrary.md#auditarbitraryoutputssilence_modal) · [`Arbitrary.Outputs.silence_outputs`](Arbitrary.md#auditarbitraryoutputssilence_outputs) · [`Arbitrary.Outputs.silence_system`](Arbitrary.md#auditarbitraryoutputssilence_system) · [`Arbitrary.Refinement.modal_membership`](Refinement.md#auditarbitraryrefinementmodal_membership) · [`Arbitrary.Refinement.plan_spec`](Refinement.md#auditarbitraryrefinementplan_spec) · [`Arbitrary.Refinement.silence_plan`](Refinement.md#auditarbitraryrefinementsilence_plan)
+
+### `Audit.Arbitrary.Refinement.modal_quiet_iff`
+
+[Proof](../../Audit/Arbitrary/Refinement/ModalTests.lean#L37) · [Axioms](../axiomas.txt#L2014) · Parameters 1 · Proof parameters 0 · Transitive theorems 144
+
+```lean
+Audit.Arbitrary.Refinement.modal_quiet_iff.{u} (a : Audit.Arbitrary.Probes.Answer) :
+  Audit.Arbitrary.Refinement.modalQuiet a ↔ Audit.Arbitrary.Refinement.modalClass a
+```
+
+**Direct references** [`Arbitrary.Refinement.modal_all`](Refinement.md#auditarbitraryrefinementmodal_all) · [`Arbitrary.Refinement.modal_codes`](Refinement.md#auditarbitraryrefinementmodal_codes) · [`Arbitrary.Refinement.modal_sub`](Refinement.md#auditarbitraryrefinementmodal_sub)
+
+### `Audit.Arbitrary.Refinement.modal_test_certificate`
+
+[Proof](../../Audit/Arbitrary/Refinement/ModalTests.lean#L62) · [Axioms](../axiomas.txt#L2015) · Parameters 0 · Proof parameters 0 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Refinement.modal_test_certificate :
+  Audit.Arbitrary.Refinement.Packing Audit.Arbitrary.Refinement.modalCodes
+        Audit.Arbitrary.Refinement.modalPairs =
+      Bool.true ∧
+    Audit.Arbitrary.Refinement.modalPairs.Nodup ∧
+      Audit.Arbitrary.Refinement.succeeds Audit.Arbitrary.Refinement.basic 5
+          Audit.Arbitrary.Refinement.modalCodes =
+        Bool.true
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Refinement.modal_fixed`
+
+[Proof](../../Audit/Arbitrary/Refinement/ModalTests.lean#L66) · [Axioms](../axiomas.txt#L2016) · Parameters 0 · Proof parameters 0 · Transitive theorems 175
+
+```lean
+Audit.Arbitrary.Refinement.modal_fixed.{u} :
+  Audit.Arbitrary.Probes.Determines Audit.Arbitrary.Refinement.modalClass
+      (List.map Audit.Arbitrary.Refinement.asQuery Audit.Arbitrary.Refinement.nine) ∧
+    (List.map Audit.Arbitrary.Refinement.asQuery Audit.Arbitrary.Refinement.nine).length = 9 ∧
+      ∀ (qs : List Audit.Arbitrary.Probes.Query),
+        Audit.Arbitrary.Probes.Determines Audit.Arbitrary.Refinement.modalQuiet qs → 9 ≤ qs.length
+```
+
+**Direct references** [`Arbitrary.Refinement.fixed_lower`](Refinement.md#auditarbitraryrefinementfixed_lower) · [`Arbitrary.Refinement.letter_fixed`](Refinement.md#auditarbitraryrefinementletter_fixed) · [`Arbitrary.Refinement.modal_all`](Refinement.md#auditarbitraryrefinementmodal_all) · [`Arbitrary.Refinement.modal_test_certificate`](Refinement.md#auditarbitraryrefinementmodal_test_certificate) · [`Arbitrary.instance_nonexplosive`](General.md#auditarbitraryinstance_nonexplosive) · [`Arbitrary.system_reindexes`](Arbitrary.md#auditarbitrarysystem_reindexes) · [`Modal.System.nonexplosive`](Complementos.md#auditmodalsystemnonexplosive)
+
+### `Audit.Arbitrary.Refinement.modal_adaptive`
+
+[Proof](../../Audit/Arbitrary/Refinement/ModalTests.lean#L76) · [Axioms](../axiomas.txt#L2017) · Parameters 1 · Proof parameters 0 · Transitive theorems 162
+
+```lean
+Audit.Arbitrary.Refinement.modal_adaptive.{u} (n : Nat) :
+  (Audit.Arbitrary.Refinement.Identifies n Audit.Arbitrary.Refinement.modalClass ↔ 5 ≤ n) ∧
+    (Audit.Arbitrary.Refinement.Identifies n Audit.Arbitrary.Refinement.modalQuiet ↔ 5 ≤ n)
+```
+
+**Direct references** [`Arbitrary.Refinement.Identifies.pad`](Refinement.md#auditarbitraryrefinementidentifiespad) · [`Arbitrary.Refinement.Identifies.restrict`](Refinement.md#auditarbitraryrefinementidentifiesrestrict) · [`Arbitrary.Refinement.adaptive_size`](Refinement.md#auditarbitraryrefinementadaptive_size) · [`Arbitrary.Refinement.adaptive_upper`](Refinement.md#auditarbitraryrefinementadaptive_upper) · [`Arbitrary.Refinement.modal_all`](Refinement.md#auditarbitraryrefinementmodal_all) · [`Arbitrary.Refinement.modal_certificate`](Refinement.md#auditarbitraryrefinementmodal_certificate) · [`Arbitrary.Refinement.modal_codes`](Refinement.md#auditarbitraryrefinementmodal_codes) · [`Arbitrary.Refinement.modal_distinct`](Refinement.md#auditarbitraryrefinementmodal_distinct) · [`Arbitrary.Refinement.modal_sub`](Refinement.md#auditarbitraryrefinementmodal_sub) · [`Arbitrary.Refinement.modal_test_certificate`](Refinement.md#auditarbitraryrefinementmodal_test_certificate)

@@ -101,7 +101,9 @@ The [exact policy classification](Audit/Arbitrary/Refinement/Realizers.lean) fix
 
 The [refined counts](Audit/Arbitrary/Refinement/Counts.lean) are **479** possible response maps for arbitrary systems and **34** for systems admitting all letter maps. With both derivability answers included, the counts are **633**, **54** and **52** for arbitrary systems, systems with letter maps and regular systems with letter maps, respectively.
 
-[Full modal substitution](Audit/Arbitrary/Refinement/ModalClassification.lean) leaves exactly **23** of the 34 response maps. Three independent implications characterize them. A [model construction](Audit/Arbitrary/Refinement/ModalModels.lean) realizes every survivor.
+[Full modal substitution](Audit/Arbitrary/Refinement/ModalClassification.lean) leaves exactly **23** of the 34 response maps. Three independent implications characterize them. A [model construction](Audit/Arbitrary/Refinement/ModalModels.lean) realizes every survivor. This leaves [35 joint profiles](Audit/Arbitrary/Refinement/ModalJoint.lean) and exact minima of [9 fixed or 5 adaptive questions](Audit/Arbitrary/Refinement/ModalTests.lean). The [projection theorems](Audit/Arbitrary/Refinement/Projection.lean) recover the earlier classifications in both directions.
+
+[Refined comparison table](docs/PolicyTable.md) · [All 479 response maps](docs/PolicyMaps.tsv) · [Proofs and hypotheses](docs/firmas/Refinement.md)
 
 [Research note](docs/Arbitrary.md) · [Complete tables](docs/Patterns.md) · [Statements and proof dependencies](docs/firmas/Arbitrary.md)
 
@@ -149,6 +151,8 @@ import Audit
 #check Audit.Arbitrary.JointPatterns.by_output
 #check Audit.Arbitrary.Probes.optimal
 #print axioms Audit.Arbitrary.Probes.optimal
+#check Audit.Arbitrary.Refinement.modal_joint_iff
+#check Audit.Arbitrary.Refinement.modal_adaptive
 #check Audit.Arbitrary.Refinement.modal_exact
 #print axioms Audit.Arbitrary.Refinement.modal_certificate
 #check Audit.Arbitrary.Refinement.letter_adaptive

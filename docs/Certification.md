@@ -139,6 +139,35 @@ The [model theorem](../Audit/Arbitrary/Refinement/ModalModels.lean) checks two p
 
 [`modal_certificate`](../Audit/Arbitrary/Refinement/ModalClassification.lean) checks those conditions for all surviving codes by kernel reduction. **Exactly 23** of the 34 letter-map response maps survive. This counts maps of individual certification answers. The [earlier count of 13](Arbitrary.md) records just permissive and fully certified readings.
 
+## Exact modal outputs and the older table
+
+The [joint modal theorem](../Audit/Arbitrary/Refinement/ModalJoint.lean) starts from the 23 maps. Apply output conditions 1 and 2 above with all letter maps. Two further tests are necessary and sufficient.
+
+* If $H$ alone follows, 00 must be live.
+* If $G$ alone follows and 11 is live, all four true entries of 11 must be certifiable.
+
+The earlier one-sided output lemmas prove necessity. For sufficiency, the [information-order models](../Audit/Arbitrary/Refinement/ModalModels.lean) already transport the needed signs. If $G$ is requested, every live component has an arrow from A to 0. If $H$ is requested, every live component has an arrow from B to 0. The shared component has both arrows. The endpoint tests rule out unrequested derivations in the one-sided cases with readings. When no scenario is live, the positive-only case uses [broadcast](../Audit/Arbitrary/Realization.lean). When neither derivation is requested, [silence](../Audit/Arbitrary/Silence.lean) preserves every answer.
+
+| Observation | Arbitrary | All letter maps | Regular with letter maps | Full modal |
+| --- | ---: | ---: | ---: | ---: |
+| Distinct response maps | 479 | 34 | 34 | 23 |
+| With neither derivation | 479 | 34 | 34 | 23 |
+| With $G$ alone | 17 | 5 | 3 | 2 |
+| With $H$ alone | 128 | 12 | 12 | 7 |
+| With both derivations | 9 | 3 | 3 | 3 |
+| **Joint profiles** | **633** | **54** | **52** | **35** |
+| After forgetting partial policies | 44 | 27 | 27 | 22 |
+| Minimum fixed questions | 12 | 9 | 9 | 9 |
+| Minimum adaptive questions | 10 | 6 | 6 | 5 |
+
+The two minima concern recovery of all **policy answers**. They do not ask the interviewer to determine whether $G$ or $H$ follows. For every response map, a witness with neither derivation exists. [`modal_fixed` and `modal_adaptive`](../Audit/Arbitrary/Refinement/ModalTests.lean) prove the last column. The fixed lower bound uses nine new pairs. The adaptive lower bound follows from $16<23$, and a depth-five tree suffices.
+
+The [projection theorems](../Audit/Arbitrary/Refinement/Projection.lean) recover the exact [previous profiles](Patterns.md), preserving the output bits. In each direction one system witnesses both the readings and the derivations. The old letter-map table cannot detect the two profiles excluded by regularity. Every row surviving in that earlier table still has a regular preimage.
+
+[All 34 letter-map responses](PolicyTable.md) · [All 479 responses, TSV](PolicyMaps.tsv) · [Lean exporter](../scripts/Policies.lean)
+
+In the TSV, the first three columns identify the response map using the bit order explained in the [table](PolicyTable.md). The subsequent columns list separate allowed outcomes for each class of systems. The last column covers all arbitrary systems. The exporter is checked against the two files each time `scripts/verify.sh` runs.
+
 ## Verification
 
 Run `lake build` and `bash scripts/verify.sh` with the pinned Lean toolchain. The [theorem index](Indice.md) links the declarations to their types and individual [axiom reports](axiomas.txt). The checks in [`scope.py`](../scripts/scope.py) reject a dependency of the logical bounds on the machine definitions.

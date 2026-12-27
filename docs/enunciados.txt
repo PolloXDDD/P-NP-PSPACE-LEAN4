@@ -1118,3 +1118,31 @@ Audit.Arbitrary.Refinement.independent :
         Arbitrary.Refinement.Atomic b.decode ∧
           Arbitrary.Refinement.Interpolates b.decode ∧
             Arbitrary.Refinement.Splits b.decode ∧ ¬Arbitrary.Refinement.Joins b.decode
+Audit.Arbitrary.Refinement.modal_joint_iff.{u} (x : Arbitrary.Refinement.Plan) (G H : Prop) :
+  Arbitrary.Refinement.ModalExact x G H ↔ Arbitrary.Refinement.ModalPlan x ∧ Arbitrary.Refinement.Bounds x G H
+Audit.Arbitrary.Refinement.modal_joint.{u} (g h : Bool) (b : Arbitrary.Refinement.Code) :
+  b ∈ Arbitrary.Refinement.modalJoint g h ↔ Arbitrary.Refinement.ModalExact b.decode (g = true) (h = true)
+Audit.Arbitrary.Refinement.modal_by_output :
+  Arbitrary.Refinement.breakdown Arbitrary.Refinement.modalJoint = [23, 2, 7, 3]
+Audit.Arbitrary.Refinement.modal_joint_count : (Arbitrary.Refinement.breakdown Arbitrary.Refinement.modalJoint).sum = 35
+Audit.Arbitrary.Refinement.forget_plain (p : Arbitrary.JointPatterns.Profile) :
+  p ∈ Arbitrary.JointPatterns.arbitrary ↔
+    ∃ b, b ∈ Arbitrary.Refinement.plainJoint p.positive p.negative ∧ Arbitrary.Refinement.coarse b = p.readings
+Audit.Arbitrary.Refinement.forget_letters (p : Arbitrary.JointPatterns.Profile) :
+  p ∈ Arbitrary.JointPatterns.reindex ↔
+    ∃ b, b ∈ Arbitrary.Refinement.atomicJoint p.positive p.negative ∧ Arbitrary.Refinement.coarse b = p.readings
+Audit.Arbitrary.Refinement.forget_regular (p : Arbitrary.JointPatterns.Profile) :
+  p ∈ Arbitrary.JointPatterns.reindex ↔
+    ∃ b, b ∈ Arbitrary.Refinement.regularJoint p.positive p.negative ∧ Arbitrary.Refinement.coarse b = p.readings
+Audit.Arbitrary.Refinement.forget_modal (p : Arbitrary.JointPatterns.Profile) :
+  p ∈ Arbitrary.JointPatterns.modal ↔
+    ∃ b, b ∈ Arbitrary.Refinement.modalJoint p.positive p.negative ∧ Arbitrary.Refinement.coarse b = p.readings
+Audit.Arbitrary.Refinement.modal_fixed.{u} :
+  Arbitrary.Probes.Determines Arbitrary.Refinement.modalClass
+      (List.map Arbitrary.Refinement.asQuery Arbitrary.Refinement.nine) ∧
+    (List.map Arbitrary.Refinement.asQuery Arbitrary.Refinement.nine).length = 9 ∧
+      ∀ (qs : List Arbitrary.Probes.Query),
+        Arbitrary.Probes.Determines Arbitrary.Refinement.modalQuiet qs → 9 ≤ qs.length
+Audit.Arbitrary.Refinement.modal_adaptive.{u} (n : Nat) :
+  (Arbitrary.Refinement.Identifies n Arbitrary.Refinement.modalClass ↔ 5 ≤ n) ∧
+    (Arbitrary.Refinement.Identifies n Arbitrary.Refinement.modalQuiet ↔ 5 ≤ n)
