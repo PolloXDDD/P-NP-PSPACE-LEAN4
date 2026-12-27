@@ -1880,6 +1880,35 @@ import Audit
 #print axioms Audit.Arbitrary.listing_test
 #print axioms Audit.Arbitrary.literal_equivalence
 
+-- Audit/Arbitrary/Interpolation.lean
+#print axioms Audit.Arbitrary.Interpolation.pull_closed
+#print axioms Audit.Arbitrary.Interpolation.use_one
+#print axioms Audit.Arbitrary.Interpolation.use_two
+#print axioms Audit.Arbitrary.Interpolation.lift_yes
+#print axioms Audit.Arbitrary.Interpolation.lift_no
+#print axioms Audit.Arbitrary.Interpolation.clash_iff
+#print axioms Audit.Arbitrary.Interpolation.against_clash
+#print axioms Audit.Arbitrary.Interpolation.middle
+#print axioms Audit.Arbitrary.Interpolation.splice
+#print axioms Audit.Arbitrary.Interpolation.split
+#print axioms Audit.Arbitrary.Interpolation.forced_glut
+#print axioms Audit.Arbitrary.interpolate
+#print axioms Audit.Arbitrary.HasSpectra.structural
+
+-- Audit/Arbitrary/Patterns.lean
+#print axioms Audit.Arbitrary.Patterns.nested
+#print axioms Audit.Arbitrary.Patterns.status_ext
+#print axioms Audit.Arbitrary.Patterns.pattern_ext
+#print axioms Audit.Arbitrary.Patterns.pattern_complete
+#print axioms Audit.Arbitrary.Patterns.complete
+#print axioms Audit.Arbitrary.Patterns.atomic_spec
+#print axioms Audit.Arbitrary.Patterns.structural_spec
+#print axioms Audit.Arbitrary.Patterns.arbitrary_iff
+#print axioms Audit.Arbitrary.Patterns.reindex_iff
+#print axioms Audit.Arbitrary.Patterns.modal_iff
+#print axioms Audit.Arbitrary.Patterns.counts
+#print axioms Audit.Arbitrary.Patterns.unique_exception
+
 -- Audit/Arbitrary/Representation.lean
 #print axioms Audit.Arbitrary.form_down
 #print axioms Audit.Arbitrary.signs_iff
@@ -1922,3 +1951,25 @@ import Audit
 #print axioms Audit.Arbitrary.separation_iff
 #print axioms Audit.Arbitrary.point_admits
 #print axioms Audit.Arbitrary.canonical_admits
+
+-- Audit/Arbitrary/Structural.lean
+#print axioms Audit.Arbitrary.Structural.anchor_stable
+#print axioms Audit.Arbitrary.Structural.stable
+#print axioms Audit.Arbitrary.Structural.system
+#print axioms Audit.Arbitrary.Structural.anchored
+#print axioms Audit.Arbitrary.Structural.clean
+#print axioms Audit.Arbitrary.Structural.dirty
+#print axioms Audit.Arbitrary.Structural.supports
+#print axioms Audit.Arbitrary.Structural.realize_clean
+#print axioms Audit.Arbitrary.Structural.realize_weak
+#print axioms Audit.Arbitrary.Structural.transfer
+#print axioms Audit.Arbitrary.Structural.common_backward
+#print axioms Audit.Arbitrary.Structural.upper_support
+#print axioms Audit.Arbitrary.Structural.lower_support
+#print axioms Audit.Arbitrary.Structural.locate
+#print axioms Audit.Arbitrary.Structural.certified_only
+#print axioms Audit.Arbitrary.Structural.lower_test
+#print axioms Audit.Arbitrary.Structural.upper_test
+#print axioms Audit.Arbitrary.Structural.weak_only
+#print axioms Audit.Arbitrary.Structural.spectra
+#print axioms Audit.Arbitrary.structural_iff

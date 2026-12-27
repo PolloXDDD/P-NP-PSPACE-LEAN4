@@ -87,7 +87,9 @@ For a direct test of oracle removal, let `tail O k` answer false on words shorte
 
 For a fixed language and consequence relation, the [least designation theorem](Audit/Arbitrary/Certification.lean) gives an exact test for a faithful reading. One designation works for all feasible choices of which objections must certify falsity. If the test fails, [finitely many sequents](Audit/Arbitrary/Compactness.lean) witness the failure, even in an infinite language.
 
-[Research note](docs/Arbitrary.md) · [Statements and proof dependencies](docs/firmas/Arbitrary.md)
+How can a single system interpret the three possible ordinary cases? Lean proves that there are **27 patterns** of permissive and certified readings for arbitrary systems, **14** when every map of the comparison letters is allowed, and **13** under the full modal system axioms. The [interpolation theorem](Audit/Arbitrary/Interpolation.lean) identifies the unique extra restriction. The [converse construction](Audit/Arbitrary/Structural.lean) supplies genuinely modal witnesses for all remaining cases.
+
+[Research note](docs/Arbitrary.md) · [All 27 patterns](docs/Patterns.md) · [Statements and proof dependencies](docs/firmas/Arbitrary.md)
 
 ## What remains open
 
@@ -126,6 +128,9 @@ import Audit
 #check Audit.Reduction.positive_controls
 #check Audit.Arbitrary.certification_iff
 #check Audit.Arbitrary.finite_test
+#check Audit.Arbitrary.structural_iff
+#print axioms Audit.Arbitrary.structural_iff
+#check Audit.Arbitrary.Patterns.counts
 ```
 
 ## Technical notes in Spanish

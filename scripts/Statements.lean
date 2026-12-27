@@ -187,3 +187,8 @@ open Audit
 #check Arbitrary.separation_iff
 #check Arbitrary.unrestricted_iff
 #check Arbitrary.atomic_iff
+#check Arbitrary.interpolate
+#check Arbitrary.structural_iff
+#check Arbitrary.Patterns.pattern_complete
+#check Arbitrary.Patterns.counts
+#check Arbitrary.Patterns.unique_exception

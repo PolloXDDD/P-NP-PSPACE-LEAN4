@@ -23,6 +23,7 @@ LOGIC = [
     'Arbitrary.finite_obstruction', 'Arbitrary.certification_iff', 'Arbitrary.joint_certification',
     'Arbitrary.literal_equivalence', 'Arbitrary.representation_iff', 'Arbitrary.eliminate_hidden',
     'Arbitrary.separation_iff', 'Arbitrary.unrestricted_iff', 'Arbitrary.atomic_iff',
+    'Arbitrary.interpolate', 'Arbitrary.structural_iff', 'Arbitrary.Patterns.counts',
     'Reduction.Inbox.explicit_derivation', 'Reduction.Inbox.no_explosion_after_delivery',
     'Reduction.Inbox.optimal', 'Reduction.Inbox.exact_joint',
     'Reduction.Equivalence.independent_readings', 'Reduction.Equivalence.return_objection',
@@ -93,6 +94,8 @@ def validate(data, closures):
                          ('Reduction.Inbox.explicit_derivation', 'Reduction.Inbox.jointTree'),
                          ('Reduction.Inbox.explicit_derivation', 'Modal.Reports.adequacy'),
                          ('Reduction.Identification.cost', 'Results.positive_A'),
+                         ('Arbitrary.structural_iff', 'Arbitrary.interpolate'),
+                         ('Arbitrary.structural_iff', 'Arbitrary.Structural.spectra'),
                          ('Reduction.reports_with_sources', 'Separation.B_separates')]:
         if 'Audit.' + target not in closures['Audit.' + root]:
             raise SystemExit(f'No se encontró la dependencia esperada {root} → {target}')

@@ -64,6 +64,26 @@ For a regular modal system test each forbidden sign against the same six require
 
 For semantic consequence, [the separation theorem](../Audit/Arbitrary/Separation.lean) says that each forbidden sign must be absent from **some** model supporting all six requirements. The separating model may vary with the sign. Intersecting designations can preserve all requirements and eliminate all forbidden signs even when no single model does.
 
+## Full formula substitution removes exactly one more pattern
+
+| Assumptions on one nonexplosive system | Pairs of spectra | Lean proof |
+| --- | ---: | --- |
+| Arbitrary object language and relation | 27 | [Unrestricted classification](../Audit/Arbitrary/Atomic.lean) |
+| Every map of the two letters lifts to a translation | 14 | [Atomic classification](../Audit/Arbitrary/Atomic.lean) |
+| The repository's modal system axioms, with genuine modality | 13 | [Structural classification](../Audit/Arbitrary/Structural.lean) |
+
+[All 27 patterns](Patterns.md) are listed in the order 00, 10, 11. [Lean proves](../Audit/Arbitrary/Patterns.lean) that the encoding is complete and injective on pairs of spectra, that the lists contain no duplicates and that each membership statement is equivalent to existence of a system. No count enumerates logics or decides which scenario is actual.
+
+The exceptional pattern is **permissive only, absent, permissive only**. The [interpolation theorem](../Audit/Arbitrary/Interpolation.lean) rules it out for any `Modal.System`, even without requiring genuine modality. Suppose the two endpoints have readings, and neither endpoint admits full certification. Call an entry with both signs a *glut*.
+
+1. In the 00 reading some A entry must be a glut. These are the only true entries. Otherwise the reading would be fully certified.
+2. Suppose a comparison $b$ has an ordinary glut in the 11 reading. In that reading substitute $b$ for both letters. In the 00 reading pick a comparison $a$ with an A-glut and substitute $@_A a$ for $p$ and $a$ for $q$. Pull back both designations and intersect them. Both accept the ordinary assertion of $p$ and objection to $q$. The lower one excludes the assertion of $q$, and the upper one excludes the assertions at B. This gives 10.
+3. If no ordinary entry has a glut in the 11 reading, some A entry $a$ has one. Substitute $a$ for $p$ and $a \land \neg a$ for $q$ in that reading. At A the conjunction has support. At 0 only $a$ has positive support among the two substituted letters. At B neither does. Again this gives 10.
+
+For sufficiency, the [model construction](../Audit/Arbitrary/Structural.lean) adds a component for every permitted scenario. The lower component identifies the ordinary value with B, the upper component with A, and the middle component imposes neither identification. A certified component is bivalent. A permissive-only component transports every objection from B to A. These properties hold for arbitrary formulas after substitution. A separate component in which the three names agree witnesses nonexplosion and genuine modality.
+
+The two countermodel tests in `lower_test` and `upper_test` show that the construction admits no extra cases. When trying to admit 10, absence of the ordinary assertion of $q$ rules out the upper component, and absence of the assertion of $p$ at B rules out the lower component in the other test. Each surviving endpoint must be permissive only. If both are, interpolation already requires a middle reading. The construction and the obstruction together establish the exact count.
+
 ## Verify
 
 From the repository root, run `lake build` and `bash scripts/verify.sh`. The [statement list](enunciados.txt) includes the main results. The [dependency check](../scripts/scope.py) tests that the compactness and certification results do not depend on machine definitions. The original isolated kernel report linked in the Spanish verification notes concerns its recorded historical revision.

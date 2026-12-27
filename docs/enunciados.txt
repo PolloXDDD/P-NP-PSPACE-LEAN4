@@ -776,3 +776,21 @@ Audit.Arbitrary.unrestricted_iff.{u} (W C : Arbitrary.Spectrum) :
 Audit.Arbitrary.atomic_iff.{u} (W C : Arbitrary.Spectrum) :
   (∃ L S, Arbitrary.NonExplosive S ∧ Arbitrary.Reindexes S ∧ Arbitrary.HasSpectra S W C) ↔
     Arbitrary.AtomicConditions W C
+Audit.Arbitrary.interpolate.{u} {R : Existence.Logic} (hs : Modal.System R)
+  (h₀ : Arbitrary.Admits (Arbitrary.instanceOf R) Arbitrary.Scenario.neither.table Arbitrary.permissive)
+  (h₁ : Arbitrary.Admits (Arbitrary.instanceOf R) Arbitrary.Scenario.both.table Arbitrary.permissive)
+  (k₀ : ¬Arbitrary.Admits (Arbitrary.instanceOf R) Arbitrary.Scenario.neither.table Arbitrary.strict)
+  (k₁ : ¬Arbitrary.Admits (Arbitrary.instanceOf R) Arbitrary.Scenario.both.table Arbitrary.strict) :
+  Arbitrary.Admits (Arbitrary.instanceOf R) Arbitrary.Scenario.npOnly.table Arbitrary.permissive
+Audit.Arbitrary.structural_iff.{u} (W C : Arbitrary.Spectrum) :
+  (∃ R, Modal.System R ∧ Modal.DistinguishesPossibility R ∧ Arbitrary.HasSpectra (Arbitrary.instanceOf R) W C) ↔
+    Arbitrary.StructuralConditions W C
+Audit.Arbitrary.Patterns.pattern_complete {W C : Arbitrary.Spectrum} (h : Arbitrary.Nested W C) : ∃ p, p.W = W ∧ p.C = C
+Audit.Arbitrary.Patterns.counts :
+  Arbitrary.Patterns.patterns.Nodup ∧
+    Arbitrary.Patterns.patterns.length = 27 ∧
+      Arbitrary.Patterns.atomic.Nodup ∧
+        Arbitrary.Patterns.atomic.length = 14 ∧
+          Arbitrary.Patterns.structural.Nodup ∧ Arbitrary.Patterns.structural.length = 13
+Audit.Arbitrary.Patterns.unique_exception (p : Arbitrary.Patterns.Pattern) :
+  p ∈ Arbitrary.Patterns.atomic ∧ ¬p ∈ Arbitrary.Patterns.structural ↔ p = Arbitrary.Patterns.exceptional

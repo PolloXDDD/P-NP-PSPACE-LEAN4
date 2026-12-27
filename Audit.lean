@@ -1,5 +1,5 @@
 import Audit.Reduction.Main
-import Audit.Arbitrary.Atomic
+import Audit.Arbitrary.Patterns
 
 /-!
 Lean 4 audit of relativization in paraconsistent modal logic.
