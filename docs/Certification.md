@@ -37,6 +37,45 @@ For a fixed scenario $s$, take a row with its exact assertions and all required 
 
 The result concerns the number of yes-or-no questions about a system. It supplies no decision procedure for the individual questions and uses no assumptions about the truth of the ordinary equalities.
 
+## Realizing an entire response map together with two derivations
+
+An individual policy can sometimes be met by changing systems. The following results keep the **same** language and consequence relation for all policies and all three tables. A designation can still depend on the table.
+
+Write $T_s$ for the true entries in scenario $s$. [`plan_spec`](../Audit/Arbitrary/Refinement/PolicyMap.lean) encodes every system by a set of live scenarios and, for each live scenario, a subset $D_s\subseteq T_s$ of individually certifiable entries. Inactive scenarios have $D_s=\varnothing$. Then the answer at $(s,K)$ is positive exactly when $s$ is live and $K\cap T_s\subseteq D_s$. [`plan_ext`](../Audit/Arbitrary/Refinement/PolicyMap.lean) proves uniqueness.
+
+The least reading of a live scenario asserts exactly $T_s$ and objects everywhere outside $D_s$. For an allowed map of letters $\sigma$, let $\sigma^*X$ be the set of entries $(i,c)$ such that $(i,\sigma c)\in X$. Use only the identity in the unrestricted case. Use all four maps when the language admits every reindexing.
+
+### Conditions on the readings
+
+For every live pair $s,t$ and every allowed $\sigma$, require
+
+$
+\sigma^*D_s\subseteq T_t\subseteq \sigma^*T_s
+\quad\Longrightarrow\quad \sigma^*D_s\subseteq D_t.
+$
+
+The antecedent says that the changed reading of $s$ supplies the six requirements of $t$. The conclusion says it cannot omit an objection forced by the least reading of $t$. When all maps are available, also require that a live 10 implies both 00 and 11 are live. The [necessity proof](../Audit/Arbitrary/Refinement/PolicyMap.lean) goes through closed designations, so hidden formulas may participate in the derivations.
+
+### Conditions on the derivations
+
+Let $G$ and $H$ denote the two requested yes-or-no derivability answers. A negative answer means that the indicated derivation is absent.
+
+1. If $G$ follows, each live scenario must be 11.
+2. If $H$ follows, every live scenario must exclude $(0,\sigma p)$ from $D_s$ for every allowed $\sigma$.
+3. For **regular** systems with every letter map, if $G$ follows, $H$ does not follow and 11 is live, both ordinary entries must belong to $D_{11}$.
+
+[`plain_exact`](../Audit/Arbitrary/Refinement/Realizers.lean) proves that the reading conditions and the first two output conditions are necessary and sufficient for arbitrary nonexplosive systems using the identity test. [`atomic_exact`](../Audit/Arbitrary/Refinement/Regularity.lean) establishes the same assertion with all maps. [`atomic_regular_exact`](../Audit/Arbitrary/Refinement/Realizers.lean) proves that adding condition 3 is necessary and sufficient with all maps and regularity. Each theorem includes an existence proof for every allowed choice. The output bits are fixed exactly.
+
+### Why regularity matters
+
+In a regular system, the consequences of the article premises form a closed designation containing those premises. Assume $G$ follows and $H$ does not. Copy $p$ into both slots in this designation. After copying, both assertions hold at A, both objections hold at B and both assertions hold at 0. Both ordinary objections are absent. The resulting designation covers all six facts of 11. It might also contain unwanted assertions at B. If 11 is live, its **least** reading is contained in this designation, so it too omits both ordinary objections. This gives condition 3.
+
+For the converse, the [row construction](../Audit/Arbitrary/Refinement/Realizers.lean) uses the least rows, their required changes of letters and a full row witnessing nonexplosion. A control row can satisfy the three premises while omitting any unwanted output. The only risk of creating an unwanted certification arises when both letters are copied from $p$ into the upper scenario. Condition 3 handles it.
+
+[`regularity_gap`](../Audit/Arbitrary/Refinement/Regularity.lean) gives a strict separation. Allow only 11 and permit certification precisely at A among its true entries. Require $G$ alone. This is possible with all letter maps. It is impossible with all letter maps and regularity. The separating construction restricts which outer connectives may be concluded at context length three. Repeating a premise recovers every blocked sequent for the purpose of closure. Consequently `restrict_closed` preserves **all** closed designations, and `restrict_admits` preserves readings even for tables outside the three scenarios. The relation deliberately gives up structural rules required of the full modal systems.
+
+With neither output, [`quiet_iff`](../Audit/Arbitrary/Refinement/Regularity.lean) shows that every response map of an arbitrary nonexplosive system already has a regular, genuinely modal witness with neither derivation. These witnesses need not admit uniform substitution.
+
 ## Verification
 
 Run `lake build` and `bash scripts/verify.sh` with the pinned Lean toolchain. The [theorem index](Indice.md) links the declarations to their types and individual [axiom reports](axiomas.txt). The checks in [`scope.py`](../scripts/scope.py) reject a dependency of the logical bounds on the machine definitions.

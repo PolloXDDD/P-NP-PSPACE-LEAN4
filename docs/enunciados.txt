@@ -964,3 +964,36 @@ Audit.Arbitrary.Probes.optimal.{u} :
     Arbitrary.Probes.suite.length = 12 ∧
       ∀ (qs : List Arbitrary.Probes.Query),
         Arbitrary.Probes.Determines Arbitrary.Probes.quietRegular qs → 12 ≤ qs.length
+Audit.Arbitrary.Refinement.plan_spec.{u} {L : Type u} (S : Arbitrary.Language L) :
+  Arbitrary.Probes.ask S = (Arbitrary.Refinement.plan S).accepts
+Audit.Arbitrary.Refinement.plan_ext {x y : Arbitrary.Refinement.Plan} (hx : x.Normal) (hy : y.Normal)
+  (h : ∀ (q : Arbitrary.Probes.Query), x.accepts q ↔ y.accepts q) : x = y
+Audit.Arbitrary.Refinement.cover_iff {x : Arbitrary.Refinement.Plan} {s t : Arbitrary.Scenario}
+  {σ : Argument.Comparison → Argument.Comparison} (hx : x.Normal) :
+  Arbitrary.Covers t.table (x.record s σ) ↔
+    (∀ (c : Argument.Comparison), t.ordinary c → s.ordinary (σ c)) ∧
+      ∀ (c : Argument.Comparison), x.allows s Modal.World.ordinary (σ c) → t.ordinary c
+Audit.Arbitrary.Refinement.plain_exact.{u} (x : Arbitrary.Refinement.Plan) (G H : Prop) :
+  (∃ L S, Arbitrary.NonExplosive S ∧ Arbitrary.Refinement.Exact S x G H) ↔
+    Arbitrary.Refinement.Plain x ∧ Arbitrary.Refinement.Demanded Arbitrary.onlyId x G H
+Audit.Arbitrary.Refinement.atomic_exact.{u} (x : Arbitrary.Refinement.Plan) (G H : Prop) :
+  (∃ L S, Arbitrary.NonExplosive S ∧ Arbitrary.Reindexes S ∧ Arbitrary.Refinement.Exact S x G H) ↔
+    Arbitrary.Refinement.Atomic x ∧ Arbitrary.Refinement.Demanded Arbitrary.allMaps x G H
+Audit.Arbitrary.Refinement.atomic_regular_exact.{u} (x : Arbitrary.Refinement.Plan) (G H : Prop) :
+  (∃ L S, Arbitrary.NonExplosive S ∧ Arbitrary.Reindexes S ∧ Arbitrary.Regular S ∧ Arbitrary.Refinement.Exact S x G H) ↔
+    Arbitrary.Refinement.Atomic x ∧
+      Arbitrary.Refinement.Demanded Arbitrary.allMaps x G H ∧ Arbitrary.Refinement.SafeUpper x G H
+Audit.Arbitrary.Refinement.quiet_iff.{u} (a : Arbitrary.Probes.Answer) :
+  Arbitrary.Probes.quietRegular a ↔ Arbitrary.Probes.arbitrary a
+Audit.Arbitrary.Refinement.restrict_admits.{u} {R : Existence.Logic} {G H : Prop} (ht : Modal.Tarski R)
+  (T K : Arbitrary.Table) :
+  Arbitrary.Admits (Arbitrary.instanceOf (Arbitrary.Refinement.restrict R G H)) T K ↔
+    Arbitrary.Admits (Arbitrary.instanceOf R) T K
+Audit.Arbitrary.Refinement.regularity_gap.{u} :
+  (∃ L S,
+      Arbitrary.NonExplosive S ∧
+        Arbitrary.Reindexes S ∧ Arbitrary.Refinement.Exact S Arbitrary.Refinement.upperOnly True False) ∧
+    ¬∃ L S,
+        Arbitrary.NonExplosive S ∧
+          Arbitrary.Reindexes S ∧
+            Arbitrary.Regular S ∧ Arbitrary.Refinement.Exact S Arbitrary.Refinement.upperOnly True False

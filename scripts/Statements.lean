@@ -243,3 +243,13 @@ open Audit
 #check Arbitrary.Probes.neighbors
 #check Arbitrary.Probes.optimal_iff
 #check Arbitrary.Probes.optimal
+
+#check Arbitrary.Refinement.plan_spec
+#check Arbitrary.Refinement.plan_ext
+#check Arbitrary.Refinement.cover_iff
+#check Arbitrary.Refinement.plain_exact
+#check Arbitrary.Refinement.atomic_exact
+#check Arbitrary.Refinement.atomic_regular_exact
+#check Arbitrary.Refinement.quiet_iff
+#check Arbitrary.Refinement.restrict_admits
+#check Arbitrary.Refinement.regularity_gap

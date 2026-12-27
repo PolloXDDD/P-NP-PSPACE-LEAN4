@@ -1843,3 +1843,44 @@
 'Audit.Arbitrary.Probes.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.Probes.optimal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.Probes.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.plan_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.Plan.permits' does not depend on any axioms
+'Audit.Arbitrary.Refinement.Plan.one' does not depend on any axioms
+'Audit.Arbitrary.Refinement.plan_ext' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Refinement.plan_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.record_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.identity_maps' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Refinement.all_maps' does not depend on any axioms
+'Audit.Arbitrary.Refinement.change_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.coherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.plain_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.atomic_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.cover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.plain_shape' does not depend on any axioms
+'Audit.Arbitrary.Refinement.atomic_shape' does not depend on any axioms
+'Audit.Arbitrary.Refinement.plain_guard' does not depend on any axioms
+'Audit.Arbitrary.Refinement.demanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.modal_rows' depends on axioms: [Quot.sound]
+'Audit.Arbitrary.Refinement.rows_substitution' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Refinement.rows_demand' does not depend on any axioms
+'Audit.Arbitrary.Refinement.rows_outputs' depends on axioms: [Quot.sound]
+'Audit.Arbitrary.Refinement.rows_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.rows_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.rows_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.safe_of_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.plain_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.atomic_regular_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.quiet_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.restrict_letters' depends on axioms: [propext, Classical.choice]
+'Audit.Arbitrary.Refinement.restrict_nonexplosive' depends on axioms: [propext, Classical.choice]
+'Audit.Arbitrary.Refinement.restrict_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.restrict_admits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.restrict_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.restrict_outputs' depends on axioms: [propext, Classical.choice]
+'Audit.Arbitrary.Refinement.atomic_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.answers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.quiet_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.upperOnly_atomic' does not depend on any axioms
+'Audit.Arbitrary.Refinement.regularity_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

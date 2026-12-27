@@ -70,10 +70,19 @@ def addendum(rec):
     return rec.path.startswith('Audit/Arbitrary/')
 
 
+# Keep old line numbers stable when a research module is added.
+REFINEMENTS = ['Probes', 'PolicyMap', 'Realizers', 'Regularity']
+
+
+def report_order(rec):
+    if rec.path.startswith('Audit/Arbitrary/Refinement/'):
+        name = Path(rec.path).stem
+        return 2 + (REFINEMENTS.index(name) if name in REFINEMENTS else len(REFINEMENTS))
+    return int(addendum(rec))
+
+
 def entries():
-    # Preserve every published line through the first joint classification.
-    yield from sorted(checked_entries(), key=lambda r: (
-        r.path.startswith('Audit/Arbitrary/Refinement/'), addendum(r)))
+    yield from sorted(checked_entries(), key=report_order)
 
 
 def inventory(records):

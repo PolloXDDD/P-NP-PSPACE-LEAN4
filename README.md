@@ -95,6 +95,8 @@ The [joint realization theorem](Audit/Arbitrary/Realization.lean) also fixes whi
 
 For [individual certification policies](docs/Certification.md), Lean proves that **12 fixed yes-or-no questions are necessary and sufficient** to recover all policy answers for an arbitrary system. The [lower bound](Audit/Arbitrary/Refinement/Probes.lean) allows group questions and holds even for regular nonexplosive witnesses with a genuine modality and neither derivation.
 
+The [exact policy classification](Audit/Arbitrary/Refinement/Realizers.lean) fixes all answers and both derivations at once. For systems admitting every letter map, [regularity adds a genuine restriction](Audit/Arbitrary/Refinement/Regularity.lean). If only the conjunction follows and the upper case is feasible, both ordinary objections must be certifiable in that case.
+
 [Research note](docs/Arbitrary.md) · [Complete tables](docs/Patterns.md) · [Statements and proof dependencies](docs/firmas/Arbitrary.md)
 
 ## What remains open
@@ -141,6 +143,7 @@ import Audit
 #check Audit.Arbitrary.JointPatterns.by_output
 #check Audit.Arbitrary.Probes.optimal
 #print axioms Audit.Arbitrary.Probes.optimal
+#check Audit.Arbitrary.Refinement.regularity_gap
 ```
 
 ## Technical notes in Spanish

@@ -2178,3 +2178,50 @@ import Audit
 #print axioms Audit.Arbitrary.Probes.necessary
 #print axioms Audit.Arbitrary.Probes.optimal_iff
 #print axioms Audit.Arbitrary.Probes.optimal
+
+-- Audit/Arbitrary/Refinement/PolicyMap.lean
+#print axioms Audit.Arbitrary.Refinement.normal
+#print axioms Audit.Arbitrary.Refinement.plan_spec
+#print axioms Audit.Arbitrary.Refinement.Plan.permits
+#print axioms Audit.Arbitrary.Refinement.Plan.one
+#print axioms Audit.Arbitrary.Refinement.plan_ext
+#print axioms Audit.Arbitrary.Refinement.plan_eq_iff
+#print axioms Audit.Arbitrary.Refinement.record_least
+#print axioms Audit.Arbitrary.Refinement.forced
+#print axioms Audit.Arbitrary.Refinement.identity_maps
+#print axioms Audit.Arbitrary.Refinement.all_maps
+#print axioms Audit.Arbitrary.Refinement.change_record
+#print axioms Audit.Arbitrary.Refinement.coherent
+#print axioms Audit.Arbitrary.Refinement.plain_plan
+#print axioms Audit.Arbitrary.Refinement.atomic_plan
+#print axioms Audit.Arbitrary.Refinement.cover_iff
+
+-- Audit/Arbitrary/Refinement/Realizers.lean
+#print axioms Audit.Arbitrary.Refinement.plain_shape
+#print axioms Audit.Arbitrary.Refinement.atomic_shape
+#print axioms Audit.Arbitrary.Refinement.plain_guard
+#print axioms Audit.Arbitrary.Refinement.demanded
+#print axioms Audit.Arbitrary.Refinement.modal_rows
+#print axioms Audit.Arbitrary.Refinement.rows_substitution
+#print axioms Audit.Arbitrary.Refinement.rows_demand
+#print axioms Audit.Arbitrary.Refinement.rows_outputs
+#print axioms Audit.Arbitrary.Refinement.rows_live
+#print axioms Audit.Arbitrary.Refinement.rows_safe
+#print axioms Audit.Arbitrary.Refinement.rows_plan
+#print axioms Audit.Arbitrary.Refinement.safe_of_regular
+#print axioms Audit.Arbitrary.Refinement.plain_exact
+#print axioms Audit.Arbitrary.Refinement.atomic_regular_exact
+#print axioms Audit.Arbitrary.Refinement.quiet_plain
+
+-- Audit/Arbitrary/Refinement/Regularity.lean
+#print axioms Audit.Arbitrary.Refinement.restrict_letters
+#print axioms Audit.Arbitrary.Refinement.restrict_nonexplosive
+#print axioms Audit.Arbitrary.Refinement.restrict_closed
+#print axioms Audit.Arbitrary.Refinement.restrict_admits
+#print axioms Audit.Arbitrary.Refinement.restrict_plan
+#print axioms Audit.Arbitrary.Refinement.restrict_outputs
+#print axioms Audit.Arbitrary.Refinement.atomic_exact
+#print axioms Audit.Arbitrary.Refinement.answers_iff
+#print axioms Audit.Arbitrary.Refinement.quiet_iff
+#print axioms Audit.Arbitrary.Refinement.upperOnly_atomic
+#print axioms Audit.Arbitrary.Refinement.regularity_gap

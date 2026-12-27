@@ -3,6 +3,7 @@ import Audit.Arbitrary.Sharpness
 import Audit.Arbitrary.Disjunction
 import Audit.Arbitrary.JointPatterns
 import Audit.Arbitrary.Refinement.Probes
+import Audit.Arbitrary.Refinement.Regularity
 
 /-!
 Lean 4 audit of relativization in paraconsistent modal logic.
