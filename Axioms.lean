@@ -2688,3 +2688,46 @@ import Audit
 #print axioms Audit.Arbitrary.Extension.regular_extension
 #print axioms Audit.Arbitrary.Extension.modal_retraction
 #print axioms Audit.Arbitrary.Extension.reports_survive
+
+-- Audit/Arbitrary/Extension/FiniteTables.lean
+#print axioms Audit.Arbitrary.Extension.selections_length
+#print axioms Audit.Arbitrary.Extension.select_predicate
+#print axioms Audit.Arbitrary.Extension.listed_predicates
+#print axioms Audit.Arbitrary.Extension.Listed.predicates
+#print axioms Audit.Arbitrary.Extension.Listed.image
+#print axioms Audit.Arbitrary.Extension.Listed.subtype
+#print axioms Audit.Arbitrary.Extension.rows_covered
+#print axioms Audit.Arbitrary.Extension.listed_rows
+#print axioms Audit.Arbitrary.Extension.values_bits
+#print axioms Audit.Arbitrary.Extension.dual_dual
+#print axioms Audit.Arbitrary.Extension.duality
+#print axioms Audit.Arbitrary.Extension.one_table
+#print axioms Audit.Arbitrary.Extension.table_valid
+
+-- Audit/Arbitrary/Extension/NormalForms.lean
+#print axioms Audit.Arbitrary.Extension.table_space_finite
+#print axioms Audit.Arbitrary.Extension.support_mono
+#print axioms Audit.Arbitrary.Extension.constant_row
+#print axioms Audit.Arbitrary.Extension.proper_support
+#print axioms Audit.Arbitrary.Extension.support_join
+#print axioms Audit.Arbitrary.Extension.literal_table
+#print axioms Audit.Arbitrary.Extension.monomial
+#print axioms Audit.Arbitrary.Extension.principal
+#print axioms Audit.Arbitrary.Extension.join_principals
+#print axioms Audit.Arbitrary.Extension.exact_tables
+#print axioms Audit.Arbitrary.Extension.representative_spec
+
+-- Audit/Arbitrary/Extension/FiniteQuotient.lean
+#print axioms Audit.Arbitrary.Extension.same_support
+#print axioms Audit.Arbitrary.Extension.signature_inside
+#print axioms Audit.Arbitrary.Extension.valid_exchange
+#print axioms Audit.Arbitrary.Extension.extends_alias
+#print axioms Audit.Arbitrary.Extension.image_signature
+#print axioms Audit.Arbitrary.Extension.table_onto
+#print axioms Audit.Arbitrary.Extension.quotient_finite
+#print axioms Audit.Arbitrary.Extension.modal_quotient
+#print axioms Audit.Arbitrary.Extension.base_direct
+#print axioms Audit.Arbitrary.Extension.base_system
+#print axioms Audit.Arbitrary.Extension.base_alias
+#print axioms Audit.Arbitrary.Extension.base_sharp
+#print axioms Audit.Arbitrary.Extension.base_lower

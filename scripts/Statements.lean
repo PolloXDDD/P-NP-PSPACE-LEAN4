@@ -406,3 +406,16 @@ open Audit
 #check Arbitrary.Extension.regular_extension
 #check Arbitrary.Extension.modal_retraction
 #check Arbitrary.Extension.reports_survive
+
+#check Arbitrary.Extension.rows_covered
+#check Arbitrary.Extension.duality
+#check Arbitrary.Extension.one_table
+#check Arbitrary.Extension.table_valid
+#check Arbitrary.Extension.proper_support
+#check Arbitrary.Extension.exact_tables
+#check Arbitrary.Extension.table_space_finite
+#check Arbitrary.Extension.valid_exchange
+#check Arbitrary.Extension.quotient_finite
+#check Arbitrary.Extension.modal_quotient
+#check Arbitrary.Extension.base_sharp
+#check Arbitrary.Extension.base_lower

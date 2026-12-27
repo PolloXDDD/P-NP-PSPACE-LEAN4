@@ -16,6 +16,7 @@ import Audit.Arbitrary.Observation.Replacement
 import Audit.Arbitrary.Observation.Backward
 import Audit.Arbitrary.Observation.FiniteNetworks
 import Audit.Arbitrary.Extension.Complete
+import Audit.Arbitrary.Extension.FiniteQuotient
 
 /-!
 Lean 4 audit of relativization in paraconsistent modal logic.

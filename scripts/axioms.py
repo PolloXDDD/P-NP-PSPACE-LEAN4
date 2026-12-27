@@ -87,7 +87,8 @@ OBSERVATIONS = ['Terms', 'OneMarker', 'NoMarker', 'Reports',
                 'SilentNetworks', 'FiniteNetworks']
 
 
-EXTENSIONS = ['Patterns', 'Retraction', 'ModalLift', 'Complete']
+EXTENSIONS = ['Patterns', 'Retraction', 'ModalLift', 'Complete',
+                'FiniteTables', 'NormalForms', 'FiniteQuotient']
 
 
 def report_order(rec):

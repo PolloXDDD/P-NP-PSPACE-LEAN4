@@ -2267,3 +2267,40 @@
 'Audit.Arbitrary.Extension.regular_extension' depends on axioms: [propext, Quot.sound]
 'Audit.Arbitrary.Extension.modal_retraction' depends on axioms: [propext, Quot.sound]
 'Audit.Arbitrary.Extension.reports_survive' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Extension.selections_length' depends on axioms: [propext]
+'Audit.Arbitrary.Extension.select_predicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Extension.listed_predicates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Extension.Listed.predicates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Extension.Listed.image' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Extension.Listed.subtype' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Extension.rows_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Extension.listed_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Extension.values_bits' does not depend on any axioms
+'Audit.Arbitrary.Extension.dual_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Extension.duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Extension.one_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Extension.table_valid' does not depend on any axioms
+'Audit.Arbitrary.Extension.table_space_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Extension.support_mono' does not depend on any axioms
+'Audit.Arbitrary.Extension.constant_row' does not depend on any axioms
+'Audit.Arbitrary.Extension.proper_support' does not depend on any axioms
+'Audit.Arbitrary.Extension.support_join' does not depend on any axioms
+'Audit.Arbitrary.Extension.literal_table' does not depend on any axioms
+'Audit.Arbitrary.Extension.monomial' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Extension.principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Extension.join_principals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Extension.exact_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Extension.representative_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Extension.same_support' does not depend on any axioms
+'Audit.Arbitrary.Extension.signature_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Extension.valid_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Extension.extends_alias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Extension.image_signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Extension.table_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Extension.quotient_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Extension.modal_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Extension.base_direct' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Extension.base_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Extension.base_alias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Extension.base_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Extension.base_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

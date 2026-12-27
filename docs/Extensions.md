@@ -43,3 +43,23 @@ Let $C$ be the family of all visible theories induced by closed designations. Le
 A modal realization may differ on formulas outside the interface. Failure of explosion at an unnamed point alone says little about the article. [`reports_survive`](../Audit/Arbitrary/Extension/Complete.lean) proves a stronger statement when the source has an opposed reading and both reports. In the constructed system, neither the three original premises nor the contradiction at 0 derives the false assertion at B.
 
 The criterion identifies which logics can reproduce the proposed inferences. Establishing that their assertions at 0 are correct about ordinary machines remains the separate mathematical obligation in the [original audit](../README.md).
+
+## A sharp finite domain for arbitrary visible expressions
+
+Each of the six claims has two independent signs. Every input is a subset of the twelve signed literals. [`rows_covered`](../Audit/Arbitrary/Extension/FiniteTables.lean) constructs a list of length 4,096 covering all such inputs. Write $s_p(X)$ for positive support of term $p$ at input $X$. Define $\delta X$ by swapping positive and negative coordinates and complementing each bit.
+
+[`duality`](../Audit/Arbitrary/Extension/FiniteTables.lean) proves that negative support of $p$ at $X$ is equivalent to $\neg s_p(\delta X)$. Thus the positive support table alone determines **both** signs at every input. This is a duality between two evaluations. At a given input the two signs may still coexist.
+
+### Exactly which tables occur?
+
+[`exact_tables`](../Audit/Arbitrary/Extension/NormalForms.lean) proves that a table occurs precisely when it is monotone in inclusion of signed inputs, false at the empty input and true at the full input. These are the nonconstant monotone Boolean functions of twelve independent bits. The two endpoints reflect the lack of logical constants in the visible syntax.
+
+For the converse, take the conjunction of the signs of each accepting input and the disjunction of all these conjunctions. Every conjunction is nonempty and at least one accepting input exists. Monotonicity gives exactly the original table. Negation and conjunction express the disjunction by De Morgan duality.
+
+### Why this bound is sharp
+
+[`modal_quotient`](../Audit/Arbitrary/Extension/FiniteQuotient.lean) proves that the same finite space of tables maps onto the canonical visible quotient for **every** structural modal system. Its quotient preserves all visible direct answers and all visible closed theories. Negations at arbitrary depth do not break the construction because equal positive tables determine equal negative tables as well.
+
+For base entailment [`base_sharp`](../Audit/Arbitrary/Extension/FiniteQuotient.lean) makes that map a bijection. [`base_lower`](../Audit/Arbitrary/Extension/FiniteQuotient.lean) gives the complementary lower bound for any implementation of those direct answers, even with additional invisible formulas or no global regularity. Two different tables must have different representatives. Otherwise their interpretations would be interchangeable in all visible positions.
+
+The number 4,096 counts the **inputs** to each table. The space of tables is much larger. The finiteness and optimality proofs do not attempt to enumerate every monotone Boolean function or compute their total number.

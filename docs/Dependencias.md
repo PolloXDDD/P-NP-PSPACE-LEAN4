@@ -2,9 +2,9 @@
 
 [Índice](Indice.md) · [Auditoría](Auditoria.md) · [Derivación](Derivacion.md) · [Verificación](Verificacion.md)
 
-Lean extrajo 2269 firmas y examinó 7823 declaraciones locales. En 1261 firmas no hay argumentos externos de tipo proposición. Un teorema sin argumentos puede expresar una equivalencia o contener condiciones dentro de una conjunción. Su alcance lo determina el tipo completo.
+Lean extrajo 2306 firmas y examinó 7890 declaraciones locales. En 1283 firmas no hay argumentos externos de tipo proposición. Un teorema sin argumentos puede expresar una equivalencia o contener condiciones dentro de una conjunción. Su alcance lo determina el tipo completo.
 
-El inventario incluye 2239 enunciados declarados con `theorem` o `lemma`, 29 proyecciones de campos de prueba y el [resultado local de `unary_change`](firmas/Complementos.md#auditreductionunary_changezero_unary_false). Lean identifica las declaraciones por sus ubicaciones propias, antes de leer las consultas. Las otras 2723 constantes de teorema carecen de ubicación propia. Se revisan junto con las definiciones en el control global de axiomas.
+El inventario incluye 2276 enunciados declarados con `theorem` o `lemma`, 29 proyecciones de campos de prueba y el [resultado local de `unary_change`](firmas/Complementos.md#auditreductionunary_changezero_unary_false). Lean identifica las declaraciones por sus ubicaciones propias, antes de leer las consultas. Las otras 2733 constantes de teorema carecen de ubicación propia. Se revisan junto con las definiciones en el control global de axiomas.
 
 ## Cómo leer las fichas
 
@@ -190,6 +190,18 @@ La columna **fórmulas** detecta `Audit.Modal.Formula`. **Pᴼ** detecta `Audit.
 | [`Arbitrary.Extension.regular_extension`](firmas/Extension.md#auditarbitraryextensionregular_extension) | 1 | 59 | Sí | — | — | — |
 | [`Arbitrary.Extension.modal_retraction`](firmas/Extension.md#auditarbitraryextensionmodal_retraction) | 1 | 62 | Sí | — | — | — |
 | [`Arbitrary.Extension.reports_survive`](firmas/Extension.md#auditarbitraryextensionreports_survive) | 4 | 35 | Sí | — | — | — |
+| [`Arbitrary.Extension.rows_covered`](firmas/Extension.md#auditarbitraryextensionrows_covered) | 0 | 5 | — | — | — | — |
+| [`Arbitrary.Extension.duality`](firmas/Extension.md#auditarbitraryextensionduality) | 0 | 1 | — | — | — | — |
+| [`Arbitrary.Extension.one_table`](firmas/Extension.md#auditarbitraryextensionone_table) | 0 | 4 | — | — | — | — |
+| [`Arbitrary.Extension.table_valid`](firmas/Extension.md#auditarbitraryextensiontable_valid) | 0 | 0 | — | — | — | — |
+| [`Arbitrary.Extension.proper_support`](firmas/Extension.md#auditarbitraryextensionproper_support) | 0 | 2 | — | — | — | — |
+| [`Arbitrary.Extension.exact_tables`](firmas/Extension.md#auditarbitraryextensionexact_tables) | 0 | 16 | — | — | — | — |
+| [`Arbitrary.Extension.table_space_finite`](firmas/Extension.md#auditarbitraryextensiontable_space_finite) | 0 | 9 | — | — | — | — |
+| [`Arbitrary.Extension.valid_exchange`](firmas/Extension.md#auditarbitraryextensionvalid_exchange) | 0 | 11 | — | — | — | — |
+| [`Arbitrary.Extension.quotient_finite`](firmas/Extension.md#auditarbitraryextensionquotient_finite) | 2 | 39 | — | — | — | — |
+| [`Arbitrary.Extension.modal_quotient`](firmas/Extension.md#auditarbitraryextensionmodal_quotient) | 1 | 89 | Sí | — | — | — |
+| [`Arbitrary.Extension.base_sharp`](firmas/Extension.md#auditarbitraryextensionbase_sharp) | 0 | 102 | Sí | — | — | — |
+| [`Arbitrary.Extension.base_lower`](firmas/Extension.md#auditarbitraryextensionbase_lower) | 2 | 30 | — | — | — | — |
 | [`Arbitrary.Probes.optimal`](firmas/Refinement.md#auditarbitraryprobesoptimal) | 0 | 57 | Sí | — | — | — |
 | [`Arbitrary.Probes.optimal_iff`](firmas/Refinement.md#auditarbitraryprobesoptimal_iff) | 0 | 54 | Sí | — | — | — |
 | [`Arbitrary.JointPatterns.modal_spec`](firmas/Arbitrary.md#auditarbitraryjointpatternsmodal_spec) | 0 | 146 | Sí | — | — | — |
@@ -253,7 +265,7 @@ La columna **fórmulas** detecta `Audit.Modal.Formula`. **Pᴼ** detecta `Audit.
 - [Complementos](firmas/Complementos.md) · 21
 - [Cook](firmas/Cook.md) · 53
 - [Exp](firmas/Exp.md) · 40
-- [Extension](firmas/Extension.md) · 32
+- [Extension](firmas/Extension.md) · 69
 - [General](firmas/General.md) · 250
 - [Hardness](firmas/Hardness.md) · 119
 - [Hierarchy](firmas/Hierarchy.md) · 105

@@ -1592,3 +1592,45 @@ Audit.Arbitrary.Extension.reports_survive.{u} {L : Type u} {S : Arbitrary.Langua
                 [Argument.equality Modal.World.ordinary Argument.Comparison.np,
                   Argument.separation Modal.World.ordinary Argument.Comparison.np]
                 (Argument.equality Modal.World.B Argument.Comparison.np)
+Audit.Arbitrary.Extension.rows_covered : ∃ xs, xs.length = 4096 ∧ ∀ (X : Arbitrary.Row), X ∈ xs
+Audit.Arbitrary.Extension.duality (p : Arbitrary.Observation.Term) (X : Arbitrary.Row) :
+  (Arbitrary.Extension.read (Arbitrary.Extension.values X) p).neg ↔
+    ¬Arbitrary.Extension.support p (Arbitrary.Extension.dual X)
+Audit.Arbitrary.Extension.one_table {p q : Arbitrary.Observation.Term} :
+  Arbitrary.Extension.support p = Arbitrary.Extension.support q ↔
+    ∀ (v : Arbitrary.Extension.Values), Arbitrary.Extension.read v p = Arbitrary.Extension.read v q
+Audit.Arbitrary.Extension.table_valid (Γ : List Arbitrary.Observation.Term) (p : Arbitrary.Observation.Term) :
+  Arbitrary.Extension.valid Γ p ↔
+    ∀ (X : Arbitrary.Row),
+      (∀ (q : Arbitrary.Observation.Term), q ∈ Γ → Arbitrary.Extension.support q X) → Arbitrary.Extension.support p X
+Audit.Arbitrary.Extension.proper_support (p : Arbitrary.Observation.Term) :
+  Arbitrary.Extension.Proper (Arbitrary.Extension.support p)
+Audit.Arbitrary.Extension.exact_tables (f : Arbitrary.Row → Prop) :
+  (∃ p, Arbitrary.Extension.support p = f) ↔ Arbitrary.Extension.Proper f
+Audit.Arbitrary.Extension.table_space_finite : Arbitrary.Extension.Listed Arbitrary.Extension.TableSpace
+Audit.Arbitrary.Extension.valid_exchange {p q : Arbitrary.Observation.Term} :
+  Arbitrary.Observation.Interchange Arbitrary.Extension.valid p q ↔
+    Arbitrary.Extension.signature p = Arbitrary.Extension.signature q
+Audit.Arbitrary.Extension.quotient_finite {C : Arbitrary.Observation.Collection} {D : Arbitrary.Observation.Rules}
+  (hd : D = Arbitrary.Observation.consequence C) (hb : Arbitrary.Extension.ExtendsBase D) :
+  Arbitrary.Extension.Listed (Arbitrary.Observation.Carrier C D)
+Audit.Arbitrary.Extension.modal_quotient.{u} {R : Existence.Logic} (hs : Modal.System R) :
+  have S := Arbitrary.instanceOf R;
+  have U := Arbitrary.Observation.factor (Arbitrary.Observation.views S) (Arbitrary.Observation.direct S);
+  Arbitrary.Extension.Listed
+      (Arbitrary.Observation.Carrier (Arbitrary.Observation.views S) (Arbitrary.Observation.direct S)) ∧
+    Arbitrary.Observation.Covered U ∧
+      Arbitrary.Observation.direct U = Arbitrary.Observation.direct S ∧
+        Arbitrary.Observation.views U = Arbitrary.Observation.views S ∧
+          (∀ (T K : Arbitrary.Table), Arbitrary.Admits U T K ↔ Arbitrary.Admits S T K) ∧
+            Arbitrary.Observation.Onto
+              (Arbitrary.Extension.fromTable (Arbitrary.Observation.views S) (Arbitrary.Observation.direct S))
+Audit.Arbitrary.Extension.base_sharp.{u} :
+  have S := Arbitrary.instanceOf Modal.Entails;
+  have f := Arbitrary.Extension.fromTable (Arbitrary.Observation.views S) (Arbitrary.Observation.direct S);
+  Arbitrary.Observation.Onto f ∧ ∀ (a b : Arbitrary.Extension.TableSpace), f a = f b → a = b
+Audit.Arbitrary.Extension.base_lower.{u} {L : Type u} {S : Arbitrary.Language L}
+  (h : Arbitrary.Observation.direct S = Arbitrary.Extension.valid) (a b : Arbitrary.Extension.TableSpace) :
+  Arbitrary.Observation.interpret S (Arbitrary.Extension.representative a) =
+      Arbitrary.Observation.interpret S (Arbitrary.Extension.representative b) →
+    a = b
