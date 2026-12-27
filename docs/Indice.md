@@ -1,6 +1,6 @@
 # Índice de teoremas
 
-Cada uno de los 2306 nombres enlaza con su declaración. Las columnas siguientes llevan al tipo con sus dependencias y al informe de axiomas.
+Cada uno de los 2342 nombres enlaza con su declaración. Las columnas siguientes llevan al tipo con sus dependencias y al informe de axiomas.
 
 Las primeras entradas corresponden a los enunciados con `theorem` o `lemma`. Las [declaraciones complementarias](firmas/Complementos.md) incluyen las proyecciones de prueba y los resultados locales que Lean registra con ubicación propia.
 
@@ -3358,3 +3358,54 @@ Las primeras entradas corresponden a los enunciados con `theorem` o `lemma`. Las
 | [`Audit.Arbitrary.Extension.base_alias`](../Audit/Arbitrary/Extension/FiniteQuotient.lean#L89) | [Signature](firmas/Extension.md#auditarbitraryextensionbase_alias) | [P C Q](axiomas.txt#L2304) |
 | [`Audit.Arbitrary.Extension.base_sharp`](../Audit/Arbitrary/Extension/FiniteQuotient.lean#L94) | [Signature](firmas/Extension.md#auditarbitraryextensionbase_sharp) | [P C Q](axiomas.txt#L2305) |
 | [`Audit.Arbitrary.Extension.base_lower`](../Audit/Arbitrary/Extension/FiniteQuotient.lean#L106) | [Signature](firmas/Extension.md#auditarbitraryextensionbase_lower) | [P C Q](axiomas.txt#L2306) |
+
+## [Audit/Arbitrary/Extension/Teams.lean](../Audit/Arbitrary/Extension/Teams.lean)
+
+| Theorem | Scope | Axioms |
+| --- | --- | --- |
+| [`Audit.Arbitrary.Extension.respects_signature`](../Audit/Arbitrary/Extension/Teams.lean#L23) | [Signature](firmas/Extension.md#auditarbitraryextensionrespects_signature) | [P C Q](axiomas.txt#L2307) |
+| [`Audit.Arbitrary.Extension.finite_basis`](../Audit/Arbitrary/Extension/Teams.lean#L28) | [Signature](firmas/Extension.md#auditarbitraryextensionfinite_basis) | [P C Q](axiomas.txt#L2308) |
+| [`Audit.Arbitrary.Extension.theory_valid`](../Audit/Arbitrary/Extension/Teams.lean#L47) | [Signature](firmas/Extension.md#auditarbitraryextensiontheory_valid) | [∅](axiomas.txt#L2309) |
+| [`Audit.Arbitrary.Extension.theory_points`](../Audit/Arbitrary/Extension/Teams.lean#L50) | [Signature](firmas/Extension.md#auditarbitraryextensiontheory_points) | [P C Q](axiomas.txt#L2310) |
+| [`Audit.Arbitrary.Extension.represented_iff`](../Audit/Arbitrary/Extension/Teams.lean#L59) | [Signature](firmas/Extension.md#auditarbitraryextensionrepresented_iff) | [P C Q](axiomas.txt#L2311) |
+| [`Audit.Arbitrary.Extension.finite_theories`](../Audit/Arbitrary/Extension/Teams.lean#L62) | [Signature](firmas/Extension.md#auditarbitraryextensionfinite_theories) | [P C Q](axiomas.txt#L2312) |
+| [`Audit.Arbitrary.Extension.change_read`](../Audit/Arbitrary/Extension/Teams.lean#L73) | [Signature](firmas/Extension.md#auditarbitraryextensionchange_read) | [P](axiomas.txt#L2313) |
+| [`Audit.Arbitrary.Extension.change_support`](../Audit/Arbitrary/Extension/Teams.lean#L80) | [Signature](firmas/Extension.md#auditarbitraryextensionchange_support) | [P](axiomas.txt#L2314) |
+| [`Audit.Arbitrary.Extension.push_theory`](../Audit/Arbitrary/Extension/Teams.lean#L85) | [Signature](firmas/Extension.md#auditarbitraryextensionpush_theory) | [P](axiomas.txt#L2315) |
+| [`Audit.Arbitrary.Extension.models_invariant`](../Audit/Arbitrary/Extension/Teams.lean#L100) | [Signature](firmas/Extension.md#auditarbitraryextensionmodels_invariant) | [P Q](axiomas.txt#L2316) |
+| [`Audit.Arbitrary.Extension.team_criterion`](../Audit/Arbitrary/Extension/Teams.lean#L108) | [Signature](firmas/Extension.md#auditarbitraryextensionteam_criterion) | [P Q](axiomas.txt#L2317) |
+| [`Audit.Arbitrary.Extension.criterion_models`](../Audit/Arbitrary/Extension/Teams.lean#L117) | [Signature](firmas/Extension.md#auditarbitraryextensioncriterion_models) | [P C Q](axiomas.txt#L2318) |
+| [`Audit.Arbitrary.Extension.team_extension_iff`](../Audit/Arbitrary/Extension/Teams.lean#L135) | [Signature](firmas/Extension.md#auditarbitraryextensionteam_extension_iff) | [P C Q](axiomas.txt#L2319) |
+| [`Audit.Arbitrary.Extension.finitely_many_visible`](../Audit/Arbitrary/Extension/Teams.lean#L143) | [Signature](firmas/Extension.md#auditarbitraryextensionfinitely_many_visible) | [P C Q](axiomas.txt#L2320) |
+
+## [Audit/Arbitrary/Extension/Least.lean](../Audit/Arbitrary/Extension/Least.lean)
+
+| Theorem | Scope | Axioms |
+| --- | --- | --- |
+| [`Audit.Arbitrary.Extension.apply_fill`](../Audit/Arbitrary/Extension/Least.lean#L22) | [Signature](firmas/Extension.md#auditarbitraryextensionapply_fill) | [P](axiomas.txt#L2321) |
+| [`Audit.Arbitrary.Extension.change_compose`](../Audit/Arbitrary/Extension/Least.lean#L31) | [Signature](firmas/Extension.md#auditarbitraryextensionchange_compose) | [P Q](axiomas.txt#L2322) |
+| [`Audit.Arbitrary.Extension.push_identity`](../Audit/Arbitrary/Extension/Least.lean#L39) | [Signature](firmas/Extension.md#auditarbitraryextensionpush_identity) | [P Q](axiomas.txt#L2323) |
+| [`Audit.Arbitrary.Extension.push_compose`](../Audit/Arbitrary/Extension/Least.lean#L45) | [Signature](firmas/Extension.md#auditarbitraryextensionpush_compose) | [P Q](axiomas.txt#L2324) |
+| [`Audit.Arbitrary.Extension.robust_invariant`](../Audit/Arbitrary/Extension/Least.lean#L63) | [Signature](firmas/Extension.md#auditarbitraryextensionrobust_invariant) | [P Q](axiomas.txt#L2325) |
+| [`Audit.Arbitrary.Extension.robust_iff`](../Audit/Arbitrary/Extension/Least.lean#L68) | [Signature](firmas/Extension.md#auditarbitraryextensionrobust_iff) | [P Q](axiomas.txt#L2326) |
+| [`Audit.Arbitrary.Extension.generated_modal`](../Audit/Arbitrary/Extension/Least.lean#L73) | [Signature](firmas/Extension.md#auditarbitraryextensiongenerated_modal) | [P Q](axiomas.txt#L2327) |
+| [`Audit.Arbitrary.Extension.contains_rules`](../Audit/Arbitrary/Extension/Least.lean#L76) | [Signature](firmas/Extension.md#auditarbitraryextensioncontains_rules) | [P Q](axiomas.txt#L2328) |
+| [`Audit.Arbitrary.Extension.generated_least`](../Audit/Arbitrary/Extension/Least.lean#L82) | [Signature](firmas/Extension.md#auditarbitraryextensiongenerated_least) | [P C Q](axiomas.txt#L2329) |
+| [`Audit.Arbitrary.Extension.generated_iff`](../Audit/Arbitrary/Extension/Least.lean#L90) | [Signature](firmas/Extension.md#auditarbitraryextensiongenerated_iff) | [P C Q](axiomas.txt#L2330) |
+| [`Audit.Arbitrary.Extension.counterteam_iff`](../Audit/Arbitrary/Extension/Least.lean#L103) | [Signature](firmas/Extension.md#auditarbitraryextensioncounterteam_iff) | [P C Q](axiomas.txt#L2331) |
+| [`Audit.Arbitrary.Extension.fits_iff`](../Audit/Arbitrary/Extension/Least.lean#L113) | [Signature](firmas/Extension.md#auditarbitraryextensionfits_iff) | [P C Q](axiomas.txt#L2332) |
+| [`Audit.Arbitrary.Extension.generated_idempotent`](../Audit/Arbitrary/Extension/Least.lean#L124) | [Signature](firmas/Extension.md#auditarbitraryextensiongenerated_idempotent) | [P C Q](axiomas.txt#L2333) |
+| [`Audit.Arbitrary.Extension.least_unique`](../Audit/Arbitrary/Extension/Least.lean#L129) | [Signature](firmas/Extension.md#auditarbitraryextensionleast_unique) | [P C Q](axiomas.txt#L2334) |
+| [`Audit.Arbitrary.Extension.generated_views`](../Audit/Arbitrary/Extension/Least.lean#L135) | [Signature](firmas/Extension.md#auditarbitraryextensiongenerated_views) | [P C Q](axiomas.txt#L2335) |
+| [`Audit.Arbitrary.Extension.generated_reading`](../Audit/Arbitrary/Extension/Least.lean#L147) | [Signature](firmas/Extension.md#auditarbitraryextensiongenerated_reading) | [P C Q](axiomas.txt#L2336) |
+| [`Audit.Arbitrary.Extension.simultaneous`](../Audit/Arbitrary/Extension/Least.lean#L158) | [Signature](firmas/Extension.md#auditarbitraryextensionsimultaneous) | [P C Q](axiomas.txt#L2337) |
+
+## [Audit/Arbitrary/Extension/PolicyConstraints.lean](../Audit/Arbitrary/Extension/PolicyConstraints.lean)
+
+| Theorem | Scope | Axioms |
+| --- | --- | --- |
+| [`Audit.Arbitrary.Extension.of_literal_formula`](../Audit/Arbitrary/Extension/PolicyConstraints.lean#L20) | [Signature](firmas/Extension.md#auditarbitraryextensionof_literal_formula) | [∅](axiomas.txt#L2338) |
+| [`Audit.Arbitrary.Extension.policy_iff`](../Audit/Arbitrary/Extension/PolicyConstraints.lean#L23) | [Signature](firmas/Extension.md#auditarbitraryextensionpolicy_iff) | [P C Q](axiomas.txt#L2339) |
+| [`Audit.Arbitrary.Extension.required_teams`](../Audit/Arbitrary/Extension/PolicyConstraints.lean#L30) | [Signature](firmas/Extension.md#auditarbitraryextensionrequired_teams) | [P C Q](axiomas.txt#L2340) |
+| [`Audit.Arbitrary.Extension.choose_banned`](../Audit/Arbitrary/Extension/PolicyConstraints.lean#L56) | [Signature](firmas/Extension.md#auditarbitraryextensionchoose_banned) | [P C Q](axiomas.txt#L2341) |
+| [`Audit.Arbitrary.Extension.combined_iff`](../Audit/Arbitrary/Extension/PolicyConstraints.lean#L74) | [Signature](firmas/Extension.md#auditarbitraryextensioncombined_iff) | [P C Q](axiomas.txt#L2342) |

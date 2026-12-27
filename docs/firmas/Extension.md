@@ -911,3 +911,517 @@ Audit.Arbitrary.Extension.base_lower.{u} {L : Type u} {S : Audit.Arbitrary.Langu
 ```
 
 **Direct references** [`Arbitrary.Extension.representative_spec`](Extension.md#auditarbitraryextensionrepresentative_spec) · [`Arbitrary.Extension.valid_exchange`](Extension.md#auditarbitraryextensionvalid_exchange) · [`Arbitrary.Observation.kernel_alias`](Observation.md#auditarbitraryobservationkernel_alias)
+
+## [Audit/Arbitrary/Extension/Teams.lean](../../Audit/Arbitrary/Extension/Teams.lean)
+
+### `Audit.Arbitrary.Extension.respects_signature`
+
+[Proof](../../Audit/Arbitrary/Extension/Teams.lean#L23) · [Axioms](../axiomas.txt#L2307) · Parameters 5 · Proof parameters 2 · Transitive theorems 12
+
+```lean
+Audit.Arbitrary.Extension.respects_signature {X : Audit.Arbitrary.Observation.Theory}
+  (h : Audit.Arbitrary.Observation.satisfies Audit.Arbitrary.Extension.valid X)
+  {p q : Audit.Arbitrary.Observation.Term}
+  (e : Audit.Arbitrary.Extension.signature p = Audit.Arbitrary.Extension.signature q) : X p ↔ X q
+```
+
+**Direct references** [`Arbitrary.Extension.valid_exchange`](Extension.md#auditarbitraryextensionvalid_exchange)
+
+### `Audit.Arbitrary.Extension.finite_basis`
+
+[Proof](../../Audit/Arbitrary/Extension/Teams.lean#L28) · [Axioms](../axiomas.txt#L2308) · Parameters 2 · Proof parameters 1 · Transitive theorems 31
+
+```lean
+Audit.Arbitrary.Extension.finite_basis {X : Audit.Arbitrary.Observation.Theory}
+  (h : Audit.Arbitrary.Observation.satisfies Audit.Arbitrary.Extension.valid X) :
+  ∃ Γ,
+    (∀ (p : Audit.Arbitrary.Observation.Term), p ∈ Γ → X p) ∧
+      ∀ (Y : Audit.Arbitrary.Row),
+        (∀ (p : Audit.Arbitrary.Observation.Term), p ∈ Γ → Audit.Arbitrary.Extension.support p Y) ↔
+          Audit.Arbitrary.Extension.points X Y
+```
+
+**Direct references** [`Arbitrary.Extension.representative_spec`](Extension.md#auditarbitraryextensionrepresentative_spec) · [`Arbitrary.Extension.respects_signature`](Extension.md#auditarbitraryextensionrespects_signature) · [`Arbitrary.Extension.same_support`](Extension.md#auditarbitraryextensionsame_support) · [`Arbitrary.Extension.select_predicate`](Extension.md#auditarbitraryextensionselect_predicate) · [`Arbitrary.Extension.table_space_finite`](Extension.md#auditarbitraryextensiontable_space_finite)
+
+### `Audit.Arbitrary.Extension.theory_valid`
+
+[Proof](../../Audit/Arbitrary/Extension/Teams.lean#L47) · [Axioms](../axiomas.txt#L2309) · Parameters 1 · Proof parameters 0 · Transitive theorems 1
+
+```lean
+Audit.Arbitrary.Extension.theory_valid (W : Audit.Arbitrary.Extension.Team) :
+  Audit.Arbitrary.Observation.satisfies Audit.Arbitrary.Extension.valid (Audit.Arbitrary.Extension.theory W)
+```
+
+**Direct references** [`Arbitrary.Extension.table_valid`](Extension.md#auditarbitraryextensiontable_valid)
+
+### `Audit.Arbitrary.Extension.theory_points`
+
+[Proof](../../Audit/Arbitrary/Extension/Teams.lean#L50) · [Axioms](../axiomas.txt#L2310) · Parameters 2 · Proof parameters 1 · Transitive theorems 32
+
+```lean
+Audit.Arbitrary.Extension.theory_points {X : Audit.Arbitrary.Observation.Theory}
+  (h : Audit.Arbitrary.Observation.satisfies Audit.Arbitrary.Extension.valid X) :
+  Audit.Arbitrary.Extension.theory (Audit.Arbitrary.Extension.points X) = X
+```
+
+**Direct references** [`Arbitrary.Extension.finite_basis`](Extension.md#auditarbitraryextensionfinite_basis) · [`Arbitrary.Extension.table_valid`](Extension.md#auditarbitraryextensiontable_valid)
+
+### `Audit.Arbitrary.Extension.represented_iff`
+
+[Proof](../../Audit/Arbitrary/Extension/Teams.lean#L59) · [Axioms](../axiomas.txt#L2311) · Parameters 1 · Proof parameters 0 · Transitive theorems 34
+
+```lean
+Audit.Arbitrary.Extension.represented_iff (X : Audit.Arbitrary.Observation.Theory) :
+  (∃ W, Audit.Arbitrary.Extension.theory W = X) ↔
+    Audit.Arbitrary.Observation.satisfies Audit.Arbitrary.Extension.valid X
+```
+
+**Direct references** [`Arbitrary.Extension.theory_points`](Extension.md#auditarbitraryextensiontheory_points) · [`Arbitrary.Extension.theory_valid`](Extension.md#auditarbitraryextensiontheory_valid)
+
+### `Audit.Arbitrary.Extension.finite_theories`
+
+[Proof](../../Audit/Arbitrary/Extension/Teams.lean#L62) · [Axioms](../axiomas.txt#L2312) · Parameters 0 · Proof parameters 0 · Transitive theorems 35
+
+```lean
+Audit.Arbitrary.Extension.finite_theories :
+  Audit.Arbitrary.Extension.Listed
+    { X // Audit.Arbitrary.Observation.satisfies Audit.Arbitrary.Extension.valid X }
+```
+
+**Direct references** [`Arbitrary.Extension.Listed.image`](Extension.md#auditarbitraryextensionlistedimage) · [`Arbitrary.Extension.Listed.predicates`](Extension.md#auditarbitraryextensionlistedpredicates) · [`Arbitrary.Extension.listed_rows`](Extension.md#auditarbitraryextensionlisted_rows) · [`Arbitrary.Extension.theory_points`](Extension.md#auditarbitraryextensiontheory_points) · [`Arbitrary.Extension.theory_valid`](Extension.md#auditarbitraryextensiontheory_valid)
+
+### `Audit.Arbitrary.Extension.change_read`
+
+[Proof](../../Audit/Arbitrary/Extension/Teams.lean#L73) · [Axioms](../axiomas.txt#L2313) · Parameters 3 · Proof parameters 0 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Extension.change_read (σ : Audit.Arbitrary.Extension.Assignment) (Y : Audit.Arbitrary.Row)
+  (p : Audit.Arbitrary.Observation.Term) :
+  Audit.Arbitrary.Extension.read (Audit.Arbitrary.Extension.values (Audit.Arbitrary.Extension.change σ Y))
+      p =
+    Audit.Arbitrary.Extension.read (Audit.Arbitrary.Extension.values Y)
+      (Audit.Arbitrary.Extension.replace σ p)
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Extension.change_support`
+
+[Proof](../../Audit/Arbitrary/Extension/Teams.lean#L80) · [Axioms](../axiomas.txt#L2314) · Parameters 3 · Proof parameters 0 · Transitive theorems 1
+
+```lean
+Audit.Arbitrary.Extension.change_support (σ : Audit.Arbitrary.Extension.Assignment)
+  (Y : Audit.Arbitrary.Row) (p : Audit.Arbitrary.Observation.Term) :
+  Audit.Arbitrary.Extension.support p (Audit.Arbitrary.Extension.change σ Y) ↔
+    Audit.Arbitrary.Extension.support (Audit.Arbitrary.Extension.replace σ p) Y
+```
+
+**Direct references** [`Arbitrary.Extension.change_read`](Extension.md#auditarbitraryextensionchange_read)
+
+### `Audit.Arbitrary.Extension.push_theory`
+
+[Proof](../../Audit/Arbitrary/Extension/Teams.lean#L85) · [Axioms](../axiomas.txt#L2315) · Parameters 3 · Proof parameters 0 · Transitive theorems 2
+
+```lean
+Audit.Arbitrary.Extension.push_theory (σ : Audit.Arbitrary.Extension.Assignment)
+  (W : Audit.Arbitrary.Extension.Team) (p : Audit.Arbitrary.Observation.Term) :
+  Audit.Arbitrary.Extension.theory
+      (Audit.Arbitrary.Extension.pushRows (Audit.Arbitrary.Extension.change σ) W) p ↔
+    Audit.Arbitrary.Extension.theory W (Audit.Arbitrary.Extension.replace σ p)
+```
+
+**Direct references** [`Arbitrary.Extension.change_support`](Extension.md#auditarbitraryextensionchange_support)
+
+### `Audit.Arbitrary.Extension.models_invariant`
+
+[Proof](../../Audit/Arbitrary/Extension/Teams.lean#L100) · [Axioms](../axiomas.txt#L2316) · Parameters 2 · Proof parameters 1 · Transitive theorems 3
+
+```lean
+Audit.Arbitrary.Extension.models_invariant {D : Audit.Arbitrary.Observation.Rules}
+  (h : Audit.Arbitrary.Extension.Uniform D) :
+  Audit.Arbitrary.Extension.Invariant (Audit.Arbitrary.Extension.models D)
+```
+
+**Direct references** [`Arbitrary.Extension.push_theory`](Extension.md#auditarbitraryextensionpush_theory)
+
+### `Audit.Arbitrary.Extension.team_criterion`
+
+[Proof](../../Audit/Arbitrary/Extension/Teams.lean#L108) · [Axioms](../axiomas.txt#L2317) · Parameters 2 · Proof parameters 1 · Transitive theorems 5
+
+```lean
+Audit.Arbitrary.Extension.team_criterion {F : Audit.Arbitrary.Extension.Teams}
+  (h : Audit.Arbitrary.Extension.Invariant F) :
+  Audit.Arbitrary.Extension.Criterion (Audit.Arbitrary.Extension.entail F)
+```
+
+**Direct references** [`Arbitrary.Extension.push_theory`](Extension.md#auditarbitraryextensionpush_theory) · [`Arbitrary.Extension.theory_valid`](Extension.md#auditarbitraryextensiontheory_valid)
+
+### `Audit.Arbitrary.Extension.criterion_models`
+
+[Proof](../../Audit/Arbitrary/Extension/Teams.lean#L117) · [Axioms](../axiomas.txt#L2318) · Parameters 2 · Proof parameters 1 · Transitive theorems 36
+
+```lean
+Audit.Arbitrary.Extension.criterion_models {D : Audit.Arbitrary.Observation.Rules}
+  (h : Audit.Arbitrary.Extension.Criterion D) :
+  Audit.Arbitrary.Extension.entail (Audit.Arbitrary.Extension.models D) = D
+```
+
+**Direct references** [`Arbitrary.Extension.Criterion.base`](Extension.md#auditarbitraryextensioncriterionbase) · [`Arbitrary.Extension.Criterion.cut`](Extension.md#auditarbitraryextensioncriterioncut) · [`Arbitrary.Extension.Criterion.member`](Extension.md#auditarbitraryextensioncriterionmember) · [`Arbitrary.Extension.theory_points`](Extension.md#auditarbitraryextensiontheory_points)
+
+### `Audit.Arbitrary.Extension.team_extension_iff`
+
+[Proof](../../Audit/Arbitrary/Extension/Teams.lean#L135) · [Axioms](../axiomas.txt#L2319) · Parameters 1 · Proof parameters 0 · Transitive theorems 78
+
+```lean
+Audit.Arbitrary.Extension.team_extension_iff.{u} (D : Audit.Arbitrary.Observation.Rules) :
+  Audit.Arbitrary.Extension.Extendible D ↔
+    ∃ F, Audit.Arbitrary.Extension.Invariant F ∧ Audit.Arbitrary.Extension.entail F = D
+```
+
+**Direct references** [`Arbitrary.Extension.Criterion.uniform`](Extension.md#auditarbitraryextensioncriterionuniform) · [`Arbitrary.Extension.criterion_models`](Extension.md#auditarbitraryextensioncriterion_models) · [`Arbitrary.Extension.extension_iff`](Extension.md#auditarbitraryextensionextension_iff) · [`Arbitrary.Extension.models_invariant`](Extension.md#auditarbitraryextensionmodels_invariant) · [`Arbitrary.Extension.team_criterion`](Extension.md#auditarbitraryextensionteam_criterion)
+
+### `Audit.Arbitrary.Extension.finitely_many_visible`
+
+[Proof](../../Audit/Arbitrary/Extension/Teams.lean#L143) · [Axioms](../axiomas.txt#L2320) · Parameters 0 · Proof parameters 0 · Transitive theorems 80
+
+```lean
+Audit.Arbitrary.Extension.finitely_many_visible.{u} :
+  Audit.Arbitrary.Extension.Listed { D // Audit.Arbitrary.Extension.Extendible D }
+```
+
+**Direct references** [`Arbitrary.Extension.Listed.image`](Extension.md#auditarbitraryextensionlistedimage) · [`Arbitrary.Extension.Listed.predicates`](Extension.md#auditarbitraryextensionlistedpredicates) · [`Arbitrary.Extension.Listed.subtype`](Extension.md#auditarbitraryextensionlistedsubtype) · [`Arbitrary.Extension.listed_rows`](Extension.md#auditarbitraryextensionlisted_rows) · [`Arbitrary.Extension.team_extension_iff`](Extension.md#auditarbitraryextensionteam_extension_iff)
+
+## [Audit/Arbitrary/Extension/Least.lean](../../Audit/Arbitrary/Extension/Least.lean)
+
+### `Audit.Arbitrary.Extension.apply_fill`
+
+[Proof](../../Audit/Arbitrary/Extension/Least.lean#L22) · [Axioms](../axiomas.txt#L2321) · Parameters 3 · Proof parameters 0 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Extension.apply_fill (τ : Audit.Arbitrary.Extension.Assignment)
+  (a : Audit.Arbitrary.Extension.Pattern) (i : Audit.Modal.World) :
+  Audit.Arbitrary.Extension.Pattern.fill i (Audit.Arbitrary.Extension.Pattern.applyTo τ a) =
+    Audit.Arbitrary.Extension.replace τ (Audit.Arbitrary.Extension.Pattern.fill i a)
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Extension.change_compose`
+
+[Proof](../../Audit/Arbitrary/Extension/Least.lean#L31) · [Axioms](../axiomas.txt#L2322) · Parameters 3 · Proof parameters 0 · Transitive theorems 2
+
+```lean
+Audit.Arbitrary.Extension.change_compose (σ τ : Audit.Arbitrary.Extension.Assignment)
+  (Y : Audit.Arbitrary.Row) :
+  Audit.Arbitrary.Extension.change σ (Audit.Arbitrary.Extension.change τ Y) =
+    Audit.Arbitrary.Extension.change (Audit.Arbitrary.Extension.compose σ τ) Y
+```
+
+**Direct references** [`Arbitrary.Extension.apply_fill`](Extension.md#auditarbitraryextensionapply_fill) · [`Arbitrary.Extension.change_read`](Extension.md#auditarbitraryextensionchange_read)
+
+### `Audit.Arbitrary.Extension.push_identity`
+
+[Proof](../../Audit/Arbitrary/Extension/Least.lean#L39) · [Axioms](../axiomas.txt#L2323) · Parameters 1 · Proof parameters 0 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Extension.push_identity (W : Audit.Arbitrary.Extension.Team) :
+  Audit.Arbitrary.Extension.pushRows
+      (Audit.Arbitrary.Extension.change Audit.Arbitrary.Extension.Pattern.localClaim) W =
+    W
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Extension.push_compose`
+
+[Proof](../../Audit/Arbitrary/Extension/Least.lean#L45) · [Axioms](../axiomas.txt#L2324) · Parameters 3 · Proof parameters 0 · Transitive theorems 3
+
+```lean
+Audit.Arbitrary.Extension.push_compose (σ τ : Audit.Arbitrary.Extension.Assignment)
+  (W : Audit.Arbitrary.Extension.Team) :
+  Audit.Arbitrary.Extension.pushRows (Audit.Arbitrary.Extension.change σ)
+      (Audit.Arbitrary.Extension.pushRows (Audit.Arbitrary.Extension.change τ) W) =
+    Audit.Arbitrary.Extension.pushRows
+      (Audit.Arbitrary.Extension.change (Audit.Arbitrary.Extension.compose σ τ)) W
+```
+
+**Direct references** [`Arbitrary.Extension.change_compose`](Extension.md#auditarbitraryextensionchange_compose)
+
+### `Audit.Arbitrary.Extension.robust_invariant`
+
+[Proof](../../Audit/Arbitrary/Extension/Least.lean#L63) · [Axioms](../axiomas.txt#L2325) · Parameters 1 · Proof parameters 0 · Transitive theorems 4
+
+```lean
+Audit.Arbitrary.Extension.robust_invariant (P : Audit.Arbitrary.Observation.Rules) :
+  Audit.Arbitrary.Extension.Invariant (Audit.Arbitrary.Extension.robust P)
+```
+
+**Direct references** [`Arbitrary.Extension.push_compose`](Extension.md#auditarbitraryextensionpush_compose)
+
+### `Audit.Arbitrary.Extension.robust_iff`
+
+[Proof](../../Audit/Arbitrary/Extension/Least.lean#L68) · [Axioms](../axiomas.txt#L2326) · Parameters 2 · Proof parameters 0 · Transitive theorems 3
+
+```lean
+Audit.Arbitrary.Extension.robust_iff (P : Audit.Arbitrary.Observation.Rules)
+  (W : Audit.Arbitrary.Extension.Team) :
+  Audit.Arbitrary.Extension.robust P W ↔
+    ∀ (σ : Audit.Arbitrary.Extension.Assignment) (Γ : List Audit.Arbitrary.Observation.Term)
+      (p : Audit.Arbitrary.Observation.Term),
+      P Γ p →
+        (∀ (q : Audit.Arbitrary.Observation.Term),
+            q ∈ Γ → Audit.Arbitrary.Extension.theory W (Audit.Arbitrary.Extension.replace σ q)) →
+          Audit.Arbitrary.Extension.theory W (Audit.Arbitrary.Extension.replace σ p)
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Extension.generated_modal`
+
+[Proof](../../Audit/Arbitrary/Extension/Least.lean#L73) · [Axioms](../axiomas.txt#L2327) · Parameters 1 · Proof parameters 0 · Transitive theorems 10
+
+```lean
+Audit.Arbitrary.Extension.generated_modal (P : Audit.Arbitrary.Observation.Rules) :
+  Audit.Arbitrary.Extension.Criterion (Audit.Arbitrary.Extension.generated P)
+```
+
+**Direct references** [`Arbitrary.Extension.robust_invariant`](Extension.md#auditarbitraryextensionrobust_invariant) · [`Arbitrary.Extension.team_criterion`](Extension.md#auditarbitraryextensionteam_criterion)
+
+### `Audit.Arbitrary.Extension.contains_rules`
+
+[Proof](../../Audit/Arbitrary/Extension/Least.lean#L76) · [Axioms](../axiomas.txt#L2328) · Parameters 1 · Proof parameters 0 · Transitive theorems 1
+
+```lean
+Audit.Arbitrary.Extension.contains_rules (P : Audit.Arbitrary.Observation.Rules) :
+  Audit.Arbitrary.Extension.Includes P (Audit.Arbitrary.Extension.generated P)
+```
+
+**Direct references** [`Arbitrary.Extension.push_identity`](Extension.md#auditarbitraryextensionpush_identity)
+
+### `Audit.Arbitrary.Extension.generated_least`
+
+[Proof](../../Audit/Arbitrary/Extension/Least.lean#L82) · [Axioms](../axiomas.txt#L2329) · Parameters 4 · Proof parameters 2 · Transitive theorems 42
+
+```lean
+Audit.Arbitrary.Extension.generated_least {D P : Audit.Arbitrary.Observation.Rules}
+  (h : Audit.Arbitrary.Extension.Criterion D) (inc : Audit.Arbitrary.Extension.Includes P D) :
+  Audit.Arbitrary.Extension.Includes (Audit.Arbitrary.Extension.generated P) D
+```
+
+**Direct references** [`Arbitrary.Extension.Criterion.uniform`](Extension.md#auditarbitraryextensioncriterionuniform) · [`Arbitrary.Extension.criterion_models`](Extension.md#auditarbitraryextensioncriterion_models) · [`Arbitrary.Extension.models_invariant`](Extension.md#auditarbitraryextensionmodels_invariant)
+
+### `Audit.Arbitrary.Extension.generated_iff`
+
+[Proof](../../Audit/Arbitrary/Extension/Least.lean#L90) · [Axioms](../axiomas.txt#L2330) · Parameters 3 · Proof parameters 0 · Transitive theorems 86
+
+```lean
+Audit.Arbitrary.Extension.generated_iff.{u} (P : Audit.Arbitrary.Observation.Rules)
+  (Γ : List Audit.Arbitrary.Observation.Term) (p : Audit.Arbitrary.Observation.Term) :
+  Audit.Arbitrary.Extension.generated P Γ p ↔
+    ∀ (D : Audit.Arbitrary.Observation.Rules),
+      Audit.Arbitrary.Extension.Extendible D → Audit.Arbitrary.Extension.Includes P D → D Γ p
+```
+
+**Direct references** [`Arbitrary.Extension.contains_rules`](Extension.md#auditarbitraryextensioncontains_rules) · [`Arbitrary.Extension.extension_iff`](Extension.md#auditarbitraryextensionextension_iff) · [`Arbitrary.Extension.generated_least`](Extension.md#auditarbitraryextensiongenerated_least) · [`Arbitrary.Extension.generated_modal`](Extension.md#auditarbitraryextensiongenerated_modal)
+
+### `Audit.Arbitrary.Extension.counterteam_iff`
+
+[Proof](../../Audit/Arbitrary/Extension/Least.lean#L103) · [Axioms](../axiomas.txt#L2331) · Parameters 3 · Proof parameters 0 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Extension.counterteam_iff (P : Audit.Arbitrary.Observation.Rules)
+  (Γ : List Audit.Arbitrary.Observation.Term) (p : Audit.Arbitrary.Observation.Term) :
+  ¬Audit.Arbitrary.Extension.generated P Γ p ↔
+    ∃ W, Audit.Arbitrary.Extension.robust P W ∧ Audit.Arbitrary.Extension.Refutes W Γ p
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Extension.fits_iff`
+
+[Proof](../../Audit/Arbitrary/Extension/Least.lean#L113) · [Axioms](../axiomas.txt#L2332) · Parameters 2 · Proof parameters 0 · Transitive theorems 87
+
+```lean
+Audit.Arbitrary.Extension.fits_iff.{u} (P N : Audit.Arbitrary.Observation.Rules) :
+  Audit.Arbitrary.Extension.Fits P N ↔
+    ∀ (Γ : List Audit.Arbitrary.Observation.Term) (p : Audit.Arbitrary.Observation.Term),
+      N Γ p → ∃ W, Audit.Arbitrary.Extension.robust P W ∧ Audit.Arbitrary.Extension.Refutes W Γ p
+```
+
+**Direct references** [`Arbitrary.Extension.contains_rules`](Extension.md#auditarbitraryextensioncontains_rules) · [`Arbitrary.Extension.counterteam_iff`](Extension.md#auditarbitraryextensioncounterteam_iff) · [`Arbitrary.Extension.extension_iff`](Extension.md#auditarbitraryextensionextension_iff) · [`Arbitrary.Extension.generated_least`](Extension.md#auditarbitraryextensiongenerated_least) · [`Arbitrary.Extension.generated_modal`](Extension.md#auditarbitraryextensiongenerated_modal) · [`Arbitrary.Extension.necessary`](Extension.md#auditarbitraryextensionnecessary)
+
+### `Audit.Arbitrary.Extension.generated_idempotent`
+
+[Proof](../../Audit/Arbitrary/Extension/Least.lean#L124) · [Axioms](../axiomas.txt#L2333) · Parameters 1 · Proof parameters 0 · Transitive theorems 52
+
+```lean
+Audit.Arbitrary.Extension.generated_idempotent (P : Audit.Arbitrary.Observation.Rules) :
+  Audit.Arbitrary.Extension.generated (Audit.Arbitrary.Extension.generated P) =
+    Audit.Arbitrary.Extension.generated P
+```
+
+**Direct references** [`Arbitrary.Extension.contains_rules`](Extension.md#auditarbitraryextensioncontains_rules) · [`Arbitrary.Extension.generated_least`](Extension.md#auditarbitraryextensiongenerated_least) · [`Arbitrary.Extension.generated_modal`](Extension.md#auditarbitraryextensiongenerated_modal)
+
+### `Audit.Arbitrary.Extension.least_unique`
+
+[Proof](../../Audit/Arbitrary/Extension/Least.lean#L129) · [Axioms](../axiomas.txt#L2334) · Parameters 5 · Proof parameters 3 · Transitive theorems 52
+
+```lean
+Audit.Arbitrary.Extension.least_unique (P D : Audit.Arbitrary.Observation.Rules)
+  (h : Audit.Arbitrary.Extension.Criterion D) (inc : Audit.Arbitrary.Extension.Includes P D)
+  (least :
+    ∀ (E : Audit.Arbitrary.Observation.Rules),
+      Audit.Arbitrary.Extension.Criterion E →
+        Audit.Arbitrary.Extension.Includes P E → Audit.Arbitrary.Extension.Includes D E) :
+  D = Audit.Arbitrary.Extension.generated P
+```
+
+**Direct references** [`Arbitrary.Extension.contains_rules`](Extension.md#auditarbitraryextensioncontains_rules) · [`Arbitrary.Extension.generated_least`](Extension.md#auditarbitraryextensiongenerated_least) · [`Arbitrary.Extension.generated_modal`](Extension.md#auditarbitraryextensiongenerated_modal)
+
+### `Audit.Arbitrary.Extension.generated_views`
+
+[Proof](../../Audit/Arbitrary/Extension/Least.lean#L135) · [Axioms](../axiomas.txt#L2335) · Parameters 6 · Proof parameters 3 · Transitive theorems 99
+
+```lean
+Audit.Arbitrary.Extension.generated_views.{u} {P : Audit.Arbitrary.Observation.Rules}
+  {R : Audit.Existence.Logic} (hs : Audit.Modal.System R)
+  (hp :
+    Audit.Arbitrary.Extension.Includes P
+      (Audit.Arbitrary.Observation.direct (Audit.Arbitrary.instanceOf R)))
+  (Y : Audit.Arbitrary.Observation.Theory)
+  (hy : Audit.Arbitrary.Observation.views (Audit.Arbitrary.instanceOf R) Y) :
+  Audit.Arbitrary.Observation.views
+    (Audit.Arbitrary.instanceOf (Audit.Arbitrary.Extension.lift (Audit.Arbitrary.Extension.generated P))) Y
+```
+
+**Direct references** [`Arbitrary.Extension.generated_least`](Extension.md#auditarbitraryextensiongenerated_least) · [`Arbitrary.Extension.generated_modal`](Extension.md#auditarbitraryextensiongenerated_modal) · [`Arbitrary.Extension.lift_exact`](Extension.md#auditarbitraryextensionlift_exact) · [`Arbitrary.Extension.lift_system`](Extension.md#auditarbitraryextensionlift_system) · [`Arbitrary.Extension.necessary`](Extension.md#auditarbitraryextensionnecessary) · [`Arbitrary.Observation.direct_sound`](Observation.md#auditarbitraryobservationdirect_sound) · [`Arbitrary.Observation.regular_direct`](Observation.md#auditarbitraryobservationregular_direct) · [`Arbitrary.Observation.views_admissible`](Observation.md#auditarbitraryobservationviews_admissible) · [`Arbitrary.instance_regular`](Arbitrary.md#auditarbitraryinstance_regular)
+
+### `Audit.Arbitrary.Extension.generated_reading`
+
+[Proof](../../Audit/Arbitrary/Extension/Least.lean#L147) · [Axioms](../axiomas.txt#L2336) · Parameters 7 · Proof parameters 3 · Transitive theorems 103
+
+```lean
+Audit.Arbitrary.Extension.generated_reading.{u} {P : Audit.Arbitrary.Observation.Rules}
+  {R : Audit.Existence.Logic} (hs : Audit.Modal.System R)
+  (hp :
+    Audit.Arbitrary.Extension.Includes P
+      (Audit.Arbitrary.Observation.direct (Audit.Arbitrary.instanceOf R)))
+  {T K : Audit.Arbitrary.Table} (hr : Audit.Arbitrary.Admits (Audit.Arbitrary.instanceOf R) T K) :
+  Audit.Arbitrary.Admits
+    (Audit.Arbitrary.instanceOf (Audit.Arbitrary.Extension.lift (Audit.Arbitrary.Extension.generated P))) T
+    K
+```
+
+**Direct references** [`Arbitrary.Extension.generated_views`](Extension.md#auditarbitraryextensiongenerated_views) · [`Arbitrary.Observation.projects_rows`](Observation.md#auditarbitraryobservationprojects_rows) · [`Arbitrary.admits_rows`](Arbitrary.md#auditarbitraryadmits_rows)
+
+### `Audit.Arbitrary.Extension.simultaneous`
+
+[Proof](../../Audit/Arbitrary/Extension/Least.lean#L158) · [Axioms](../axiomas.txt#L2337) · Parameters 3 · Proof parameters 0 · Transitive theorems 109
+
+```lean
+Audit.Arbitrary.Extension.simultaneous.{u} (P N : Audit.Arbitrary.Observation.Rules)
+  (Q : Audit.Arbitrary.Table → Audit.Arbitrary.Table → Prop) :
+  (∃ R,
+      Audit.Modal.System R ∧
+        Audit.Modal.DistinguishesPossibility R ∧
+          Audit.Arbitrary.Extension.Includes P
+              (Audit.Arbitrary.Observation.direct (Audit.Arbitrary.instanceOf R)) ∧
+            Audit.Arbitrary.Extension.Avoids
+                (Audit.Arbitrary.Observation.direct (Audit.Arbitrary.instanceOf R)) N ∧
+              ∀ (T K : Audit.Arbitrary.Table),
+                Q T K → Audit.Arbitrary.Admits (Audit.Arbitrary.instanceOf R) T K) ↔
+    (∀ (Γ : List Audit.Arbitrary.Observation.Term) (p : Audit.Arbitrary.Observation.Term),
+        N Γ p → ∃ W, Audit.Arbitrary.Extension.robust P W ∧ Audit.Arbitrary.Extension.Refutes W Γ p) ∧
+      ∀ (T K : Audit.Arbitrary.Table),
+        Q T K →
+          ∃ R,
+            Audit.Modal.System R ∧
+              Audit.Arbitrary.Extension.Includes P
+                  (Audit.Arbitrary.Observation.direct (Audit.Arbitrary.instanceOf R)) ∧
+                Audit.Arbitrary.Admits (Audit.Arbitrary.instanceOf R) T K
+```
+
+**Direct references** [`Arbitrary.Extension.contains_rules`](Extension.md#auditarbitraryextensioncontains_rules) · [`Arbitrary.Extension.counterteam_iff`](Extension.md#auditarbitraryextensioncounterteam_iff) · [`Arbitrary.Extension.fits_iff`](Extension.md#auditarbitraryextensionfits_iff) · [`Arbitrary.Extension.generated_modal`](Extension.md#auditarbitraryextensiongenerated_modal) · [`Arbitrary.Extension.generated_reading`](Extension.md#auditarbitraryextensiongenerated_reading) · [`Arbitrary.Extension.lift_exact`](Extension.md#auditarbitraryextensionlift_exact) · [`Arbitrary.Extension.lift_system`](Extension.md#auditarbitraryextensionlift_system) · [`Arbitrary.Extension.lifted_modal`](Extension.md#auditarbitraryextensionlifted_modal)
+
+## [Audit/Arbitrary/Extension/PolicyConstraints.lean](../../Audit/Arbitrary/Extension/PolicyConstraints.lean)
+
+### `Audit.Arbitrary.Extension.of_literal_formula`
+
+[Proof](../../Audit/Arbitrary/Extension/PolicyConstraints.lean#L20) · [Axioms](../axiomas.txt#L2338) · Parameters 1 · Proof parameters 0 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Extension.of_literal_formula (a : Audit.Arbitrary.Literal) :
+  Audit.Arbitrary.Observation.formula (Audit.Arbitrary.Observation.ofLiteral a) =
+    Audit.Arbitrary.statement a
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Extension.policy_iff`
+
+[Proof](../../Audit/Arbitrary/Extension/PolicyConstraints.lean#L23) · [Axioms](../axiomas.txt#L2339) · Parameters 4 · Proof parameters 1 · Transitive theorems 25
+
+```lean
+Audit.Arbitrary.Extension.policy_iff.{u} {R : Audit.Existence.Logic} {T K : Audit.Arbitrary.Table}
+  (hs : Audit.Modal.System R) :
+  Audit.Arbitrary.Admits (Audit.Arbitrary.instanceOf R) T K ↔
+    ∀ (a : Audit.Arbitrary.Literal),
+      Audit.Arbitrary.banned T K a →
+        ¬Audit.Arbitrary.Observation.direct (Audit.Arbitrary.instanceOf R)
+            (Audit.Arbitrary.Extension.baselineList T) (Audit.Arbitrary.Observation.ofLiteral a)
+```
+
+**Direct references** [`Arbitrary.Extension.of_literal_formula`](Extension.md#auditarbitraryextensionof_literal_formula) · [`Arbitrary.admits_sequents`](Arbitrary.md#auditarbitraryadmits_sequents) · [`Arbitrary.instance_regular`](Arbitrary.md#auditarbitraryinstance_regular)
+
+### `Audit.Arbitrary.Extension.required_teams`
+
+[Proof](../../Audit/Arbitrary/Extension/PolicyConstraints.lean#L30) · [Axioms](../axiomas.txt#L2340) · Parameters 3 · Proof parameters 0 · Transitive theorems 63
+
+```lean
+Audit.Arbitrary.Extension.required_teams.{u} (P : Audit.Arbitrary.Observation.Rules)
+  (T K : Audit.Arbitrary.Table) :
+  Audit.Arbitrary.Admits
+      (Audit.Arbitrary.instanceOf (Audit.Arbitrary.Extension.lift (Audit.Arbitrary.Extension.generated P)))
+      T K ↔
+    ∀ (a : Audit.Arbitrary.Literal),
+      Audit.Arbitrary.banned T K a →
+        ∃ W,
+          Audit.Arbitrary.Extension.robust P W ∧
+            Audit.Arbitrary.Extension.Refutes W (Audit.Arbitrary.Extension.baselineList T)
+              (Audit.Arbitrary.Observation.ofLiteral a)
+```
+
+**Direct references** [`Arbitrary.Extension.generated_modal`](Extension.md#auditarbitraryextensiongenerated_modal) · [`Arbitrary.Extension.lift_exact`](Extension.md#auditarbitraryextensionlift_exact) · [`Arbitrary.Extension.lift_system`](Extension.md#auditarbitraryextensionlift_system) · [`Arbitrary.Extension.policy_iff`](Extension.md#auditarbitraryextensionpolicy_iff)
+
+### `Audit.Arbitrary.Extension.choose_banned`
+
+[Proof](../../Audit/Arbitrary/Extension/PolicyConstraints.lean#L56) · [Axioms](../axiomas.txt#L2341) · Parameters 4 · Proof parameters 2 · Transitive theorems 26
+
+```lean
+Audit.Arbitrary.Extension.choose_banned.{u} {R : Audit.Existence.Logic} (hs : Audit.Modal.System R)
+  (reject : Audit.Arbitrary.Extension.Requests)
+  (he :
+    ∀ (T K : Audit.Arbitrary.Table),
+      reject T K → ¬Audit.Arbitrary.Admits (Audit.Arbitrary.instanceOf R) T K) :
+  ∃ f,
+    ∀ (T K : Audit.Arbitrary.Table),
+      reject T K →
+        Audit.Arbitrary.banned T K (f T K) ∧
+          Audit.Arbitrary.Observation.direct (Audit.Arbitrary.instanceOf R)
+            (Audit.Arbitrary.Extension.baselineList T) (Audit.Arbitrary.Observation.ofLiteral (f T K))
+```
+
+**Direct references** [`Arbitrary.Extension.policy_iff`](Extension.md#auditarbitraryextensionpolicy_iff)
+
+### `Audit.Arbitrary.Extension.combined_iff`
+
+[Proof](../../Audit/Arbitrary/Extension/PolicyConstraints.lean#L74) · [Axioms](../axiomas.txt#L2342) · Parameters 4 · Proof parameters 0 · Transitive theorems 107
+
+```lean
+Audit.Arbitrary.Extension.combined_iff.{u} (P N : Audit.Arbitrary.Observation.Rules)
+  (accept reject : Audit.Arbitrary.Extension.Requests) :
+  Audit.Arbitrary.Extension.Combined P N accept reject ↔
+    Audit.Arbitrary.Extension.Certificate P N accept reject
+```
+
+**Direct references** [`Arbitrary.Extension.choose_banned`](Extension.md#auditarbitraryextensionchoose_banned) · [`Arbitrary.Extension.fits_iff`](Extension.md#auditarbitraryextensionfits_iff) · [`Arbitrary.Extension.policy_iff`](Extension.md#auditarbitraryextensionpolicy_iff)

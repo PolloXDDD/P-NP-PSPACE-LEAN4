@@ -2731,3 +2731,45 @@ import Audit
 #print axioms Audit.Arbitrary.Extension.base_alias
 #print axioms Audit.Arbitrary.Extension.base_sharp
 #print axioms Audit.Arbitrary.Extension.base_lower
+
+-- Audit/Arbitrary/Extension/Teams.lean
+#print axioms Audit.Arbitrary.Extension.respects_signature
+#print axioms Audit.Arbitrary.Extension.finite_basis
+#print axioms Audit.Arbitrary.Extension.theory_valid
+#print axioms Audit.Arbitrary.Extension.theory_points
+#print axioms Audit.Arbitrary.Extension.represented_iff
+#print axioms Audit.Arbitrary.Extension.finite_theories
+#print axioms Audit.Arbitrary.Extension.change_read
+#print axioms Audit.Arbitrary.Extension.change_support
+#print axioms Audit.Arbitrary.Extension.push_theory
+#print axioms Audit.Arbitrary.Extension.models_invariant
+#print axioms Audit.Arbitrary.Extension.team_criterion
+#print axioms Audit.Arbitrary.Extension.criterion_models
+#print axioms Audit.Arbitrary.Extension.team_extension_iff
+#print axioms Audit.Arbitrary.Extension.finitely_many_visible
+
+-- Audit/Arbitrary/Extension/Least.lean
+#print axioms Audit.Arbitrary.Extension.apply_fill
+#print axioms Audit.Arbitrary.Extension.change_compose
+#print axioms Audit.Arbitrary.Extension.push_identity
+#print axioms Audit.Arbitrary.Extension.push_compose
+#print axioms Audit.Arbitrary.Extension.robust_invariant
+#print axioms Audit.Arbitrary.Extension.robust_iff
+#print axioms Audit.Arbitrary.Extension.generated_modal
+#print axioms Audit.Arbitrary.Extension.contains_rules
+#print axioms Audit.Arbitrary.Extension.generated_least
+#print axioms Audit.Arbitrary.Extension.generated_iff
+#print axioms Audit.Arbitrary.Extension.counterteam_iff
+#print axioms Audit.Arbitrary.Extension.fits_iff
+#print axioms Audit.Arbitrary.Extension.generated_idempotent
+#print axioms Audit.Arbitrary.Extension.least_unique
+#print axioms Audit.Arbitrary.Extension.generated_views
+#print axioms Audit.Arbitrary.Extension.generated_reading
+#print axioms Audit.Arbitrary.Extension.simultaneous
+
+-- Audit/Arbitrary/Extension/PolicyConstraints.lean
+#print axioms Audit.Arbitrary.Extension.of_literal_formula
+#print axioms Audit.Arbitrary.Extension.policy_iff
+#print axioms Audit.Arbitrary.Extension.required_teams
+#print axioms Audit.Arbitrary.Extension.choose_banned
+#print axioms Audit.Arbitrary.Extension.combined_iff

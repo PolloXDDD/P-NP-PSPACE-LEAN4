@@ -1634,3 +1634,74 @@ Audit.Arbitrary.Extension.base_lower.{u} {L : Type u} {S : Arbitrary.Language L}
   Arbitrary.Observation.interpret S (Arbitrary.Extension.representative a) =
       Arbitrary.Observation.interpret S (Arbitrary.Extension.representative b) →
     a = b
+Audit.Arbitrary.Extension.finite_basis {X : Arbitrary.Observation.Theory}
+  (h : Arbitrary.Observation.satisfies Arbitrary.Extension.valid X) :
+  ∃ Γ,
+    (∀ (p : Arbitrary.Observation.Term), p ∈ Γ → X p) ∧
+      ∀ (Y : Arbitrary.Row),
+        (∀ (p : Arbitrary.Observation.Term), p ∈ Γ → Arbitrary.Extension.support p Y) ↔ Arbitrary.Extension.points X Y
+Audit.Arbitrary.Extension.represented_iff (X : Arbitrary.Observation.Theory) :
+  (∃ W, Arbitrary.Extension.theory W = X) ↔ Arbitrary.Observation.satisfies Arbitrary.Extension.valid X
+Audit.Arbitrary.Extension.finite_theories :
+  Arbitrary.Extension.Listed { X // Arbitrary.Observation.satisfies Arbitrary.Extension.valid X }
+Audit.Arbitrary.Extension.models_invariant {D : Arbitrary.Observation.Rules} (h : Arbitrary.Extension.Uniform D) :
+  Arbitrary.Extension.Invariant (Arbitrary.Extension.models D)
+Audit.Arbitrary.Extension.team_criterion {F : Arbitrary.Extension.Teams} (h : Arbitrary.Extension.Invariant F) :
+  Arbitrary.Extension.Criterion (Arbitrary.Extension.entail F)
+Audit.Arbitrary.Extension.team_extension_iff.{u} (D : Arbitrary.Observation.Rules) :
+  Arbitrary.Extension.Extendible D ↔ ∃ F, Arbitrary.Extension.Invariant F ∧ Arbitrary.Extension.entail F = D
+Audit.Arbitrary.Extension.finitely_many_visible.{u} :
+  Arbitrary.Extension.Listed { D // Arbitrary.Extension.Extendible D }
+Audit.Arbitrary.Extension.generated_iff.{u} (P : Arbitrary.Observation.Rules) (Γ : List Arbitrary.Observation.Term)
+  (p : Arbitrary.Observation.Term) :
+  Arbitrary.Extension.generated P Γ p ↔
+    ∀ (D : Arbitrary.Observation.Rules), Arbitrary.Extension.Extendible D → Arbitrary.Extension.Includes P D → D Γ p
+Audit.Arbitrary.Extension.counterteam_iff (P : Arbitrary.Observation.Rules) (Γ : List Arbitrary.Observation.Term)
+  (p : Arbitrary.Observation.Term) :
+  ¬Arbitrary.Extension.generated P Γ p ↔ ∃ W, Arbitrary.Extension.robust P W ∧ Arbitrary.Extension.Refutes W Γ p
+Audit.Arbitrary.Extension.fits_iff.{u} (P N : Arbitrary.Observation.Rules) :
+  Arbitrary.Extension.Fits P N ↔
+    ∀ (Γ : List Arbitrary.Observation.Term) (p : Arbitrary.Observation.Term),
+      N Γ p → ∃ W, Arbitrary.Extension.robust P W ∧ Arbitrary.Extension.Refutes W Γ p
+Audit.Arbitrary.Extension.least_unique (P D : Arbitrary.Observation.Rules) (h : Arbitrary.Extension.Criterion D)
+  (inc : Arbitrary.Extension.Includes P D)
+  (least :
+    ∀ (E : Arbitrary.Observation.Rules),
+      Arbitrary.Extension.Criterion E → Arbitrary.Extension.Includes P E → Arbitrary.Extension.Includes D E) :
+  D = Arbitrary.Extension.generated P
+Audit.Arbitrary.Extension.generated_reading.{u} {P : Arbitrary.Observation.Rules} {R : Existence.Logic}
+  (hs : Modal.System R) (hp : Arbitrary.Extension.Includes P (Arbitrary.Observation.direct (Arbitrary.instanceOf R)))
+  {T K : Arbitrary.Table} (hr : Arbitrary.Admits (Arbitrary.instanceOf R) T K) :
+  Arbitrary.Admits (Arbitrary.instanceOf (Arbitrary.Extension.lift (Arbitrary.Extension.generated P))) T K
+Audit.Arbitrary.Extension.simultaneous.{u} (P N : Arbitrary.Observation.Rules)
+  (Q : Arbitrary.Table → Arbitrary.Table → Prop) :
+  (∃ R,
+      Modal.System R ∧
+        Modal.DistinguishesPossibility R ∧
+          Arbitrary.Extension.Includes P (Arbitrary.Observation.direct (Arbitrary.instanceOf R)) ∧
+            Arbitrary.Extension.Avoids (Arbitrary.Observation.direct (Arbitrary.instanceOf R)) N ∧
+              ∀ (T K : Arbitrary.Table), Q T K → Arbitrary.Admits (Arbitrary.instanceOf R) T K) ↔
+    (∀ (Γ : List Arbitrary.Observation.Term) (p : Arbitrary.Observation.Term),
+        N Γ p → ∃ W, Arbitrary.Extension.robust P W ∧ Arbitrary.Extension.Refutes W Γ p) ∧
+      ∀ (T K : Arbitrary.Table),
+        Q T K →
+          ∃ R,
+            Modal.System R ∧
+              Arbitrary.Extension.Includes P (Arbitrary.Observation.direct (Arbitrary.instanceOf R)) ∧
+                Arbitrary.Admits (Arbitrary.instanceOf R) T K
+Audit.Arbitrary.Extension.policy_iff.{u} {R : Existence.Logic} {T K : Arbitrary.Table} (hs : Modal.System R) :
+  Arbitrary.Admits (Arbitrary.instanceOf R) T K ↔
+    ∀ (a : Arbitrary.Literal),
+      Arbitrary.banned T K a →
+        ¬Arbitrary.Observation.direct (Arbitrary.instanceOf R) (Arbitrary.Extension.baselineList T)
+            (Arbitrary.Observation.ofLiteral a)
+Audit.Arbitrary.Extension.required_teams.{u} (P : Arbitrary.Observation.Rules) (T K : Arbitrary.Table) :
+  Arbitrary.Admits (Arbitrary.instanceOf (Arbitrary.Extension.lift (Arbitrary.Extension.generated P))) T K ↔
+    ∀ (a : Arbitrary.Literal),
+      Arbitrary.banned T K a →
+        ∃ W,
+          Arbitrary.Extension.robust P W ∧
+            Arbitrary.Extension.Refutes W (Arbitrary.Extension.baselineList T) (Arbitrary.Observation.ofLiteral a)
+Audit.Arbitrary.Extension.combined_iff.{u} (P N : Arbitrary.Observation.Rules)
+  (accept reject : Arbitrary.Extension.Requests) :
+  Arbitrary.Extension.Combined P N accept reject ↔ Arbitrary.Extension.Certificate P N accept reject

@@ -87,6 +87,8 @@ For a direct test of oracle removal, let `tail O k` answer false on words shorte
 
 **Which unknown systems admit a modal realization?** The [exact extension criterion](docs/Extensions.md) tests bilateral validity, cut and uniform replacement by local and fixed expressions. [The construction](Audit/Arbitrary/Extension/ModalLift.lean) preserves all visible direct sequents. To [keep all visible interpretations as well](Audit/Arbitrary/Extension/Complete.lean), direct answers must coincide with what every closed designation forces. This last condition holds for regular systems.
 
+The [simultaneous test](docs/Teams.md) handles required and forbidden inferences together with readings to admit or exclude. A [least visible extension](Audit/Arbitrary/Extension/Least.lean) realizes all compatible requests after choosing a forbidden target for each excluded reading.
+
 The visible expressions have a [sharp finite representation](Audit/Arbitrary/Extension/FiniteQuotient.lean). Their support tables are [exactly the nonconstant monotone Boolean functions](Audit/Arbitrary/Extension/NormalForms.lean) on twelve signs. The 4,096 inputs cover independent positive and negative support for the six named claims.
 
 The [full-language audit](docs/Observations.md) now covers every expression built from the six named comparisons by negation and conjunction. [One extra formula suffices](Audit/Arbitrary/Observation/OneMarker.lean) to preserve all direct answers and all visible closed theories of any system. [Sometimes it is necessary](Audit/Arbitrary/Observation/NoMarker.lean). In the presence of an opposed reading and both reports, [the article itself supplies a visible counterexample to explosion](Audit/Arbitrary/Observation/Reports.lean).

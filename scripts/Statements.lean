@@ -419,3 +419,20 @@ open Audit
 #check Arbitrary.Extension.modal_quotient
 #check Arbitrary.Extension.base_sharp
 #check Arbitrary.Extension.base_lower
+
+#check Arbitrary.Extension.finite_basis
+#check Arbitrary.Extension.represented_iff
+#check Arbitrary.Extension.finite_theories
+#check Arbitrary.Extension.models_invariant
+#check Arbitrary.Extension.team_criterion
+#check Arbitrary.Extension.team_extension_iff
+#check Arbitrary.Extension.finitely_many_visible
+#check Arbitrary.Extension.generated_iff
+#check Arbitrary.Extension.counterteam_iff
+#check Arbitrary.Extension.fits_iff
+#check Arbitrary.Extension.least_unique
+#check Arbitrary.Extension.generated_reading
+#check Arbitrary.Extension.simultaneous
+#check Arbitrary.Extension.policy_iff
+#check Arbitrary.Extension.required_teams
+#check Arbitrary.Extension.combined_iff
