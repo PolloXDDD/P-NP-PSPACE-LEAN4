@@ -97,6 +97,8 @@ For [individual certification policies](docs/Certification.md), Lean proves that
 
 The [exact policy classification](Audit/Arbitrary/Refinement/Realizers.lean) fixes all answers and both derivations at once. For systems admitting every letter map, [regularity adds a genuine restriction](Audit/Arbitrary/Refinement/Regularity.lean). If only the conjunction follows and the upper case is feasible, both ordinary objections must be certifiable in that case.
 
+The [refined counts](Audit/Arbitrary/Refinement/Counts.lean) are **479** possible response maps for arbitrary systems and **34** for systems admitting all letter maps. With both derivability answers included, the counts are **633**, **54** and **52** for arbitrary systems, systems with letter maps and regular systems with letter maps, respectively.
+
 [Research note](docs/Arbitrary.md) · [Complete tables](docs/Patterns.md) · [Statements and proof dependencies](docs/firmas/Arbitrary.md)
 
 ## What remains open
@@ -143,6 +145,8 @@ import Audit
 #check Audit.Arbitrary.JointPatterns.by_output
 #check Audit.Arbitrary.Probes.optimal
 #print axioms Audit.Arbitrary.Probes.optimal
+#check Audit.Arbitrary.Refinement.policy_by_output
+#print axioms Audit.Arbitrary.Refinement.policy_by_output
 #check Audit.Arbitrary.Refinement.regularity_gap
 ```
 

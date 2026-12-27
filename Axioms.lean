@@ -2225,3 +2225,45 @@ import Audit
 #print axioms Audit.Arbitrary.Refinement.quiet_iff
 #print axioms Audit.Arbitrary.Refinement.upperOnly_atomic
 #print axioms Audit.Arbitrary.Refinement.regularity_gap
+
+-- Audit/Arbitrary/Refinement/Codes.lean
+#print axioms Audit.Arbitrary.Refinement.Code.normal
+#print axioms Audit.Arbitrary.Refinement.truthBit_spec
+#print axioms Audit.Arbitrary.Refinement.truthBit_bool
+#print axioms Audit.Arbitrary.Refinement.encode_decode
+#print axioms Audit.Arbitrary.Refinement.decode_encode
+#print axioms Audit.Arbitrary.Refinement.code_ext
+#print axioms Audit.Arbitrary.Refinement.encodable
+#print axioms Audit.Arbitrary.Refinement.mem_options₂
+#print axioms Audit.Arbitrary.Refinement.mem_options₃
+#print axioms Audit.Arbitrary.Refinement.mem_options₄
+#print axioms Audit.Arbitrary.Refinement.complete
+#print axioms Audit.Arbitrary.Refinement.code_nodup
+#print axioms Audit.Arbitrary.Refinement.code_count
+
+-- Audit/Arbitrary/Refinement/Filters.lean
+#print axioms Audit.Arbitrary.Refinement.imp_spec
+#print axioms Audit.Arbitrary.Refinement.scenarios
+#print axioms Audit.Arbitrary.Refinement.letters
+#print axioms Audit.Arbitrary.Refinement.names
+#print axioms Audit.Arbitrary.Refinement.maps
+#print axioms Audit.Arbitrary.Refinement.entry_spec
+#print axioms Audit.Arbitrary.Refinement.coverage_spec
+#print axioms Audit.Arbitrary.Refinement.coherent_spec
+#print axioms Audit.Arbitrary.Refinement.plain_spec
+#print axioms Audit.Arbitrary.Refinement.atomic_spec
+#print axioms Audit.Arbitrary.Refinement.demand_spec
+#print axioms Audit.Arbitrary.Refinement.guard_spec
+#print axioms Audit.Arbitrary.Refinement.in_plain
+#print axioms Audit.Arbitrary.Refinement.in_atomic
+#print axioms Audit.Arbitrary.Refinement.plain_answers
+#print axioms Audit.Arbitrary.Refinement.plain_complete
+#print axioms Audit.Arbitrary.Refinement.plain_joint
+#print axioms Audit.Arbitrary.Refinement.atomic_joint
+#print axioms Audit.Arbitrary.Refinement.regular_joint
+#print axioms Audit.Arbitrary.Refinement.unique_codes
+
+-- Audit/Arbitrary/Refinement/Counts.lean
+#print axioms Audit.Arbitrary.Refinement.policy_counts
+#print axioms Audit.Arbitrary.Refinement.policy_by_output
+#print axioms Audit.Arbitrary.Refinement.joint_counts

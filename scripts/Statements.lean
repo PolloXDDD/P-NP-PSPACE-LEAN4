@@ -253,3 +253,16 @@ open Audit
 #check Arbitrary.Refinement.quiet_iff
 #check Arbitrary.Refinement.restrict_admits
 #check Arbitrary.Refinement.regularity_gap
+
+#check Arbitrary.Refinement.encodable
+#check Arbitrary.Refinement.code_ext
+#check Arbitrary.Refinement.code_nodup
+#check Arbitrary.Refinement.code_count
+#check Arbitrary.Refinement.plain_complete
+#check Arbitrary.Refinement.plain_joint
+#check Arbitrary.Refinement.atomic_joint
+#check Arbitrary.Refinement.regular_joint
+#check Arbitrary.Refinement.unique_codes
+#check Arbitrary.Refinement.policy_counts
+#check Arbitrary.Refinement.policy_by_output
+#check Arbitrary.Refinement.joint_counts

@@ -71,7 +71,8 @@ def addendum(rec):
 
 
 # Keep old line numbers stable when a research module is added.
-REFINEMENTS = ['Probes', 'PolicyMap', 'Realizers', 'Regularity']
+REFINEMENTS = ['Probes', 'PolicyMap', 'Realizers', 'Regularity',
+               'Codes', 'Filters', 'Counts']
 
 
 def report_order(rec):

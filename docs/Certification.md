@@ -76,6 +76,24 @@ For the converse, the [row construction](../Audit/Arbitrary/Refinement/Realizers
 
 With neither output, [`quiet_iff`](../Audit/Arbitrary/Refinement/Regularity.lean) shows that every response map of an arbitrary nonexplosive system already has a regular, genuinely modal witness with neither derivation. These witnesses need not admit uniform substitution.
 
+## Counts for the refined questions
+
+There are $1+2^2=5$ statuses at 00, $1+2^3=9$ at 10 and $1+2^4=17$ at 11. The additional status is an unavailable scenario. [`Codes.lean`](../Audit/Arbitrary/Refinement/Codes.lean) proves that each complete response has a unique representation and that the list of $5\cdot9\cdot17=765$ candidates contains each code exactly once. With two derivability bits there are 3,060 candidates.
+
+[`Filters.lean`](../Audit/Arbitrary/Refinement/Filters.lean) connects membership in each filtered list to existence of a single system with that code and those two exact outputs. [`Counts.lean`](../Audit/Arbitrary/Refinement/Counts.lean) proves the following counts by kernel reduction.
+
+| Outputs derived from the three premises | Arbitrary | All letter maps | All letter maps and regularity |
+| --- | ---: | ---: | ---: |
+| Neither | 479 | 34 | 34 |
+| Only $G$ | 17 | 5 | 3 |
+| Only $H$ | 128 | 12 | 12 |
+| Both | 9 | 3 | 3 |
+| **Total** | **633** | **54** | **52** |
+
+The first row also counts all possible response maps when outputs are ignored. The witness constructions can realize either class of maps with neither output. Requiring regularity removes exactly two profiles in the positive-only row. In both removed profiles only 11 is live and neither ordinary entry is certifiable. They differ on whether A can be certified. Reindexing forces the two entries at A to agree in this scenario.
+
+The old counts of 44, 27 and 22 refer to a coarser choice of observations. The last column of the old table assumes full modal substitution. Regularity plus letter maps is a weaker assumption. No count in this table indicates the probability or the actual truth of an ordinary complexity claim.
+
 ## Verification
 
 Run `lake build` and `bash scripts/verify.sh` with the pinned Lean toolchain. The [theorem index](Indice.md) links the declarations to their types and individual [axiom reports](axiomas.txt). The checks in [`scope.py`](../scripts/scope.py) reject a dependency of the logical bounds on the machine definitions.

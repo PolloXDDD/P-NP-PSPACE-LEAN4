@@ -2,9 +2,9 @@
 
 [Índice](Indice.md) · [Auditoría](Auditoria.md) · [Derivación](Derivacion.md) · [Verificación](Verificacion.md)
 
-Lean extrajo 1886 firmas y examinó 6538 declaraciones locales. En 1075 firmas no hay argumentos externos de tipo proposición. Un teorema sin argumentos puede expresar una equivalencia o contener condiciones dentro de una conjunción. Su alcance lo determina el tipo completo.
+Lean extrajo 1922 firmas y examinó 6735 declaraciones locales. En 1109 firmas no hay argumentos externos de tipo proposición. Un teorema sin argumentos puede expresar una equivalencia o contener condiciones dentro de una conjunción. Su alcance lo determina el tipo completo.
 
-El inventario incluye 1865 enunciados declarados con `theorem` o `lemma`, 20 proyecciones de campos de prueba y el [resultado local de `unary_change`](firmas/Complementos.md#auditreductionunary_changezero_unary_false). Lean identifica las declaraciones por sus ubicaciones propias, antes de leer las consultas. Las otras 2272 constantes de teorema carecen de ubicación propia. Se revisan junto con las definiciones en el control global de axiomas.
+El inventario incluye 1901 enunciados declarados con `theorem` o `lemma`, 20 proyecciones de campos de prueba y el [resultado local de `unary_change`](firmas/Complementos.md#auditreductionunary_changezero_unary_false). Lean identifica las declaraciones por sus ubicaciones propias, antes de leer las consultas. Las otras 2368 constantes de teorema carecen de ubicación propia. Se revisan junto con las definiciones en el control global de axiomas.
 
 ## Cómo leer las fichas
 
@@ -75,6 +75,12 @@ La columna **fórmulas** detecta `Audit.Modal.Formula`. **Pᴼ** detecta `Audit.
 | [`Arbitrary.Refinement.atomic_regular_exact`](firmas/Refinement.md#auditarbitraryrefinementatomic_regular_exact) | 0 | 70 | Sí | — | — | — |
 | [`Arbitrary.Refinement.regularity_gap`](firmas/Refinement.md#auditarbitraryrefinementregularity_gap) | 0 | 80 | Sí | — | — | — |
 | [`Arbitrary.Refinement.quiet_iff`](firmas/Refinement.md#auditarbitraryrefinementquiet_iff) | 0 | 62 | Sí | — | — | — |
+| [`Arbitrary.Refinement.plain_complete`](firmas/Refinement.md#auditarbitraryrefinementplain_complete) | 0 | 84 | Sí | — | — | — |
+| [`Arbitrary.Refinement.plain_joint`](firmas/Refinement.md#auditarbitraryrefinementplain_joint) | 0 | 79 | Sí | — | — | — |
+| [`Arbitrary.Refinement.atomic_joint`](firmas/Refinement.md#auditarbitraryrefinementatomic_joint) | 0 | 90 | Sí | — | — | — |
+| [`Arbitrary.Refinement.regular_joint`](firmas/Refinement.md#auditarbitraryrefinementregular_joint) | 0 | 88 | Sí | — | — | — |
+| [`Arbitrary.Refinement.policy_counts`](firmas/Refinement.md#auditarbitraryrefinementpolicy_counts) | 0 | 0 | — | — | — | — |
+| [`Arbitrary.Refinement.policy_by_output`](firmas/Refinement.md#auditarbitraryrefinementpolicy_by_output) | 0 | 0 | — | — | — | — |
 | [`Arbitrary.Probes.optimal`](firmas/Refinement.md#auditarbitraryprobesoptimal) | 0 | 57 | Sí | — | — | — |
 | [`Arbitrary.Probes.optimal_iff`](firmas/Refinement.md#auditarbitraryprobesoptimal_iff) | 0 | 54 | Sí | — | — | — |
 | [`Arbitrary.JointPatterns.modal_spec`](firmas/Arbitrary.md#auditarbitraryjointpatternsmodal_spec) | 0 | 146 | Sí | — | — | — |
@@ -145,7 +151,7 @@ La columna **fórmulas** detecta `Audit.Modal.Formula`. **Pᴼ** detecta `Audit.
 - [Modal](firmas/Modal.md) · 50
 - [QBF](firmas/QBF.md) · 46
 - [Reduction](firmas/Reduction.md) · 281
-- [Refinement](firmas/Refinement.md) · 57
+- [Refinement](firmas/Refinement.md) · 93
 - [Separation](firmas/Separation.md) · 48
 - [Transfer](firmas/Transfer.md) · 219
 - [Universal](firmas/Universal.md) · 70

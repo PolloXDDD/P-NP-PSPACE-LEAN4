@@ -997,3 +997,40 @@ Audit.Arbitrary.Refinement.regularity_gap.{u} :
         Arbitrary.NonExplosive S ∧
           Arbitrary.Reindexes S ∧
             Arbitrary.Regular S ∧ Arbitrary.Refinement.Exact S Arbitrary.Refinement.upperOnly True False
+Audit.Arbitrary.Refinement.encodable.{u} {L : Type u} (S : Arbitrary.Language L) :
+  ∃ b,
+    Arbitrary.Probes.ask S = b.decode.accepts ∧
+      ∀ (c : Arbitrary.Refinement.Code), Arbitrary.Probes.ask S = c.decode.accepts → c = b
+Audit.Arbitrary.Refinement.code_ext {a b : Arbitrary.Refinement.Code}
+  (h : ∀ (q : Arbitrary.Probes.Query), a.decode.accepts q ↔ b.decode.accepts q) : a = b
+Audit.Arbitrary.Refinement.code_nodup : Arbitrary.Refinement.codes.Nodup
+Audit.Arbitrary.Refinement.code_count : Arbitrary.Refinement.codes.length = 765
+Audit.Arbitrary.Refinement.plain_complete.{u} (a : Arbitrary.Probes.Answer) :
+  Arbitrary.Probes.arbitrary a ↔ ∃ b, b ∈ Arbitrary.Refinement.plainCodes ∧ a = b.decode.accepts
+Audit.Arbitrary.Refinement.plain_joint.{u} (g h : Bool) (b : Arbitrary.Refinement.Code) :
+  b ∈ Arbitrary.Refinement.plainJoint g h ↔
+    ∃ L S, Arbitrary.NonExplosive S ∧ Arbitrary.Refinement.Exact S b.decode (g = true) (h = true)
+Audit.Arbitrary.Refinement.atomic_joint.{u} (g h : Bool) (b : Arbitrary.Refinement.Code) :
+  b ∈ Arbitrary.Refinement.atomicJoint g h ↔
+    ∃ L S,
+      Arbitrary.NonExplosive S ∧ Arbitrary.Reindexes S ∧ Arbitrary.Refinement.Exact S b.decode (g = true) (h = true)
+Audit.Arbitrary.Refinement.regular_joint.{u} (g h : Bool) (b : Arbitrary.Refinement.Code) :
+  b ∈ Arbitrary.Refinement.regularJoint g h ↔
+    ∃ L S,
+      Arbitrary.NonExplosive S ∧
+        Arbitrary.Reindexes S ∧ Arbitrary.Regular S ∧ Arbitrary.Refinement.Exact S b.decode (g = true) (h = true)
+Audit.Arbitrary.Refinement.unique_codes (g h : Bool) :
+  Arbitrary.Refinement.plainCodes.Nodup ∧
+    Arbitrary.Refinement.atomicCodes.Nodup ∧
+      (Arbitrary.Refinement.plainJoint g h).Nodup ∧
+        (Arbitrary.Refinement.atomicJoint g h).Nodup ∧ (Arbitrary.Refinement.regularJoint g h).Nodup
+Audit.Arbitrary.Refinement.policy_counts :
+  Arbitrary.Refinement.plainCodes.length = 479 ∧ Arbitrary.Refinement.atomicCodes.length = 34
+Audit.Arbitrary.Refinement.policy_by_output :
+  Arbitrary.Refinement.breakdown Arbitrary.Refinement.plainJoint = [479, 17, 128, 9] ∧
+    Arbitrary.Refinement.breakdown Arbitrary.Refinement.atomicJoint = [34, 5, 12, 3] ∧
+      Arbitrary.Refinement.breakdown Arbitrary.Refinement.regularJoint = [34, 3, 12, 3]
+Audit.Arbitrary.Refinement.joint_counts :
+  (Arbitrary.Refinement.breakdown Arbitrary.Refinement.plainJoint).sum = 633 ∧
+    (Arbitrary.Refinement.breakdown Arbitrary.Refinement.atomicJoint).sum = 54 ∧
+      (Arbitrary.Refinement.breakdown Arbitrary.Refinement.regularJoint).sum = 52
