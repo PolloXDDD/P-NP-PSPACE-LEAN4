@@ -1881,7 +1881,9 @@ import Audit
 #print axioms Audit.Arbitrary.literal_equivalence
 
 -- Audit/Arbitrary/Interpolation.lean
+#print axioms Audit.Arbitrary.Interpolation.pull_closed_of
 #print axioms Audit.Arbitrary.Interpolation.pull_closed
+#print axioms Audit.Arbitrary.Interpolation.use_base
 #print axioms Audit.Arbitrary.Interpolation.use_one
 #print axioms Audit.Arbitrary.Interpolation.use_two
 #print axioms Audit.Arbitrary.Interpolation.lift_yes
@@ -1908,6 +1910,17 @@ import Audit
 #print axioms Audit.Arbitrary.Patterns.modal_iff
 #print axioms Audit.Arbitrary.Patterns.counts
 #print axioms Audit.Arbitrary.Patterns.unique_exception
+
+-- Audit/Arbitrary/Pinning.lean
+#print axioms Audit.Arbitrary.Realizes.reindex
+#print axioms Audit.Arbitrary.dirty_row
+#print axioms Audit.Arbitrary.Pinning.lower
+#print axioms Audit.Arbitrary.Pinning.upper
+#print axioms Audit.Arbitrary.pin_interpolation
+#print axioms Audit.Arbitrary.HasSpectra.pinned
+#print axioms Audit.Arbitrary.pins_of_rule
+#print axioms Audit.Arbitrary.system_pins
+#print axioms Audit.Arbitrary.pinned_iff
 
 -- Audit/Arbitrary/Representation.lean
 #print axioms Audit.Arbitrary.form_down
@@ -1951,6 +1964,21 @@ import Audit
 #print axioms Audit.Arbitrary.separation_iff
 #print axioms Audit.Arbitrary.point_admits
 #print axioms Audit.Arbitrary.canonical_admits
+
+-- Audit/Arbitrary/Sharpness.lean
+#print axioms Audit.Arbitrary.Sharpness.classical_at_B
+#print axioms Audit.Arbitrary.Sharpness.substitutes
+#print axioms Audit.Arbitrary.Sharpness.modal
+#print axioms Audit.Arbitrary.Sharpness.excludes_certification
+#print axioms Audit.Arbitrary.Sharpness.excludes_middle
+#print axioms Audit.Arbitrary.Sharpness.endpoint
+#print axioms Audit.Arbitrary.Sharpness.exceptional_spectra
+#print axioms Audit.Arbitrary.Sharpness.extension
+#print axioms Audit.Arbitrary.Sharpness.reindexes
+#print axioms Audit.Arbitrary.Sharpness.pins_iff
+#print axioms Audit.Arbitrary.Sharpness.exception_of_gap
+#print axioms Audit.Arbitrary.Sharpness.away_iff
+#print axioms Audit.Arbitrary.Sharpness.names_iff
 
 -- Audit/Arbitrary/Structural.lean
 #print axioms Audit.Arbitrary.Structural.anchor_stable

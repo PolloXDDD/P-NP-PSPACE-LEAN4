@@ -82,7 +82,17 @@ The exceptional pattern is **permissive only, absent, permissive only**. The [in
 
 For sufficiency, the [model construction](../Audit/Arbitrary/Structural.lean) adds a component for every permitted scenario. The lower component identifies the ordinary value with B, the upper component with A, and the middle component imposes neither identification. A certified component is bivalent. A permissive-only component transports every objection from B to A. These properties hold for arbitrary formulas after substitution. A separate component in which the three names agree witnesses nonexplosion and genuine modality.
 
-The two countermodel tests in `lower_test` and `upper_test` show that the construction admits no extra cases. When trying to admit 10, absence of the ordinary assertion of $q$ rules out the upper component, and absence of the assertion of $p$ at B rules out the lower component in the other test. Each surviving endpoint must be permissive only. If both are, interpolation already requires a middle reading. The construction and the obstruction together establish the exact count.
+The two countermodel tests in `lower_test` and `upper_test` show that the construction admits no extra cases. When trying to admit 10, absence of the ordinary assertion of $q$ rules out the upper component, and absence of the assertion of $p$ at B rules out the lower component in the other test. If there were no middle component, each surviving endpoint would have to be permissive only. If both are, interpolation already requires a middle reading. The construction and the obstruction together establish the exact count.
+
+## How much substitution is needed?
+
+The count of 13 also has an explanation that uses no modal syntax. Given a realizable row, **pinning at a name** replaces both signs of the first comparison everywhere by its two signs at that name. The second comparison stays untouched. The requirement is that the new row be realizable, possibly by a different designation. Pinning does not preserve the original truth table in general.
+
+[Pinning at A](../Audit/Arbitrary/Pinning.lean), together with reindexing, suffices for interpolation in an arbitrary language. In a 00 reading with no certified alternative, copy a glutted comparison to both letters and pin the first at A. The resulting row supports the six requirements of 10 and excludes both unwanted positive signs for the second comparison. A 11 reading with no certified alternative supplies the missing test against a positive first comparison at B. If its glut is at A, pin the first letter there and then swap. If its glut is ordinary, copying the letter alone suffices. Intersecting these rows works regardless of hidden formulas.
+
+[The sharpness theorem](../Audit/Arbitrary/Sharpness.lean) treats any requested set of names. With reindexing assumed, requiring pinning at A reduces the list to 13. Requiring it at B, at 0 or at both still allows all 14. The counterexample even permits substitutions built using the two letters, negation, conjunction, disjunction and the names B and 0. All formulas remain available as conclusions. Only the substitution instances are restricted.
+
+In that counterexample every objection from B reaches A. Either the ordinary value agrees with A or it agrees with B and the atoms at B are bivalent. The first component forces the ordinary space assertion when A supports it. The second cannot simultaneously support an ordinary NP assertion and its objection at B. Consequently neither component can supply the countermodel needed to admit 10. Both endpoints have explicit permissive witnesses, and the forced objection at A blocks full certification throughout.
 
 ## Verify
 

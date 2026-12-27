@@ -29,24 +29,33 @@ def pull (d : Designation.{u}) (σ : Comparison → Statement) : Designation.{u}
 
 variable {R : Logic} {d : Designation.{u}} {p q : Statement} {i : World}
 
-theorem pull_closed (hs : System R) (h : Closed (instanceOf R) d)
-    (σ : Comparison → Statement) : Closed (instanceOf R) (pull d σ) := by
+theorem pull_closed_of (h : Closed (instanceOf R) d) (σ : Comparison → Statement)
+    (hs : ∀ ⦃Γ p⦄, R Γ p → R (Γ.map (Formula.subst σ)) (p.subst σ)) :
+    Closed (instanceOf R) (pull d σ) := by
   refine ⟨fun p q hq => h.1 ⟨p.down.subst σ⟩ ⟨q.down.subst σ⟩ hq,?_⟩
   intro Γ p hp hg
   let f := fun q : ULift.{u} Statement => (⟨q.down.subst σ⟩ : ULift.{u} Statement)
   have k : (instanceOf R).derives (Γ.map f) (f p) := by
     change R ((Γ.map f).map ULift.down) (p.down.subst σ)
     simpa only [f,List.map_map,Function.comp_def] using
-      hs.substitution σ (Γ := Γ.map ULift.down) (p := p.down) hp
+      hs (Γ := Γ.map ULift.down) (p := p.down) hp
   apply h.2 k
   intro q hq
   obtain ⟨r,hr,rfl⟩ := List.mem_map.mp hq
   exact hg r hr
 
-theorem use_one (hs : System R) (h : Closed (instanceOf R) d)
+theorem pull_closed (hs : System R) (h : Closed (instanceOf R) d)
+    (σ : Comparison → Statement) : Closed (instanceOf R) (pull d σ) :=
+  pull_closed_of h σ (hs.substitution σ)
+
+theorem use_base (ext : ∀ ⦃Γ p⦄, Entails Γ p → R Γ p) (h : Closed (instanceOf R) d)
     (he : Entails [p] q) (hp : d ⟨p⟩) : d ⟨q⟩ := by
-  have k : (instanceOf.{u} R).derives [⟨p⟩] ⟨q⟩ := hs.extension he
+  have k : (instanceOf.{u} R).derives [⟨p⟩] ⟨q⟩ := ext he
   exact h.2 k (fun r hr => (List.mem_singleton.mp hr).symm ▸ hp)
+
+theorem use_one (hs : System R) (h : Closed (instanceOf R) d)
+    (he : Entails [p] q) (hp : d ⟨p⟩) : d ⟨q⟩ :=
+  use_base hs.extension h he hp
 
 theorem use_two (hs : System R) (h : Closed (instanceOf R) d)
     {r : Statement} (he : Entails [p,q] r) (hp : d ⟨p⟩) (hq : d ⟨q⟩) : d ⟨r⟩ := by

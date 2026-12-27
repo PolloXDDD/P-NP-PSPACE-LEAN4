@@ -24,6 +24,7 @@ LOGIC = [
     'Arbitrary.literal_equivalence', 'Arbitrary.representation_iff', 'Arbitrary.eliminate_hidden',
     'Arbitrary.separation_iff', 'Arbitrary.unrestricted_iff', 'Arbitrary.atomic_iff',
     'Arbitrary.interpolate', 'Arbitrary.structural_iff', 'Arbitrary.Patterns.counts',
+    'Arbitrary.pin_interpolation', 'Arbitrary.Sharpness.names_iff',
     'Reduction.Inbox.explicit_derivation', 'Reduction.Inbox.no_explosion_after_delivery',
     'Reduction.Inbox.optimal', 'Reduction.Inbox.exact_joint',
     'Reduction.Equivalence.independent_readings', 'Reduction.Equivalence.return_objection',

@@ -192,3 +192,8 @@ open Audit
 #check Arbitrary.Patterns.pattern_complete
 #check Arbitrary.Patterns.counts
 #check Arbitrary.Patterns.unique_exception
+#check Arbitrary.pin_interpolation
+#check Arbitrary.pinned_iff
+#check Arbitrary.Sharpness.pins_iff
+#check Arbitrary.Sharpness.away_iff
+#check Arbitrary.Sharpness.names_iff

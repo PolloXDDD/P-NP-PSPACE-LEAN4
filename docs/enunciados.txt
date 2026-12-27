@@ -794,3 +794,29 @@ Audit.Arbitrary.Patterns.counts :
           Arbitrary.Patterns.structural.Nodup ∧ Arbitrary.Patterns.structural.length = 13
 Audit.Arbitrary.Patterns.unique_exception (p : Arbitrary.Patterns.Pattern) :
   p ∈ Arbitrary.Patterns.atomic ∧ ¬p ∈ Arbitrary.Patterns.structural ↔ p = Arbitrary.Patterns.exceptional
+Audit.Arbitrary.pin_interpolation.{u} {L : Type u} {S : Arbitrary.Language L} (hr : Arbitrary.Reindexes S)
+  (hp : Arbitrary.Pins S Modal.World.A) (h₀ : Arbitrary.Admits S Arbitrary.Scenario.neither.table Arbitrary.permissive)
+  (h₁ : Arbitrary.Admits S Arbitrary.Scenario.both.table Arbitrary.permissive)
+  (k₀ : ¬Arbitrary.Admits S Arbitrary.Scenario.neither.table Arbitrary.strict)
+  (k₁ : ¬Arbitrary.Admits S Arbitrary.Scenario.both.table Arbitrary.strict) :
+  Arbitrary.Admits S Arbitrary.Scenario.npOnly.table Arbitrary.permissive
+Audit.Arbitrary.pinned_iff.{u} (W C : Arbitrary.Spectrum) :
+  (∃ L S,
+      Arbitrary.NonExplosive S ∧ Arbitrary.Reindexes S ∧ Arbitrary.Pins S Modal.World.A ∧ Arbitrary.HasSpectra S W C) ↔
+    Arbitrary.StructuralConditions W C
+Audit.Arbitrary.Sharpness.pins_iff.{u} (j : Modal.World) :
+  Arbitrary.Pins (Arbitrary.instanceOf Arbitrary.Sharpness.exampleLogic) j ↔ j ≠ Modal.World.A
+Audit.Arbitrary.Sharpness.away_iff.{u} (W C : Arbitrary.Spectrum) :
+  (∃ R,
+      Modal.Tarski R ∧
+        (∀ ⦃Γ : List (Modal.Formula Argument.Comparison)⦄ ⦃p : Modal.Formula Argument.Comparison⦄,
+            Modal.Entails Γ p → R Γ p) ∧
+          Arbitrary.Sharpness.Substitutes R ∧
+            Modal.Paraconsistent R ∧
+              Modal.DistinguishesPossibility R ∧ Arbitrary.HasSpectra (Arbitrary.instanceOf R) W C) ↔
+    Arbitrary.AtomicConditions W C
+Audit.Arbitrary.Sharpness.names_iff.{u} (J : Modal.World → Prop) (W C : Arbitrary.Spectrum) :
+  (∃ L S,
+      Arbitrary.NonExplosive S ∧
+        Arbitrary.Reindexes S ∧ (∀ (i : Modal.World), J i → Arbitrary.Pins S i) ∧ Arbitrary.HasSpectra S W C) ↔
+    Arbitrary.AtomicConditions W C ∧ (J Modal.World.A → Arbitrary.StructuralConditions W C)
