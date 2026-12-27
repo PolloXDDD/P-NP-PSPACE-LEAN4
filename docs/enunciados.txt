@@ -1080,3 +1080,41 @@ Audit.Arbitrary.Refinement.letter_fixed.{u} :
 Audit.Arbitrary.Refinement.letter_adaptive.{u} (n : Nat) :
   (Arbitrary.Refinement.Identifies n Arbitrary.Refinement.letterClass ↔ 6 ≤ n) ∧
     (Arbitrary.Refinement.Identifies n Arbitrary.Refinement.letterQuiet ↔ 6 ≤ n)
+Audit.Arbitrary.Refinement.interpolates.{u} {R : Existence.Logic} (hs : Modal.System R) :
+  Arbitrary.Refinement.Interpolates (Arbitrary.Refinement.plan (Arbitrary.instanceOf R))
+Audit.Arbitrary.Refinement.splits.{u} {R : Existence.Logic} (hs : Modal.System R) :
+  Arbitrary.Refinement.Splits (Arbitrary.Refinement.plan (Arbitrary.instanceOf R))
+Audit.Arbitrary.Refinement.joins.{u} {R : Existence.Logic} (hs : Modal.System R) :
+  Arbitrary.Refinement.Joins (Arbitrary.Refinement.plan (Arbitrary.instanceOf R))
+Audit.Arbitrary.Refinement.modal_necessary.{u} {R : Existence.Logic} (hs : Modal.System R) :
+  Arbitrary.Refinement.ModalPlan (Arbitrary.Refinement.plan (Arbitrary.instanceOf R))
+Audit.Arbitrary.Refinement.logic_system (x : Arbitrary.Refinement.Plan) :
+  Modal.System (Arbitrary.Refinement.logic x) ∧ Modal.DistinguishesPossibility (Arbitrary.Refinement.logic x)
+Audit.Arbitrary.Refinement.model_plan.{u} {x : Arbitrary.Refinement.Plan} (hx : x.Normal)
+  (hd : Arbitrary.Refinement.Adequate x) :
+  Arbitrary.Refinement.plan (Arbitrary.instanceOf (Arbitrary.Refinement.logic x)) = x
+Audit.Arbitrary.Refinement.modal_certificate :
+  Arbitrary.Refinement.modalCodes.length = 23 ∧
+    Arbitrary.Refinement.modalCodes.all Arbitrary.Refinement.adequateCheck = true
+Audit.Arbitrary.Refinement.modal_exact.{u} (x : Arbitrary.Refinement.Plan) :
+  (∃ R, Modal.System R ∧ Modal.DistinguishesPossibility R ∧ Arbitrary.Refinement.plan (Arbitrary.instanceOf R) = x) ↔
+    Arbitrary.Refinement.ModalPlan x
+Audit.Arbitrary.Refinement.modal_membership.{u} (b : Arbitrary.Refinement.Code) :
+  b ∈ Arbitrary.Refinement.modalCodes ↔
+    ∃ R,
+      Modal.System R ∧
+        Modal.DistinguishesPossibility R ∧ Arbitrary.Probes.ask (Arbitrary.instanceOf R) = b.decode.accepts
+Audit.Arbitrary.Refinement.modal_distinct : Arbitrary.Refinement.modalCodes.Nodup
+Audit.Arbitrary.Refinement.independent :
+  (∃ b,
+      Arbitrary.Refinement.Atomic b.decode ∧
+        ¬Arbitrary.Refinement.Interpolates b.decode ∧
+          Arbitrary.Refinement.Splits b.decode ∧ Arbitrary.Refinement.Joins b.decode) ∧
+    (∃ b,
+        Arbitrary.Refinement.Atomic b.decode ∧
+          Arbitrary.Refinement.Interpolates b.decode ∧
+            ¬Arbitrary.Refinement.Splits b.decode ∧ Arbitrary.Refinement.Joins b.decode) ∧
+      ∃ b,
+        Arbitrary.Refinement.Atomic b.decode ∧
+          Arbitrary.Refinement.Interpolates b.decode ∧
+            Arbitrary.Refinement.Splits b.decode ∧ ¬Arbitrary.Refinement.Joins b.decode

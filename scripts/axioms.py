@@ -74,7 +74,8 @@ def addendum(rec):
 REFINEMENTS = ['Probes', 'PolicyMap', 'Realizers', 'Regularity',
                'Codes', 'Filters', 'Counts',
                'Questions', 'Lower', 'Search',
-               'Panel', 'Letters']
+               'Panel', 'Letters',
+               'ModalLimits', 'ModalModels', 'ModalClassification']
 
 
 def report_order(rec):

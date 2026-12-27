@@ -1,6 +1,6 @@
 # Índice de teoremas
 
-Cada uno de los 1958 nombres enlaza con su declaración. Las columnas siguientes llevan al tipo con sus dependencias y al informe de axiomas.
+Cada uno de los 1989 nombres enlaza con su declaración. Las columnas siguientes llevan al tipo con sus dependencias y al informe de axiomas.
 
 Las primeras entradas corresponden a los enunciados con `theorem` o `lemma`. Las [declaraciones complementarias](firmas/Complementos.md) incluyen las proyecciones de prueba y los resultados locales que Lean registra con ubicación propia.
 
@@ -2845,3 +2845,49 @@ Las primeras entradas corresponden a los enunciados con `theorem` o `lemma`. Las
 | [`Audit.Arbitrary.Refinement.letter_certificate`](../Audit/Arbitrary/Refinement/Letters.lean#L71) | [Signature](firmas/Refinement.md#auditarbitraryrefinementletter_certificate) | [∅](axiomas.txt#L1956) |
 | [`Audit.Arbitrary.Refinement.letter_fixed`](../Audit/Arbitrary/Refinement/Letters.lean#L75) | [Signature](firmas/Refinement.md#auditarbitraryrefinementletter_fixed) | [P C Q](axiomas.txt#L1957) |
 | [`Audit.Arbitrary.Refinement.letter_adaptive`](../Audit/Arbitrary/Refinement/Letters.lean#L81) | [Signature](firmas/Refinement.md#auditarbitraryrefinementletter_adaptive) | [P C Q](axiomas.txt#L1958) |
+
+## [Audit/Arbitrary/Refinement/ModalLimits.lean](../Audit/Arbitrary/Refinement/ModalLimits.lean)
+
+| Theorem | Scope | Axioms |
+| --- | --- | --- |
+| [`Audit.Arbitrary.Refinement.omission`](../Audit/Arbitrary/Refinement/ModalLimits.lean#L33) | [Signature](firmas/Refinement.md#auditarbitraryrefinementomission) | [P C Q](axiomas.txt#L1959) |
+| [`Audit.Arbitrary.Refinement.interpolates`](../Audit/Arbitrary/Refinement/ModalLimits.lean#L40) | [Signature](firmas/Refinement.md#auditarbitraryrefinementinterpolates) | [P C Q](axiomas.txt#L1960) |
+| [`Audit.Arbitrary.Refinement.splits`](../Audit/Arbitrary/Refinement/ModalLimits.lean#L49) | [Signature](firmas/Refinement.md#auditarbitraryrefinementsplits) | [P C Q](axiomas.txt#L1961) |
+| [`Audit.Arbitrary.Refinement.joins`](../Audit/Arbitrary/Refinement/ModalLimits.lean#L92) | [Signature](firmas/Refinement.md#auditarbitraryrefinementjoins) | [P C Q](axiomas.txt#L1962) |
+| [`Audit.Arbitrary.Refinement.modal_necessary`](../Audit/Arbitrary/Refinement/ModalLimits.lean#L126) | [Signature](firmas/Refinement.md#auditarbitraryrefinementmodal_necessary) | [P C Q](axiomas.txt#L1963) |
+
+## [Audit/Arbitrary/Refinement/ModalModels.lean](../Audit/Arbitrary/Refinement/ModalModels.lean)
+
+| Theorem | Scope | Axioms |
+| --- | --- | --- |
+| [`Audit.Arbitrary.Refinement.family_stable`](../Audit/Arbitrary/Refinement/ModalModels.lean#L49) | [Signature](firmas/Refinement.md#auditarbitraryrefinementfamily_stable) | [P C Q](axiomas.txt#L1964) |
+| [`Audit.Arbitrary.Refinement.logic_system`](../Audit/Arbitrary/Refinement/ModalModels.lean#L55) | [Signature](firmas/Refinement.md#auditarbitraryrefinementlogic_system) | [P C Q](axiomas.txt#L1965) |
+| [`Audit.Arbitrary.Refinement.witness_component`](../Audit/Arbitrary/Refinement/ModalModels.lean#L61) | [Signature](firmas/Refinement.md#auditarbitraryrefinementwitness_component) | [∅](axiomas.txt#L1966) |
+| [`Audit.Arbitrary.Refinement.witness_covers`](../Audit/Arbitrary/Refinement/ModalModels.lean#L66) | [Signature](firmas/Refinement.md#auditarbitraryrefinementwitness_covers) | [∅](axiomas.txt#L1967) |
+| [`Audit.Arbitrary.Refinement.witness_admits`](../Audit/Arbitrary/Refinement/ModalModels.lean#L72) | [Signature](firmas/Refinement.md#auditarbitraryrefinementwitness_admits) | [P C Q](axiomas.txt#L1968) |
+| [`Audit.Arbitrary.Refinement.candidate_of_cover`](../Audit/Arbitrary/Refinement/ModalModels.lean#L81) | [Signature](firmas/Refinement.md#auditarbitraryrefinementcandidate_of_cover) | [P C Q](axiomas.txt#L1969) |
+| [`Audit.Arbitrary.Refinement.forced_pos`](../Audit/Arbitrary/Refinement/ModalModels.lean#L89) | [Signature](firmas/Refinement.md#auditarbitraryrefinementforced_pos) | [P C Q](axiomas.txt#L1970) |
+| [`Audit.Arbitrary.Refinement.forced_neg`](../Audit/Arbitrary/Refinement/ModalModels.lean#L96) | [Signature](firmas/Refinement.md#auditarbitraryrefinementforced_neg) | [P C Q](axiomas.txt#L1971) |
+| [`Audit.Arbitrary.Refinement.model_plan`](../Audit/Arbitrary/Refinement/ModalModels.lean#L105) | [Signature](firmas/Refinement.md#auditarbitraryrefinementmodel_plan) | [P C Q](axiomas.txt#L1972) |
+
+## [Audit/Arbitrary/Refinement/ModalClassification.lean](../Audit/Arbitrary/Refinement/ModalClassification.lean)
+
+| Theorem | Scope | Axioms |
+| --- | --- | --- |
+| [`Audit.Arbitrary.Refinement.some_name`](../Audit/Arbitrary/Refinement/ModalClassification.lean#L19) | [Signature](firmas/Refinement.md#auditarbitraryrefinementsome_name) | [P](axiomas.txt#L1973) |
+| [`Audit.Arbitrary.Refinement.some_letter`](../Audit/Arbitrary/Refinement/ModalClassification.lean#L33) | [Signature](firmas/Refinement.md#auditarbitraryrefinementsome_letter) | [P](axiomas.txt#L1974) |
+| [`Audit.Arbitrary.Refinement.minus`](../Audit/Arbitrary/Refinement/ModalClassification.lean#L45) | [Signature](firmas/Refinement.md#auditarbitraryrefinementminus) | [∅](axiomas.txt#L1975) |
+| [`Audit.Arbitrary.Refinement.matches_bit`](../Audit/Arbitrary/Refinement/ModalClassification.lean#L47) | [Signature](firmas/Refinement.md#auditarbitraryrefinementmatches_bit) | [P](axiomas.txt#L1976) |
+| [`Audit.Arbitrary.Refinement.table_bit`](../Audit/Arbitrary/Refinement/ModalClassification.lean#L55) | [Signature](firmas/Refinement.md#auditarbitraryrefinementtable_bit) | [P](axiomas.txt#L1977) |
+| [`Audit.Arbitrary.Refinement.clean_spec`](../Audit/Arbitrary/Refinement/ModalClassification.lean#L84) | [Signature](firmas/Refinement.md#auditarbitraryrefinementclean_spec) | [P Q](axiomas.txt#L1978) |
+| [`Audit.Arbitrary.Refinement.edge_spec`](../Audit/Arbitrary/Refinement/ModalClassification.lean#L88) | [Signature](firmas/Refinement.md#auditarbitraryrefinementedge_spec) | [P Q](axiomas.txt#L1979) |
+| [`Audit.Arbitrary.Refinement.candidate_spec`](../Audit/Arbitrary/Refinement/ModalClassification.lean#L93) | [Signature](firmas/Refinement.md#auditarbitraryrefinementcandidate_spec) | [P Q](axiomas.txt#L1980) |
+| [`Audit.Arbitrary.Refinement.forced_spec`](../Audit/Arbitrary/Refinement/ModalClassification.lean#L98) | [Signature](firmas/Refinement.md#auditarbitraryrefinementforced_spec) | [P Q](axiomas.txt#L1981) |
+| [`Audit.Arbitrary.Refinement.adequate_spec`](../Audit/Arbitrary/Refinement/ModalClassification.lean#L104) | [Signature](firmas/Refinement.md#auditarbitraryrefinementadequate_spec) | [P Q](axiomas.txt#L1982) |
+| [`Audit.Arbitrary.Refinement.in_modal`](../Audit/Arbitrary/Refinement/ModalClassification.lean#L118) | [Signature](firmas/Refinement.md#auditarbitraryrefinementin_modal) | [P C Q](axiomas.txt#L1983) |
+| [`Audit.Arbitrary.Refinement.modal_certificate`](../Audit/Arbitrary/Refinement/ModalClassification.lean#L125) | [Signature](firmas/Refinement.md#auditarbitraryrefinementmodal_certificate) | [∅](axiomas.txt#L1984) |
+| [`Audit.Arbitrary.Refinement.modal_adequate`](../Audit/Arbitrary/Refinement/ModalClassification.lean#L128) | [Signature](firmas/Refinement.md#auditarbitraryrefinementmodal_adequate) | [P C Q](axiomas.txt#L1985) |
+| [`Audit.Arbitrary.Refinement.modal_exact`](../Audit/Arbitrary/Refinement/ModalClassification.lean#L134) | [Signature](firmas/Refinement.md#auditarbitraryrefinementmodal_exact) | [P C Q](axiomas.txt#L1986) |
+| [`Audit.Arbitrary.Refinement.modal_membership`](../Audit/Arbitrary/Refinement/ModalClassification.lean#L143) | [Signature](firmas/Refinement.md#auditarbitraryrefinementmodal_membership) | [P C Q](axiomas.txt#L1987) |
+| [`Audit.Arbitrary.Refinement.modal_distinct`](../Audit/Arbitrary/Refinement/ModalClassification.lean#L151) | [Signature](firmas/Refinement.md#auditarbitraryrefinementmodal_distinct) | [P Q](axiomas.txt#L1988) |
+| [`Audit.Arbitrary.Refinement.independent`](../Audit/Arbitrary/Refinement/ModalClassification.lean#L156) | [Signature](firmas/Refinement.md#auditarbitraryrefinementindependent) | [P C Q](axiomas.txt#L1989) |

@@ -121,6 +121,24 @@ The two comparisons may be interchanged or identified. These symmetries reduce t
 
 The [general certificate lemmas](../Audit/Arbitrary/Refinement/Panel.lean) check a proposed list of tests and a proposed list of pairs independently. A pair counts toward the lower bound only if both members are realizable, are different and cannot be distinguished by the same question as another listed pair.
 
+## The full modal classification
+
+[`modal_exact`](../Audit/Arbitrary/Refinement/ModalClassification.lean) proves an equivalence for a complete response map, with no restriction to a preselected list of logics. Start with the letter-map conditions above. Exactly three further implications characterize the maps of full modal systems with genuine possibility. The implications are necessary for every system satisfying the repository's `System` predicate, even without the additional requirement on possibility.
+
+1. **Interpolation.** If 00 and 11 are live and neither permits certification at $(A,p)$, then 10 is live. This uses the existing [interpolation theorem](../Audit/Arbitrary/Interpolation.lean).
+2. **Splitting a clash.** If 11 permits certification at $(0,p)$ but not at $(A,p)$, then 10 permits certification at $(0,p)$. Retain $p$ and replace $q$ by $p\land\neg p$. At A both signs of $p$ are required. At 0 the objection to $p$ is absent, so the clash lacks positive support there. The ordinary $p$ objection remains absent after substitution.
+3. **Joining the two letters.** If 10 permits certification at $(A,q)$, it also permits certification at $(A,p)$. Replace $p$ by $p\lor q$, retaining $q$. An objection to the disjunction at A would give an objection to $q$ there. At B the two objections supply the objection to the disjunction. This changed designation may assert the disjunction at B. Covering the six requirements already bounds the least reading of the live scenario, so this extra assertion causes no problem.
+
+The [necessity proofs](../Audit/Arbitrary/Refinement/ModalLimits.lean) use neither a disjunction property nor a single-point assumption. [`independent`](../Audit/Arbitrary/Refinement/ModalClassification.lean) exhibits a response map for each implication that satisfies the other two and the letter-map conditions but violates the specified implication.
+
+### Why the three implications suffice
+
+For a live scenario put its least row on a three-world universal frame. Draw $i\to j$ if both signs of each letter at $i$ are included among its signs at $j$. Equivalently, positive truth travels forward and permission to certify travels backward. Retain the entire family of models respecting these arrows. If the least row has no gluts, also retain bivalence. These restrictions are stable under substitution of arbitrary modal formulas. A shared component with equal named values guarantees nonexplosion and genuine possibility, even when no scenario is live.
+
+The [model theorem](../Audit/Arbitrary/Refinement/ModalModels.lean) checks two possible errors. An unavailable scenario must force some false assertion in every component able to cover its requirements. In a live scenario a forbidden certification must force the corresponding objection in every such component. For each forced sign the source of the sign may depend on the component. The designated three-world model supplies a witness for all permitted policies of its own scenario.
+
+[`modal_certificate`](../Audit/Arbitrary/Refinement/ModalClassification.lean) checks those conditions for all surviving codes by kernel reduction. **Exactly 23** of the 34 letter-map response maps survive. This counts maps of individual certification answers. The [earlier count of 13](Arbitrary.md) records just permissive and fully certified readings.
+
 ## Verification
 
 Run `lake build` and `bash scripts/verify.sh` with the pinned Lean toolchain. The [theorem index](Indice.md) links the declarations to their types and individual [axiom reports](axiomas.txt). The checks in [`scope.py`](../scripts/scope.py) reject a dependency of the logical bounds on the machine definitions.

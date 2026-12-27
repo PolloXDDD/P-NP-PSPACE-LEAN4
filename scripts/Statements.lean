@@ -282,3 +282,15 @@ open Audit
 #check Arbitrary.Refinement.letter_certificate
 #check Arbitrary.Refinement.letter_fixed
 #check Arbitrary.Refinement.letter_adaptive
+
+#check Arbitrary.Refinement.interpolates
+#check Arbitrary.Refinement.splits
+#check Arbitrary.Refinement.joins
+#check Arbitrary.Refinement.modal_necessary
+#check Arbitrary.Refinement.logic_system
+#check Arbitrary.Refinement.model_plan
+#check Arbitrary.Refinement.modal_certificate
+#check Arbitrary.Refinement.modal_exact
+#check Arbitrary.Refinement.modal_membership
+#check Arbitrary.Refinement.modal_distinct
+#check Arbitrary.Refinement.independent

@@ -2313,3 +2313,40 @@ import Audit
 #print axioms Audit.Arbitrary.Refinement.letter_certificate
 #print axioms Audit.Arbitrary.Refinement.letter_fixed
 #print axioms Audit.Arbitrary.Refinement.letter_adaptive
+
+-- Audit/Arbitrary/Refinement/ModalLimits.lean
+#print axioms Audit.Arbitrary.Refinement.omission
+#print axioms Audit.Arbitrary.Refinement.interpolates
+#print axioms Audit.Arbitrary.Refinement.splits
+#print axioms Audit.Arbitrary.Refinement.joins
+#print axioms Audit.Arbitrary.Refinement.modal_necessary
+
+-- Audit/Arbitrary/Refinement/ModalModels.lean
+#print axioms Audit.Arbitrary.Refinement.family_stable
+#print axioms Audit.Arbitrary.Refinement.logic_system
+#print axioms Audit.Arbitrary.Refinement.witness_component
+#print axioms Audit.Arbitrary.Refinement.witness_covers
+#print axioms Audit.Arbitrary.Refinement.witness_admits
+#print axioms Audit.Arbitrary.Refinement.candidate_of_cover
+#print axioms Audit.Arbitrary.Refinement.forced_pos
+#print axioms Audit.Arbitrary.Refinement.forced_neg
+#print axioms Audit.Arbitrary.Refinement.model_plan
+
+-- Audit/Arbitrary/Refinement/ModalClassification.lean
+#print axioms Audit.Arbitrary.Refinement.some_name
+#print axioms Audit.Arbitrary.Refinement.some_letter
+#print axioms Audit.Arbitrary.Refinement.minus
+#print axioms Audit.Arbitrary.Refinement.matches_bit
+#print axioms Audit.Arbitrary.Refinement.table_bit
+#print axioms Audit.Arbitrary.Refinement.clean_spec
+#print axioms Audit.Arbitrary.Refinement.edge_spec
+#print axioms Audit.Arbitrary.Refinement.candidate_spec
+#print axioms Audit.Arbitrary.Refinement.forced_spec
+#print axioms Audit.Arbitrary.Refinement.adequate_spec
+#print axioms Audit.Arbitrary.Refinement.in_modal
+#print axioms Audit.Arbitrary.Refinement.modal_certificate
+#print axioms Audit.Arbitrary.Refinement.modal_adequate
+#print axioms Audit.Arbitrary.Refinement.modal_exact
+#print axioms Audit.Arbitrary.Refinement.modal_membership
+#print axioms Audit.Arbitrary.Refinement.modal_distinct
+#print axioms Audit.Arbitrary.Refinement.independent
