@@ -91,6 +91,8 @@ How can a single system interpret the three possible ordinary cases? Lean proves
 
 [Signed conservativity](Audit/Arbitrary/Calculi.lean) proves that Reports and Inbox agree on all inferences between named signs. They differ on a disjunction. If a feasible Inbox policy requires even one objection at A to certify falsity, [exactly two models](Audit/Arbitrary/Disjunction.lean) are needed to realize the reading by intersecting point designations.
 
+The [joint realization theorem](Audit/Arbitrary/Realization.lean) also fixes which of the two conclusions the same modal system derives. A [preservation result](Audit/Arbitrary/Silence.lean) removes both derivations while preserving the existence of readings for every opposed table and certification policy.
+
 [Research note](docs/Arbitrary.md) · [All 27 patterns](docs/Patterns.md) · [Statements and proof dependencies](docs/firmas/Arbitrary.md)
 
 ## What remains open

@@ -2,9 +2,9 @@
 
 [Índice](Indice.md) · [Auditoría](Auditoria.md) · [Derivación](Derivacion.md) · [Verificación](Verificacion.md)
 
-Lean extrajo 1773 firmas y examinó 6283 declaraciones locales. En 1029 firmas no hay argumentos externos de tipo proposición. Un teorema sin argumentos puede expresar una equivalencia o contener condiciones dentro de una conjunción. Su alcance lo determina el tipo completo.
+Lean extrajo 1805 firmas y examinó 6331 declaraciones locales. En 1038 firmas no hay argumentos externos de tipo proposición. Un teorema sin argumentos puede expresar una equivalencia o contener condiciones dentro de una conjunción. Su alcance lo determina el tipo completo.
 
-El inventario incluye 1752 enunciados declarados con `theorem` o `lemma`, 20 proyecciones de campos de prueba y el [resultado local de `unary_change`](firmas/Complementos.md#auditreductionunary_changezero_unary_false). Lean identifica las declaraciones por sus ubicaciones propias, antes de leer las consultas. Las otras 2235 constantes de teorema carecen de ubicación propia. Se revisan junto con las definiciones en el control global de axiomas.
+El inventario incluye 1784 enunciados declarados con `theorem` o `lemma`, 20 proyecciones de campos de prueba y el [resultado local de `unary_change`](firmas/Complementos.md#auditreductionunary_changezero_unary_false). Lean identifica las declaraciones por sus ubicaciones propias, antes de leer las consultas. Las otras 2237 constantes de teorema carecen de ubicación propia. Se revisan junto con las definiciones en el control global de axiomas.
 
 ## Cómo leer las fichas
 
@@ -64,6 +64,10 @@ La columna **fórmulas** detecta `Audit.Modal.Formula`. **Pᴼ** detecta `Audit.
 | [`Arbitrary.Disjunction.exactly_two_iff`](firmas/Arbitrary.md#auditarbitrarydisjunctionexactly_two_iff) | 1 | 87 | Sí | — | — | — |
 | [`Arbitrary.Requests.possible_iff`](firmas/Arbitrary.md#auditarbitraryrequestspossible_iff) | 1 | 34 | Sí | — | — | — |
 | [`Arbitrary.Requests.modal_iff`](firmas/Arbitrary.md#auditarbitraryrequestsmodal_iff) | 1 | 39 | Sí | — | — | — |
+| [`Arbitrary.Outputs.lower_iff`](firmas/Arbitrary.md#auditarbitraryoutputslower_iff) | 2 | 20 | Sí | — | — | — |
+| [`Arbitrary.Outputs.upper_iff`](firmas/Arbitrary.md#auditarbitraryoutputsupper_iff) | 2 | 23 | Sí | — | — | — |
+| [`Arbitrary.Outputs.silence_iff`](firmas/Arbitrary.md#auditarbitraryoutputssilence_iff) | 2 | 34 | Sí | — | — | — |
+| [`Arbitrary.Outputs.exact_modal_iff`](firmas/Arbitrary.md#auditarbitraryoutputsexact_modal_iff) | 0 | 139 | Sí | — | — | — |
 | [`Reduction.Inbox.explicit_derivation`](firmas/Reduction.md#auditreductioninboxexplicit_derivation) | 0 | 52 | Sí | — | — | — |
 | [`Reduction.Inbox.no_explosion_after_delivery`](firmas/Reduction.md#auditreductioninboxno_explosion_after_delivery) | 0 | 56 | Sí | — | — | — |
 | [`Reduction.Inbox.optimal`](firmas/Reduction.md#auditreductioninboxoptimal) | 0 | 2 | Sí | — | — | — |
@@ -118,7 +122,7 @@ La columna **fórmulas** detecta `Audit.Modal.Formula`. **Pᴼ** detecta `Audit.
 
 ## Todas las firmas por carpeta de código
 
-- [Arbitrary](firmas/Arbitrary.md) · 241
+- [Arbitrary](firmas/Arbitrary.md) · 273
 - [Compiler](firmas/Compiler.md) · 169
 - [Complementos](firmas/Complementos.md) · 21
 - [Cook](firmas/Cook.md) · 53

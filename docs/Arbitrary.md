@@ -60,7 +60,7 @@ For a fixed system write $W$ for the set of tables admitting a permissive readin
 
 ### Why single-model tests can fail
 
-For a regular modal system test each forbidden sign against the same six required signs. The list includes a sign for the space comparison at B and both ordinary signs selected by the hypothetical table, in addition to the article's three premises. This is a test of the interpretation, not a new derivation from the article.
+For a regular modal system test each forbidden sign against the same six required signs. The list includes a sign for the space comparison at B and both ordinary signs selected by the hypothetical table, in addition to the article's three premises. The extra premises test the interpretation. Derivability from the article uses only the original three premises.
 
 For semantic consequence, [the separation theorem](../Audit/Arbitrary/Separation.lean) says that each forbidden sign must be absent from **some** model supporting all six requirements. The separating model may vary with the sign. Intersecting designations can preserve all requirements and eliminate all forbidden signs even when no single model does.
 
@@ -141,6 +141,25 @@ Return to the **three premises of the article**. Write $G$ for the ordinary conj
 Each of the four rows has a fixed witness calculus chosen before the table and policy. `selective_outputs` and `uniform_outputs` prove that its unrequested outputs are underivable. The witness for the last column is genuinely modal. Thus the conditions also suffice if one insists that *exactly* the requested outputs be derivable. Different rows may require different systems.
 
 The change in the objection column has a direct explanation. Replace both letters by the space comparison. The resulting three premises must be designated, because both comparisons are true at A and both are false at B. A derivation of the NP objection therefore forces the space objection into the reading. It need not derive that space objection from the original three premises. Certifying only the ordinary space objection gives an instructive example. The bare question about deriving $H$ always has a witness, whereas the reindexing question is equivalent to $P \ne PSPACE$.
+
+## What if the system and both derivability answers are fixed together?
+
+A pair of spectra describes readings in three hypothetical cases. Record two more bits for the **same** system, indicating exactly which of $G,H$ it derives from the article's premises. A false bit means there is no such derivation. It says nothing about deriving the negation of the formula.
+
+Two [restrictions](../Audit/Arbitrary/Outputs.lean) apply in every language. If the system derives $G$, only 11 can admit even a permissive reading. If it derives $H$, only 00 can admit a certified reading. Both follow by closing a reading of the six required signs under the three-premise derivation.
+
+Under full substitution two additional implications are necessary.
+
+* **Only $H$ follows.** A permissive reading of 00 must exist. In the consequences of the article take $r=p\land q$. At A it is asserted and at B it is opposed. Substituting $r$ for both letters in the negative rule gives an ordinary objection to $r$. The ordinary assertion of $r$ would give $G$. If B also asserted $r$, apply the negative rule to $r\lor\neg r$. Its ordinary objection would imply ordinary support for $r$, again giving $G$. Thus substituting $r$ for both letters in the consequence set gives exactly the required positive signs for 00.
+* **Only $G$ follows.** If 11 has a permissive reading, it has a certified one. Use $p$ for both letters. Any objection to $p$ at A would let us apply the positive rule to $p\land\neg p$, deriving the excluded $H$. An assertion of $p$ at B would already contradict the permissive reading. In fact, given $G$, a certified 11 reading exists exactly when neither $H$ nor that B assertion follows.
+
+[The converse](../Audit/Arbitrary/Realization.lean) realizes every combination satisfying these conditions and the 13-pattern test. Intersect the earlier model family with the models transporting the requested signs. A permissive-only witness can carry extra objections at its true ordinary entries. A certified witness stays bivalent. The two implications above ensure the excluded derivation really fails whenever exactly one is requested and the relevant endpoint is available. For $G$ alone with no readings, sending A's support to every name also forces an assertion at B. A concrete model still refutes derivability of $H$.
+
+### Removing both derivations
+
+There is a more general [preservation theorem](../Audit/Arbitrary/Silence.lean). Start with **any** full modal system, even one given without a model class. Keep only its sequents valid in every model where ordinary support is absent on both sides whenever A asserts and B opposes the same formula. This restriction preserves the system axioms and preserves genuine modality if present.
+
+A three-world model with A positive, B negative and an ordinary gap on both letters satisfies the article's premises but neither output. It belongs to the added class because atomic consistency extends to all formulas, and ordinary information is included in both source values. No model in that class can satisfy the six required signs of an opposed table. Thus the restriction leaves **all readings of every opposed table under every policy** unchanged at the level of existence. The result even covers the fourth, unordered ordinary table. Knowing all those answers can still leave the original derivations undetermined.
 
 ## Verify
 

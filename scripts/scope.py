@@ -28,6 +28,8 @@ LOGIC = [
     'Arbitrary.Transport.literal_path', 'Arbitrary.Transport.literal_conservativity',
     'Arbitrary.Transport.disjunction_separates', 'Arbitrary.Disjunction.exactly_two_iff',
     'Arbitrary.Requests.possible_iff', 'Arbitrary.Requests.modal_iff',
+    'Arbitrary.Outputs.lower_iff', 'Arbitrary.Outputs.upper_iff', 'Arbitrary.Outputs.silence_iff',
+    'Arbitrary.Outputs.exact_modal_iff',
     'Reduction.Inbox.explicit_derivation', 'Reduction.Inbox.no_explosion_after_delivery',
     'Reduction.Inbox.optimal', 'Reduction.Inbox.exact_joint',
     'Reduction.Equivalence.independent_readings', 'Reduction.Equivalence.return_objection',

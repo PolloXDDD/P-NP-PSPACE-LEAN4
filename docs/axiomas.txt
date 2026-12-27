@@ -1627,6 +1627,18 @@
 'Audit.Arbitrary.Interpolation.forced_glut' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.HasSpectra.structural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Outputs.limits' depends on axioms: [propext]
+'Audit.Arbitrary.Outputs.constant_context' depends on axioms: [propext]
+'Audit.Arbitrary.Outputs.positive_rule' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Outputs.negative_rule' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Outputs.from_glut_B' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Outputs.from_glut_A' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Outputs.lower_of_negative_only' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Outputs.upper_of_positive_only' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Outputs.no_false_source' depends on axioms: [propext]
+'Audit.Arbitrary.Outputs.lower_iff' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Outputs.upper_iff' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Outputs.constraints' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.Patterns.nested' does not depend on any axioms
 'Audit.Arbitrary.Patterns.status_ext' depends on axioms: [propext]
 'Audit.Arbitrary.Patterns.pattern_ext' depends on axioms: [propext, Quot.sound]
@@ -1663,6 +1675,17 @@
 'Audit.Arbitrary.fixed_positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.fixed_negative_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.fixed_gap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Outputs.combined_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Outputs.combined_demands' does not depend on any axioms
+'Audit.Arbitrary.Outputs.restrict_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Outputs.joint_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Outputs.joint_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Outputs.combined_spectra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Outputs.broadcast_positive' does not depend on any axioms
+'Audit.Arbitrary.Outputs.broadcast_block' does not depend on any axioms
+'Audit.Arbitrary.Outputs.broadcast_negative_fails' does not depend on any axioms
+'Audit.Arbitrary.Outputs.broadcast_fits' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Outputs.exact_modal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.form_down' does not depend on any axioms
 'Audit.Arbitrary.signs_iff' does not depend on any axioms
 'Audit.Arbitrary.closed_point' depends on axioms: [propext, Quot.sound]
@@ -1737,6 +1760,15 @@
 'Audit.Arbitrary.Sharpness.exception_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.Sharpness.away_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.Sharpness.names_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Outputs.consistent_eval' does not depend on any axioms
+'Audit.Arbitrary.Outputs.quiet_stable' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Outputs.silent_quiet' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Outputs.quiet_never_covers' does not depend on any axioms
+'Audit.Arbitrary.Outputs.silence_system' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Outputs.silence_modal' does not depend on any axioms
+'Audit.Arbitrary.Outputs.silence_outputs' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Outputs.silence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Outputs.silence_spectra' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.Structural.anchor_stable' depends on axioms: [propext, Quot.sound]
 'Audit.Arbitrary.Structural.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.Structural.system' depends on axioms: [propext, Classical.choice, Quot.sound]

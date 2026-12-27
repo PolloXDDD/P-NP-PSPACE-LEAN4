@@ -1,6 +1,6 @@
 # Índice de teoremas
 
-Cada uno de los 1773 nombres enlaza con su declaración. Las columnas siguientes llevan al tipo con sus dependencias y al informe de axiomas.
+Cada uno de los 1805 nombres enlaza con su declaración. Las columnas siguientes llevan al tipo con sus dependencias y al informe de axiomas.
 
 Las primeras entradas corresponden a los enunciados con `theorem` o `lemma`. Las [declaraciones complementarias](firmas/Complementos.md) incluyen las proyecciones de prueba y los resultados locales que Lean registra con ubicación propia.
 
@@ -2382,196 +2382,243 @@ Las primeras entradas corresponden a los enunciados con `theorem` o `lemma`. Las
 | [`Audit.Arbitrary.interpolate`](../Audit/Arbitrary/Interpolation.lean#L203) | [Signature](firmas/Arbitrary.md#auditarbitraryinterpolate) | [P C Q](axiomas.txt#L1628) |
 | [`Audit.Arbitrary.HasSpectra.structural`](../Audit/Arbitrary/Interpolation.lean#L223) | [Signature](firmas/Arbitrary.md#auditarbitraryhasspectrastructural) | [P C Q](axiomas.txt#L1629) |
 
+## [Audit/Arbitrary/Outputs.lean](../Audit/Arbitrary/Outputs.lean)
+
+| Theorem | Scope | Axioms |
+| --- | --- | --- |
+| [`Audit.Arbitrary.Outputs.limits`](../Audit/Arbitrary/Outputs.lean#L25) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputslimits) | [P](axiomas.txt#L1630) |
+| [`Audit.Arbitrary.Outputs.constant_context`](../Audit/Arbitrary/Outputs.lean#L38) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputsconstant_context) | [P](axiomas.txt#L1631) |
+| [`Audit.Arbitrary.Outputs.positive_rule`](../Audit/Arbitrary/Outputs.lean#L44) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputspositive_rule) | [P Q](axiomas.txt#L1632) |
+| [`Audit.Arbitrary.Outputs.negative_rule`](../Audit/Arbitrary/Outputs.lean#L51) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputsnegative_rule) | [P Q](axiomas.txt#L1633) |
+| [`Audit.Arbitrary.Outputs.from_glut_B`](../Audit/Arbitrary/Outputs.lean#L60) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputsfrom_glut_b) | [P Q](axiomas.txt#L1634) |
+| [`Audit.Arbitrary.Outputs.from_glut_A`](../Audit/Arbitrary/Outputs.lean#L72) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputsfrom_glut_a) | [P Q](axiomas.txt#L1635) |
+| [`Audit.Arbitrary.Outputs.lower_of_negative_only`](../Audit/Arbitrary/Outputs.lean#L81) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputslower_of_negative_only) | [P Q](axiomas.txt#L1636) |
+| [`Audit.Arbitrary.Outputs.upper_of_positive_only`](../Audit/Arbitrary/Outputs.lean#L111) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputsupper_of_positive_only) | [P Q](axiomas.txt#L1637) |
+| [`Audit.Arbitrary.Outputs.no_false_source`](../Audit/Arbitrary/Outputs.lean#L140) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputsno_false_source) | [P](axiomas.txt#L1638) |
+| [`Audit.Arbitrary.Outputs.lower_iff`](../Audit/Arbitrary/Outputs.lean#L148) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputslower_iff) | [P Q](axiomas.txt#L1639) |
+| [`Audit.Arbitrary.Outputs.upper_iff`](../Audit/Arbitrary/Outputs.lean#L155) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputsupper_iff) | [P Q](axiomas.txt#L1640) |
+| [`Audit.Arbitrary.Outputs.constraints`](../Audit/Arbitrary/Outputs.lean#L166) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputsconstraints) | [P C Q](axiomas.txt#L1641) |
+
 ## [Audit/Arbitrary/Patterns.lean](../Audit/Arbitrary/Patterns.lean)
 
 | Theorem | Scope | Axioms |
 | --- | --- | --- |
-| [`Audit.Arbitrary.Patterns.nested`](../Audit/Arbitrary/Patterns.lean#L35) | [Signature](firmas/Arbitrary.md#auditarbitrarypatternsnested) | [∅](axiomas.txt#L1630) |
-| [`Audit.Arbitrary.Patterns.status_ext`](../Audit/Arbitrary/Patterns.lean#L38) | [Signature](firmas/Arbitrary.md#auditarbitrarypatternsstatus_ext) | [P](axiomas.txt#L1631) |
-| [`Audit.Arbitrary.Patterns.pattern_ext`](../Audit/Arbitrary/Patterns.lean#L43) | [Signature](firmas/Arbitrary.md#auditarbitrarypatternspattern_ext) | [P Q](axiomas.txt#L1632) |
-| [`Audit.Arbitrary.Patterns.pattern_complete`](../Audit/Arbitrary/Patterns.lean#L50) | [Signature](firmas/Arbitrary.md#auditarbitrarypatternspattern_complete) | [P C Q](axiomas.txt#L1633) |
-| [`Audit.Arbitrary.Patterns.complete`](../Audit/Arbitrary/Patterns.lean#L71) | [Signature](firmas/Arbitrary.md#auditarbitrarypatternscomplete) | [P Q](axiomas.txt#L1634) |
-| [`Audit.Arbitrary.Patterns.atomic_spec`](../Audit/Arbitrary/Patterns.lean#L88) | [Signature](firmas/Arbitrary.md#auditarbitrarypatternsatomic_spec) | [P Q](axiomas.txt#L1635) |
-| [`Audit.Arbitrary.Patterns.structural_spec`](../Audit/Arbitrary/Patterns.lean#L93) | [Signature](firmas/Arbitrary.md#auditarbitrarypatternsstructural_spec) | [P Q](axiomas.txt#L1636) |
-| [`Audit.Arbitrary.Patterns.arbitrary_iff`](../Audit/Arbitrary/Patterns.lean#L99) | [Signature](firmas/Arbitrary.md#auditarbitrarypatternsarbitrary_iff) | [P C Q](axiomas.txt#L1637) |
-| [`Audit.Arbitrary.Patterns.reindex_iff`](../Audit/Arbitrary/Patterns.lean#L103) | [Signature](firmas/Arbitrary.md#auditarbitrarypatternsreindex_iff) | [P C Q](axiomas.txt#L1638) |
-| [`Audit.Arbitrary.Patterns.modal_iff`](../Audit/Arbitrary/Patterns.lean#L108) | [Signature](firmas/Arbitrary.md#auditarbitrarypatternsmodal_iff) | [P C Q](axiomas.txt#L1639) |
-| [`Audit.Arbitrary.Patterns.counts`](../Audit/Arbitrary/Patterns.lean#L116) | [Signature](firmas/Arbitrary.md#auditarbitrarypatternscounts) | [∅](axiomas.txt#L1640) |
-| [`Audit.Arbitrary.Patterns.unique_exception`](../Audit/Arbitrary/Patterns.lean#L120) | [Signature](firmas/Arbitrary.md#auditarbitrarypatternsunique_exception) | [P](axiomas.txt#L1641) |
+| [`Audit.Arbitrary.Patterns.nested`](../Audit/Arbitrary/Patterns.lean#L35) | [Signature](firmas/Arbitrary.md#auditarbitrarypatternsnested) | [∅](axiomas.txt#L1642) |
+| [`Audit.Arbitrary.Patterns.status_ext`](../Audit/Arbitrary/Patterns.lean#L38) | [Signature](firmas/Arbitrary.md#auditarbitrarypatternsstatus_ext) | [P](axiomas.txt#L1643) |
+| [`Audit.Arbitrary.Patterns.pattern_ext`](../Audit/Arbitrary/Patterns.lean#L43) | [Signature](firmas/Arbitrary.md#auditarbitrarypatternspattern_ext) | [P Q](axiomas.txt#L1644) |
+| [`Audit.Arbitrary.Patterns.pattern_complete`](../Audit/Arbitrary/Patterns.lean#L50) | [Signature](firmas/Arbitrary.md#auditarbitrarypatternspattern_complete) | [P C Q](axiomas.txt#L1645) |
+| [`Audit.Arbitrary.Patterns.complete`](../Audit/Arbitrary/Patterns.lean#L71) | [Signature](firmas/Arbitrary.md#auditarbitrarypatternscomplete) | [P Q](axiomas.txt#L1646) |
+| [`Audit.Arbitrary.Patterns.atomic_spec`](../Audit/Arbitrary/Patterns.lean#L88) | [Signature](firmas/Arbitrary.md#auditarbitrarypatternsatomic_spec) | [P Q](axiomas.txt#L1647) |
+| [`Audit.Arbitrary.Patterns.structural_spec`](../Audit/Arbitrary/Patterns.lean#L93) | [Signature](firmas/Arbitrary.md#auditarbitrarypatternsstructural_spec) | [P Q](axiomas.txt#L1648) |
+| [`Audit.Arbitrary.Patterns.arbitrary_iff`](../Audit/Arbitrary/Patterns.lean#L99) | [Signature](firmas/Arbitrary.md#auditarbitrarypatternsarbitrary_iff) | [P C Q](axiomas.txt#L1649) |
+| [`Audit.Arbitrary.Patterns.reindex_iff`](../Audit/Arbitrary/Patterns.lean#L103) | [Signature](firmas/Arbitrary.md#auditarbitrarypatternsreindex_iff) | [P C Q](axiomas.txt#L1650) |
+| [`Audit.Arbitrary.Patterns.modal_iff`](../Audit/Arbitrary/Patterns.lean#L108) | [Signature](firmas/Arbitrary.md#auditarbitrarypatternsmodal_iff) | [P C Q](axiomas.txt#L1651) |
+| [`Audit.Arbitrary.Patterns.counts`](../Audit/Arbitrary/Patterns.lean#L116) | [Signature](firmas/Arbitrary.md#auditarbitrarypatternscounts) | [∅](axiomas.txt#L1652) |
+| [`Audit.Arbitrary.Patterns.unique_exception`](../Audit/Arbitrary/Patterns.lean#L120) | [Signature](firmas/Arbitrary.md#auditarbitrarypatternsunique_exception) | [P](axiomas.txt#L1653) |
 
 ## [Audit/Arbitrary/Pinning.lean](../Audit/Arbitrary/Pinning.lean)
 
 | Theorem | Scope | Axioms |
 | --- | --- | --- |
-| [`Audit.Arbitrary.Realizes.reindex`](../Audit/Arbitrary/Pinning.lean#L29) | [Signature](firmas/Arbitrary.md#auditarbitraryrealizesreindex) | [P Q](axiomas.txt#L1642) |
-| [`Audit.Arbitrary.dirty_row`](../Audit/Arbitrary/Pinning.lean#L48) | [Signature](firmas/Arbitrary.md#auditarbitrarydirty_row) | [P C Q](axiomas.txt#L1643) |
-| [`Audit.Arbitrary.Pinning.lower`](../Audit/Arbitrary/Pinning.lean#L62) | [Signature](firmas/Arbitrary.md#auditarbitrarypinninglower) | [P C Q](axiomas.txt#L1644) |
-| [`Audit.Arbitrary.Pinning.upper`](../Audit/Arbitrary/Pinning.lean#L78) | [Signature](firmas/Arbitrary.md#auditarbitrarypinningupper) | [P C Q](axiomas.txt#L1645) |
-| [`Audit.Arbitrary.pin_interpolation`](../Audit/Arbitrary/Pinning.lean#L102) | [Signature](firmas/Arbitrary.md#auditarbitrarypin_interpolation) | [P C Q](axiomas.txt#L1646) |
-| [`Audit.Arbitrary.HasSpectra.pinned`](../Audit/Arbitrary/Pinning.lean#L117) | [Signature](firmas/Arbitrary.md#auditarbitraryhasspectrapinned) | [P C Q](axiomas.txt#L1647) |
-| [`Audit.Arbitrary.pins_of_rule`](../Audit/Arbitrary/Pinning.lean#L134) | [Signature](firmas/Arbitrary.md#auditarbitrarypins_of_rule) | [P Q](axiomas.txt#L1648) |
-| [`Audit.Arbitrary.system_pins`](../Audit/Arbitrary/Pinning.lean#L154) | [Signature](firmas/Arbitrary.md#auditarbitrarysystem_pins) | [P Q](axiomas.txt#L1649) |
-| [`Audit.Arbitrary.pinned_iff`](../Audit/Arbitrary/Pinning.lean#L159) | [Signature](firmas/Arbitrary.md#auditarbitrarypinned_iff) | [P C Q](axiomas.txt#L1650) |
+| [`Audit.Arbitrary.Realizes.reindex`](../Audit/Arbitrary/Pinning.lean#L29) | [Signature](firmas/Arbitrary.md#auditarbitraryrealizesreindex) | [P Q](axiomas.txt#L1654) |
+| [`Audit.Arbitrary.dirty_row`](../Audit/Arbitrary/Pinning.lean#L48) | [Signature](firmas/Arbitrary.md#auditarbitrarydirty_row) | [P C Q](axiomas.txt#L1655) |
+| [`Audit.Arbitrary.Pinning.lower`](../Audit/Arbitrary/Pinning.lean#L62) | [Signature](firmas/Arbitrary.md#auditarbitrarypinninglower) | [P C Q](axiomas.txt#L1656) |
+| [`Audit.Arbitrary.Pinning.upper`](../Audit/Arbitrary/Pinning.lean#L78) | [Signature](firmas/Arbitrary.md#auditarbitrarypinningupper) | [P C Q](axiomas.txt#L1657) |
+| [`Audit.Arbitrary.pin_interpolation`](../Audit/Arbitrary/Pinning.lean#L102) | [Signature](firmas/Arbitrary.md#auditarbitrarypin_interpolation) | [P C Q](axiomas.txt#L1658) |
+| [`Audit.Arbitrary.HasSpectra.pinned`](../Audit/Arbitrary/Pinning.lean#L117) | [Signature](firmas/Arbitrary.md#auditarbitraryhasspectrapinned) | [P C Q](axiomas.txt#L1659) |
+| [`Audit.Arbitrary.pins_of_rule`](../Audit/Arbitrary/Pinning.lean#L134) | [Signature](firmas/Arbitrary.md#auditarbitrarypins_of_rule) | [P Q](axiomas.txt#L1660) |
+| [`Audit.Arbitrary.system_pins`](../Audit/Arbitrary/Pinning.lean#L154) | [Signature](firmas/Arbitrary.md#auditarbitrarysystem_pins) | [P Q](axiomas.txt#L1661) |
+| [`Audit.Arbitrary.pinned_iff`](../Audit/Arbitrary/Pinning.lean#L159) | [Signature](firmas/Arbitrary.md#auditarbitrarypinned_iff) | [P C Q](axiomas.txt#L1662) |
 
 ## [Audit/Arbitrary/Policies.lean](../Audit/Arbitrary/Policies.lean)
 
 | Theorem | Scope | Axioms |
 | --- | --- | --- |
-| [`Audit.Arbitrary.scenario_opposed`](../Audit/Arbitrary/Policies.lean#L22) | [Signature](firmas/Arbitrary.md#auditarbitraryscenario_opposed) | [∅](axiomas.txt#L1651) |
-| [`Audit.Arbitrary.actual_opposed`](../Audit/Arbitrary/Policies.lean#L24) | [Signature](firmas/Arbitrary.md#auditarbitraryactual_opposed) | [P C Q](axiomas.txt#L1652) |
-| [`Audit.Arbitrary.base_policy`](../Audit/Arbitrary/Policies.lean#L26) | [Signature](firmas/Arbitrary.md#auditarbitrarybase_policy) | [P C Q](axiomas.txt#L1653) |
-| [`Audit.Arbitrary.pool_policy`](../Audit/Arbitrary/Policies.lean#L31) | [Signature](firmas/Arbitrary.md#auditarbitrarypool_policy) | [P C Q](axiomas.txt#L1654) |
-| [`Audit.Arbitrary.incoming_test`](../Audit/Arbitrary/Policies.lean#L39) | [Signature](firmas/Arbitrary.md#auditarbitraryincoming_test) | [∅](axiomas.txt#L1655) |
-| [`Audit.Arbitrary.reports_policy`](../Audit/Arbitrary/Policies.lean#L49) | [Signature](firmas/Arbitrary.md#auditarbitraryreports_policy) | [P C Q](axiomas.txt#L1656) |
-| [`Audit.Arbitrary.inbox_policy`](../Audit/Arbitrary/Policies.lean#L54) | [Signature](firmas/Arbitrary.md#auditarbitraryinbox_policy) | [P C Q](axiomas.txt#L1657) |
-| [`Audit.Arbitrary.denial_policy`](../Audit/Arbitrary/Policies.lean#L59) | [Signature](firmas/Arbitrary.md#auditarbitrarydenial_policy) | [P C Q](axiomas.txt#L1658) |
-| [`Audit.Arbitrary.identification_policy`](../Audit/Arbitrary/Policies.lean#L75) | [Signature](firmas/Arbitrary.md#auditarbitraryidentification_policy) | [P C Q](axiomas.txt#L1659) |
-| [`Audit.Arbitrary.global_impossible`](../Audit/Arbitrary/Policies.lean#L87) | [Signature](firmas/Arbitrary.md#auditarbitraryglobal_impossible) | [P C Q](axiomas.txt#L1660) |
-| [`Audit.Arbitrary.all_ordinary_iff`](../Audit/Arbitrary/Policies.lean#L92) | [Signature](firmas/Arbitrary.md#auditarbitraryall_ordinary_iff) | [P C Q](axiomas.txt#L1661) |
-| [`Audit.Arbitrary.none_ordinary_iff`](../Audit/Arbitrary/Policies.lean#L95) | [Signature](firmas/Arbitrary.md#auditarbitrarynone_ordinary_iff) | [P C Q](axiomas.txt#L1662) |
-| [`Audit.Arbitrary.fixed_positive_iff`](../Audit/Arbitrary/Policies.lean#L103) | [Signature](firmas/Arbitrary.md#auditarbitraryfixed_positive_iff) | [P C Q](axiomas.txt#L1663) |
-| [`Audit.Arbitrary.fixed_negative_iff`](../Audit/Arbitrary/Policies.lean#L110) | [Signature](firmas/Arbitrary.md#auditarbitraryfixed_negative_iff) | [P C Q](axiomas.txt#L1664) |
-| [`Audit.Arbitrary.fixed_gap_iff`](../Audit/Arbitrary/Policies.lean#L117) | [Signature](firmas/Arbitrary.md#auditarbitraryfixed_gap_iff) | [P C Q](axiomas.txt#L1665) |
+| [`Audit.Arbitrary.scenario_opposed`](../Audit/Arbitrary/Policies.lean#L22) | [Signature](firmas/Arbitrary.md#auditarbitraryscenario_opposed) | [∅](axiomas.txt#L1663) |
+| [`Audit.Arbitrary.actual_opposed`](../Audit/Arbitrary/Policies.lean#L24) | [Signature](firmas/Arbitrary.md#auditarbitraryactual_opposed) | [P C Q](axiomas.txt#L1664) |
+| [`Audit.Arbitrary.base_policy`](../Audit/Arbitrary/Policies.lean#L26) | [Signature](firmas/Arbitrary.md#auditarbitrarybase_policy) | [P C Q](axiomas.txt#L1665) |
+| [`Audit.Arbitrary.pool_policy`](../Audit/Arbitrary/Policies.lean#L31) | [Signature](firmas/Arbitrary.md#auditarbitrarypool_policy) | [P C Q](axiomas.txt#L1666) |
+| [`Audit.Arbitrary.incoming_test`](../Audit/Arbitrary/Policies.lean#L39) | [Signature](firmas/Arbitrary.md#auditarbitraryincoming_test) | [∅](axiomas.txt#L1667) |
+| [`Audit.Arbitrary.reports_policy`](../Audit/Arbitrary/Policies.lean#L49) | [Signature](firmas/Arbitrary.md#auditarbitraryreports_policy) | [P C Q](axiomas.txt#L1668) |
+| [`Audit.Arbitrary.inbox_policy`](../Audit/Arbitrary/Policies.lean#L54) | [Signature](firmas/Arbitrary.md#auditarbitraryinbox_policy) | [P C Q](axiomas.txt#L1669) |
+| [`Audit.Arbitrary.denial_policy`](../Audit/Arbitrary/Policies.lean#L59) | [Signature](firmas/Arbitrary.md#auditarbitrarydenial_policy) | [P C Q](axiomas.txt#L1670) |
+| [`Audit.Arbitrary.identification_policy`](../Audit/Arbitrary/Policies.lean#L75) | [Signature](firmas/Arbitrary.md#auditarbitraryidentification_policy) | [P C Q](axiomas.txt#L1671) |
+| [`Audit.Arbitrary.global_impossible`](../Audit/Arbitrary/Policies.lean#L87) | [Signature](firmas/Arbitrary.md#auditarbitraryglobal_impossible) | [P C Q](axiomas.txt#L1672) |
+| [`Audit.Arbitrary.all_ordinary_iff`](../Audit/Arbitrary/Policies.lean#L92) | [Signature](firmas/Arbitrary.md#auditarbitraryall_ordinary_iff) | [P C Q](axiomas.txt#L1673) |
+| [`Audit.Arbitrary.none_ordinary_iff`](../Audit/Arbitrary/Policies.lean#L95) | [Signature](firmas/Arbitrary.md#auditarbitrarynone_ordinary_iff) | [P C Q](axiomas.txt#L1674) |
+| [`Audit.Arbitrary.fixed_positive_iff`](../Audit/Arbitrary/Policies.lean#L103) | [Signature](firmas/Arbitrary.md#auditarbitraryfixed_positive_iff) | [P C Q](axiomas.txt#L1675) |
+| [`Audit.Arbitrary.fixed_negative_iff`](../Audit/Arbitrary/Policies.lean#L110) | [Signature](firmas/Arbitrary.md#auditarbitraryfixed_negative_iff) | [P C Q](axiomas.txt#L1676) |
+| [`Audit.Arbitrary.fixed_gap_iff`](../Audit/Arbitrary/Policies.lean#L117) | [Signature](firmas/Arbitrary.md#auditarbitraryfixed_gap_iff) | [P C Q](axiomas.txt#L1677) |
+
+## [Audit/Arbitrary/Realization.lean](../Audit/Arbitrary/Realization.lean)
+
+| Theorem | Scope | Axioms |
+| --- | --- | --- |
+| [`Audit.Arbitrary.Outputs.combined_system`](../Audit/Arbitrary/Realization.lean#L23) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputscombined_system) | [P C Q](axiomas.txt#L1678) |
+| [`Audit.Arbitrary.Outputs.combined_demands`](../Audit/Arbitrary/Realization.lean#L33) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputscombined_demands) | [∅](axiomas.txt#L1679) |
+| [`Audit.Arbitrary.Outputs.restrict_reading`](../Audit/Arbitrary/Realization.lean#L41) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputsrestrict_reading) | [P C Q](axiomas.txt#L1680) |
+| [`Audit.Arbitrary.Outputs.joint_clean`](../Audit/Arbitrary/Realization.lean#L49) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputsjoint_clean) | [P C Q](axiomas.txt#L1681) |
+| [`Audit.Arbitrary.Outputs.joint_weak`](../Audit/Arbitrary/Realization.lean#L66) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputsjoint_weak) | [P C Q](axiomas.txt#L1682) |
+| [`Audit.Arbitrary.Outputs.combined_spectra`](../Audit/Arbitrary/Realization.lean#L83) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputscombined_spectra) | [P C Q](axiomas.txt#L1683) |
+| [`Audit.Arbitrary.Outputs.broadcast_positive`](../Audit/Arbitrary/Realization.lean#L96) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputsbroadcast_positive) | [∅](axiomas.txt#L1684) |
+| [`Audit.Arbitrary.Outputs.broadcast_block`](../Audit/Arbitrary/Realization.lean#L101) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputsbroadcast_block) | [∅](axiomas.txt#L1685) |
+| [`Audit.Arbitrary.Outputs.broadcast_negative_fails`](../Audit/Arbitrary/Realization.lean#L105) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputsbroadcast_negative_fails) | [∅](axiomas.txt#L1686) |
+| [`Audit.Arbitrary.Outputs.broadcast_fits`](../Audit/Arbitrary/Realization.lean#L121) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputsbroadcast_fits) | [P Q](axiomas.txt#L1687) |
+| [`Audit.Arbitrary.Outputs.exact_modal_iff`](../Audit/Arbitrary/Realization.lean#L135) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputsexact_modal_iff) | [P C Q](axiomas.txt#L1688) |
 
 ## [Audit/Arbitrary/Representation.lean](../Audit/Arbitrary/Representation.lean)
 
 | Theorem | Scope | Axioms |
 | --- | --- | --- |
-| [`Audit.Arbitrary.form_down`](../Audit/Arbitrary/Representation.lean#L20) | [Signature](firmas/Arbitrary.md#auditarbitraryform_down) | [∅](axiomas.txt#L1666) |
-| [`Audit.Arbitrary.signs_iff`](../Audit/Arbitrary/Representation.lean#L26) | [Signature](firmas/Arbitrary.md#auditarbitrarysigns_iff) | [∅](axiomas.txt#L1667) |
-| [`Audit.Arbitrary.closed_point`](../Audit/Arbitrary/Representation.lean#L29) | [Signature](firmas/Arbitrary.md#auditarbitraryclosed_point) | [P Q](axiomas.txt#L1668) |
-| [`Audit.Arbitrary.realizes_point`](../Audit/Arbitrary/Representation.lean#L38) | [Signature](firmas/Arbitrary.md#auditarbitraryrealizes_point) | [P Q](axiomas.txt#L1669) |
-| [`Audit.Arbitrary.signs_display`](../Audit/Arbitrary/Representation.lean#L51) | [Signature](firmas/Arbitrary.md#auditarbitrarysigns_display) | [Q](axiomas.txt#L1670) |
-| [`Audit.Arbitrary.canonical_extends`](../Audit/Arbitrary/Representation.lean#L61) | [Signature](firmas/Arbitrary.md#auditarbitrarycanonical_extends) | [∅](axiomas.txt#L1671) |
-| [`Audit.Arbitrary.canonical_regular`](../Audit/Arbitrary/Representation.lean#L64) | [Signature](firmas/Arbitrary.md#auditarbitrarycanonical_regular) | [P Q](axiomas.txt#L1672) |
-| [`Audit.Arbitrary.Moore.top`](../Audit/Arbitrary/Representation.lean#L67) | [Signature](firmas/Arbitrary.md#auditarbitrarymooretop) | [P Q](axiomas.txt#L1673) |
-| [`Audit.Arbitrary.modal_of_test`](../Audit/Arbitrary/Representation.lean#L70) | [Signature](firmas/Arbitrary.md#auditarbitrarymodal_of_test) | [∅](axiomas.txt#L1674) |
-| [`Audit.Arbitrary.canonical_modal`](../Audit/Arbitrary/Representation.lean#L80) | [Signature](firmas/Arbitrary.md#auditarbitrarycanonical_modal) | [P Q](axiomas.txt#L1675) |
-| [`Audit.Arbitrary.canonical_literal`](../Audit/Arbitrary/Representation.lean#L89) | [Signature](firmas/Arbitrary.md#auditarbitrarycanonical_literal) | [P Q](axiomas.txt#L1676) |
-| [`Audit.Arbitrary.canonical_iff`](../Audit/Arbitrary/Representation.lean#L109) | [Signature](firmas/Arbitrary.md#auditarbitrarycanonical_iff) | [P C Q](axiomas.txt#L1677) |
-| [`Audit.Arbitrary.representation_iff`](../Audit/Arbitrary/Representation.lean#L136) | [Signature](firmas/Arbitrary.md#auditarbitraryrepresentation_iff) | [P C Q](axiomas.txt#L1678) |
-| [`Audit.Arbitrary.eliminate_hidden`](../Audit/Arbitrary/Representation.lean#L150) | [Signature](firmas/Arbitrary.md#auditarbitraryeliminate_hidden) | [P C Q](axiomas.txt#L1679) |
+| [`Audit.Arbitrary.form_down`](../Audit/Arbitrary/Representation.lean#L20) | [Signature](firmas/Arbitrary.md#auditarbitraryform_down) | [∅](axiomas.txt#L1689) |
+| [`Audit.Arbitrary.signs_iff`](../Audit/Arbitrary/Representation.lean#L26) | [Signature](firmas/Arbitrary.md#auditarbitrarysigns_iff) | [∅](axiomas.txt#L1690) |
+| [`Audit.Arbitrary.closed_point`](../Audit/Arbitrary/Representation.lean#L29) | [Signature](firmas/Arbitrary.md#auditarbitraryclosed_point) | [P Q](axiomas.txt#L1691) |
+| [`Audit.Arbitrary.realizes_point`](../Audit/Arbitrary/Representation.lean#L38) | [Signature](firmas/Arbitrary.md#auditarbitraryrealizes_point) | [P Q](axiomas.txt#L1692) |
+| [`Audit.Arbitrary.signs_display`](../Audit/Arbitrary/Representation.lean#L51) | [Signature](firmas/Arbitrary.md#auditarbitrarysigns_display) | [Q](axiomas.txt#L1693) |
+| [`Audit.Arbitrary.canonical_extends`](../Audit/Arbitrary/Representation.lean#L61) | [Signature](firmas/Arbitrary.md#auditarbitrarycanonical_extends) | [∅](axiomas.txt#L1694) |
+| [`Audit.Arbitrary.canonical_regular`](../Audit/Arbitrary/Representation.lean#L64) | [Signature](firmas/Arbitrary.md#auditarbitrarycanonical_regular) | [P Q](axiomas.txt#L1695) |
+| [`Audit.Arbitrary.Moore.top`](../Audit/Arbitrary/Representation.lean#L67) | [Signature](firmas/Arbitrary.md#auditarbitrarymooretop) | [P Q](axiomas.txt#L1696) |
+| [`Audit.Arbitrary.modal_of_test`](../Audit/Arbitrary/Representation.lean#L70) | [Signature](firmas/Arbitrary.md#auditarbitrarymodal_of_test) | [∅](axiomas.txt#L1697) |
+| [`Audit.Arbitrary.canonical_modal`](../Audit/Arbitrary/Representation.lean#L80) | [Signature](firmas/Arbitrary.md#auditarbitrarycanonical_modal) | [P Q](axiomas.txt#L1698) |
+| [`Audit.Arbitrary.canonical_literal`](../Audit/Arbitrary/Representation.lean#L89) | [Signature](firmas/Arbitrary.md#auditarbitrarycanonical_literal) | [P Q](axiomas.txt#L1699) |
+| [`Audit.Arbitrary.canonical_iff`](../Audit/Arbitrary/Representation.lean#L109) | [Signature](firmas/Arbitrary.md#auditarbitrarycanonical_iff) | [P C Q](axiomas.txt#L1700) |
+| [`Audit.Arbitrary.representation_iff`](../Audit/Arbitrary/Representation.lean#L136) | [Signature](firmas/Arbitrary.md#auditarbitraryrepresentation_iff) | [P C Q](axiomas.txt#L1701) |
+| [`Audit.Arbitrary.eliminate_hidden`](../Audit/Arbitrary/Representation.lean#L150) | [Signature](firmas/Arbitrary.md#auditarbitraryeliminate_hidden) | [P C Q](axiomas.txt#L1702) |
 
 ## [Audit/Arbitrary/Requests.lean](../Audit/Arbitrary/Requests.lean)
 
 | Theorem | Scope | Axioms |
 | --- | --- | --- |
-| [`Audit.Arbitrary.Requests.context_holds`](../Audit/Arbitrary/Requests.lean#L33) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestscontext_holds) | [P](axiomas.txt#L1680) |
-| [`Audit.Arbitrary.Requests.needed`](../Audit/Arbitrary/Requests.lean#L42) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsneeded) | [P](axiomas.txt#L1681) |
-| [`Audit.Arbitrary.Requests.needed_all`](../Audit/Arbitrary/Requests.lean#L54) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsneeded_all) | [P Q](axiomas.txt#L1682) |
-| [`Audit.Arbitrary.Requests.selective_modal`](../Audit/Arbitrary/Requests.lean#L67) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsselective_modal) | [∅](axiomas.txt#L1683) |
-| [`Audit.Arbitrary.Requests.selective_demands`](../Audit/Arbitrary/Requests.lean#L72) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsselective_demands) | [∅](axiomas.txt#L1684) |
-| [`Audit.Arbitrary.Requests.selective_iff`](../Audit/Arbitrary/Requests.lean#L80) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsselective_iff) | [P C Q](axiomas.txt#L1685) |
-| [`Audit.Arbitrary.Requests.possible_iff`](../Audit/Arbitrary/Requests.lean#L101) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestspossible_iff) | [P C Q](axiomas.txt#L1686) |
-| [`Audit.Arbitrary.Requests.routes_trans`](../Audit/Arbitrary/Requests.lean#L114) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsroutes_trans) | [∅](axiomas.txt#L1687) |
-| [`Audit.Arbitrary.Requests.uniform_demands`](../Audit/Arbitrary/Requests.lean#L121) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsuniform_demands) | [∅](axiomas.txt#L1688) |
-| [`Audit.Arbitrary.Requests.uniform_iff`](../Audit/Arbitrary/Requests.lean#L131) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsuniform_iff) | [P C Q](axiomas.txt#L1689) |
-| [`Audit.Arbitrary.Requests.modal_to_letters`](../Audit/Arbitrary/Requests.lean#L146) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsmodal_to_letters) | [P](axiomas.txt#L1690) |
-| [`Audit.Arbitrary.Requests.modal_iff`](../Audit/Arbitrary/Requests.lean#L150) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsmodal_iff) | [P C Q](axiomas.txt#L1691) |
-| [`Audit.Arbitrary.Requests.letters_iff`](../Audit/Arbitrary/Requests.lean#L161) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsletters_iff) | [P C Q](axiomas.txt#L1692) |
-| [`Audit.Arbitrary.Requests.Outputs.demands`](../Audit/Arbitrary/Requests.lean#L173) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsoutputsdemands) | [∅](axiomas.txt#L1693) |
-| [`Audit.Arbitrary.Requests.test_no`](../Audit/Arbitrary/Requests.lean#L175) | [Signature](firmas/Arbitrary.md#auditarbitraryrequeststest_no) | [∅](axiomas.txt#L1694) |
-| [`Audit.Arbitrary.Requests.test_yes`](../Audit/Arbitrary/Requests.lean#L183) | [Signature](firmas/Arbitrary.md#auditarbitraryrequeststest_yes) | [∅](axiomas.txt#L1695) |
-| [`Audit.Arbitrary.Requests.to_selective`](../Audit/Arbitrary/Requests.lean#L191) | [Signature](firmas/Arbitrary.md#auditarbitraryrequeststo_selective) | [∅](axiomas.txt#L1696) |
-| [`Audit.Arbitrary.Requests.uniform_outputs`](../Audit/Arbitrary/Requests.lean#L196) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsuniform_outputs) | [P C Q](axiomas.txt#L1697) |
-| [`Audit.Arbitrary.Requests.selective_outputs`](../Audit/Arbitrary/Requests.lean#L205) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsselective_outputs) | [P C Q](axiomas.txt#L1698) |
-| [`Audit.Arbitrary.Requests.negative_policy`](../Audit/Arbitrary/Requests.lean#L217) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsnegative_policy) | [P C Q](axiomas.txt#L1699) |
-| [`Audit.Arbitrary.Requests.positive_policy`](../Audit/Arbitrary/Requests.lean#L222) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestspositive_policy) | [P C Q](axiomas.txt#L1700) |
-| [`Audit.Arbitrary.Requests.joint_policy`](../Audit/Arbitrary/Requests.lean#L227) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsjoint_policy) | [P C Q](axiomas.txt#L1701) |
-| [`Audit.Arbitrary.Requests.joint_modal_policy`](../Audit/Arbitrary/Requests.lean#L233) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsjoint_modal_policy) | [P C Q](axiomas.txt#L1702) |
-| [`Audit.Arbitrary.Requests.space_only`](../Audit/Arbitrary/Requests.lean#L241) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsspace_only) | [P C Q](axiomas.txt#L1703) |
+| [`Audit.Arbitrary.Requests.context_holds`](../Audit/Arbitrary/Requests.lean#L33) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestscontext_holds) | [P](axiomas.txt#L1703) |
+| [`Audit.Arbitrary.Requests.needed`](../Audit/Arbitrary/Requests.lean#L42) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsneeded) | [P](axiomas.txt#L1704) |
+| [`Audit.Arbitrary.Requests.needed_all`](../Audit/Arbitrary/Requests.lean#L54) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsneeded_all) | [P Q](axiomas.txt#L1705) |
+| [`Audit.Arbitrary.Requests.selective_modal`](../Audit/Arbitrary/Requests.lean#L67) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsselective_modal) | [∅](axiomas.txt#L1706) |
+| [`Audit.Arbitrary.Requests.selective_demands`](../Audit/Arbitrary/Requests.lean#L72) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsselective_demands) | [∅](axiomas.txt#L1707) |
+| [`Audit.Arbitrary.Requests.selective_iff`](../Audit/Arbitrary/Requests.lean#L80) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsselective_iff) | [P C Q](axiomas.txt#L1708) |
+| [`Audit.Arbitrary.Requests.possible_iff`](../Audit/Arbitrary/Requests.lean#L101) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestspossible_iff) | [P C Q](axiomas.txt#L1709) |
+| [`Audit.Arbitrary.Requests.routes_trans`](../Audit/Arbitrary/Requests.lean#L114) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsroutes_trans) | [∅](axiomas.txt#L1710) |
+| [`Audit.Arbitrary.Requests.uniform_demands`](../Audit/Arbitrary/Requests.lean#L121) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsuniform_demands) | [∅](axiomas.txt#L1711) |
+| [`Audit.Arbitrary.Requests.uniform_iff`](../Audit/Arbitrary/Requests.lean#L131) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsuniform_iff) | [P C Q](axiomas.txt#L1712) |
+| [`Audit.Arbitrary.Requests.modal_to_letters`](../Audit/Arbitrary/Requests.lean#L146) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsmodal_to_letters) | [P](axiomas.txt#L1713) |
+| [`Audit.Arbitrary.Requests.modal_iff`](../Audit/Arbitrary/Requests.lean#L150) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsmodal_iff) | [P C Q](axiomas.txt#L1714) |
+| [`Audit.Arbitrary.Requests.letters_iff`](../Audit/Arbitrary/Requests.lean#L161) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsletters_iff) | [P C Q](axiomas.txt#L1715) |
+| [`Audit.Arbitrary.Requests.Outputs.demands`](../Audit/Arbitrary/Requests.lean#L173) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsoutputsdemands) | [∅](axiomas.txt#L1716) |
+| [`Audit.Arbitrary.Requests.test_no`](../Audit/Arbitrary/Requests.lean#L175) | [Signature](firmas/Arbitrary.md#auditarbitraryrequeststest_no) | [∅](axiomas.txt#L1717) |
+| [`Audit.Arbitrary.Requests.test_yes`](../Audit/Arbitrary/Requests.lean#L183) | [Signature](firmas/Arbitrary.md#auditarbitraryrequeststest_yes) | [∅](axiomas.txt#L1718) |
+| [`Audit.Arbitrary.Requests.to_selective`](../Audit/Arbitrary/Requests.lean#L191) | [Signature](firmas/Arbitrary.md#auditarbitraryrequeststo_selective) | [∅](axiomas.txt#L1719) |
+| [`Audit.Arbitrary.Requests.uniform_outputs`](../Audit/Arbitrary/Requests.lean#L196) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsuniform_outputs) | [P C Q](axiomas.txt#L1720) |
+| [`Audit.Arbitrary.Requests.selective_outputs`](../Audit/Arbitrary/Requests.lean#L205) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsselective_outputs) | [P C Q](axiomas.txt#L1721) |
+| [`Audit.Arbitrary.Requests.negative_policy`](../Audit/Arbitrary/Requests.lean#L217) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsnegative_policy) | [P C Q](axiomas.txt#L1722) |
+| [`Audit.Arbitrary.Requests.positive_policy`](../Audit/Arbitrary/Requests.lean#L222) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestspositive_policy) | [P C Q](axiomas.txt#L1723) |
+| [`Audit.Arbitrary.Requests.joint_policy`](../Audit/Arbitrary/Requests.lean#L227) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsjoint_policy) | [P C Q](axiomas.txt#L1724) |
+| [`Audit.Arbitrary.Requests.joint_modal_policy`](../Audit/Arbitrary/Requests.lean#L233) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsjoint_modal_policy) | [P C Q](axiomas.txt#L1725) |
+| [`Audit.Arbitrary.Requests.space_only`](../Audit/Arbitrary/Requests.lean#L241) | [Signature](firmas/Arbitrary.md#auditarbitraryrequestsspace_only) | [P C Q](axiomas.txt#L1726) |
 
 ## [Audit/Arbitrary/Scenarios.lean](../Audit/Arbitrary/Scenarios.lean)
 
 | Theorem | Scope | Axioms |
 | --- | --- | --- |
-| [`Audit.Arbitrary.scenario_ext`](../Audit/Arbitrary/Scenarios.lean#L33) | [Signature](firmas/Arbitrary.md#auditarbitraryscenario_ext) | [P](axiomas.txt#L1704) |
-| [`Audit.Arbitrary.actual_case`](../Audit/Arbitrary/Scenarios.lean#L39) | [Signature](firmas/Arbitrary.md#auditarbitraryactual_case) | [P C Q](axiomas.txt#L1705) |
-| [`Audit.Arbitrary.actual_neither`](../Audit/Arbitrary/Scenarios.lean#L51) | [Signature](firmas/Arbitrary.md#auditarbitraryactual_neither) | [P C Q](axiomas.txt#L1706) |
-| [`Audit.Arbitrary.actual_npOnly`](../Audit/Arbitrary/Scenarios.lean#L61) | [Signature](firmas/Arbitrary.md#auditarbitraryactual_nponly) | [P C Q](axiomas.txt#L1707) |
-| [`Audit.Arbitrary.actual_both`](../Audit/Arbitrary/Scenarios.lean#L67) | [Signature](firmas/Arbitrary.md#auditarbitraryactual_both) | [P C Q](axiomas.txt#L1708) |
-| [`Audit.Arbitrary.actual_unique`](../Audit/Arbitrary/Scenarios.lean#L73) | [Signature](firmas/Arbitrary.md#auditarbitraryactual_unique) | [P C Q](axiomas.txt#L1709) |
-| [`Audit.Arbitrary.gap_iff`](../Audit/Arbitrary/Scenarios.lean#L87) | [Signature](firmas/Arbitrary.md#auditarbitrarygap_iff) | [P C Q](axiomas.txt#L1710) |
-| [`Audit.Arbitrary.instance_reindexes`](../Audit/Arbitrary/Scenarios.lean#L124) | [Signature](firmas/Arbitrary.md#auditarbitraryinstance_reindexes) | [P](axiomas.txt#L1711) |
-| [`Audit.Arbitrary.system_reindexes`](../Audit/Arbitrary/Scenarios.lean#L135) | [Signature](firmas/Arbitrary.md#auditarbitrarysystem_reindexes) | [P](axiomas.txt#L1712) |
-| [`Audit.Arbitrary.Admits.reindex`](../Audit/Arbitrary/Scenarios.lean#L138) | [Signature](firmas/Arbitrary.md#auditarbitraryadmitsreindex) | [P Q](axiomas.txt#L1713) |
-| [`Audit.Arbitrary.HasSpectra.nested`](../Audit/Arbitrary/Scenarios.lean#L164) | [Signature](firmas/Arbitrary.md#auditarbitraryhasspectranested) | [P C Q](axiomas.txt#L1714) |
-| [`Audit.Arbitrary.endpoints_of_reindex`](../Audit/Arbitrary/Scenarios.lean#L167) | [Signature](firmas/Arbitrary.md#auditarbitraryendpoints_of_reindex) | [P Q](axiomas.txt#L1715) |
-| [`Audit.Arbitrary.HasSpectra.atomic`](../Audit/Arbitrary/Scenarios.lean#L182) | [Signature](firmas/Arbitrary.md#auditarbitraryhasspectraatomic) | [P C Q](axiomas.txt#L1716) |
+| [`Audit.Arbitrary.scenario_ext`](../Audit/Arbitrary/Scenarios.lean#L33) | [Signature](firmas/Arbitrary.md#auditarbitraryscenario_ext) | [P](axiomas.txt#L1727) |
+| [`Audit.Arbitrary.actual_case`](../Audit/Arbitrary/Scenarios.lean#L39) | [Signature](firmas/Arbitrary.md#auditarbitraryactual_case) | [P C Q](axiomas.txt#L1728) |
+| [`Audit.Arbitrary.actual_neither`](../Audit/Arbitrary/Scenarios.lean#L51) | [Signature](firmas/Arbitrary.md#auditarbitraryactual_neither) | [P C Q](axiomas.txt#L1729) |
+| [`Audit.Arbitrary.actual_npOnly`](../Audit/Arbitrary/Scenarios.lean#L61) | [Signature](firmas/Arbitrary.md#auditarbitraryactual_nponly) | [P C Q](axiomas.txt#L1730) |
+| [`Audit.Arbitrary.actual_both`](../Audit/Arbitrary/Scenarios.lean#L67) | [Signature](firmas/Arbitrary.md#auditarbitraryactual_both) | [P C Q](axiomas.txt#L1731) |
+| [`Audit.Arbitrary.actual_unique`](../Audit/Arbitrary/Scenarios.lean#L73) | [Signature](firmas/Arbitrary.md#auditarbitraryactual_unique) | [P C Q](axiomas.txt#L1732) |
+| [`Audit.Arbitrary.gap_iff`](../Audit/Arbitrary/Scenarios.lean#L87) | [Signature](firmas/Arbitrary.md#auditarbitrarygap_iff) | [P C Q](axiomas.txt#L1733) |
+| [`Audit.Arbitrary.instance_reindexes`](../Audit/Arbitrary/Scenarios.lean#L124) | [Signature](firmas/Arbitrary.md#auditarbitraryinstance_reindexes) | [P](axiomas.txt#L1734) |
+| [`Audit.Arbitrary.system_reindexes`](../Audit/Arbitrary/Scenarios.lean#L135) | [Signature](firmas/Arbitrary.md#auditarbitrarysystem_reindexes) | [P](axiomas.txt#L1735) |
+| [`Audit.Arbitrary.Admits.reindex`](../Audit/Arbitrary/Scenarios.lean#L138) | [Signature](firmas/Arbitrary.md#auditarbitraryadmitsreindex) | [P Q](axiomas.txt#L1736) |
+| [`Audit.Arbitrary.HasSpectra.nested`](../Audit/Arbitrary/Scenarios.lean#L164) | [Signature](firmas/Arbitrary.md#auditarbitraryhasspectranested) | [P C Q](axiomas.txt#L1737) |
+| [`Audit.Arbitrary.endpoints_of_reindex`](../Audit/Arbitrary/Scenarios.lean#L167) | [Signature](firmas/Arbitrary.md#auditarbitraryendpoints_of_reindex) | [P Q](axiomas.txt#L1738) |
+| [`Audit.Arbitrary.HasSpectra.atomic`](../Audit/Arbitrary/Scenarios.lean#L182) | [Signature](firmas/Arbitrary.md#auditarbitraryhasspectraatomic) | [P C Q](axiomas.txt#L1739) |
 
 ## [Audit/Arbitrary/Separation.lean](../Audit/Arbitrary/Separation.lean)
 
 | Theorem | Scope | Axioms |
 | --- | --- | --- |
-| [`Audit.Arbitrary.required_eq`](../Audit/Arbitrary/Separation.lean#L23) | [Signature](firmas/Arbitrary.md#auditarbitraryrequired_eq) | [P Q](axiomas.txt#L1717) |
-| [`Audit.Arbitrary.forbidden_eq`](../Audit/Arbitrary/Separation.lean#L35) | [Signature](firmas/Arbitrary.md#auditarbitraryforbidden_eq) | [P Q](axiomas.txt#L1718) |
-| [`Audit.Arbitrary.admits_visible`](../Audit/Arbitrary/Separation.lean#L47) | [Signature](firmas/Arbitrary.md#auditarbitraryadmits_visible) | [P C Q](axiomas.txt#L1719) |
-| [`Audit.Arbitrary.visible_listing`](../Audit/Arbitrary/Separation.lean#L55) | [Signature](firmas/Arbitrary.md#auditarbitraryvisible_listing) | [P C Q](axiomas.txt#L1720) |
-| [`Audit.Arbitrary.baseline_size`](../Audit/Arbitrary/Separation.lean#L59) | [Signature](firmas/Arbitrary.md#auditarbitrarybaseline_size) | [P C Q](axiomas.txt#L1721) |
-| [`Audit.Arbitrary.admits_sequents`](../Audit/Arbitrary/Separation.lean#L68) | [Signature](firmas/Arbitrary.md#auditarbitraryadmits_sequents) | [P C Q](axiomas.txt#L1722) |
-| [`Audit.Arbitrary.models_baseline`](../Audit/Arbitrary/Separation.lean#L81) | [Signature](firmas/Arbitrary.md#auditarbitrarymodels_baseline) | [P C Q](axiomas.txt#L1723) |
-| [`Audit.Arbitrary.separation_iff`](../Audit/Arbitrary/Separation.lean#L85) | [Signature](firmas/Arbitrary.md#auditarbitraryseparation_iff) | [P C Q](axiomas.txt#L1724) |
-| [`Audit.Arbitrary.point_admits`](../Audit/Arbitrary/Separation.lean#L104) | [Signature](firmas/Arbitrary.md#auditarbitrarypoint_admits) | [P C Q](axiomas.txt#L1725) |
-| [`Audit.Arbitrary.canonical_admits`](../Audit/Arbitrary/Separation.lean#L109) | [Signature](firmas/Arbitrary.md#auditarbitrarycanonical_admits) | [P C Q](axiomas.txt#L1726) |
+| [`Audit.Arbitrary.required_eq`](../Audit/Arbitrary/Separation.lean#L23) | [Signature](firmas/Arbitrary.md#auditarbitraryrequired_eq) | [P Q](axiomas.txt#L1740) |
+| [`Audit.Arbitrary.forbidden_eq`](../Audit/Arbitrary/Separation.lean#L35) | [Signature](firmas/Arbitrary.md#auditarbitraryforbidden_eq) | [P Q](axiomas.txt#L1741) |
+| [`Audit.Arbitrary.admits_visible`](../Audit/Arbitrary/Separation.lean#L47) | [Signature](firmas/Arbitrary.md#auditarbitraryadmits_visible) | [P C Q](axiomas.txt#L1742) |
+| [`Audit.Arbitrary.visible_listing`](../Audit/Arbitrary/Separation.lean#L55) | [Signature](firmas/Arbitrary.md#auditarbitraryvisible_listing) | [P C Q](axiomas.txt#L1743) |
+| [`Audit.Arbitrary.baseline_size`](../Audit/Arbitrary/Separation.lean#L59) | [Signature](firmas/Arbitrary.md#auditarbitrarybaseline_size) | [P C Q](axiomas.txt#L1744) |
+| [`Audit.Arbitrary.admits_sequents`](../Audit/Arbitrary/Separation.lean#L68) | [Signature](firmas/Arbitrary.md#auditarbitraryadmits_sequents) | [P C Q](axiomas.txt#L1745) |
+| [`Audit.Arbitrary.models_baseline`](../Audit/Arbitrary/Separation.lean#L81) | [Signature](firmas/Arbitrary.md#auditarbitrarymodels_baseline) | [P C Q](axiomas.txt#L1746) |
+| [`Audit.Arbitrary.separation_iff`](../Audit/Arbitrary/Separation.lean#L85) | [Signature](firmas/Arbitrary.md#auditarbitraryseparation_iff) | [P C Q](axiomas.txt#L1747) |
+| [`Audit.Arbitrary.point_admits`](../Audit/Arbitrary/Separation.lean#L104) | [Signature](firmas/Arbitrary.md#auditarbitrarypoint_admits) | [P C Q](axiomas.txt#L1748) |
+| [`Audit.Arbitrary.canonical_admits`](../Audit/Arbitrary/Separation.lean#L109) | [Signature](firmas/Arbitrary.md#auditarbitrarycanonical_admits) | [P C Q](axiomas.txt#L1749) |
 
 ## [Audit/Arbitrary/Sharpness.lean](../Audit/Arbitrary/Sharpness.lean)
 
 | Theorem | Scope | Axioms |
 | --- | --- | --- |
-| [`Audit.Arbitrary.Sharpness.classical_at_B`](../Audit/Arbitrary/Sharpness.lean#L36) | [Signature](firmas/Arbitrary.md#auditarbitrarysharpnessclassical_at_b) | [P C Q](axiomas.txt#L1727) |
-| [`Audit.Arbitrary.Sharpness.substitutes`](../Audit/Arbitrary/Sharpness.lean#L57) | [Signature](firmas/Arbitrary.md#auditarbitrarysharpnesssubstitutes) | [P C Q](axiomas.txt#L1728) |
-| [`Audit.Arbitrary.Sharpness.modal`](../Audit/Arbitrary/Sharpness.lean#L72) | [Signature](firmas/Arbitrary.md#auditarbitrarysharpnessmodal) | [P Q](axiomas.txt#L1729) |
-| [`Audit.Arbitrary.Sharpness.excludes_certification`](../Audit/Arbitrary/Sharpness.lean#L76) | [Signature](firmas/Arbitrary.md#auditarbitrarysharpnessexcludes_certification) | [P C Q](axiomas.txt#L1730) |
-| [`Audit.Arbitrary.Sharpness.excludes_middle`](../Audit/Arbitrary/Sharpness.lean#L82) | [Signature](firmas/Arbitrary.md#auditarbitrarysharpnessexcludes_middle) | [P C Q](axiomas.txt#L1731) |
-| [`Audit.Arbitrary.Sharpness.endpoint`](../Audit/Arbitrary/Sharpness.lean#L90) | [Signature](firmas/Arbitrary.md#auditarbitrarysharpnessendpoint) | [P C Q](axiomas.txt#L1732) |
-| [`Audit.Arbitrary.Sharpness.exceptional_spectra`](../Audit/Arbitrary/Sharpness.lean#L104) | [Signature](firmas/Arbitrary.md#auditarbitrarysharpnessexceptional_spectra) | [P C Q](axiomas.txt#L1733) |
-| [`Audit.Arbitrary.Sharpness.extension`](../Audit/Arbitrary/Sharpness.lean#L115) | [Signature](firmas/Arbitrary.md#auditarbitrarysharpnessextension) | [∅](axiomas.txt#L1734) |
-| [`Audit.Arbitrary.Sharpness.reindexes`](../Audit/Arbitrary/Sharpness.lean#L117) | [Signature](firmas/Arbitrary.md#auditarbitrarysharpnessreindexes) | [P C Q](axiomas.txt#L1735) |
-| [`Audit.Arbitrary.Sharpness.pins_iff`](../Audit/Arbitrary/Sharpness.lean#L120) | [Signature](firmas/Arbitrary.md#auditarbitrarysharpnesspins_iff) | [P C Q](axiomas.txt#L1736) |
-| [`Audit.Arbitrary.Sharpness.exception_of_gap`](../Audit/Arbitrary/Sharpness.lean#L130) | [Signature](firmas/Arbitrary.md#auditarbitrarysharpnessexception_of_gap) | [P C Q](axiomas.txt#L1737) |
-| [`Audit.Arbitrary.Sharpness.away_iff`](../Audit/Arbitrary/Sharpness.lean#L141) | [Signature](firmas/Arbitrary.md#auditarbitrarysharpnessaway_iff) | [P C Q](axiomas.txt#L1738) |
-| [`Audit.Arbitrary.Sharpness.names_iff`](../Audit/Arbitrary/Sharpness.lean#L158) | [Signature](firmas/Arbitrary.md#auditarbitrarysharpnessnames_iff) | [P C Q](axiomas.txt#L1739) |
+| [`Audit.Arbitrary.Sharpness.classical_at_B`](../Audit/Arbitrary/Sharpness.lean#L36) | [Signature](firmas/Arbitrary.md#auditarbitrarysharpnessclassical_at_b) | [P C Q](axiomas.txt#L1750) |
+| [`Audit.Arbitrary.Sharpness.substitutes`](../Audit/Arbitrary/Sharpness.lean#L57) | [Signature](firmas/Arbitrary.md#auditarbitrarysharpnesssubstitutes) | [P C Q](axiomas.txt#L1751) |
+| [`Audit.Arbitrary.Sharpness.modal`](../Audit/Arbitrary/Sharpness.lean#L72) | [Signature](firmas/Arbitrary.md#auditarbitrarysharpnessmodal) | [P Q](axiomas.txt#L1752) |
+| [`Audit.Arbitrary.Sharpness.excludes_certification`](../Audit/Arbitrary/Sharpness.lean#L76) | [Signature](firmas/Arbitrary.md#auditarbitrarysharpnessexcludes_certification) | [P C Q](axiomas.txt#L1753) |
+| [`Audit.Arbitrary.Sharpness.excludes_middle`](../Audit/Arbitrary/Sharpness.lean#L82) | [Signature](firmas/Arbitrary.md#auditarbitrarysharpnessexcludes_middle) | [P C Q](axiomas.txt#L1754) |
+| [`Audit.Arbitrary.Sharpness.endpoint`](../Audit/Arbitrary/Sharpness.lean#L90) | [Signature](firmas/Arbitrary.md#auditarbitrarysharpnessendpoint) | [P C Q](axiomas.txt#L1755) |
+| [`Audit.Arbitrary.Sharpness.exceptional_spectra`](../Audit/Arbitrary/Sharpness.lean#L104) | [Signature](firmas/Arbitrary.md#auditarbitrarysharpnessexceptional_spectra) | [P C Q](axiomas.txt#L1756) |
+| [`Audit.Arbitrary.Sharpness.extension`](../Audit/Arbitrary/Sharpness.lean#L115) | [Signature](firmas/Arbitrary.md#auditarbitrarysharpnessextension) | [∅](axiomas.txt#L1757) |
+| [`Audit.Arbitrary.Sharpness.reindexes`](../Audit/Arbitrary/Sharpness.lean#L117) | [Signature](firmas/Arbitrary.md#auditarbitrarysharpnessreindexes) | [P C Q](axiomas.txt#L1758) |
+| [`Audit.Arbitrary.Sharpness.pins_iff`](../Audit/Arbitrary/Sharpness.lean#L120) | [Signature](firmas/Arbitrary.md#auditarbitrarysharpnesspins_iff) | [P C Q](axiomas.txt#L1759) |
+| [`Audit.Arbitrary.Sharpness.exception_of_gap`](../Audit/Arbitrary/Sharpness.lean#L130) | [Signature](firmas/Arbitrary.md#auditarbitrarysharpnessexception_of_gap) | [P C Q](axiomas.txt#L1760) |
+| [`Audit.Arbitrary.Sharpness.away_iff`](../Audit/Arbitrary/Sharpness.lean#L141) | [Signature](firmas/Arbitrary.md#auditarbitrarysharpnessaway_iff) | [P C Q](axiomas.txt#L1761) |
+| [`Audit.Arbitrary.Sharpness.names_iff`](../Audit/Arbitrary/Sharpness.lean#L158) | [Signature](firmas/Arbitrary.md#auditarbitrarysharpnessnames_iff) | [P C Q](axiomas.txt#L1762) |
+
+## [Audit/Arbitrary/Silence.lean](../Audit/Arbitrary/Silence.lean)
+
+| Theorem | Scope | Axioms |
+| --- | --- | --- |
+| [`Audit.Arbitrary.Outputs.consistent_eval`](../Audit/Arbitrary/Silence.lean#L20) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputsconsistent_eval) | [∅](axiomas.txt#L1763) |
+| [`Audit.Arbitrary.Outputs.quiet_stable`](../Audit/Arbitrary/Silence.lean#L41) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputsquiet_stable) | [P Q](axiomas.txt#L1764) |
+| [`Audit.Arbitrary.Outputs.silent_quiet`](../Audit/Arbitrary/Silence.lean#L49) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputssilent_quiet) | [P Q](axiomas.txt#L1765) |
+| [`Audit.Arbitrary.Outputs.quiet_never_covers`](../Audit/Arbitrary/Silence.lean#L60) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputsquiet_never_covers) | [∅](axiomas.txt#L1766) |
+| [`Audit.Arbitrary.Outputs.silence_system`](../Audit/Arbitrary/Silence.lean#L68) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputssilence_system) | [P Q](axiomas.txt#L1767) |
+| [`Audit.Arbitrary.Outputs.silence_modal`](../Audit/Arbitrary/Silence.lean#L79) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputssilence_modal) | [∅](axiomas.txt#L1768) |
+| [`Audit.Arbitrary.Outputs.silence_outputs`](../Audit/Arbitrary/Silence.lean#L84) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputssilence_outputs) | [P Q](axiomas.txt#L1769) |
+| [`Audit.Arbitrary.Outputs.silence_iff`](../Audit/Arbitrary/Silence.lean#L92) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputssilence_iff) | [P C Q](axiomas.txt#L1770) |
+| [`Audit.Arbitrary.Outputs.silence_spectra`](../Audit/Arbitrary/Silence.lean#L102) | [Signature](firmas/Arbitrary.md#auditarbitraryoutputssilence_spectra) | [P C Q](axiomas.txt#L1771) |
 
 ## [Audit/Arbitrary/Structural.lean](../Audit/Arbitrary/Structural.lean)
 
 | Theorem | Scope | Axioms |
 | --- | --- | --- |
-| [`Audit.Arbitrary.Structural.anchor_stable`](../Audit/Arbitrary/Structural.lean#L33) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuralanchor_stable) | [P Q](axiomas.txt#L1740) |
-| [`Audit.Arbitrary.Structural.stable`](../Audit/Arbitrary/Structural.lean#L39) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuralstable) | [P C Q](axiomas.txt#L1741) |
-| [`Audit.Arbitrary.Structural.system`](../Audit/Arbitrary/Structural.lean#L52) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuralsystem) | [P C Q](axiomas.txt#L1742) |
-| [`Audit.Arbitrary.Structural.anchored`](../Audit/Arbitrary/Structural.lean#L67) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuralanchored) | [P Q](axiomas.txt#L1743) |
-| [`Audit.Arbitrary.Structural.clean`](../Audit/Arbitrary/Structural.lean#L81) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuralclean) | [P](axiomas.txt#L1744) |
-| [`Audit.Arbitrary.Structural.dirty`](../Audit/Arbitrary/Structural.lean#L86) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuraldirty) | [P Q](axiomas.txt#L1745) |
-| [`Audit.Arbitrary.Structural.supports`](../Audit/Arbitrary/Structural.lean#L91) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuralsupports) | [∅](axiomas.txt#L1746) |
-| [`Audit.Arbitrary.Structural.realize_clean`](../Audit/Arbitrary/Structural.lean#L101) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuralrealize_clean) | [P C Q](axiomas.txt#L1747) |
-| [`Audit.Arbitrary.Structural.realize_weak`](../Audit/Arbitrary/Structural.lean#L111) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuralrealize_weak) | [P C Q](axiomas.txt#L1748) |
-| [`Audit.Arbitrary.Structural.transfer`](../Audit/Arbitrary/Structural.lean#L123) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuraltransfer) | [P Q](axiomas.txt#L1749) |
-| [`Audit.Arbitrary.Structural.common_backward`](../Audit/Arbitrary/Structural.lean#L130) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuralcommon_backward) | [P Q](axiomas.txt#L1750) |
-| [`Audit.Arbitrary.Structural.upper_support`](../Audit/Arbitrary/Structural.lean#L136) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuralupper_support) | [P Q](axiomas.txt#L1751) |
-| [`Audit.Arbitrary.Structural.lower_support`](../Audit/Arbitrary/Structural.lean#L140) | [Signature](firmas/Arbitrary.md#auditarbitrarystructurallower_support) | [P Q](axiomas.txt#L1752) |
-| [`Audit.Arbitrary.Structural.locate`](../Audit/Arbitrary/Structural.lean#L146) | [Signature](firmas/Arbitrary.md#auditarbitrarystructurallocate) | [P Q](axiomas.txt#L1753) |
-| [`Audit.Arbitrary.Structural.certified_only`](../Audit/Arbitrary/Structural.lean#L165) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuralcertified_only) | [P C Q](axiomas.txt#L1754) |
-| [`Audit.Arbitrary.Structural.lower_test`](../Audit/Arbitrary/Structural.lean#L181) | [Signature](firmas/Arbitrary.md#auditarbitrarystructurallower_test) | [P C Q](axiomas.txt#L1755) |
-| [`Audit.Arbitrary.Structural.upper_test`](../Audit/Arbitrary/Structural.lean#L198) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuralupper_test) | [P C Q](axiomas.txt#L1756) |
-| [`Audit.Arbitrary.Structural.weak_only`](../Audit/Arbitrary/Structural.lean#L213) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuralweak_only) | [P C Q](axiomas.txt#L1757) |
-| [`Audit.Arbitrary.Structural.spectra`](../Audit/Arbitrary/Structural.lean#L228) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuralspectra) | [P C Q](axiomas.txt#L1758) |
-| [`Audit.Arbitrary.structural_iff`](../Audit/Arbitrary/Structural.lean#L242) | [Signature](firmas/Arbitrary.md#auditarbitrarystructural_iff) | [P C Q](axiomas.txt#L1759) |
+| [`Audit.Arbitrary.Structural.anchor_stable`](../Audit/Arbitrary/Structural.lean#L33) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuralanchor_stable) | [P Q](axiomas.txt#L1772) |
+| [`Audit.Arbitrary.Structural.stable`](../Audit/Arbitrary/Structural.lean#L39) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuralstable) | [P C Q](axiomas.txt#L1773) |
+| [`Audit.Arbitrary.Structural.system`](../Audit/Arbitrary/Structural.lean#L52) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuralsystem) | [P C Q](axiomas.txt#L1774) |
+| [`Audit.Arbitrary.Structural.anchored`](../Audit/Arbitrary/Structural.lean#L67) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuralanchored) | [P Q](axiomas.txt#L1775) |
+| [`Audit.Arbitrary.Structural.clean`](../Audit/Arbitrary/Structural.lean#L81) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuralclean) | [P](axiomas.txt#L1776) |
+| [`Audit.Arbitrary.Structural.dirty`](../Audit/Arbitrary/Structural.lean#L86) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuraldirty) | [P Q](axiomas.txt#L1777) |
+| [`Audit.Arbitrary.Structural.supports`](../Audit/Arbitrary/Structural.lean#L91) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuralsupports) | [∅](axiomas.txt#L1778) |
+| [`Audit.Arbitrary.Structural.realize_clean`](../Audit/Arbitrary/Structural.lean#L101) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuralrealize_clean) | [P C Q](axiomas.txt#L1779) |
+| [`Audit.Arbitrary.Structural.realize_weak`](../Audit/Arbitrary/Structural.lean#L111) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuralrealize_weak) | [P C Q](axiomas.txt#L1780) |
+| [`Audit.Arbitrary.Structural.transfer`](../Audit/Arbitrary/Structural.lean#L123) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuraltransfer) | [P Q](axiomas.txt#L1781) |
+| [`Audit.Arbitrary.Structural.common_backward`](../Audit/Arbitrary/Structural.lean#L130) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuralcommon_backward) | [P Q](axiomas.txt#L1782) |
+| [`Audit.Arbitrary.Structural.upper_support`](../Audit/Arbitrary/Structural.lean#L136) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuralupper_support) | [P Q](axiomas.txt#L1783) |
+| [`Audit.Arbitrary.Structural.lower_support`](../Audit/Arbitrary/Structural.lean#L140) | [Signature](firmas/Arbitrary.md#auditarbitrarystructurallower_support) | [P Q](axiomas.txt#L1784) |
+| [`Audit.Arbitrary.Structural.locate`](../Audit/Arbitrary/Structural.lean#L146) | [Signature](firmas/Arbitrary.md#auditarbitrarystructurallocate) | [P Q](axiomas.txt#L1785) |
+| [`Audit.Arbitrary.Structural.certified_only`](../Audit/Arbitrary/Structural.lean#L165) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuralcertified_only) | [P C Q](axiomas.txt#L1786) |
+| [`Audit.Arbitrary.Structural.lower_test`](../Audit/Arbitrary/Structural.lean#L181) | [Signature](firmas/Arbitrary.md#auditarbitrarystructurallower_test) | [P C Q](axiomas.txt#L1787) |
+| [`Audit.Arbitrary.Structural.upper_test`](../Audit/Arbitrary/Structural.lean#L198) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuralupper_test) | [P C Q](axiomas.txt#L1788) |
+| [`Audit.Arbitrary.Structural.weak_only`](../Audit/Arbitrary/Structural.lean#L213) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuralweak_only) | [P C Q](axiomas.txt#L1789) |
+| [`Audit.Arbitrary.Structural.spectra`](../Audit/Arbitrary/Structural.lean#L228) | [Signature](firmas/Arbitrary.md#auditarbitrarystructuralspectra) | [P C Q](axiomas.txt#L1790) |
+| [`Audit.Arbitrary.structural_iff`](../Audit/Arbitrary/Structural.lean#L242) | [Signature](firmas/Arbitrary.md#auditarbitrarystructural_iff) | [P C Q](axiomas.txt#L1791) |
 
 ## [Audit/Arbitrary/Transport.lean](../Audit/Arbitrary/Transport.lean)
 
 | Theorem | Scope | Axioms |
 | --- | --- | --- |
-| [`Audit.Arbitrary.Transport.row_iff`](../Audit/Arbitrary/Transport.lean#L37) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportrow_iff) | [∅](axiomas.txt#L1760) |
-| [`Audit.Arbitrary.Transport.test_iff`](../Audit/Arbitrary/Transport.lean#L41) | [Signature](firmas/Arbitrary.md#auditarbitrarytransporttest_iff) | [P C Q](axiomas.txt#L1761) |
-| [`Audit.Arbitrary.Transport.fill_flows`](../Audit/Arbitrary/Transport.lean#L69) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportfill_flows) | [∅](axiomas.txt#L1762) |
-| [`Audit.Arbitrary.Transport.exact_of_models`](../Audit/Arbitrary/Transport.lean#L76) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportexact_of_models) | [P Q](axiomas.txt#L1763) |
-| [`Audit.Arbitrary.Transport.reach_trans`](../Audit/Arbitrary/Transport.lean#L111) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportreach_trans) | [∅](axiomas.txt#L1764) |
-| [`Audit.Arbitrary.Transport.flows_paths`](../Audit/Arbitrary/Transport.lean#L117) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportflows_paths) | [∅](axiomas.txt#L1765) |
-| [`Audit.Arbitrary.Transport.Exact.paths`](../Audit/Arbitrary/Transport.lean#L125) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportexactpaths) | [∅](axiomas.txt#L1766) |
-| [`Audit.Arbitrary.Transport.path_test`](../Audit/Arbitrary/Transport.lean#L128) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportpath_test) | [P C Q](axiomas.txt#L1767) |
-| [`Audit.Arbitrary.Transport.propagate_flows`](../Audit/Arbitrary/Transport.lean#L135) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportpropagate_flows) | [∅](axiomas.txt#L1768) |
-| [`Audit.Arbitrary.Transport.visible_path`](../Audit/Arbitrary/Transport.lean#L140) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportvisible_path) | [P](axiomas.txt#L1769) |
-| [`Audit.Arbitrary.Transport.literal_path`](../Audit/Arbitrary/Transport.lean#L157) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportliteral_path) | [P Q](axiomas.txt#L1770) |
-| [`Audit.Arbitrary.Transport.generated`](../Audit/Arbitrary/Transport.lean#L166) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportgenerated) | [∅](axiomas.txt#L1771) |
-| [`Audit.Arbitrary.Transport.stable`](../Audit/Arbitrary/Transport.lean#L169) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportstable) | [P Q](axiomas.txt#L1772) |
-| [`Audit.Arbitrary.Transport.realize`](../Audit/Arbitrary/Transport.lean#L175) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportrealize) | [P Q](axiomas.txt#L1773) |
+| [`Audit.Arbitrary.Transport.row_iff`](../Audit/Arbitrary/Transport.lean#L37) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportrow_iff) | [∅](axiomas.txt#L1792) |
+| [`Audit.Arbitrary.Transport.test_iff`](../Audit/Arbitrary/Transport.lean#L41) | [Signature](firmas/Arbitrary.md#auditarbitrarytransporttest_iff) | [P C Q](axiomas.txt#L1793) |
+| [`Audit.Arbitrary.Transport.fill_flows`](../Audit/Arbitrary/Transport.lean#L69) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportfill_flows) | [∅](axiomas.txt#L1794) |
+| [`Audit.Arbitrary.Transport.exact_of_models`](../Audit/Arbitrary/Transport.lean#L76) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportexact_of_models) | [P Q](axiomas.txt#L1795) |
+| [`Audit.Arbitrary.Transport.reach_trans`](../Audit/Arbitrary/Transport.lean#L111) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportreach_trans) | [∅](axiomas.txt#L1796) |
+| [`Audit.Arbitrary.Transport.flows_paths`](../Audit/Arbitrary/Transport.lean#L117) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportflows_paths) | [∅](axiomas.txt#L1797) |
+| [`Audit.Arbitrary.Transport.Exact.paths`](../Audit/Arbitrary/Transport.lean#L125) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportexactpaths) | [∅](axiomas.txt#L1798) |
+| [`Audit.Arbitrary.Transport.path_test`](../Audit/Arbitrary/Transport.lean#L128) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportpath_test) | [P C Q](axiomas.txt#L1799) |
+| [`Audit.Arbitrary.Transport.propagate_flows`](../Audit/Arbitrary/Transport.lean#L135) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportpropagate_flows) | [∅](axiomas.txt#L1800) |
+| [`Audit.Arbitrary.Transport.visible_path`](../Audit/Arbitrary/Transport.lean#L140) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportvisible_path) | [P](axiomas.txt#L1801) |
+| [`Audit.Arbitrary.Transport.literal_path`](../Audit/Arbitrary/Transport.lean#L157) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportliteral_path) | [P Q](axiomas.txt#L1802) |
+| [`Audit.Arbitrary.Transport.generated`](../Audit/Arbitrary/Transport.lean#L166) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportgenerated) | [∅](axiomas.txt#L1803) |
+| [`Audit.Arbitrary.Transport.stable`](../Audit/Arbitrary/Transport.lean#L169) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportstable) | [P Q](axiomas.txt#L1804) |
+| [`Audit.Arbitrary.Transport.realize`](../Audit/Arbitrary/Transport.lean#L175) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportrealize) | [P Q](axiomas.txt#L1805) |

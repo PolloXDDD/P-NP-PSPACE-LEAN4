@@ -901,3 +901,20 @@ Audit.Arbitrary.Requests.space_only.{u} :
   have K := fun i c => i = Modal.World.ordinary ∧ c = Argument.Comparison.space;
   Arbitrary.Requests.Possible Arbitrary.actual K False True ∧
     (Arbitrary.Requests.WithLetters Arbitrary.actual K False True ↔ Machine.P ≠ Machine.PSPACE)
+Audit.Arbitrary.Outputs.lower_iff.{u} {R : Existence.Logic} (hs : Modal.System R)
+  (hn : R Argument.premises (Argument.separation Modal.World.ordinary Argument.Comparison.np)) :
+  Arbitrary.Admits (Arbitrary.instanceOf R) Arbitrary.Scenario.neither.table Arbitrary.permissive ↔
+    ¬R Argument.premises Argument.goal
+Audit.Arbitrary.Outputs.upper_iff.{u} {R : Existence.Logic} (hs : Modal.System R)
+  (hp : R Argument.premises Argument.goal) :
+  Arbitrary.Admits (Arbitrary.instanceOf R) Arbitrary.Scenario.both.table Arbitrary.strict ↔
+    ¬R Argument.premises (Argument.separation Modal.World.ordinary Argument.Comparison.np) ∧
+      ¬R Argument.premises (Argument.equality Modal.World.B Argument.Comparison.np)
+Audit.Arbitrary.Outputs.silence_iff.{u} {R : Existence.Logic} {T K : Arbitrary.Table} (h : Modal.System R)
+  (ht : Arbitrary.Opposed T) :
+  Arbitrary.Admits (Arbitrary.instanceOf (Arbitrary.Outputs.silence R)) T K ↔
+    Arbitrary.Admits (Arbitrary.instanceOf R) T K
+Audit.Arbitrary.Outputs.silence_outputs.{u} (R : Existence.Logic) :
+  Arbitrary.Requests.Outputs (Arbitrary.instanceOf (Arbitrary.Outputs.silence R)) False False
+Audit.Arbitrary.Outputs.exact_modal_iff.{u} (W C : Arbitrary.Spectrum) (P N : Prop) :
+  Arbitrary.Outputs.ModalFits W C P N ↔ Arbitrary.Outputs.Constraints W C P N

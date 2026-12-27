@@ -221,3 +221,8 @@ open Audit
 #check Arbitrary.Requests.joint_policy
 #check Arbitrary.Requests.joint_modal_policy
 #check Arbitrary.Requests.space_only
+#check Arbitrary.Outputs.lower_iff
+#check Arbitrary.Outputs.upper_iff
+#check Arbitrary.Outputs.silence_iff
+#check Arbitrary.Outputs.silence_outputs
+#check Arbitrary.Outputs.exact_modal_iff

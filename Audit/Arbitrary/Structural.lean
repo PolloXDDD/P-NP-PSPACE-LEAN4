@@ -57,7 +57,7 @@ theorem system (W C : Spectrum) :
 
 def ordinaryValue : Scenario → Value → Comparison → Value
   | .neither, _, _ => .no
-  | .npOnly, _, .np => .yes
+  | .npOnly, a, .np => a
   | .npOnly, _, .space => .no
   | .both, a, _ => a
 

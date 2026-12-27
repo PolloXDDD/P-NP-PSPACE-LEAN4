@@ -1931,6 +1931,20 @@ import Audit
 #print axioms Audit.Arbitrary.interpolate
 #print axioms Audit.Arbitrary.HasSpectra.structural
 
+-- Audit/Arbitrary/Outputs.lean
+#print axioms Audit.Arbitrary.Outputs.limits
+#print axioms Audit.Arbitrary.Outputs.constant_context
+#print axioms Audit.Arbitrary.Outputs.positive_rule
+#print axioms Audit.Arbitrary.Outputs.negative_rule
+#print axioms Audit.Arbitrary.Outputs.from_glut_B
+#print axioms Audit.Arbitrary.Outputs.from_glut_A
+#print axioms Audit.Arbitrary.Outputs.lower_of_negative_only
+#print axioms Audit.Arbitrary.Outputs.upper_of_positive_only
+#print axioms Audit.Arbitrary.Outputs.no_false_source
+#print axioms Audit.Arbitrary.Outputs.lower_iff
+#print axioms Audit.Arbitrary.Outputs.upper_iff
+#print axioms Audit.Arbitrary.Outputs.constraints
+
 -- Audit/Arbitrary/Patterns.lean
 #print axioms Audit.Arbitrary.Patterns.nested
 #print axioms Audit.Arbitrary.Patterns.status_ext
@@ -1972,6 +1986,19 @@ import Audit
 #print axioms Audit.Arbitrary.fixed_positive_iff
 #print axioms Audit.Arbitrary.fixed_negative_iff
 #print axioms Audit.Arbitrary.fixed_gap_iff
+
+-- Audit/Arbitrary/Realization.lean
+#print axioms Audit.Arbitrary.Outputs.combined_system
+#print axioms Audit.Arbitrary.Outputs.combined_demands
+#print axioms Audit.Arbitrary.Outputs.restrict_reading
+#print axioms Audit.Arbitrary.Outputs.joint_clean
+#print axioms Audit.Arbitrary.Outputs.joint_weak
+#print axioms Audit.Arbitrary.Outputs.combined_spectra
+#print axioms Audit.Arbitrary.Outputs.broadcast_positive
+#print axioms Audit.Arbitrary.Outputs.broadcast_block
+#print axioms Audit.Arbitrary.Outputs.broadcast_negative_fails
+#print axioms Audit.Arbitrary.Outputs.broadcast_fits
+#print axioms Audit.Arbitrary.Outputs.exact_modal_iff
 
 -- Audit/Arbitrary/Representation.lean
 #print axioms Audit.Arbitrary.form_down
@@ -2056,6 +2083,17 @@ import Audit
 #print axioms Audit.Arbitrary.Sharpness.exception_of_gap
 #print axioms Audit.Arbitrary.Sharpness.away_iff
 #print axioms Audit.Arbitrary.Sharpness.names_iff
+
+-- Audit/Arbitrary/Silence.lean
+#print axioms Audit.Arbitrary.Outputs.consistent_eval
+#print axioms Audit.Arbitrary.Outputs.quiet_stable
+#print axioms Audit.Arbitrary.Outputs.silent_quiet
+#print axioms Audit.Arbitrary.Outputs.quiet_never_covers
+#print axioms Audit.Arbitrary.Outputs.silence_system
+#print axioms Audit.Arbitrary.Outputs.silence_modal
+#print axioms Audit.Arbitrary.Outputs.silence_outputs
+#print axioms Audit.Arbitrary.Outputs.silence_iff
+#print axioms Audit.Arbitrary.Outputs.silence_spectra
 
 -- Audit/Arbitrary/Structural.lean
 #print axioms Audit.Arbitrary.Structural.anchor_stable
