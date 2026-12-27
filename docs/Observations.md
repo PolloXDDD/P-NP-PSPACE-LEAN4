@@ -52,3 +52,27 @@ Two consequences follow.
 - Without regularity, [`direct_range`](../Audit/Arbitrary/Observation/Reports.lean) realizes every sound choice of direct answers while keeping those same visible theories and the explicit counterexample to explosion. The universal quantifier ranges over whole rule relations, not merely the two outputs used by the paper.
 
 The assumption of a reading is essential. The theorem does not construct a truthful reading of the actual ordinary comparisons. The original positive and negative obligations remain separate.
+
+## Is the hidden formula necessary for a given system?
+
+The [contextual equivalence](../Audit/Arbitrary/Observation/Identities.lean) supplies an exact test. Write $p\sim q$ when replacing one occurrence of $p$ by $q$ at **any depth** has all three properties below.
+
+1. Every theory in $C$ gives the two expressions the same designation.
+2. Every list of premises gives the same direct answer for the two expressions as conclusions.
+3. The two expressions can replace each other in any one premise position with any surrounding premises and any conclusion.
+
+This is a congruence for negation and conjunction. If two terms are interpreted by the same internal formula, they must be equivalent by this test. The quotient identifies every such pair allowed by the observations. Defining the relation uses quantifiers over possibly infinite data. It does not provide a decision algorithm.
+
+Call a language **covered** when every formula is denoted by some visible term. Terms need not be distinct in that language. [`zero_iff`](../Audit/Arbitrary/Observation/Quotient.lean) gives the following exact criterion for a covered realization of $C,D$.
+
+$$C(X)\iff X\text{ projects conjunctions, respects }D\text{ and is constant on }\sim\text{-classes}.$$
+
+For a **nonexplosive** covered realization, add precisely the requirement that at least one visible contradiction fails to yield some visible term. This follows from [`zero_nonexplosive_iff`](../Audit/Arbitrary/Observation/Quotient.lean). If the joint test fails for the observations of an existing system, [`minimum_hidden`](../Audit/Arbitrary/Observation/Quotient.lean) excludes a covered nonexplosive realization in any universe and produces one with exactly one extra formula.
+
+### What the quotient preserves
+
+[`minimal_factor`](../Audit/Arbitrary/Observation/Reduction.lean) proves that every covered realization has a unique map to the quotient preserving the exposed operations. The map is onto and preserves and reflects every sequent. Pullback gives a bijection of closed designations, and also of readings at each fixed truth table and policy. This is stronger than preserving the single yes-or-no question of whether a reading exists.
+
+[`quotient_matters`](../Audit/Arbitrary/Observation/Replacement.lean) illustrates why identification matters. A one-element language with no direct rules has uniform designations across all terms. On the unquotiented syntax the same direct rules permit a designation distinguishing A and B. The quotient recovers the original observations.
+
+For regular systems the criterion simplifies. [`regular_alias`](../Audit/Arbitrary/Observation/Replacement.lean) reduces the three tests to mutual single-premise derivability **inside every visible expression with one marked occurrence**. [`regular_image`](../Audit/Arbitrary/Observation/Replacement.lean) realizes precisely those replacements by equality in the quotient.

@@ -2134,3 +2134,42 @@
 'Audit.Arbitrary.Observation.report_completion' depends on axioms: [propext, Quot.sound]
 'Audit.Arbitrary.Observation.direct_range' depends on axioms: [propext, Quot.sound]
 'Audit.Arbitrary.Observation.reports_regular_iff' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.views_respect' depends on axioms: [propext]
+'Audit.Arbitrary.Observation.covered_views' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.covered_failure' does not depend on any axioms
+'Audit.Arbitrary.Observation.Position.compose' does not depend on any axioms
+'Audit.Arbitrary.Observation.Position.equal' does not depend on any axioms
+'Audit.Arbitrary.Observation.Alias.here' does not depend on any axioms
+'Audit.Arbitrary.Observation.Alias.symm' does not depend on any axioms
+'Audit.Arbitrary.Observation.Alias.trans' does not depend on any axioms
+'Audit.Arbitrary.Observation.Alias.inside' does not depend on any axioms
+'Audit.Arbitrary.Observation.Alias.conj' does not depend on any axioms
+'Audit.Arbitrary.Observation.kernel_alias' depends on axioms: [propext]
+'Audit.Arbitrary.Observation.covered_generated' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.same_image' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.replace_premises' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.factor_interpret' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.factor_covered' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.factor_direct' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.factor_kernel' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.factor_views' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.largest_kernel' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.zero_iff' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.zero_nonexplosive_iff' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.minimum_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Observation.commutes_iff' does not depend on any axioms
+'Audit.Arbitrary.Observation.Commutes.onto' does not depend on any axioms
+'Audit.Arbitrary.Observation.Commutes.unique' depends on axioms: [Quot.sound]
+'Audit.Arbitrary.Observation.Commutes.sequents' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.Commutes.closed' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.Commutes.readings' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.Onto.inj' depends on axioms: [Quot.sound]
+'Audit.Arbitrary.Observation.comparison_map' depends on axioms: [Classical.choice]
+'Audit.Arbitrary.Observation.minimal_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Observation.agreement_of_views' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.consequence_alias' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.regular_alias' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.regular_generated' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.regular_image' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.merged_covered' does not depend on any axioms
+'Audit.Arbitrary.Observation.quotient_matters' depends on axioms: [propext, Quot.sound]

@@ -350,3 +350,16 @@ open Audit
 #check Arbitrary.Observation.report_completion
 #check Arbitrary.Observation.direct_range
 #check Arbitrary.Observation.reports_regular_iff
+
+#check Arbitrary.Observation.covered_views
+#check Arbitrary.Observation.covered_failure
+#check Arbitrary.Observation.kernel_alias
+#check Arbitrary.Observation.factor_views
+#check Arbitrary.Observation.largest_kernel
+#check Arbitrary.Observation.zero_iff
+#check Arbitrary.Observation.zero_nonexplosive_iff
+#check Arbitrary.Observation.minimum_hidden
+#check Arbitrary.Observation.minimal_factor
+#check Arbitrary.Observation.regular_alias
+#check Arbitrary.Observation.regular_image
+#check Arbitrary.Observation.quotient_matters

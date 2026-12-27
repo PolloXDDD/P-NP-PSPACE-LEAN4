@@ -81,7 +81,8 @@ REFINEMENTS = ['Probes', 'PolicyMap', 'Realizers', 'Regularity',
                'SourceRules', 'Selection']
 
 
-OBSERVATIONS = ['Terms', 'OneMarker', 'NoMarker', 'Reports']
+OBSERVATIONS = ['Terms', 'OneMarker', 'NoMarker', 'Reports',
+                'Identities', 'Quotient', 'Reduction', 'Replacement']
 
 
 def report_order(rec):

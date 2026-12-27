@@ -1328,3 +1328,86 @@ Audit.Arbitrary.Observation.reports_regular_iff.{u} {L : Type u} {S : Arbitrary.
           Arbitrary.Observation.views U = Arbitrary.Observation.views S ∧
             Arbitrary.Observation.direct U = Arbitrary.Observation.direct S) ↔
     Arbitrary.Observation.direct S = Arbitrary.Observation.consequence (Arbitrary.Observation.views S)
+Audit.Arbitrary.Observation.covered_views.{u} {L : Type u} {S : Arbitrary.Language L}
+  (hs : Arbitrary.Observation.Covered S) (X : Arbitrary.Observation.Theory) :
+  Arbitrary.Observation.views S X ↔
+    Arbitrary.Observation.Projects X ∧
+      Arbitrary.Observation.satisfies (Arbitrary.Observation.direct S) X ∧
+        Arbitrary.Observation.Respects (Arbitrary.Observation.Kernel S) X
+Audit.Arbitrary.Observation.covered_failure.{u} {L : Type u} {S : Arbitrary.Language L}
+  (hs : Arbitrary.Observation.Covered S) :
+  Arbitrary.NonExplosive S ↔ Arbitrary.Observation.VisibleFailure (Arbitrary.Observation.direct S)
+Audit.Arbitrary.Observation.kernel_alias.{u} {L : Type u} {S : Arbitrary.Language L} {p q : Arbitrary.Observation.Term}
+  (h : Arbitrary.Observation.Kernel S p q) :
+  Arbitrary.Observation.Alias (Arbitrary.Observation.views S) (Arbitrary.Observation.direct S) p q
+Audit.Arbitrary.Observation.factor_views {C : Arbitrary.Observation.Collection} {D : Arbitrary.Observation.Rules}
+  (h : Arbitrary.Observation.Generated C D) : Arbitrary.Observation.views (Arbitrary.Observation.factor C D) = C
+Audit.Arbitrary.Observation.largest_kernel.{u} {L : Type u} {S : Arbitrary.Language L}
+  {C : Arbitrary.Observation.Collection} {D : Arbitrary.Observation.Rules} (hc : Arbitrary.Observation.views S = C)
+  (hd : Arbitrary.Observation.direct S = D) (p q : Arbitrary.Observation.Term)
+  (e : Arbitrary.Observation.Kernel S p q) : Arbitrary.Observation.Kernel (Arbitrary.Observation.factor C D) p q
+Audit.Arbitrary.Observation.zero_iff (C : Arbitrary.Observation.Collection) (D : Arbitrary.Observation.Rules) :
+  (∃ L U, Arbitrary.Observation.Covered U ∧ Arbitrary.Observation.views U = C ∧ Arbitrary.Observation.direct U = D) ↔
+    Arbitrary.Observation.Generated C D
+Audit.Arbitrary.Observation.zero_nonexplosive_iff (C : Arbitrary.Observation.Collection)
+  (D : Arbitrary.Observation.Rules) :
+  (∃ L U,
+      Arbitrary.Observation.Covered U ∧
+        Arbitrary.NonExplosive U ∧ Arbitrary.Observation.views U = C ∧ Arbitrary.Observation.direct U = D) ↔
+    Arbitrary.Observation.Generated C D ∧ Arbitrary.Observation.VisibleFailure D
+Audit.Arbitrary.Observation.minimum_hidden.{u, v} {L : Type u} (S : Arbitrary.Language L) :
+  ((Arbitrary.Observation.Generated (Arbitrary.Observation.views S) (Arbitrary.Observation.direct S) ∧
+        Arbitrary.Observation.VisibleFailure (Arbitrary.Observation.direct S)) ∧
+      ∃ M U,
+        Arbitrary.Observation.Covered U ∧
+          Arbitrary.NonExplosive U ∧
+            Arbitrary.Observation.views U = Arbitrary.Observation.views S ∧
+              Arbitrary.Observation.direct U = Arbitrary.Observation.direct S) ∨
+    ¬(Arbitrary.Observation.Generated (Arbitrary.Observation.views S) (Arbitrary.Observation.direct S) ∧
+          Arbitrary.Observation.VisibleFailure (Arbitrary.Observation.direct S)) ∧
+      (∀ (M : Type v) (U : Arbitrary.Language M),
+          Arbitrary.NonExplosive U →
+            Arbitrary.Observation.views U = Arbitrary.Observation.views S →
+              Arbitrary.Observation.direct U = Arbitrary.Observation.direct S → ¬Arbitrary.Observation.Covered U) ∧
+        ∃ U,
+          Arbitrary.NonExplosive U ∧
+            Arbitrary.Observation.views U = Arbitrary.Observation.views S ∧
+              Arbitrary.Observation.direct U = Arbitrary.Observation.direct S ∧
+                ∃ z,
+                  (∀ (p : Arbitrary.Observation.Term), Arbitrary.Observation.interpret U p ≠ z) ∧
+                    ∀ (w : Option Arbitrary.Observation.Term), w ≠ z → ∃ p, Arbitrary.Observation.interpret U p = w
+Audit.Arbitrary.Observation.minimal_factor.{u} {L : Type u} {S : Arbitrary.Language L}
+  (hs : Arbitrary.Observation.Covered S) :
+  have U := Arbitrary.Observation.factor (Arbitrary.Observation.views S) (Arbitrary.Observation.direct S);
+  ∃ g,
+    Arbitrary.Observation.Preserves S U g ∧
+      Arbitrary.Observation.Onto g ∧
+        (∀ (t : L → Arbitrary.Observation.Carrier (Arbitrary.Observation.views S) (Arbitrary.Observation.direct S)),
+            Arbitrary.Observation.Preserves S U t → t = g) ∧
+          (∀ (Γ : List L) (a : L), S.derives Γ a ↔ U.derives (List.map g Γ) (g a)) ∧
+            (∀ (d : L → Prop), Arbitrary.Closed S d ↔ ∃ e, Arbitrary.Closed U e ∧ d = e ∘ g) ∧
+              (∀ (T K : Arbitrary.Table) (d : L → Prop),
+                  Arbitrary.Reads S T K d ↔ ∃ e, Arbitrary.Reads U T K e ∧ d = e ∘ g) ∧
+                ∀
+                  (a b :
+                    Arbitrary.Observation.Carrier (Arbitrary.Observation.views S) (Arbitrary.Observation.direct S) →
+                      Prop),
+                  a ∘ g = b ∘ g → a = b
+Audit.Arbitrary.Observation.regular_alias.{u} {L : Type u} {S : Arbitrary.Language L} {p q : Arbitrary.Observation.Term}
+  (h : Arbitrary.Regular S) :
+  Arbitrary.Observation.Alias (Arbitrary.Observation.views S) (Arbitrary.Observation.direct S) p q ↔
+    Arbitrary.Observation.Interchange (Arbitrary.Observation.direct S) p q
+Audit.Arbitrary.Observation.regular_image.{u} {L : Type u} {S : Arbitrary.Language L} (h : Arbitrary.Regular S) :
+  have U := Arbitrary.Observation.factor (Arbitrary.Observation.views S) (Arbitrary.Observation.direct S);
+  Arbitrary.Observation.views U = Arbitrary.Observation.views S ∧
+    Arbitrary.Observation.direct U = Arbitrary.Observation.direct S ∧
+      ∀ (a b : Arbitrary.Observation.Term),
+        Arbitrary.Observation.interpret U a = Arbitrary.Observation.interpret U b ↔
+          Arbitrary.Observation.Interchange (Arbitrary.Observation.direct S) a b
+Audit.Arbitrary.Observation.quotient_matters :
+  Arbitrary.NonExplosive Arbitrary.Observation.merged ∧
+    Arbitrary.Observation.Generated (Arbitrary.Observation.views Arbitrary.Observation.merged)
+        (Arbitrary.Observation.direct Arbitrary.Observation.merged) ∧
+      Arbitrary.Observation.views
+          (Arbitrary.Observation.bare (Arbitrary.Observation.direct Arbitrary.Observation.merged)) ≠
+        Arbitrary.Observation.views Arbitrary.Observation.merged

@@ -2525,3 +2525,50 @@ import Audit
 #print axioms Audit.Arbitrary.Observation.report_completion
 #print axioms Audit.Arbitrary.Observation.direct_range
 #print axioms Audit.Arbitrary.Observation.reports_regular_iff
+
+-- Audit/Arbitrary/Observation/Identities.lean
+#print axioms Audit.Arbitrary.Observation.views_respect
+#print axioms Audit.Arbitrary.Observation.covered_views
+#print axioms Audit.Arbitrary.Observation.covered_failure
+#print axioms Audit.Arbitrary.Observation.Position.compose
+#print axioms Audit.Arbitrary.Observation.Position.equal
+#print axioms Audit.Arbitrary.Observation.Alias.here
+#print axioms Audit.Arbitrary.Observation.Alias.symm
+#print axioms Audit.Arbitrary.Observation.Alias.trans
+#print axioms Audit.Arbitrary.Observation.Alias.inside
+#print axioms Audit.Arbitrary.Observation.Alias.conj
+#print axioms Audit.Arbitrary.Observation.kernel_alias
+
+-- Audit/Arbitrary/Observation/Quotient.lean
+#print axioms Audit.Arbitrary.Observation.covered_generated
+#print axioms Audit.Arbitrary.Observation.same_image
+#print axioms Audit.Arbitrary.Observation.replace_premises
+#print axioms Audit.Arbitrary.Observation.factor_interpret
+#print axioms Audit.Arbitrary.Observation.factor_covered
+#print axioms Audit.Arbitrary.Observation.factor_direct
+#print axioms Audit.Arbitrary.Observation.factor_kernel
+#print axioms Audit.Arbitrary.Observation.factor_views
+#print axioms Audit.Arbitrary.Observation.largest_kernel
+#print axioms Audit.Arbitrary.Observation.zero_iff
+#print axioms Audit.Arbitrary.Observation.zero_nonexplosive_iff
+#print axioms Audit.Arbitrary.Observation.minimum_hidden
+
+-- Audit/Arbitrary/Observation/Reduction.lean
+#print axioms Audit.Arbitrary.Observation.commutes_iff
+#print axioms Audit.Arbitrary.Observation.Commutes.onto
+#print axioms Audit.Arbitrary.Observation.Commutes.unique
+#print axioms Audit.Arbitrary.Observation.Commutes.sequents
+#print axioms Audit.Arbitrary.Observation.Commutes.closed
+#print axioms Audit.Arbitrary.Observation.Commutes.readings
+#print axioms Audit.Arbitrary.Observation.Onto.inj
+#print axioms Audit.Arbitrary.Observation.comparison_map
+#print axioms Audit.Arbitrary.Observation.minimal_factor
+
+-- Audit/Arbitrary/Observation/Replacement.lean
+#print axioms Audit.Arbitrary.Observation.agreement_of_views
+#print axioms Audit.Arbitrary.Observation.consequence_alias
+#print axioms Audit.Arbitrary.Observation.regular_alias
+#print axioms Audit.Arbitrary.Observation.regular_generated
+#print axioms Audit.Arbitrary.Observation.regular_image
+#print axioms Audit.Arbitrary.Observation.merged_covered
+#print axioms Audit.Arbitrary.Observation.quotient_matters

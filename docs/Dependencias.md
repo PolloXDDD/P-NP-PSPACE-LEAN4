@@ -2,9 +2,9 @@
 
 [Índice](Indice.md) · [Auditoría](Auditoria.md) · [Derivación](Derivacion.md) · [Verificación](Verificacion.md)
 
-Lean extrajo 2136 firmas y examinó 7317 declaraciones locales. En 1209 firmas no hay argumentos externos de tipo proposición. Un teorema sin argumentos puede expresar una equivalencia o contener condiciones dentro de una conjunción. Su alcance lo determina el tipo completo.
+Lean extrajo 2175 firmas y examinó 7393 declaraciones locales. En 1219 firmas no hay argumentos externos de tipo proposición. Un teorema sin argumentos puede expresar una equivalencia o contener condiciones dentro de una conjunción. Su alcance lo determina el tipo completo.
 
-El inventario incluye 2109 enunciados declarados con `theorem` o `lemma`, 26 proyecciones de campos de prueba y el [resultado local de `unary_change`](firmas/Complementos.md#auditreductionunary_changezero_unary_false). Lean identifica las declaraciones por sus ubicaciones propias, antes de leer las consultas. Las otras 2533 constantes de teorema carecen de ubicación propia. Se revisan junto con las definiciones en el control global de axiomas.
+El inventario incluye 2148 enunciados declarados con `theorem` o `lemma`, 26 proyecciones de campos de prueba y el [resultado local de `unary_change`](firmas/Complementos.md#auditreductionunary_changezero_unary_false). Lean identifica las declaraciones por sus ubicaciones propias, antes de leer las consultas. Las otras 2540 constantes de teorema carecen de ubicación propia. Se revisan junto con las definiciones en el control global de axiomas.
 
 ## Cómo leer las fichas
 
@@ -138,6 +138,18 @@ La columna **fórmulas** detecta `Audit.Modal.Formula`. **Pᴼ** detecta `Audit.
 | [`Arbitrary.Observation.report_completion`](firmas/Observation.md#auditarbitraryobservationreport_completion) | 3 | 26 | — | — | — | — |
 | [`Arbitrary.Observation.direct_range`](firmas/Observation.md#auditarbitraryobservationdirect_range) | 1 | 26 | — | — | — | — |
 | [`Arbitrary.Observation.reports_regular_iff`](firmas/Observation.md#auditarbitraryobservationreports_regular_iff) | 3 | 29 | — | — | — | — |
+| [`Arbitrary.Observation.covered_views`](firmas/Observation.md#auditarbitraryobservationcovered_views) | 1 | 4 | — | — | — | — |
+| [`Arbitrary.Observation.covered_failure`](firmas/Observation.md#auditarbitraryobservationcovered_failure) | 1 | 1 | — | — | — | — |
+| [`Arbitrary.Observation.kernel_alias`](firmas/Observation.md#auditarbitraryobservationkernel_alias) | 1 | 2 | — | — | — | — |
+| [`Arbitrary.Observation.factor_views`](firmas/Observation.md#auditarbitraryobservationfactor_views) | 1 | 17 | — | — | — | — |
+| [`Arbitrary.Observation.largest_kernel`](firmas/Observation.md#auditarbitraryobservationlargest_kernel) | 3 | 11 | — | — | — | — |
+| [`Arbitrary.Observation.zero_iff`](firmas/Observation.md#auditarbitraryobservationzero_iff) | 0 | 21 | — | — | — | — |
+| [`Arbitrary.Observation.zero_nonexplosive_iff`](firmas/Observation.md#auditarbitraryobservationzero_nonexplosive_iff) | 0 | 23 | — | — | — | — |
+| [`Arbitrary.Observation.minimum_hidden`](firmas/Observation.md#auditarbitraryobservationminimum_hidden) | 0 | 41 | — | — | — | — |
+| [`Arbitrary.Observation.minimal_factor`](firmas/Observation.md#auditarbitraryobservationminimal_factor) | 1 | 31 | — | — | — | — |
+| [`Arbitrary.Observation.regular_alias`](firmas/Observation.md#auditarbitraryobservationregular_alias) | 1 | 5 | — | — | — | — |
+| [`Arbitrary.Observation.regular_image`](firmas/Observation.md#auditarbitraryobservationregular_image) | 1 | 32 | — | — | — | — |
+| [`Arbitrary.Observation.quotient_matters`](firmas/Observation.md#auditarbitraryobservationquotient_matters) | 0 | 13 | — | — | — | — |
 | [`Arbitrary.Probes.optimal`](firmas/Refinement.md#auditarbitraryprobesoptimal) | 0 | 57 | Sí | — | — | — |
 | [`Arbitrary.Probes.optimal_iff`](firmas/Refinement.md#auditarbitraryprobesoptimal_iff) | 0 | 54 | Sí | — | — | — |
 | [`Arbitrary.JointPatterns.modal_spec`](firmas/Arbitrary.md#auditarbitraryjointpatternsmodal_spec) | 0 | 146 | Sí | — | — | — |
@@ -206,7 +218,7 @@ La columna **fórmulas** detecta `Audit.Modal.Formula`. **Pᴼ** detecta `Audit.
 - [Hierarchy](firmas/Hierarchy.md) · 105
 - [Logic](firmas/Logic.md) · 61
 - [Modal](firmas/Modal.md) · 50
-- [Observation](firmas/Observation.md) · 43
+- [Observation](firmas/Observation.md) · 82
 - [QBF](firmas/QBF.md) · 46
 - [Reduction](firmas/Reduction.md) · 281
 - [Refinement](firmas/Refinement.md) · 264
