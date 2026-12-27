@@ -1146,3 +1146,43 @@ Audit.Arbitrary.Refinement.modal_fixed.{u} :
 Audit.Arbitrary.Refinement.modal_adaptive.{u} (n : Nat) :
   (Arbitrary.Refinement.Identifies n Arbitrary.Refinement.modalClass ↔ 5 ≤ n) ∧
     (Arbitrary.Refinement.Identifies n Arbitrary.Refinement.modalQuiet ↔ 5 ≤ n)
+Audit.Arbitrary.Refinement.paper_guard {R : Existence.Logic} (hs : Modal.System R) :
+  R Argument.premises Argument.goal ↔ Arbitrary.Refinement.Guarded R Arbitrary.Refinement.assertAtZero
+Audit.Arbitrary.Refinement.each_iff_goal {R : Existence.Logic} (hs : Modal.System R) (c : Argument.Comparison) :
+  R Argument.premises (Argument.equality Modal.World.ordinary c) ↔ R Argument.premises Argument.goal
+Audit.Arbitrary.Refinement.objection_guard {R : Existence.Logic} (hs : Modal.System R) :
+  R Argument.premises (Argument.separation Modal.World.ordinary Argument.Comparison.np) ↔
+    Arbitrary.Refinement.Guarded R Arbitrary.Refinement.objectAtZero
+Audit.Arbitrary.Refinement.second_objection_iff {R : Existence.Logic} (hs : Modal.System R) :
+  R Argument.premises (Argument.separation Modal.World.ordinary Argument.Comparison.space) ↔
+    Arbitrary.Refinement.NamedTriviality R
+Audit.Arbitrary.Refinement.first_assertion_test {R : Existence.Logic} (hs : Modal.System R) :
+  R Argument.barrier (Argument.equality Modal.World.ordinary Argument.Comparison.np) ↔ R Argument.premises Argument.goal
+Audit.Arbitrary.Refinement.first_objection_test {R : Existence.Logic} (hs : Modal.System R) :
+  R Argument.barrier (Argument.separation Modal.World.ordinary Argument.Comparison.np) ↔
+    R Argument.premises (Argument.separation Modal.World.ordinary Argument.Comparison.np)
+Audit.Arbitrary.Refinement.fresh_test {R : Existence.Logic} (hs : Modal.System R) (i : Modal.World) :
+  R Argument.barrier (Argument.equality i Argument.Comparison.space) ↔
+    R Argument.premises (Argument.separation Modal.World.ordinary Argument.Comparison.space)
+Audit.Arbitrary.Refinement.universal_test {R : Existence.Logic} (hs : Modal.System R)
+  (see : ∀ (r : Argument.Statement), R [Modal.Formula.atW Modal.World.ordinary (Modal.Formula.box r)] r) :
+  R Argument.premises (Argument.separation Modal.World.ordinary Argument.Comparison.space) ↔
+    ∀ (r : Modal.Formula Argument.Comparison), R Argument.barrier r
+Audit.Arbitrary.Refinement.excludes_opposed.{u_1} {R : Existence.Logic} {T K : Arbitrary.Table} (hs : Modal.System R)
+  (ht : Arbitrary.Opposed T)
+  (h : R Argument.premises (Argument.separation Modal.World.ordinary Argument.Comparison.space)) :
+  ¬Arbitrary.Admits (Arbitrary.instanceOf R) T K
+Audit.Arbitrary.Refinement.island_system :
+  Modal.System Arbitrary.Refinement.islandLogic ∧ Modal.DistinguishesPossibility Arbitrary.Refinement.islandLogic
+Audit.Arbitrary.Refinement.island_not_local :
+  ¬Arbitrary.Refinement.islandLogic Argument.premises (Modal.Formula.atom Argument.Comparison.space)
+Audit.Arbitrary.Refinement.island_not_theorem :
+  ¬Arbitrary.Refinement.islandLogic [] (Argument.equality Modal.World.ordinary Argument.Comparison.np)
+Audit.Arbitrary.Refinement.four_signs_iff.{u} (x : Arbitrary.Refinement.Plan) (P Q H J : Prop) :
+  Arbitrary.Refinement.FourSigns x P Q H J ↔
+    (P ↔ Q) ∧ Arbitrary.Refinement.ModalExact x P H ∧ Arbitrary.Refinement.Extra x P H J
+Audit.Arbitrary.Refinement.signed_spec.{u} (b : Arbitrary.Refinement.Code) (p q h j : Bool) :
+  b ∈ Arbitrary.Refinement.signedCodes p q h j ↔
+    Arbitrary.Refinement.FourSigns b.decode (p = true) (q = true) (h = true) (j = true)
+Audit.Arbitrary.Refinement.signed_count :
+  (Arbitrary.Refinement.signBreakdown false).sum + (Arbitrary.Refinement.signBreakdown true).sum = 36

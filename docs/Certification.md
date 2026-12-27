@@ -168,6 +168,10 @@ The [projection theorems](../Audit/Arbitrary/Refinement/Projection.lean) recover
 
 In the TSV, the first three columns identify the response map using the bit order explained in the [table](PolicyTable.md). The subsequent columns list separate allowed outcomes for each class of systems. The last column covers all arbitrary systems. The exporter is checked against the two files each time `scripts/verify.sh` runs.
 
+## Separate conclusions and objections
+
+The [source-selection audit](SourceSelection.md) further distinguishes the two displayed positive derivations and the two possible objections in the manuscript’s three-premise context. Full substitution ties the positive answers together. The second objection creates one additional case, with no opposed reading. The exact total for these four flags and the policy map is **36**.
+
 ## Verification
 
 Run `lake build` and `bash scripts/verify.sh` with the pinned Lean toolchain. The [theorem index](Indice.md) links the declarations to their types and individual [axiom reports](axiomas.txt). The checks in [`scope.py`](../scripts/scope.py) reject a dependency of the logical bounds on the machine definitions.

@@ -305,3 +305,19 @@ open Audit
 #check Arbitrary.Refinement.forget_modal
 #check Arbitrary.Refinement.modal_fixed
 #check Arbitrary.Refinement.modal_adaptive
+
+#check Arbitrary.Refinement.paper_guard
+#check Arbitrary.Refinement.each_iff_goal
+#check Arbitrary.Refinement.objection_guard
+#check Arbitrary.Refinement.second_objection_iff
+#check Arbitrary.Refinement.first_assertion_test
+#check Arbitrary.Refinement.first_objection_test
+#check Arbitrary.Refinement.fresh_test
+#check Arbitrary.Refinement.universal_test
+#check Arbitrary.Refinement.excludes_opposed
+#check Arbitrary.Refinement.island_system
+#check Arbitrary.Refinement.island_not_local
+#check Arbitrary.Refinement.island_not_theorem
+#check Arbitrary.Refinement.four_signs_iff
+#check Arbitrary.Refinement.signed_spec
+#check Arbitrary.Refinement.signed_count

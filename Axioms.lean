@@ -2384,3 +2384,41 @@ import Audit
 #print axioms Audit.Arbitrary.Refinement.modal_test_certificate
 #print axioms Audit.Arbitrary.Refinement.modal_fixed
 #print axioms Audit.Arbitrary.Refinement.modal_adaptive
+
+-- Audit/Arbitrary/Refinement/TwoConclusions.lean
+#print axioms Audit.Arbitrary.Refinement.cut_one
+#print axioms Audit.Arbitrary.Refinement.instantiate
+#print axioms Audit.Arbitrary.Refinement.positive_schema
+#print axioms Audit.Arbitrary.Refinement.paper_guard
+#print axioms Audit.Arbitrary.Refinement.each_iff_goal
+#print axioms Audit.Arbitrary.Refinement.objection_guard
+#print axioms Audit.Arbitrary.Refinement.second_objection_iff
+#print axioms Audit.Arbitrary.Refinement.second_objection_forces
+#print axioms Audit.Arbitrary.Refinement.first_assertion_test
+#print axioms Audit.Arbitrary.Refinement.first_objection_test
+#print axioms Audit.Arbitrary.Refinement.fresh_test
+#print axioms Audit.Arbitrary.Refinement.universal_test
+#print axioms Audit.Arbitrary.Refinement.universal_sees
+#print axioms Audit.Arbitrary.Refinement.excludes_opposed
+
+-- Audit/Arbitrary/Refinement/NamedTriviality.lean
+#print axioms Audit.Arbitrary.Refinement.isolated_eval
+#print axioms Audit.Arbitrary.Refinement.islands_stable
+#print axioms Audit.Arbitrary.Refinement.shore_model
+#print axioms Audit.Arbitrary.Refinement.shore_context
+#print axioms Audit.Arbitrary.Refinement.island_system
+#print axioms Audit.Arbitrary.Refinement.island_second
+#print axioms Audit.Arbitrary.Refinement.island_not_local
+#print axioms Audit.Arbitrary.Refinement.island_not_theorem
+#print axioms Audit.Arbitrary.Refinement.agreement_answers
+
+-- Audit/Arbitrary/Refinement/FourSigns.lean
+#print axioms Audit.Arbitrary.Refinement.inactive_eq
+#print axioms Audit.Arbitrary.Refinement.inactive_of_source
+#print axioms Audit.Arbitrary.Refinement.extra_of_second
+#print axioms Audit.Arbitrary.Refinement.both_empty
+#print axioms Audit.Arbitrary.Refinement.four_signs_iff
+#print axioms Audit.Arbitrary.Refinement.empty_iff
+#print axioms Audit.Arbitrary.Refinement.signed_spec
+#print axioms Audit.Arbitrary.Refinement.signed_unique
+#print axioms Audit.Arbitrary.Refinement.signed_count

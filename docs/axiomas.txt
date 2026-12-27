@@ -2015,3 +2015,35 @@
 'Audit.Arbitrary.Refinement.modal_test_certificate' does not depend on any axioms
 'Audit.Arbitrary.Refinement.modal_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.Refinement.modal_adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.cut_one' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Refinement.instantiate' depends on axioms: [propext]
+'Audit.Arbitrary.Refinement.positive_schema' depends on axioms: [propext]
+'Audit.Arbitrary.Refinement.paper_guard' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Refinement.each_iff_goal' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Refinement.objection_guard' depends on axioms: [propext]
+'Audit.Arbitrary.Refinement.second_objection_iff' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Refinement.second_objection_forces' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Refinement.first_assertion_test' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Refinement.first_objection_test' depends on axioms: [propext]
+'Audit.Arbitrary.Refinement.fresh_test' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Refinement.universal_test' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Refinement.universal_sees' does not depend on any axioms
+'Audit.Arbitrary.Refinement.excludes_opposed' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Refinement.isolated_eval' does not depend on any axioms
+'Audit.Arbitrary.Refinement.islands_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.shore_model' does not depend on any axioms
+'Audit.Arbitrary.Refinement.shore_context' depends on axioms: [propext]
+'Audit.Arbitrary.Refinement.island_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.island_second' does not depend on any axioms
+'Audit.Arbitrary.Refinement.island_not_local' depends on axioms: [propext]
+'Audit.Arbitrary.Refinement.island_not_theorem' does not depend on any axioms
+'Audit.Arbitrary.Refinement.agreement_answers' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Refinement.inactive_eq' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Refinement.inactive_of_source' depends on axioms: [propext]
+'Audit.Arbitrary.Refinement.extra_of_second' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Refinement.both_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.four_signs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.empty_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.signed_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.signed_unique' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Refinement.signed_count' does not depend on any axioms

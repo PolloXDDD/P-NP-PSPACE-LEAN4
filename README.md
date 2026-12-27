@@ -91,17 +91,22 @@ How can a single system interpret the three possible ordinary cases? Lean proves
 
 [Signed conservativity](Audit/Arbitrary/Calculi.lean) proves that Reports and Inbox agree on all inferences between named signs. They differ on a disjunction. If a feasible Inbox policy requires even one objection at A to certify falsity, [exactly two models](Audit/Arbitrary/Disjunction.lean) are needed to realize the reading by intersecting point designations.
 
-The [joint realization theorem](Audit/Arbitrary/Realization.lean) also fixes which of the two conclusions the same modal system derives. Of 108 possible combinations, [Lean counts](Audit/Arbitrary/JointPatterns.lean) **44** for arbitrary systems, **27** with all letter maps and **22** for full modal systems. A [preservation result](Audit/Arbitrary/Silence.lean) removes both derivations while preserving the existence of readings for every opposed table and certification policy.
+The [source-selection audit](docs/SourceSelection.md) tests the two displayed equalities separately. With uniform formula substitution, either positive derivation from the article’s premises yields both. The proof uses the disagreement between A and B. An objection to the second equality would trivialize every named point under disagreement. Lean classifies [all four signed answers](Audit/Arbitrary/Refinement/FourSigns.lean) together with the policy responses in **36 profiles**.
 
-For [individual certification policies](docs/Certification.md), Lean proves that **12 fixed yes-or-no questions are necessary and sufficient** to recover all policy answers for an arbitrary system. The [lower bound](Audit/Arbitrary/Refinement/Probes.lean) allows group questions and holds even for regular nonexplosive witnesses with a genuine modality and neither derivation.
+### What one system can report
 
-[Adaptive testing](Audit/Arbitrary/Refinement/Search.lean) reduces the exact minimum to **10**. Every initial question leaves at least 259 possibilities on one branch, too many for eight remaining questions. Lean verifies both branches of the strategy at every step. With [all letter maps](Audit/Arbitrary/Refinement/Letters.lean) the exact minima are **9 fixed** or **6 adaptive** questions.
+The [policy audit](docs/Certification.md) asks which objections must certify falsity. The coarse test uses just the permissive and strict policies. A full response map answers every policy in each of the three hypothetical scenarios. The joint columns also record whether the same system derives both equalities together and whether it derives the objection to P = NP.
 
-The [exact policy classification](Audit/Arbitrary/Refinement/Realizers.lean) fixes all answers and both derivations at once. For systems admitting every letter map, [regularity adds a genuine restriction](Audit/Arbitrary/Refinement/Regularity.lean). If only the conjunction follows and the upper case is feasible, both ordinary objections must be certifiable in that case.
+| Assumptions | Coarse joint profiles | Response maps | Joint profiles | Fixed questions | Adaptive questions |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Arbitrary system | 44 | 479 | 633 | 12 | 10 |
+| All maps of the comparison letters | 27 | 34 | 54 | 9 | 6 |
+| All letter maps and regularity | 27 | 34 | 52 | 9 | 6 |
+| Full modal system | 22 | 23 | 35 | 9 | 5 |
 
-The [refined counts](Audit/Arbitrary/Refinement/Counts.lean) are **479** possible response maps for arbitrary systems and **34** for systems admitting all letter maps. With both derivability answers included, the counts are **633**, **54** and **52** for arbitrary systems, systems with letter maps and regular systems with letter maps, respectively.
+The two minima recover the response map alone. [Fixed tests](Audit/Arbitrary/Refinement/Probes.lean) allow group questions. [Adaptive tests](Audit/Arbitrary/Refinement/Search.lean) may depend on earlier answers. With no structural assumptions, every first question leaves at least 259 possibilities on one branch. Lean checks optimal strategies [with letter maps](Audit/Arbitrary/Refinement/Letters.lean) and [with modal substitution](Audit/Arbitrary/Refinement/ModalTests.lean).
 
-[Full modal substitution](Audit/Arbitrary/Refinement/ModalClassification.lean) leaves exactly **23** of the 34 response maps. Three independent implications characterize them. A [model construction](Audit/Arbitrary/Refinement/ModalModels.lean) realizes every survivor. This leaves [35 joint profiles](Audit/Arbitrary/Refinement/ModalJoint.lean) and exact minima of [9 fixed or 5 adaptive questions](Audit/Arbitrary/Refinement/ModalTests.lean). The [projection theorems](Audit/Arbitrary/Refinement/Projection.lean) recover the earlier classifications in both directions.
+[Exact realization](Audit/Arbitrary/Refinement/Realizers.lean) and [regularity](Audit/Arbitrary/Refinement/Regularity.lean) explain the [first three rows](Audit/Arbitrary/Refinement/Counts.lean). [Three independent conditions](Audit/Arbitrary/Refinement/ModalClassification.lean) characterize the modal row. A [model construction](Audit/Arbitrary/Refinement/ModalModels.lean) and [joint theorem](Audit/Arbitrary/Refinement/ModalJoint.lean) realize the survivors. [Projection](Audit/Arbitrary/Refinement/Projection.lean) recovers the [coarse counts](Audit/Arbitrary/JointPatterns.lean). A [preservation result](Audit/Arbitrary/Silence.lean) can remove both derivations while keeping all opposed policy answers.
 
 [Refined comparison table](docs/PolicyTable.md) · [All 479 response maps](docs/PolicyMaps.tsv) · [Proofs and hypotheses](docs/firmas/Refinement.md)
 
