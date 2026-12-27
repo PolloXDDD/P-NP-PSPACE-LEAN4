@@ -38,7 +38,7 @@ def source_entries():
             raise RuntimeError(f'Queda un ámbito sin cerrar en {path}')
 
 
-def entries():
+def checked_entries():
     """Cruza la lista explícita con los nombres y las líneas exportados por Lean."""
     graph = ROOT / '.lake/alcance.jsonl'
     if not graph.is_file():
@@ -63,6 +63,15 @@ def entries():
     # Se conserva el orden de los teoremas escritos con theorem o lemma.
     # La segunda parte incluye todas las demás firmas con ubicación propia.
     yield from sorted(located.values())
+
+
+def addendum(rec):
+    """Keep the original axiom report's line numbers stable."""
+    return rec.path.startswith('Audit/Arbitrary/')
+
+
+def entries():
+    yield from sorted(checked_entries(), key=addendum)
 
 
 def inventory(records):
@@ -99,7 +108,7 @@ def signature_target(rec):
     """Carpeta de las fuentes y ancla de su encabezado en Markdown."""
     path = Path(rec.path)
     group = path.parts[1] if len(path.parts) > 2 else 'General'
-    if rec.kind != 'explicit':
+    if rec.kind != 'explicit' and not addendum(rec):
         group = 'Complementos'
     slug = rec.name.replace('.', '').lower()
     return f'firmas/{group}.md#{slug}'
@@ -124,14 +133,17 @@ def index(records):
     for (main, path), block in groupby(dependencies(records),
                                        key=lambda r: (r[1].kind == 'explicit', r[1].path)):
         yield ''
-        prefix = '' if main else 'Declaraciones complementarias de '
+        english = path.startswith('Audit/Arbitrary/')
+        extra = 'Additional declarations in ' if english else 'Declaraciones complementarias de '
+        prefix = '' if main else extra
         yield f'## {prefix}[{path}](../{path})'
         yield ''
-        yield '| Teorema | Alcance | Axiomas |'
+        yield '| Theorem | Scope | Axioms |' if english else '| Teorema | Alcance | Axiomas |'
+        title = 'Signature' if english else 'Firma'
         yield '| --- | --- | --- |'
         for number, rec, codes in block:
             label = f'`{rec.name}`'
-            yield (f'| [{label}](../{rec.path}#L{rec.line}) | [Firma]({signature_target(rec)}) '
+            yield (f'| [{label}](../{rec.path}#L{rec.line}) | [{title}]({signature_target(rec)}) '
                    f'| [{codes}](axiomas.txt#L{number}) |')
 
 

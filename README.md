@@ -83,6 +83,12 @@ The proposed transfer from B makes real progress on one side. The remaining obli
 
 For a direct test of oracle removal, let `tail O k` answer false on words shorter than `k` and use O elsewhere. Each finite stage has the same three classes as O. Both `tail A` and `tail B` converge to 0 with opposite relativized results. A [fixed program and resource bound](Audit/Transfer/Witness.lean) working at arbitrarily late stages for the same language do transfer. For the article’s [specific SAT program](Audit/Transfer/Program.lean), the first failure is `k = 7` on input `01001`, which asks the six-bit query `001001`.
 
+## Arbitrary paraconsistent systems
+
+For a fixed language and consequence relation, the [least designation theorem](Audit/Arbitrary/Certification.lean) gives an exact test for a faithful reading. One designation works for all feasible choices of which objections must certify falsity. If the test fails, [finitely many sequents](Audit/Arbitrary/Compactness.lean) witness the failure, even in an infinite language.
+
+[Research note](docs/Arbitrary.md) · [Statements and proof dependencies](docs/firmas/Arbitrary.md)
+
 ## What remains open
 
 - For the positive direction, an ordinary polynomial-time implementation of the SAT program’s answers is equivalent to P = NP. Such an implementation for TQBF is equivalent to the full ordinary conclusion.
@@ -102,7 +108,7 @@ lake env lean Axioms.lean
 bash scripts/verify.sh
 ```
 
-The last command compares the recorded outputs, checks both explorers, inspects every project declaration and replays the library with `leanchecker`. The [index](docs/Indice.md) covers all 1,532 theorem declarations with a source location in Lean. These comprise 1,511 explicit theorems, [20 proof-field projections and one local lemma](docs/firmas/Complementos.md). Each entry has a signature, source link, proof references and an individual `#print axioms` report. The environment check covers all 5,673 project declarations, including generated auxiliaries. The [dependency audit](docs/Dependencias.md) checks that the core modal derivation uses no machine definitions and that the designated machine proofs use no modal syntax. Only `propext`, `Classical.choice` and `Quot.sound` occur as axiom dependencies. There are no project axioms or incomplete proofs.
+The last command compares the recorded outputs, checks both explorers, inspects every project declaration and replays the library with `leanchecker`. The [index](docs/Indice.md) covers every theorem declaration with a source location in Lean, including [proof-field projections and a local lemma](docs/firmas/Complementos.md). Each entry has a signature, source link, proof references and an individual `#print axioms` report. The environment check covers all project declarations, including generated auxiliaries. The [dependency audit](docs/Dependencias.md) checks that the core modal derivation uses no machine definitions and that the designated machine proofs use no modal syntax. Only `propext`, `Classical.choice` and `Quot.sound` occur as axiom dependencies. There are no project axioms or incomplete proofs.
 
 ```lean
 import Audit
@@ -118,6 +124,8 @@ import Audit
 #check Audit.Reduction.erasure_tasks
 #check Audit.Reduction.simulation_audit
 #check Audit.Reduction.positive_controls
+#check Audit.Arbitrary.certification_iff
+#check Audit.Arbitrary.finite_test
 ```
 
 ## Technical notes in Spanish
@@ -128,4 +136,4 @@ import Audit
 - [Article audit](docs/Auditoria.md) and [modal semantics](docs/Modal.md)
 - [Machine model and reductions](docs/Modelo.md)
 - [Verification and trust boundary](docs/Verificacion.md) and [recovery checkpoints](docs/Continuacion.md)
-- [Theorem index](docs/Indice.md), [recorded examples](docs/ejemplos.txt) and [kernel report](docs/lake-check.json)
+- [Theorem index](docs/Indice.md), [recorded examples](docs/ejemplos.txt) and [original kernel report](docs/lake-check.json)

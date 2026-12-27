@@ -171,3 +171,11 @@ open Audit
 #check Verdict.relativized_results
 #check Verdict.class_invariance_iff
 #check Verdict.open_obligations
+
+-- Arbitrary paraconsistent systems
+#check Arbitrary.finite_obstruction
+#check Arbitrary.certification_iff
+#check Arbitrary.joint_certification
+#check Arbitrary.finite_test
+#check Arbitrary.positive_hull_iff
+#check Arbitrary.negative_hull_iff

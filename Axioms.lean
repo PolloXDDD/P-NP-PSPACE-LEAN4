@@ -1817,3 +1817,37 @@ import Audit
 #print axioms Audit.Reduction.CommonFacts.upper
 #print axioms Audit.Reduction.CommonFacts.guess
 #print axioms Audit.Reduction.unary_change.zero_unary_false
+
+-- Audit/Arbitrary/Certification.lean
+#print axioms Audit.Arbitrary.reads_iff
+#print axioms Audit.Arbitrary.admits_iff
+#print axioms Audit.Arbitrary.Reads.contains
+#print axioms Audit.Arbitrary.least_iff
+#print axioms Audit.Arbitrary.Admits.weaken
+#print axioms Audit.Arbitrary.certification_iff
+#print axioms Audit.Arbitrary.greatest_policy
+#print axioms Audit.Arbitrary.joint_certification
+#print axioms Audit.Arbitrary.finite_test
+#print axioms Audit.Arbitrary.permissive_iff
+#print axioms Audit.Arbitrary.strict_iff
+#print axioms Audit.Arbitrary.positive_hull_iff
+#print axioms Audit.Arbitrary.negative_hull_iff
+
+-- Audit/Arbitrary/Closure.lean
+#print axioms Audit.Arbitrary.hull_closed
+#print axioms Audit.Arbitrary.Closed.contains
+#print axioms Audit.Arbitrary.hull_iff
+#print axioms Audit.Arbitrary.Hull.bind
+#print axioms Audit.Arbitrary.Hull.mono
+#print axioms Audit.Arbitrary.hull_idempotent
+#print axioms Audit.Arbitrary.closed_intersection
+#print axioms Audit.Arbitrary.compatible_iff
+#print axioms Audit.Arbitrary.conflict_iff
+
+-- Audit/Arbitrary/Compactness.lean
+#print axioms Audit.Arbitrary.fragment_mono
+#print axioms Audit.Arbitrary.fragment_sound
+#print axioms Audit.Arbitrary.gather_supports
+#print axioms Audit.Arbitrary.finite_support
+#print axioms Audit.Arbitrary.compactness
+#print axioms Audit.Arbitrary.finite_obstruction

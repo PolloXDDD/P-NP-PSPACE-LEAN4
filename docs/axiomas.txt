@@ -1530,3 +1530,31 @@
 'Audit.Reduction.CommonFacts.upper' depends on axioms: [propext, Classical.choice]
 'Audit.Reduction.CommonFacts.guess' depends on axioms: [propext, Classical.choice]
 'Audit.Reduction.unary_change.zero_unary_false' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.reads_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.admits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Reads.contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.least_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Admits.weaken' does not depend on any axioms
+'Audit.Arbitrary.certification_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.greatest_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.joint_certification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.permissive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.strict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.positive_hull_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.negative_hull_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.hull_closed' does not depend on any axioms
+'Audit.Arbitrary.Closed.contains' does not depend on any axioms
+'Audit.Arbitrary.hull_iff' does not depend on any axioms
+'Audit.Arbitrary.Hull.bind' does not depend on any axioms
+'Audit.Arbitrary.Hull.mono' does not depend on any axioms
+'Audit.Arbitrary.hull_idempotent' does not depend on any axioms
+'Audit.Arbitrary.closed_intersection' does not depend on any axioms
+'Audit.Arbitrary.compatible_iff' does not depend on any axioms
+'Audit.Arbitrary.conflict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.fragment_mono' does not depend on any axioms
+'Audit.Arbitrary.fragment_sound' does not depend on any axioms
+'Audit.Arbitrary.gather_supports' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.finite_support' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.compactness' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.finite_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]

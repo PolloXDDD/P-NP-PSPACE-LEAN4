@@ -708,3 +708,34 @@ Audit.Verdict.open_obligations :
       (Machine.P = Machine.NP ↔ Machine.P QBF.SAT) ∧
         (Article.ordinaryConclusion ↔ Machine.P QBF.TQBF) ∧
           (Results.PolynomialSimulation QBF.A ↔ Article.ordinaryConclusion)
+Audit.Arbitrary.finite_obstruction.{u} {L : Type u} {S : Arbitrary.Language L} {G F : L → Prop} :
+  ¬Arbitrary.Compatible S G F ↔
+    ∃ xs rs q,
+      (∀ (x : L), x ∈ xs → G x) ∧
+        Arbitrary.Available S rs ∧ F q ∧ Arbitrary.Hull (Arbitrary.fragment S rs) (fun x => x ∈ xs) q
+Audit.Arbitrary.certification_iff.{u} {L : Type u} {S : Arbitrary.Language L} {T K : Arbitrary.Table} :
+  Arbitrary.Admits S T K ↔
+    (∀ (i : Modal.World) (c : Argument.Comparison), Arbitrary.least S T (S.eqAt i c) → T i c) ∧
+      ∀ (i : Modal.World) (c : Argument.Comparison), K i c → Arbitrary.safe S T i c
+Audit.Arbitrary.joint_certification.{u, v} {L : Type u} {S : Arbitrary.Language L} {T : Arbitrary.Table} {ι : Type v}
+  (policies : ι → Arbitrary.Table) :
+  (Arbitrary.Admits S T fun i c => ∃ j, policies j i c) ↔
+    Arbitrary.Admits S T Arbitrary.permissive ∧ ∀ (j : ι), Arbitrary.Admits S T (policies j)
+Audit.Arbitrary.finite_test.{u} {L : Type u} {S : Arbitrary.Language L} {T K : Arbitrary.Table} :
+  Arbitrary.Admits S T K ↔
+    ∀ (rs : List (Arbitrary.Sequent L)), Arbitrary.Available S rs → Arbitrary.Admits (Arbitrary.fragment S rs) T K
+Audit.Arbitrary.positive_hull_iff.{u} :
+  (∃ L S,
+      Arbitrary.NonExplosive S ∧
+        S.derives (Arbitrary.context S) (Arbitrary.result S) ∧
+          ∀ (i : Modal.World) (c : Argument.Comparison),
+            Arbitrary.least S Arbitrary.actual (S.eqAt i c) → Arbitrary.actual i c) ↔
+    Article.ordinaryConclusion
+Audit.Arbitrary.negative_hull_iff.{u} :
+  (∃ L S,
+      Arbitrary.NonExplosive S ∧
+        S.derives (Arbitrary.context S) (Reduction.Unknown.objection S) ∧
+          (∀ (i : Modal.World) (c : Argument.Comparison),
+              Arbitrary.least S Arbitrary.actual (S.eqAt i c) → Arbitrary.actual i c) ∧
+            ∀ (i : Modal.World) (c : Argument.Comparison), Arbitrary.safe S Arbitrary.actual i c) ↔
+    Machine.P ≠ Machine.NP

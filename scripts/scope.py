@@ -20,6 +20,7 @@ MAIN = [
 ]
 LOGIC = [
     'Modal.non_explosion', 'Modal.adequacy', 'Modal.Reports.adequacy',
+    'Arbitrary.finite_obstruction', 'Arbitrary.certification_iff', 'Arbitrary.joint_certification',
     'Reduction.Inbox.explicit_derivation', 'Reduction.Inbox.no_explosion_after_delivery',
     'Reduction.Inbox.optimal', 'Reduction.Inbox.exact_joint',
     'Reduction.Equivalence.independent_readings', 'Reduction.Equivalence.return_objection',
@@ -37,6 +38,7 @@ MIXED = [
     'Reduction.Inbox.delivery_price', 'Reduction.Sources.actual_reports',
     'Reduction.Identification.cost', 'Existence.sound_derivation',
     'Arbitrary.unknown_iff', 'Reduction.Unknown.unknown_negative_iff',
+    'Arbitrary.positive_hull_iff', 'Arbitrary.negative_hull_iff',
     'Operational.no_structural_extension', 'Reduction.written_step_iff',
 ]
 
@@ -101,7 +103,15 @@ def thm_link(rec, from_folder=False):
     return f'[`{rec.name[6:]}`]({target})'
 
 
-def signature_page(group, members, records, data, closures):
+def signature_intro(group):
+    if group == 'Arbitrary':
+        yield '# Arbitrary systems in Lean'
+        yield ''
+        yield '[Research note](../Arbitrary.md) · [Full index](../Indice.md) · [Dependencies](../Dependencias.md)'
+        yield ''
+        yield ('Each entry gives the elaborated type. Direct references come from the proof term. '
+               'The transitive count also follows types, definitions and auxiliary declarations.')
+        return
     yield f'# Firmas de {group}'
     yield ''
     yield ('[Guía de lectura](../Dependencias.md) · [Índice general](../Indice.md) · '
@@ -115,6 +125,11 @@ def signature_page(group, members, records, data, closures):
     yield ('El bloque de Lean muestra el tipo elaborado. La lista de citas directas recoge los '
            'teoremas del inventario mencionados en el cuerpo del término. El recuento transitivo '
            'sigue también definiciones, tipos y auxiliares. No mide el número mínimo de lemas.')
+
+
+def signature_page(group, members, records, data, closures):
+    yield from signature_intro(group)
+    english = group == 'Arbitrary'
     for path, block in groupby(members, key=lambda pair: pair[1].path):
         yield ''
         yield f'## [{path}](../../{path})'
@@ -126,20 +141,27 @@ def signature_page(group, members, records, data, closures):
             yield ''
             yield f'### `{rec.name}`'
             yield ''
-            label = {'projection': 'Proyección', 'explicit': 'Prueba', 'other': 'Resultado local'}[rec.kind]
-            yield (f'[{label}](../../{rec.path}#L{rec.line}) · [Axiomas](../axiomas.txt#L{number}) · '
-                   f'Parámetros externos {info["binders"]} · De prueba {info["proofBinders"]} · '
-                   f'Teoremas en el cierre {total}')
+            if english:
+                label = {'projection': 'Projection', 'explicit': 'Proof', 'other': 'Local theorem'}[rec.kind]
+                yield (f'[{label}](../../{rec.path}#L{rec.line}) · [Axioms](../axiomas.txt#L{number}) · '
+                       f'Parameters {info["binders"]} · Proof parameters {info["proofBinders"]} · '
+                       f'Transitive theorems {total}')
+            else:
+                label = {'projection': 'Proyección', 'explicit': 'Prueba', 'other': 'Resultado local'}[rec.kind]
+                yield (f'[{label}](../../{rec.path}#L{rec.line}) · [Axiomas](../axiomas.txt#L{number}) · '
+                       f'Parámetros externos {info["binders"]} · De prueba {info["proofBinders"]} · '
+                       f'Teoremas en el cierre {total}')
             yield ''
             yield '```lean'
             yield info['type']
             yield '```'
             yield ''
             if direct:
-                yield '**Citas directas** ' + ' · '.join(
+                yield ('**Direct references** ' if english else '**Citas directas** ') + ' · '.join(
                     thm_link(records[k], True) for k in direct)
             else:
-                yield 'Sin citas directas a otros teoremas del inventario.'
+                yield ('No direct references to other indexed theorems.' if english else
+                       'Sin citas directas a otros teoremas del inventario.')
 
 
 def summary(groups, records, data, closures):
