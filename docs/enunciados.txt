@@ -1242,3 +1242,89 @@ Audit.Arbitrary.Refinement.source_count :
   Arbitrary.Refinement.sourceBreakdown false = [23, 4, 14, 12] ∧
     Arbitrary.Refinement.sourceBreakdown true = [0, 0, 0, 4] ∧
       (Arbitrary.Refinement.sourceBreakdown false).sum + (Arbitrary.Refinement.sourceBreakdown true).sum = 57
+Audit.Arbitrary.Observation.finite_visible.{u} {L : Type u} {S : Arbitrary.Language L}
+  {X : Arbitrary.Observation.Theory} {p : Arbitrary.Observation.Term} :
+  Arbitrary.Hull S (Arbitrary.Observation.seeds S X) (Arbitrary.Observation.interpret S p) ↔
+    ∃ Δ,
+      (∀ (q : Arbitrary.Observation.Term), q ∈ Δ → X q) ∧
+        Arbitrary.Observation.consequence (Arbitrary.Observation.views S) Δ p
+Audit.Arbitrary.Observation.views_admissible.{u} {L : Type u} (S : Arbitrary.Language L) :
+  Arbitrary.Observation.Admissible (Arbitrary.Observation.views S)
+Audit.Arbitrary.Observation.regular_direct.{u} {L : Type u} {S : Arbitrary.Language L} (h : Arbitrary.Regular S) :
+  Arbitrary.Observation.direct S = Arbitrary.Observation.consequence (Arbitrary.Observation.views S)
+Audit.Arbitrary.Observation.views_policies.{u, v} {L : Type u} {M : Type v} {S : Arbitrary.Language L}
+  {U : Arbitrary.Language M} (h : Arbitrary.Observation.views S = Arbitrary.Observation.views U)
+  (T K : Arbitrary.Table) : Arbitrary.Admits S T K ↔ Arbitrary.Admits U T K
+Audit.Arbitrary.Observation.full_representation (C : Arbitrary.Observation.Collection)
+  (D : Arbitrary.Observation.Rules) :
+  (∃ S, Arbitrary.NonExplosive S ∧ Arbitrary.Observation.views S = C ∧ Arbitrary.Observation.direct S = D) ↔
+    Arbitrary.Observation.Admissible C ∧ Arbitrary.Observation.Sound C D
+Audit.Arbitrary.Observation.compress.{u} {L : Type u} (S : Arbitrary.Language L) :
+  ∃ U,
+    Arbitrary.NonExplosive U ∧
+      Arbitrary.Observation.views U = Arbitrary.Observation.views S ∧
+        Arbitrary.Observation.direct U = Arbitrary.Observation.direct S ∧
+          ∀ (T K : Arbitrary.Table), Arbitrary.Admits U T K ↔ Arbitrary.Admits S T K
+Audit.Arbitrary.Observation.regular_representation (C : Arbitrary.Observation.Collection)
+  (D : Arbitrary.Observation.Rules) :
+  (∃ U, Arbitrary.Regular U ∧ Arbitrary.Observation.views U = C ∧ Arbitrary.Observation.direct U = D) ↔
+    Arbitrary.Observation.Admissible C ∧ D = Arbitrary.Observation.consequence C
+Audit.Arbitrary.Observation.failure_iff (C : Arbitrary.Observation.Collection) :
+  Arbitrary.Observation.VisibleFailure (Arbitrary.Observation.consequence C) ↔ Arbitrary.Observation.SemanticFailure C
+Audit.Arbitrary.Observation.regular_compress.{u} {L : Type u} {S : Arbitrary.Language L} (hr : Arbitrary.Regular S)
+  (hn : Arbitrary.Observation.VisibleFailure (Arbitrary.Observation.direct S)) :
+  ∃ U,
+    Arbitrary.Regular U ∧
+      Arbitrary.NonExplosive U ∧
+        Arbitrary.Observation.views U = Arbitrary.Observation.views S ∧
+          Arbitrary.Observation.direct U = Arbitrary.Observation.direct S ∧
+            ∀ (T K : Arbitrary.Table), Arbitrary.Admits U T K ↔ Arbitrary.Admits S T K
+Audit.Arbitrary.Observation.hidden_needed.{u} {L : Type u} {S : Arbitrary.Language L} {p : Arbitrary.Observation.Term}
+  (hc : Arbitrary.Observation.consequence (Arbitrary.Observation.views S) [] p)
+  (hd : ∀ (q : Arbitrary.Observation.Term), ¬Arbitrary.Observation.direct S [] q) :
+  ∃ z, S.derives [] z ∧ ∀ (q : Arbitrary.Observation.Term), z ≠ Arbitrary.Observation.interpret S q
+Audit.Arbitrary.Observation.one_is_sharp.{u} {L : Type u} (p : Arbitrary.Observation.Term) :
+  (∃ U,
+      Arbitrary.NonExplosive U ∧
+        Arbitrary.Observation.views U = Arbitrary.Observation.anchored p ∧
+          Arbitrary.Observation.direct U = Arbitrary.Observation.consequence Arbitrary.Observation.projected) ∧
+    ∀ (S : Arbitrary.Language L),
+      Arbitrary.Observation.views S = Arbitrary.Observation.anchored p →
+        Arbitrary.Observation.direct S = Arbitrary.Observation.consequence Arbitrary.Observation.projected →
+          ∃ z, S.derives [] z ∧ ∀ (q : Arbitrary.Observation.Term), z ≠ Arbitrary.Observation.interpret S q
+Audit.Arbitrary.Observation.disputed_separation.{u} {L : Type u} {S : Arbitrary.Language L} {T K : Arbitrary.Table}
+  (ht : Arbitrary.Opposed T) (hr : Arbitrary.Admits S T K)
+  (hp : Arbitrary.Observation.Pair (Arbitrary.Observation.consequence (Arbitrary.Observation.views S))) :
+  Arbitrary.Observation.Separates (Arbitrary.Observation.views S)
+Audit.Arbitrary.Observation.report_completion.{u} {L : Type u} {S : Arbitrary.Language L} {T K : Arbitrary.Table}
+  (ht : Arbitrary.Opposed T) (hr : Arbitrary.Admits S T K)
+  (hp : Arbitrary.Observation.Pair (Arbitrary.Observation.consequence (Arbitrary.Observation.views S))) :
+  ∃ U,
+    Arbitrary.Regular U ∧
+      Arbitrary.NonExplosive U ∧
+        Arbitrary.Observation.views U = Arbitrary.Observation.views S ∧
+          Arbitrary.Observation.direct U = Arbitrary.Observation.consequence (Arbitrary.Observation.views S) ∧
+            Arbitrary.Observation.Pair (Arbitrary.Observation.direct U) ∧
+              ¬Arbitrary.Observation.direct U Arbitrary.Observation.dispute Arbitrary.Observation.blocked ∧
+                ¬Arbitrary.Observation.direct U [Arbitrary.Observation.first, Arbitrary.Observation.protest]
+                      Arbitrary.Observation.blocked ∧
+                  ∀ (T' K' : Arbitrary.Table), Arbitrary.Admits U T' K' ↔ Arbitrary.Admits S T' K'
+Audit.Arbitrary.Observation.direct_range.{u} {L : Type u} {S : Arbitrary.Language L}
+  (h : Arbitrary.Observation.Separates (Arbitrary.Observation.views S)) (D : Arbitrary.Observation.Rules) :
+  (∃ U,
+      Arbitrary.Observation.views U = Arbitrary.Observation.views S ∧
+        Arbitrary.Observation.direct U = D ∧
+          ¬Arbitrary.Observation.direct U [Arbitrary.Observation.first, Arbitrary.Observation.protest]
+                Arbitrary.Observation.blocked ∧
+            Arbitrary.NonExplosive U ∧
+              ∀ (T' K' : Arbitrary.Table), Arbitrary.Admits U T' K' ↔ Arbitrary.Admits S T' K') ↔
+    Arbitrary.Observation.Sound (Arbitrary.Observation.views S) D
+Audit.Arbitrary.Observation.reports_regular_iff.{u} {L : Type u} {S : Arbitrary.Language L} {T K : Arbitrary.Table}
+  (ht : Arbitrary.Opposed T) (hr : Arbitrary.Admits S T K)
+  (hp : Arbitrary.Observation.Pair (Arbitrary.Observation.direct S)) :
+  (∃ U,
+      Arbitrary.Regular U ∧
+        Arbitrary.NonExplosive U ∧
+          Arbitrary.Observation.views U = Arbitrary.Observation.views S ∧
+            Arbitrary.Observation.direct U = Arbitrary.Observation.direct S) ↔
+    Arbitrary.Observation.direct S = Arbitrary.Observation.consequence (Arbitrary.Observation.views S)

@@ -2091,3 +2091,46 @@
 'Audit.Arbitrary.Refinement.Record.positive' does not depend on any axioms
 'Audit.Arbitrary.Refinement.Record.negative' does not depend on any axioms
 'Audit.Arbitrary.Refinement.Record.second' does not depend on any axioms
+'Audit.Arbitrary.Observation.view_of_closed' does not depend on any axioms
+'Audit.Arbitrary.Observation.direct_sound' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.projects_view' does not depend on any axioms
+'Audit.Arbitrary.Observation.lift_inputs' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.finite_visible' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.views_admissible' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.satisfies_all' does not depend on any axioms
+'Audit.Arbitrary.Observation.regular_direct' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.interpret_literal' does not depend on any axioms
+'Audit.Arbitrary.Observation.projects_rows' does not depend on any axioms
+'Audit.Arbitrary.Observation.views_policies' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.marked_term' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.erase_some' depends on axioms: [propext]
+'Audit.Arbitrary.Observation.no_marker' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.marked_direct' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.mark_rule' depends on axioms: [propext]
+'Audit.Arbitrary.Observation.marked_closed' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.marked_views' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.marked_nonexplosive' depends on axioms: [propext]
+'Audit.Arbitrary.Observation.full_representation' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.compress' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.bare_term' does not depend on any axioms
+'Audit.Arbitrary.Observation.bare_direct' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.bare_views' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.bare_complete' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.bare_regular' does not depend on any axioms
+'Audit.Arbitrary.Observation.regular_representation' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.visible_failure' does not depend on any axioms
+'Audit.Arbitrary.Observation.failure_of_sound' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.failure_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Observation.regular_compress' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.hidden_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Observation.anchored_admissible' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.empty_projected' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.one_is_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Observation.direct_pair' does not depend on any axioms
+'Audit.Arbitrary.Observation.pair_sound' does not depend on any axioms
+'Audit.Arbitrary.Observation.disputed_separation' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.Separates.failure' does not depend on any axioms
+'Audit.Arbitrary.Observation.Separates.excludes' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.report_completion' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.direct_range' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Observation.reports_regular_iff' depends on axioms: [propext, Quot.sound]

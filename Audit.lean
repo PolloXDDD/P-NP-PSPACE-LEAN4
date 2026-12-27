@@ -11,6 +11,7 @@ import Audit.Arbitrary.Refinement.ModalClassification
 import Audit.Arbitrary.Refinement.ModalTests
 import Audit.Arbitrary.Refinement.FourSigns
 import Audit.Arbitrary.Refinement.Selection
+import Audit.Arbitrary.Observation.Reports
 
 /-!
 Lean 4 audit of relativization in paraconsistent modal logic.

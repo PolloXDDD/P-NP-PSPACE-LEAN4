@@ -334,3 +334,19 @@ open Audit
 #check Arbitrary.Refinement.source_profiles
 #check Arbitrary.Refinement.source_spec
 #check Arbitrary.Refinement.source_count
+
+#check Arbitrary.Observation.finite_visible
+#check Arbitrary.Observation.views_admissible
+#check Arbitrary.Observation.regular_direct
+#check Arbitrary.Observation.views_policies
+#check Arbitrary.Observation.full_representation
+#check Arbitrary.Observation.compress
+#check Arbitrary.Observation.regular_representation
+#check Arbitrary.Observation.failure_iff
+#check Arbitrary.Observation.regular_compress
+#check Arbitrary.Observation.hidden_needed
+#check Arbitrary.Observation.one_is_sharp
+#check Arbitrary.Observation.disputed_separation
+#check Arbitrary.Observation.report_completion
+#check Arbitrary.Observation.direct_range
+#check Arbitrary.Observation.reports_regular_iff

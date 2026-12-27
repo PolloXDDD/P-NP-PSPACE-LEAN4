@@ -85,6 +85,8 @@ For a direct test of oracle removal, let `tail O k` answer false on words shorte
 
 ## Arbitrary paraconsistent systems
 
+The [full-language audit](docs/Observations.md) now covers every expression built from the six named comparisons by negation and conjunction. [One extra formula suffices](Audit/Arbitrary/Observation/OneMarker.lean) to preserve all direct answers and all visible closed theories of any system. [Sometimes it is necessary](Audit/Arbitrary/Observation/NoMarker.lean). In the presence of an opposed reading and both reports, [the article itself supplies a visible counterexample to explosion](Audit/Arbitrary/Observation/Reports.lean).
+
 For a fixed language and consequence relation, the [least designation theorem](Audit/Arbitrary/Certification.lean) gives an exact test for a faithful reading. One designation works for all feasible choices of which objections must certify falsity. If the test fails, [finitely many sequents](Audit/Arbitrary/Compactness.lean) witness the failure, even in an infinite language.
 
 How can a single system interpret the three possible ordinary cases? Lean proves that there are **27 patterns** of permissive and certified readings for arbitrary systems, **14** when every map of the comparison letters is allowed, and **13** under the full modal system axioms. The [interpolation theorem](Audit/Arbitrary/Interpolation.lean) identifies the unique extra restriction. The [converse construction](Audit/Arbitrary/Structural.lean) supplies genuinely modal witnesses for all remaining cases. The same count of 13 already holds in arbitrary syntax if reindexing is combined with copying one comparison from A to all names. [Copying from B and 0](Audit/Arbitrary/Sharpness.lean) still allows all 14.

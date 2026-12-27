@@ -2474,3 +2474,54 @@ import Audit
 #print axioms Audit.Arbitrary.Refinement.Record.positive
 #print axioms Audit.Arbitrary.Refinement.Record.negative
 #print axioms Audit.Arbitrary.Refinement.Record.second
+
+-- Audit/Arbitrary/Observation/Terms.lean
+#print axioms Audit.Arbitrary.Observation.view_of_closed
+#print axioms Audit.Arbitrary.Observation.direct_sound
+#print axioms Audit.Arbitrary.Observation.projects_view
+#print axioms Audit.Arbitrary.Observation.lift_inputs
+#print axioms Audit.Arbitrary.Observation.finite_visible
+#print axioms Audit.Arbitrary.Observation.views_admissible
+#print axioms Audit.Arbitrary.Observation.satisfies_all
+#print axioms Audit.Arbitrary.Observation.regular_direct
+#print axioms Audit.Arbitrary.Observation.interpret_literal
+#print axioms Audit.Arbitrary.Observation.projects_rows
+#print axioms Audit.Arbitrary.Observation.views_policies
+
+-- Audit/Arbitrary/Observation/OneMarker.lean
+#print axioms Audit.Arbitrary.Observation.marked_term
+#print axioms Audit.Arbitrary.Observation.erase_some
+#print axioms Audit.Arbitrary.Observation.no_marker
+#print axioms Audit.Arbitrary.Observation.marked_direct
+#print axioms Audit.Arbitrary.Observation.mark_rule
+#print axioms Audit.Arbitrary.Observation.marked_closed
+#print axioms Audit.Arbitrary.Observation.marked_views
+#print axioms Audit.Arbitrary.Observation.marked_nonexplosive
+#print axioms Audit.Arbitrary.Observation.full_representation
+#print axioms Audit.Arbitrary.Observation.compress
+
+-- Audit/Arbitrary/Observation/NoMarker.lean
+#print axioms Audit.Arbitrary.Observation.bare_term
+#print axioms Audit.Arbitrary.Observation.bare_direct
+#print axioms Audit.Arbitrary.Observation.bare_views
+#print axioms Audit.Arbitrary.Observation.bare_complete
+#print axioms Audit.Arbitrary.Observation.bare_regular
+#print axioms Audit.Arbitrary.Observation.regular_representation
+#print axioms Audit.Arbitrary.Observation.visible_failure
+#print axioms Audit.Arbitrary.Observation.failure_of_sound
+#print axioms Audit.Arbitrary.Observation.failure_iff
+#print axioms Audit.Arbitrary.Observation.regular_compress
+#print axioms Audit.Arbitrary.Observation.hidden_needed
+#print axioms Audit.Arbitrary.Observation.anchored_admissible
+#print axioms Audit.Arbitrary.Observation.empty_projected
+#print axioms Audit.Arbitrary.Observation.one_is_sharp
+
+-- Audit/Arbitrary/Observation/Reports.lean
+#print axioms Audit.Arbitrary.Observation.direct_pair
+#print axioms Audit.Arbitrary.Observation.pair_sound
+#print axioms Audit.Arbitrary.Observation.disputed_separation
+#print axioms Audit.Arbitrary.Observation.Separates.failure
+#print axioms Audit.Arbitrary.Observation.Separates.excludes
+#print axioms Audit.Arbitrary.Observation.report_completion
+#print axioms Audit.Arbitrary.Observation.direct_range
+#print axioms Audit.Arbitrary.Observation.reports_regular_iff

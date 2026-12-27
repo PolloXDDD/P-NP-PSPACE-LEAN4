@@ -81,7 +81,13 @@ REFINEMENTS = ['Probes', 'PolicyMap', 'Realizers', 'Regularity',
                'SourceRules', 'Selection']
 
 
+OBSERVATIONS = ['Terms', 'OneMarker', 'NoMarker', 'Reports']
+
+
 def report_order(rec):
+    if rec.path.startswith('Audit/Arbitrary/Observation/'):
+        name = Path(rec.path).stem
+        return 1000 + (OBSERVATIONS.index(name) if name in OBSERVATIONS else len(OBSERVATIONS))
     if rec.path.startswith('Audit/Arbitrary/Refinement/'):
         name = Path(rec.path).stem
         return 2 + (REFINEMENTS.index(name) if name in REFINEMENTS else len(REFINEMENTS))
@@ -128,6 +134,8 @@ def signature_target(rec):
     group = path.parts[1] if len(path.parts) > 2 else 'General'
     if rec.path.startswith('Audit/Arbitrary/Refinement/'):
         group = 'Refinement'
+    if rec.path.startswith('Audit/Arbitrary/Observation/'):
+        group = 'Observation'
     if rec.kind != 'explicit' and not addendum(rec):
         group = 'Complementos'
     slug = rec.name.replace('.', '').lower()

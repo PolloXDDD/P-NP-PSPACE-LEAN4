@@ -84,6 +84,21 @@ LOGIC = [
     'Arbitrary.Refinement.source_profiles',
     'Arbitrary.Refinement.source_spec',
     'Arbitrary.Refinement.source_count',
+    'Arbitrary.Observation.finite_visible',
+    'Arbitrary.Observation.views_admissible',
+    'Arbitrary.Observation.regular_direct',
+    'Arbitrary.Observation.views_policies',
+    'Arbitrary.Observation.full_representation',
+    'Arbitrary.Observation.compress',
+    'Arbitrary.Observation.regular_representation',
+    'Arbitrary.Observation.failure_iff',
+    'Arbitrary.Observation.regular_compress',
+    'Arbitrary.Observation.hidden_needed',
+    'Arbitrary.Observation.one_is_sharp',
+    'Arbitrary.Observation.disputed_separation',
+    'Arbitrary.Observation.report_completion',
+    'Arbitrary.Observation.direct_range',
+    'Arbitrary.Observation.reports_regular_iff',
     'Arbitrary.Probes.optimal', 'Arbitrary.Probes.optimal_iff',
     'Arbitrary.JointPatterns.modal_spec', 'Arbitrary.JointPatterns.counts',
     'Reduction.Inbox.explicit_derivation', 'Reduction.Inbox.no_explosion_after_delivery',
@@ -179,6 +194,11 @@ def validate(data, closures):
                          ('Arbitrary.Refinement.remove_all_sources', 'Arbitrary.Refinement.cone_model'),
                          ('Arbitrary.Refinement.independent_selection', 'Arbitrary.Refinement.trim_disputed'),
                          ('Arbitrary.Refinement.source_profiles', 'Arbitrary.Refinement.selectable_live'),
+                         ('Arbitrary.Observation.full_representation', 'Arbitrary.Observation.finite_visible'),
+                         ('Arbitrary.Observation.compress', 'Arbitrary.Observation.marked_closed'),
+                         ('Arbitrary.Observation.one_is_sharp', 'Arbitrary.Observation.hidden_needed'),
+                         ('Arbitrary.Observation.report_completion', 'Arbitrary.Observation.disputed_separation'),
+                         ('Arbitrary.Observation.direct_range', 'Arbitrary.Observation.visible_failure'),
                          ('Arbitrary.Probes.optimal', 'Arbitrary.Probes.neighbors'),
                          ('Arbitrary.structural_iff', 'Arbitrary.interpolate'),
                          ('Arbitrary.structural_iff', 'Arbitrary.Structural.spectra'),
@@ -195,6 +215,14 @@ def thm_link(rec, from_folder=False):
 
 
 def signature_intro(group):
+    if group == 'Observation':
+        yield '# Observations of arbitrary systems in Lean'
+        yield ''
+        yield '[Research note](../Observations.md) · [Full index](../Indice.md) · [Dependencies](../Dependencias.md)'
+        yield ''
+        yield ('Each signature includes its hypotheses. The dependency count follows types, '
+               'definitions, proof terms and generated declarations.')
+        return
     if group == 'Refinement':
         yield '# Individual certification policies in Lean'
         yield ''
@@ -228,7 +256,7 @@ def signature_intro(group):
 
 def signature_page(group, members, records, data, closures):
     yield from signature_intro(group)
-    english = group in ('Arbitrary', 'Refinement')
+    english = group in ('Arbitrary', 'Refinement', 'Observation')
     for path, block in groupby(members, key=lambda pair: pair[1].path):
         yield ''
         yield f'## [{path}](../../{path})'
