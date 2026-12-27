@@ -25,6 +25,8 @@ LOGIC = [
     'Arbitrary.separation_iff', 'Arbitrary.unrestricted_iff', 'Arbitrary.atomic_iff',
     'Arbitrary.interpolate', 'Arbitrary.structural_iff', 'Arbitrary.Patterns.counts',
     'Arbitrary.pin_interpolation', 'Arbitrary.Sharpness.names_iff',
+    'Arbitrary.Transport.literal_path', 'Arbitrary.Transport.literal_conservativity',
+    'Arbitrary.Transport.disjunction_separates', 'Arbitrary.Disjunction.exactly_two_iff',
     'Reduction.Inbox.explicit_derivation', 'Reduction.Inbox.no_explosion_after_delivery',
     'Reduction.Inbox.optimal', 'Reduction.Inbox.exact_joint',
     'Reduction.Equivalence.independent_readings', 'Reduction.Equivalence.return_objection',
@@ -43,6 +45,7 @@ MIXED = [
     'Reduction.Identification.cost', 'Existence.sound_derivation',
     'Arbitrary.unknown_iff', 'Reduction.Unknown.unknown_negative_iff',
     'Arbitrary.positive_hull_iff', 'Arbitrary.negative_hull_iff', 'Arbitrary.gap_iff',
+    'Arbitrary.fixed_positive_iff', 'Arbitrary.fixed_negative_iff', 'Arbitrary.fixed_gap_iff',
     'Operational.no_structural_extension', 'Reduction.written_step_iff',
 ]
 

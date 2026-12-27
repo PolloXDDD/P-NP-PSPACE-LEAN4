@@ -94,6 +94,37 @@ The count of 13 also has an explanation that uses no modal syntax. Given a reali
 
 In that counterexample every objection from B reaches A. Either the ordinary value agrees with A or it agrees with B and the atoms at B are bivalent. The first component forces the ordinary space assertion when A supports it. The second cannot simultaneously support an ordinary NP assertion and its objection at B. Consequently neither component can supply the countermodel needed to admit 10. Both endpoints have explicit permissive witnesses, and the forced objection at A blocks full certification throughout.
 
+## What changes in the calculi already in the repository?
+
+Read an arrow $i\to j$ as permission for either sign at $i$ to travel to $j$, preserving the comparison. In an exact description by arrows, the realizable rows are exactly the ones closed under this propagation. [The path theorem](../Audit/Arbitrary/Transport.lean) identifies every forced named sign with an input of the same letter and polarity connected to it by a path. For a regular system this also characterizes direct signed derivability.
+
+Along every path, truth must travel forward. If an objection at the destination is certified, truth at the destination must also travel back to the source. Indeed, a false source must issue an objection and that objection reaches the destination. These conditions suffice. For each letter, give a place an objection precisely when some false source reaches it, allowing paths of length zero.
+
+[Lean verifies the arrows](../Audit/Arbitrary/Calculi.lean) for the existing tableaux using their adequacy theorems. In the table, **open** means neither of that name's objections must certify falsity. Other entries can be certified freely. The table gives necessary and sufficient conditions for a reading when A supports both equalities and both fail at B.
+
+| Calculus | Arrows beyond identity | Ordinary case required | Names that must stay open |
+| --- | --- | --- | --- |
+| Base entailment | None | Any | None |
+| Reports | A and B to 0 | 11 | 0 |
+| Inbox | A and B to 0 | 11 | 0 |
+| Denial | 0 to A and B | 00 | A |
+| Identification | All names to A and 0 | 11 | A and 0 |
+| Global | All to all | Impossible | No policy works |
+
+[The policy theorems](../Audit/Arbitrary/Policies.lean) also cover pooling by any grouping. In that case every pair in a group must agree on truth, and the certification policy imposes no additional condition.
+
+For the actual table this gives two fixed tests for the original existential propositions. A reading of Inbox certifying both objections at A exists exactly when the faithful positive witness exists. A permissive reading of Denial exists exactly when the certified negative witness exists. Denial still **cannot derive** the ordinary objection from the article. The negative test uses the requirement that the interpretation answer to all the facts. The case where both fixed tests fail is precisely 10.
+
+### Two models and a disjunction
+
+For every list of named signs and every single named conclusion, Inbox and Reports agree. Yet Inbox proves $\neg @_A p \lor @_B p$ from the empty list, and Reports does not. The [disjunction analysis](../Audit/Arbitrary/Disjunction.lean) explains why this distinction survives.
+
+Take a realizable row. Make two copies. In one, add every positive sign. In the other, add every negative sign. Both preserve the arrows, and both meet the common-sign condition of Inbox. Their intersection restores the row exactly. The same argument works for any family satisfying the two completion hypotheses in `Transport.Captures`.
+
+If a policy protects $p$ at A, a reading cannot designate the first disjunct. The second disjunct would assert a false equality at B. An evaluation at a single point would have to choose a disjunct. This is impossible even with arbitrarily many worlds in that model. For Inbox the minimum for a feasible policy is therefore **two three-world models** if it protects any comparison at A, and **one** otherwise.
+
+More precisely, `resolves_iff` lets a reader demand a choice of disjunct for just a selected set of comparisons. Exactly those comparisons must remain open at A, in the sense that none may be certified there. Other comparisons at A may be certified. Requiring the disjunction property for every formula is equivalent here, at the level of policy feasibility, to finding a single model and also to admitting a reading of Identification.
+
 ## Verify
 
 From the repository root, run `lake build` and `bash scripts/verify.sh`. The [statement list](enunciados.txt) includes the main results. The [dependency check](../scripts/scope.py) tests that the compactness and certification results do not depend on machine definitions. The original isolated kernel report linked in the Spanish verification notes concerns its recorded historical revision.

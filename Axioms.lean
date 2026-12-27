@@ -1830,6 +1830,26 @@ import Audit
 #print axioms Audit.Arbitrary.unrestricted_iff
 #print axioms Audit.Arbitrary.atomic_iff
 
+-- Audit/Arbitrary/Calculi.lean
+#print axioms Audit.Arbitrary.Transport.trans_incoming
+#print axioms Audit.Arbitrary.Transport.trans_outward
+#print axioms Audit.Arbitrary.Transport.trans_identified
+#print axioms Audit.Arbitrary.Transport.fill_common
+#print axioms Audit.Arbitrary.Transport.named_incoming
+#print axioms Audit.Arbitrary.Transport.fill_reports
+#print axioms Audit.Arbitrary.Transport.fill_inbox
+#print axioms Audit.Arbitrary.Transport.reports_exact
+#print axioms Audit.Arbitrary.Transport.inbox_exact
+#print axioms Audit.Arbitrary.Transport.denial_exact
+#print axioms Audit.Arbitrary.Transport.identified_exact
+#print axioms Audit.Arbitrary.Transport.global_exact
+#print axioms Audit.Arbitrary.Transport.pool_exact
+#print axioms Audit.Arbitrary.Transport.base_exact
+#print axioms Audit.Arbitrary.Transport.inbox_rows
+#print axioms Audit.Arbitrary.Transport.inbox_system
+#print axioms Audit.Arbitrary.Transport.literal_conservativity
+#print axioms Audit.Arbitrary.Transport.disjunction_separates
+
 -- Audit/Arbitrary/Certification.lean
 #print axioms Audit.Arbitrary.reads_iff
 #print axioms Audit.Arbitrary.admits_iff
@@ -1863,6 +1883,20 @@ import Audit
 #print axioms Audit.Arbitrary.finite_support
 #print axioms Audit.Arbitrary.compactness
 #print axioms Audit.Arbitrary.finite_obstruction
+
+-- Audit/Arbitrary/Disjunction.lean
+#print axioms Audit.Arbitrary.reads_signs
+#print axioms Audit.Arbitrary.Reads.replace
+#print axioms Audit.Arbitrary.two_models
+#print axioms Audit.Arbitrary.Disjunction.return_to_A
+#print axioms Audit.Arbitrary.Disjunction.resolves_iff
+#print axioms Audit.Arbitrary.Disjunction.doubleSource_model
+#print axioms Audit.Arbitrary.Disjunction.single_of_policy
+#print axioms Audit.Arbitrary.Disjunction.single_prime
+#print axioms Audit.Arbitrary.Disjunction.prime_policy
+#print axioms Audit.Arbitrary.Disjunction.single_iff
+#print axioms Audit.Arbitrary.Disjunction.prime_iff
+#print axioms Audit.Arbitrary.Disjunction.exactly_two_iff
 
 -- Audit/Arbitrary/Interface.lean
 #print axioms Audit.Arbitrary.visible_iff
@@ -1921,6 +1955,23 @@ import Audit
 #print axioms Audit.Arbitrary.pins_of_rule
 #print axioms Audit.Arbitrary.system_pins
 #print axioms Audit.Arbitrary.pinned_iff
+
+-- Audit/Arbitrary/Policies.lean
+#print axioms Audit.Arbitrary.scenario_opposed
+#print axioms Audit.Arbitrary.actual_opposed
+#print axioms Audit.Arbitrary.base_policy
+#print axioms Audit.Arbitrary.pool_policy
+#print axioms Audit.Arbitrary.incoming_test
+#print axioms Audit.Arbitrary.reports_policy
+#print axioms Audit.Arbitrary.inbox_policy
+#print axioms Audit.Arbitrary.denial_policy
+#print axioms Audit.Arbitrary.identification_policy
+#print axioms Audit.Arbitrary.global_impossible
+#print axioms Audit.Arbitrary.all_ordinary_iff
+#print axioms Audit.Arbitrary.none_ordinary_iff
+#print axioms Audit.Arbitrary.fixed_positive_iff
+#print axioms Audit.Arbitrary.fixed_negative_iff
+#print axioms Audit.Arbitrary.fixed_gap_iff
 
 -- Audit/Arbitrary/Representation.lean
 #print axioms Audit.Arbitrary.form_down
@@ -2001,3 +2052,19 @@ import Audit
 #print axioms Audit.Arbitrary.Structural.weak_only
 #print axioms Audit.Arbitrary.Structural.spectra
 #print axioms Audit.Arbitrary.structural_iff
+
+-- Audit/Arbitrary/Transport.lean
+#print axioms Audit.Arbitrary.Transport.row_iff
+#print axioms Audit.Arbitrary.Transport.test_iff
+#print axioms Audit.Arbitrary.Transport.fill_flows
+#print axioms Audit.Arbitrary.Transport.exact_of_models
+#print axioms Audit.Arbitrary.Transport.reach_trans
+#print axioms Audit.Arbitrary.Transport.flows_paths
+#print axioms Audit.Arbitrary.Transport.Exact.paths
+#print axioms Audit.Arbitrary.Transport.path_test
+#print axioms Audit.Arbitrary.Transport.propagate_flows
+#print axioms Audit.Arbitrary.Transport.visible_path
+#print axioms Audit.Arbitrary.Transport.literal_path
+#print axioms Audit.Arbitrary.Transport.generated
+#print axioms Audit.Arbitrary.Transport.stable
+#print axioms Audit.Arbitrary.Transport.realize

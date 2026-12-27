@@ -89,6 +89,8 @@ For a fixed language and consequence relation, the [least designation theorem](A
 
 How can a single system interpret the three possible ordinary cases? Lean proves that there are **27 patterns** of permissive and certified readings for arbitrary systems, **14** when every map of the comparison letters is allowed, and **13** under the full modal system axioms. The [interpolation theorem](Audit/Arbitrary/Interpolation.lean) identifies the unique extra restriction. The [converse construction](Audit/Arbitrary/Structural.lean) supplies genuinely modal witnesses for all remaining cases. The same count of 13 already holds in arbitrary syntax if reindexing is combined with copying one comparison from A to all names. [Copying from B and 0](Audit/Arbitrary/Sharpness.lean) still allows all 14.
 
+[Signed conservativity](Audit/Arbitrary/Calculi.lean) proves that Reports and Inbox agree on all inferences between named signs. They differ on a disjunction. If a feasible Inbox policy requires even one objection at A to certify falsity, [exactly two models](Audit/Arbitrary/Disjunction.lean) are needed to realize the reading by intersecting point designations.
+
 [Research note](docs/Arbitrary.md) · [All 27 patterns](docs/Patterns.md) · [Statements and proof dependencies](docs/firmas/Arbitrary.md)
 
 ## What remains open

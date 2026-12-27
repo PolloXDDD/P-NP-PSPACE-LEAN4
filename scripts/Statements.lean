@@ -197,3 +197,17 @@ open Audit
 #check Arbitrary.Sharpness.pins_iff
 #check Arbitrary.Sharpness.away_iff
 #check Arbitrary.Sharpness.names_iff
+#check Arbitrary.Transport.path_test
+#check Arbitrary.Transport.literal_path
+#check Arbitrary.Transport.literal_conservativity
+#check Arbitrary.Transport.disjunction_separates
+#check Arbitrary.inbox_policy
+#check Arbitrary.denial_policy
+#check Arbitrary.identification_policy
+#check Arbitrary.global_impossible
+#check Arbitrary.fixed_positive_iff
+#check Arbitrary.fixed_negative_iff
+#check Arbitrary.fixed_gap_iff
+#check Arbitrary.Disjunction.resolves_iff
+#check Arbitrary.Disjunction.prime_iff
+#check Arbitrary.Disjunction.exactly_two_iff

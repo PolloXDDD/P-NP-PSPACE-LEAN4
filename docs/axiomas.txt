@@ -1540,6 +1540,24 @@
 'Audit.Arbitrary.collection_substitution' depends on axioms: [propext, Quot.sound]
 'Audit.Arbitrary.unrestricted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.atomic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Transport.trans_incoming' does not depend on any axioms
+'Audit.Arbitrary.Transport.trans_outward' does not depend on any axioms
+'Audit.Arbitrary.Transport.trans_identified' does not depend on any axioms
+'Audit.Arbitrary.Transport.fill_common' does not depend on any axioms
+'Audit.Arbitrary.Transport.named_incoming' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Transport.fill_reports' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Transport.fill_inbox' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Transport.reports_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Transport.inbox_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Transport.denial_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Transport.identified_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Transport.global_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Transport.pool_exact' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Transport.base_exact' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Transport.inbox_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Transport.inbox_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Transport.literal_conservativity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Transport.disjunction_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.reads_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.admits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.Reads.contains' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1568,6 +1586,18 @@
 'Audit.Arbitrary.finite_support' depends on axioms: [propext, Quot.sound]
 'Audit.Arbitrary.compactness' depends on axioms: [propext, Quot.sound]
 'Audit.Arbitrary.finite_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.reads_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Reads.replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.two_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Disjunction.return_to_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Disjunction.resolves_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Disjunction.doubleSource_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Disjunction.single_of_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Disjunction.single_prime' does not depend on any axioms
+'Audit.Arbitrary.Disjunction.prime_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Disjunction.single_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Disjunction.prime_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Disjunction.exactly_two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.visible_iff' does not depend on any axioms
 'Audit.Arbitrary.realizes_iff' does not depend on any axioms
 'Audit.Arbitrary.realizes_moore' does not depend on any axioms
@@ -1618,6 +1648,21 @@
 'Audit.Arbitrary.pins_of_rule' depends on axioms: [propext, Quot.sound]
 'Audit.Arbitrary.system_pins' depends on axioms: [propext, Quot.sound]
 'Audit.Arbitrary.pinned_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.scenario_opposed' does not depend on any axioms
+'Audit.Arbitrary.actual_opposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.base_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.pool_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.incoming_test' does not depend on any axioms
+'Audit.Arbitrary.reports_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.inbox_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.denial_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.identification_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.global_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.all_ordinary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.none_ordinary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.fixed_positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.fixed_negative_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.fixed_gap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.form_down' does not depend on any axioms
 'Audit.Arbitrary.signs_iff' does not depend on any axioms
 'Audit.Arbitrary.closed_point' depends on axioms: [propext, Quot.sound]
@@ -1688,3 +1733,17 @@
 'Audit.Arbitrary.Structural.weak_only' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.Structural.spectra' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.structural_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Transport.row_iff' does not depend on any axioms
+'Audit.Arbitrary.Transport.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Transport.fill_flows' does not depend on any axioms
+'Audit.Arbitrary.Transport.exact_of_models' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Transport.reach_trans' does not depend on any axioms
+'Audit.Arbitrary.Transport.flows_paths' does not depend on any axioms
+'Audit.Arbitrary.Transport.Exact.paths' does not depend on any axioms
+'Audit.Arbitrary.Transport.path_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Transport.propagate_flows' does not depend on any axioms
+'Audit.Arbitrary.Transport.visible_path' depends on axioms: [propext]
+'Audit.Arbitrary.Transport.literal_path' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Transport.generated' does not depend on any axioms
+'Audit.Arbitrary.Transport.stable' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Transport.realize' depends on axioms: [propext, Quot.sound]

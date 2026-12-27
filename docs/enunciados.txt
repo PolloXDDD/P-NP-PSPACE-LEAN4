@@ -820,3 +820,55 @@ Audit.Arbitrary.Sharpness.names_iff.{u} (J : Modal.World → Prop) (W C : Arbitr
       Arbitrary.NonExplosive S ∧
         Arbitrary.Reindexes S ∧ (∀ (i : Modal.World), J i → Arbitrary.Pins S i) ∧ Arbitrary.HasSpectra S W C) ↔
     Arbitrary.AtomicConditions W C ∧ (J Modal.World.A → Arbitrary.StructuralConditions W C)
+Audit.Arbitrary.Transport.path_test.{u} {L : Type u} {S : Arbitrary.Language L} {r : Arbitrary.Transport.Arrows}
+  {T K : Arbitrary.Table} (h : Arbitrary.Transport.Exact S r) :
+  Arbitrary.Admits S T K ↔ Arbitrary.Transport.Test (Arbitrary.Transport.Reach r) T K
+Audit.Arbitrary.Transport.literal_path.{u} {L : Type u} {S : Arbitrary.Language L} {r : Arbitrary.Transport.Arrows}
+  (hs : Arbitrary.Regular S) (h : Arbitrary.Transport.Exact S r) (Γ : List Arbitrary.Literal) (a : Arbitrary.Literal) :
+  S.derives (List.map (Arbitrary.form S) Γ) (Arbitrary.form S a) ↔ Arbitrary.Transport.propagate r (fun x => x ∈ Γ) a
+Audit.Arbitrary.Transport.literal_conservativity (Γ : List Arbitrary.Literal) (a : Arbitrary.Literal) :
+  Reduction.Inbox.Derives (List.map Arbitrary.statement Γ) (Arbitrary.statement a) ↔
+    Modal.Reports.Derives (List.map Arbitrary.statement Γ) (Arbitrary.statement a)
+Audit.Arbitrary.Transport.disjunction_separates (c : Argument.Comparison) :
+  Reduction.Inbox.Derives [] (Reduction.Sources.extra (Modal.Formula.atom c)) ∧
+    ¬Modal.Reports.Derives [] (Reduction.Sources.extra (Modal.Formula.atom c))
+Audit.Arbitrary.inbox_policy.{u} {T K : Arbitrary.Table} (h : Arbitrary.Opposed T) :
+  Arbitrary.Admits (Arbitrary.instanceOf Reduction.Inbox.Derives) T K ↔
+    (∀ (c : Argument.Comparison), T Modal.World.ordinary c) ∧ Arbitrary.OpenAt K Modal.World.ordinary
+Audit.Arbitrary.denial_policy.{u} {T K : Arbitrary.Table} (h : Arbitrary.Opposed T) :
+  Arbitrary.Admits (Arbitrary.instanceOf Reduction.Denial.Derives) T K ↔
+    (∀ (c : Argument.Comparison), ¬T Modal.World.ordinary c) ∧ Arbitrary.OpenAt K Modal.World.A
+Audit.Arbitrary.identification_policy.{u} {T K : Arbitrary.Table} (h : Arbitrary.Opposed T) :
+  Arbitrary.Admits (Arbitrary.instanceOf Reduction.Identification.Derives) T K ↔
+    (∀ (c : Argument.Comparison), T Modal.World.ordinary c) ∧
+      Arbitrary.OpenAt K Modal.World.ordinary ∧ Arbitrary.OpenAt K Modal.World.A
+Audit.Arbitrary.global_impossible.{u} {T K : Arbitrary.Table} (h : Arbitrary.Opposed T) :
+  ¬Arbitrary.Admits (Arbitrary.instanceOf Reduction.Global.proof) T K
+Audit.Arbitrary.fixed_positive_iff.{u, v} :
+  (Arbitrary.Admits (Arbitrary.instanceOf Reduction.Inbox.Derives) Arbitrary.actual fun i x => i = Modal.World.A) ↔
+    Arbitrary.ExistsFaithful
+Audit.Arbitrary.fixed_negative_iff.{u, v} :
+  (Arbitrary.Admits (Arbitrary.instanceOf Reduction.Denial.Derives) Arbitrary.actual Arbitrary.permissive ↔
+      Reduction.Unknown.ExistsNegative) ∧
+    ¬Reduction.Denial.Derives Argument.premises (Argument.separation Modal.World.ordinary Argument.Comparison.np)
+Audit.Arbitrary.fixed_gap_iff.{u, v} :
+  ¬Arbitrary.Admits (Arbitrary.instanceOf Reduction.Inbox.Derives) Arbitrary.actual Arbitrary.permissive ∧
+      ¬Arbitrary.Admits (Arbitrary.instanceOf Reduction.Denial.Derives) Arbitrary.actual Arbitrary.permissive ↔
+    Machine.P = Machine.NP ∧ Machine.P ≠ Machine.PSPACE
+Audit.Arbitrary.Disjunction.resolves_iff.{u} {T K : Arbitrary.Table} {U : Argument.Comparison → Prop}
+  (h : Arbitrary.Opposed T) :
+  (∃ d, Arbitrary.Reads Arbitrary.Disjunction.SystemLanguage T K d ∧ Arbitrary.Disjunction.Resolves U d) ↔
+    (∀ (c : Argument.Comparison), T Modal.World.ordinary c) ∧
+      Arbitrary.OpenAt K Modal.World.ordinary ∧ ∀ (c : Argument.Comparison), U c → ¬K Modal.World.A c
+Audit.Arbitrary.Disjunction.prime_iff.{u} {T K : Arbitrary.Table} (h : Arbitrary.Opposed T) :
+  (∃ d, Arbitrary.Reads Arbitrary.Disjunction.SystemLanguage T K d ∧ Arbitrary.Disjunction.Prime d) ↔
+    Arbitrary.Disjunction.Single T K
+Audit.Arbitrary.Disjunction.exactly_two_iff.{u} {T K : Arbitrary.Table} (h : Arbitrary.Opposed T) :
+  (∃ M N,
+        Reduction.Inbox.models M ∧
+          Reduction.Inbox.models N ∧
+            Arbitrary.Reads Arbitrary.Disjunction.SystemLanguage T K fun p =>
+              Arbitrary.atPoint M Modal.World.ordinary p ∧ Arbitrary.atPoint N Modal.World.ordinary p) ∧
+      ¬Arbitrary.Disjunction.Single T K ↔
+    (∀ (c : Argument.Comparison), T Modal.World.ordinary c) ∧
+      Arbitrary.OpenAt K Modal.World.ordinary ∧ ¬Arbitrary.OpenAt K Modal.World.A
