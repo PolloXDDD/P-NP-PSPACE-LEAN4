@@ -872,3 +872,32 @@ Audit.Arbitrary.Disjunction.exactly_two_iff.{u} {T K : Arbitrary.Table} (h : Arb
       ¬Arbitrary.Disjunction.Single T K ↔
     (∀ (c : Argument.Comparison), T Modal.World.ordinary c) ∧
       Arbitrary.OpenAt K Modal.World.ordinary ∧ ¬Arbitrary.OpenAt K Modal.World.A
+Audit.Arbitrary.Requests.possible_iff.{u} {T K : Arbitrary.Table} {P N : Prop} (h : Arbitrary.Opposed T) :
+  Arbitrary.Requests.Possible T K P N ↔
+    (P → ∀ (c : Argument.Comparison), T Modal.World.ordinary c) ∧
+      (N → K Modal.World.ordinary Argument.Comparison.np → ¬T Modal.World.ordinary Argument.Comparison.np)
+Audit.Arbitrary.Requests.letters_iff.{u} {T K : Arbitrary.Table} {P N : Prop} (h : Arbitrary.Opposed T) :
+  Arbitrary.Requests.WithLetters T K P N ↔ Arbitrary.Requests.WithModality T K P N
+Audit.Arbitrary.Requests.modal_iff.{u} {T K : Arbitrary.Table} {P N : Prop} (h : Arbitrary.Opposed T) :
+  Arbitrary.Requests.WithModality T K P N ↔
+    (P → ∀ (c : Argument.Comparison), T Modal.World.ordinary c) ∧
+      (N → ∀ (c : Argument.Comparison), K Modal.World.ordinary c → ¬T Modal.World.ordinary c)
+Audit.Arbitrary.Requests.uniform_outputs.{u} (P N : Prop) :
+  Arbitrary.Requests.Outputs (Arbitrary.instanceOf (Arbitrary.Requests.uniform P N)) P N
+Audit.Arbitrary.Requests.selective_outputs.{u} (P N : Prop) :
+  Arbitrary.Requests.Outputs (Arbitrary.instanceOf (Modal.Consequence fun {U} => Arbitrary.Requests.selective P N)) P N
+Audit.Arbitrary.Requests.negative_policy.{u} (K : Arbitrary.Table) :
+  Arbitrary.Requests.Possible Arbitrary.actual K False True ↔
+    K Modal.World.ordinary Argument.Comparison.np → Machine.P ≠ Machine.NP
+Audit.Arbitrary.Requests.positive_policy.{u} (K : Arbitrary.Table) :
+  Arbitrary.Requests.WithModality Arbitrary.actual K True False ↔ Article.ordinaryConclusion
+Audit.Arbitrary.Requests.joint_policy.{u} (K : Arbitrary.Table) :
+  Arbitrary.Requests.Possible Arbitrary.actual K True True ↔
+    Article.ordinaryConclusion ∧ ¬K Modal.World.ordinary Argument.Comparison.np
+Audit.Arbitrary.Requests.joint_modal_policy.{u} (K : Arbitrary.Table) :
+  Arbitrary.Requests.WithModality Arbitrary.actual K True True ↔
+    Article.ordinaryConclusion ∧ Arbitrary.OpenAt K Modal.World.ordinary
+Audit.Arbitrary.Requests.space_only.{u} :
+  have K := fun i c => i = Modal.World.ordinary ∧ c = Argument.Comparison.space;
+  Arbitrary.Requests.Possible Arbitrary.actual K False True ∧
+    (Arbitrary.Requests.WithLetters Arbitrary.actual K False True ↔ Machine.P ≠ Machine.PSPACE)

@@ -1989,6 +1989,32 @@ import Audit
 #print axioms Audit.Arbitrary.representation_iff
 #print axioms Audit.Arbitrary.eliminate_hidden
 
+-- Audit/Arbitrary/Requests.lean
+#print axioms Audit.Arbitrary.Requests.context_holds
+#print axioms Audit.Arbitrary.Requests.needed
+#print axioms Audit.Arbitrary.Requests.needed_all
+#print axioms Audit.Arbitrary.Requests.selective_modal
+#print axioms Audit.Arbitrary.Requests.selective_demands
+#print axioms Audit.Arbitrary.Requests.selective_iff
+#print axioms Audit.Arbitrary.Requests.possible_iff
+#print axioms Audit.Arbitrary.Requests.routes_trans
+#print axioms Audit.Arbitrary.Requests.uniform_demands
+#print axioms Audit.Arbitrary.Requests.uniform_iff
+#print axioms Audit.Arbitrary.Requests.modal_to_letters
+#print axioms Audit.Arbitrary.Requests.modal_iff
+#print axioms Audit.Arbitrary.Requests.letters_iff
+#print axioms Audit.Arbitrary.Requests.Outputs.demands
+#print axioms Audit.Arbitrary.Requests.test_no
+#print axioms Audit.Arbitrary.Requests.test_yes
+#print axioms Audit.Arbitrary.Requests.to_selective
+#print axioms Audit.Arbitrary.Requests.uniform_outputs
+#print axioms Audit.Arbitrary.Requests.selective_outputs
+#print axioms Audit.Arbitrary.Requests.negative_policy
+#print axioms Audit.Arbitrary.Requests.positive_policy
+#print axioms Audit.Arbitrary.Requests.joint_policy
+#print axioms Audit.Arbitrary.Requests.joint_modal_policy
+#print axioms Audit.Arbitrary.Requests.space_only
+
 -- Audit/Arbitrary/Scenarios.lean
 #print axioms Audit.Arbitrary.scenario_ext
 #print axioms Audit.Arbitrary.actual_case

@@ -1677,6 +1677,30 @@
 'Audit.Arbitrary.canonical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.representation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.eliminate_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Requests.context_holds' depends on axioms: [propext]
+'Audit.Arbitrary.Requests.needed' depends on axioms: [propext]
+'Audit.Arbitrary.Requests.needed_all' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Requests.selective_modal' does not depend on any axioms
+'Audit.Arbitrary.Requests.selective_demands' does not depend on any axioms
+'Audit.Arbitrary.Requests.selective_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Requests.possible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Requests.routes_trans' does not depend on any axioms
+'Audit.Arbitrary.Requests.uniform_demands' does not depend on any axioms
+'Audit.Arbitrary.Requests.uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Requests.modal_to_letters' depends on axioms: [propext]
+'Audit.Arbitrary.Requests.modal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Requests.letters_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Requests.Outputs.demands' does not depend on any axioms
+'Audit.Arbitrary.Requests.test_no' does not depend on any axioms
+'Audit.Arbitrary.Requests.test_yes' does not depend on any axioms
+'Audit.Arbitrary.Requests.to_selective' does not depend on any axioms
+'Audit.Arbitrary.Requests.uniform_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Requests.selective_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Requests.negative_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Requests.positive_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Requests.joint_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Requests.joint_modal_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Requests.space_only' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.scenario_ext' depends on axioms: [propext]
 'Audit.Arbitrary.actual_case' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.actual_neither' depends on axioms: [propext, Classical.choice, Quot.sound]

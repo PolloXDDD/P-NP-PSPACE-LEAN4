@@ -125,6 +125,23 @@ If a policy protects $p$ at A, a reading cannot designate the first disjunct. Th
 
 More precisely, `resolves_iff` lets a reader demand a choice of disjunct for just a selected set of comparisons. Exactly those comparisons must remain open at A, in the sense that none may be certified there. Other comparisons at A may be certified. Requiring the disjunction property for every formula is equivalent here, at the level of policy feasibility, to finding a single model and also to admitting a reading of Identification.
 
+## Which conclusions can one system derive under a given policy?
+
+Return to the **three premises of the article**. Write $G$ for the ordinary conjunction, $H$ for the objection to the ordinary NP equality, $p_0$ and $q_0$ for the two ordinary truth values, and $K_p,K_q$ for certification at their respective ordinary entries.
+
+[The request theorems](../Audit/Arbitrary/Requests.lean) give necessary and sufficient conditions for one nonexplosive system with one reading. The two right columns quantify over different classes of systems. Each entry assumes the opposed source facts.
+
+| Requested derivations | Arbitrary system | Reindexing or full modal axioms |
+| --- | --- | --- |
+| Neither | Always | Always |
+| $G$ | $p_0 \land q_0$ | $p_0 \land q_0$ |
+| $H$ | $K_p \to \neg p_0$ | $(K_p \to \neg p_0) \land (K_q \to \neg q_0)$ |
+| Both | $p_0 \land q_0 \land \neg K_p$ | $p_0 \land q_0 \land \neg K_p \land \neg K_q$ |
+
+Each of the four rows has a fixed witness calculus chosen before the table and policy. `selective_outputs` and `uniform_outputs` prove that its unrequested outputs are underivable. The witness for the last column is genuinely modal. Thus the conditions also suffice if one insists that *exactly* the requested outputs be derivable. Different rows may require different systems.
+
+The change in the objection column has a direct explanation. Replace both letters by the space comparison. The resulting three premises must be designated, because both comparisons are true at A and both are false at B. A derivation of the NP objection therefore forces the space objection into the reading. It need not derive that space objection from the original three premises. Certifying only the ordinary space objection gives an instructive example. The bare question about deriving $H$ always has a witness, whereas the reindexing question is equivalent to $P \ne PSPACE$.
+
 ## Verify
 
 From the repository root, run `lake build` and `bash scripts/verify.sh`. The [statement list](enunciados.txt) includes the main results. The [dependency check](../scripts/scope.py) tests that the compactness and certification results do not depend on machine definitions. The original isolated kernel report linked in the Spanish verification notes concerns its recorded historical revision.

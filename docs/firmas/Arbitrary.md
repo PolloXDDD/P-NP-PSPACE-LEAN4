@@ -1995,11 +1995,327 @@ Audit.Arbitrary.eliminate_hidden.{u, v} {L : Type u} (S : Audit.Arbitrary.Langua
 
 **Direct references** [`Arbitrary.admits_congr`](Arbitrary.md#auditarbitraryadmits_congr) · [`Arbitrary.realizes_moore`](Arbitrary.md#auditarbitraryrealizes_moore) · [`Arbitrary.representation_iff`](Arbitrary.md#auditarbitraryrepresentation_iff)
 
+## [Audit/Arbitrary/Requests.lean](../../Audit/Arbitrary/Requests.lean)
+
+### `Audit.Arbitrary.Requests.context_holds`
+
+[Proof](../../Audit/Arbitrary/Requests.lean#L33) · [Axioms](../axiomas.txt#L1680) · Parameters 9 · Proof parameters 3 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Requests.context_holds.{u} {L : Type u} {S : Audit.Arbitrary.Language L}
+  {T K : Audit.Arbitrary.Table} {d : L → Prop} (h : Audit.Arbitrary.Opposed T)
+  (hr : Audit.Arbitrary.Reads S T K d) (p : L) : p ∈ Audit.Arbitrary.context S → d p
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Requests.needed`
+
+[Proof](../../Audit/Arbitrary/Requests.lean#L42) · [Axioms](../axiomas.txt#L1681) · Parameters 9 · Proof parameters 3 · Transitive theorems 1
+
+```lean
+Audit.Arbitrary.Requests.needed.{u} {L : Type u} {S : Audit.Arbitrary.Language L}
+  {T K : Audit.Arbitrary.Table} {P N : Prop} (h : Audit.Arbitrary.Opposed T)
+  (hr : Audit.Arbitrary.Admits S T K) (hd : Audit.Arbitrary.Requests.Demands S P N) :
+  (P → ∀ (c : Audit.Argument.Comparison), T Audit.Modal.World.ordinary c) ∧
+    (N →
+      K Audit.Modal.World.ordinary Audit.Argument.Comparison.np →
+        ¬T Audit.Modal.World.ordinary Audit.Argument.Comparison.np)
+```
+
+**Direct references** [`Arbitrary.Requests.context_holds`](Arbitrary.md#auditarbitraryrequestscontext_holds)
+
+### `Audit.Arbitrary.Requests.needed_all`
+
+[Proof](../../Audit/Arbitrary/Requests.lean#L54) · [Axioms](../axiomas.txt#L1682) · Parameters 10 · Proof parameters 4 · Transitive theorems 3
+
+```lean
+Audit.Arbitrary.Requests.needed_all.{u} {L : Type u} {S : Audit.Arbitrary.Language L}
+  {T K : Audit.Arbitrary.Table} {P N : Prop} (h : Audit.Arbitrary.Opposed T)
+  (hr : Audit.Arbitrary.Admits S T K) (hd : Audit.Arbitrary.Requests.Demands S P N)
+  (hs : Audit.Arbitrary.Reindexes S) :
+  (P → ∀ (c : Audit.Argument.Comparison), T Audit.Modal.World.ordinary c) ∧
+    (N →
+      ∀ (c : Audit.Argument.Comparison), K Audit.Modal.World.ordinary c → ¬T Audit.Modal.World.ordinary c)
+```
+
+**Direct references** [`Arbitrary.Admits.reindex`](Arbitrary.md#auditarbitraryadmitsreindex) · [`Arbitrary.Requests.needed`](Arbitrary.md#auditarbitraryrequestsneeded)
+
+### `Audit.Arbitrary.Requests.selective_modal`
+
+[Proof](../../Audit/Arbitrary/Requests.lean#L67) · [Axioms](../axiomas.txt#L1683) · Parameters 2 · Proof parameters 0 · Transitive theorems 4
+
+```lean
+Audit.Arbitrary.Requests.selective_modal (P N : Prop) :
+  Audit.Modal.Paraconsistent (Audit.Modal.Consequence fun {U} => Audit.Arbitrary.Requests.selective P N) ∧
+    Audit.Modal.DistinguishesPossibility
+      (Audit.Modal.Consequence fun {U} => Audit.Arbitrary.Requests.selective P N)
+```
+
+**Direct references** [`Arbitrary.modal_of_test`](Arbitrary.md#auditarbitrarymodal_of_test)
+
+### `Audit.Arbitrary.Requests.selective_demands`
+
+[Proof](../../Audit/Arbitrary/Requests.lean#L72) · [Axioms](../axiomas.txt#L1684) · Parameters 2 · Proof parameters 0 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Requests.selective_demands.{u} (P N : Prop) :
+  Audit.Arbitrary.Requests.Demands
+    (Audit.Arbitrary.instanceOf (Audit.Modal.Consequence fun {U} => Audit.Arbitrary.Requests.selective P N))
+    P N
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Requests.selective_iff`
+
+[Proof](../../Audit/Arbitrary/Requests.lean#L80) · [Axioms](../axiomas.txt#L1685) · Parameters 5 · Proof parameters 1 · Transitive theorems 27
+
+```lean
+Audit.Arbitrary.Requests.selective_iff.{u} {T K : Audit.Arbitrary.Table} {P N : Prop}
+  (h : Audit.Arbitrary.Opposed T) :
+  Audit.Arbitrary.Admits
+      (Audit.Arbitrary.instanceOf
+        (Audit.Modal.Consequence fun {U} => Audit.Arbitrary.Requests.selective P N))
+      T K ↔
+    (P → ∀ (c : Audit.Argument.Comparison), T Audit.Modal.World.ordinary c) ∧
+      (N →
+        K Audit.Modal.World.ordinary Audit.Argument.Comparison.np →
+          ¬T Audit.Modal.World.ordinary Audit.Argument.Comparison.np)
+```
+
+**Direct references** [`Arbitrary.Requests.needed`](Arbitrary.md#auditarbitraryrequestsneeded) · [`Arbitrary.Requests.selective_demands`](Arbitrary.md#auditarbitraryrequestsselective_demands) · [`Arbitrary.point_admits`](Arbitrary.md#auditarbitrarypoint_admits)
+
+### `Audit.Arbitrary.Requests.possible_iff`
+
+[Proof](../../Audit/Arbitrary/Requests.lean#L101) · [Axioms](../axiomas.txt#L1686) · Parameters 5 · Proof parameters 1 · Transitive theorems 34
+
+```lean
+Audit.Arbitrary.Requests.possible_iff.{u} {T K : Audit.Arbitrary.Table} {P N : Prop}
+  (h : Audit.Arbitrary.Opposed T) :
+  Audit.Arbitrary.Requests.Possible T K P N ↔
+    (P → ∀ (c : Audit.Argument.Comparison), T Audit.Modal.World.ordinary c) ∧
+      (N →
+        K Audit.Modal.World.ordinary Audit.Argument.Comparison.np →
+          ¬T Audit.Modal.World.ordinary Audit.Argument.Comparison.np)
+```
+
+**Direct references** [`Arbitrary.Requests.needed`](Arbitrary.md#auditarbitraryrequestsneeded) · [`Arbitrary.Requests.selective_demands`](Arbitrary.md#auditarbitraryrequestsselective_demands) · [`Arbitrary.Requests.selective_iff`](Arbitrary.md#auditarbitraryrequestsselective_iff) · [`Arbitrary.Requests.selective_modal`](Arbitrary.md#auditarbitraryrequestsselective_modal) · [`Arbitrary.instance_nonexplosive`](General.md#auditarbitraryinstance_nonexplosive)
+
+### `Audit.Arbitrary.Requests.routes_trans`
+
+[Proof](../../Audit/Arbitrary/Requests.lean#L114) · [Axioms](../axiomas.txt#L1687) · Parameters 2 · Proof parameters 0 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Requests.routes_trans (P N : Prop) :
+  Audit.Arbitrary.Transport.Trans (Audit.Arbitrary.Requests.routes P N)
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Requests.uniform_demands`
+
+[Proof](../../Audit/Arbitrary/Requests.lean#L121) · [Axioms](../axiomas.txt#L1688) · Parameters 2 · Proof parameters 0 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Requests.uniform_demands.{u} (P N : Prop) :
+  Audit.Arbitrary.Requests.Demands (Audit.Arbitrary.instanceOf (Audit.Arbitrary.Requests.uniform P N)) P N
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Requests.uniform_iff`
+
+[Proof](../../Audit/Arbitrary/Requests.lean#L131) · [Axioms](../axiomas.txt#L1689) · Parameters 5 · Proof parameters 1 · Transitive theorems 27
+
+```lean
+Audit.Arbitrary.Requests.uniform_iff.{u} {T K : Audit.Arbitrary.Table} {P N : Prop}
+  (h : Audit.Arbitrary.Opposed T) :
+  Audit.Arbitrary.Admits (Audit.Arbitrary.instanceOf (Audit.Arbitrary.Requests.uniform P N)) T K ↔
+    (P → ∀ (c : Audit.Argument.Comparison), T Audit.Modal.World.ordinary c) ∧
+      (N →
+        ∀ (c : Audit.Argument.Comparison), K Audit.Modal.World.ordinary c → ¬T Audit.Modal.World.ordinary c)
+```
+
+**Direct references** [`Arbitrary.Requests.routes_trans`](Arbitrary.md#auditarbitraryrequestsroutes_trans) · [`Arbitrary.Transport.realize`](Arbitrary.md#auditarbitrarytransportrealize) · [`Arbitrary.Transport.test_iff`](Arbitrary.md#auditarbitrarytransporttest_iff)
+
+### `Audit.Arbitrary.Requests.modal_to_letters`
+
+[Proof](../../Audit/Arbitrary/Requests.lean#L146) · [Axioms](../axiomas.txt#L1690) · Parameters 5 · Proof parameters 1 · Transitive theorems 5
+
+```lean
+Audit.Arbitrary.Requests.modal_to_letters.{u} {T K : Audit.Arbitrary.Table} {P N : Prop}
+  (h : Audit.Arbitrary.Requests.WithModality T K P N) : Audit.Arbitrary.Requests.WithLetters T K P N
+```
+
+**Direct references** [`Arbitrary.instance_nonexplosive`](General.md#auditarbitraryinstance_nonexplosive) · [`Arbitrary.system_reindexes`](Arbitrary.md#auditarbitrarysystem_reindexes) · [`Modal.System.nonexplosive`](Complementos.md#auditmodalsystemnonexplosive)
+
+### `Audit.Arbitrary.Requests.modal_iff`
+
+[Proof](../../Audit/Arbitrary/Requests.lean#L150) · [Axioms](../axiomas.txt#L1691) · Parameters 5 · Proof parameters 1 · Transitive theorems 39
+
+```lean
+Audit.Arbitrary.Requests.modal_iff.{u} {T K : Audit.Arbitrary.Table} {P N : Prop}
+  (h : Audit.Arbitrary.Opposed T) :
+  Audit.Arbitrary.Requests.WithModality T K P N ↔
+    (P → ∀ (c : Audit.Argument.Comparison), T Audit.Modal.World.ordinary c) ∧
+      (N →
+        ∀ (c : Audit.Argument.Comparison), K Audit.Modal.World.ordinary c → ¬T Audit.Modal.World.ordinary c)
+```
+
+**Direct references** [`Arbitrary.Requests.modal_to_letters`](Arbitrary.md#auditarbitraryrequestsmodal_to_letters) · [`Arbitrary.Requests.needed_all`](Arbitrary.md#auditarbitraryrequestsneeded_all) · [`Arbitrary.Requests.uniform_demands`](Arbitrary.md#auditarbitraryrequestsuniform_demands) · [`Arbitrary.Requests.uniform_iff`](Arbitrary.md#auditarbitraryrequestsuniform_iff) · [`Arbitrary.Transport.realize`](Arbitrary.md#auditarbitrarytransportrealize)
+
+### `Audit.Arbitrary.Requests.letters_iff`
+
+[Proof](../../Audit/Arbitrary/Requests.lean#L161) · [Axioms](../axiomas.txt#L1692) · Parameters 5 · Proof parameters 1 · Transitive theorems 40
+
+```lean
+Audit.Arbitrary.Requests.letters_iff.{u} {T K : Audit.Arbitrary.Table} {P N : Prop}
+  (h : Audit.Arbitrary.Opposed T) :
+  Audit.Arbitrary.Requests.WithLetters T K P N ↔ Audit.Arbitrary.Requests.WithModality T K P N
+```
+
+**Direct references** [`Arbitrary.Requests.modal_iff`](Arbitrary.md#auditarbitraryrequestsmodal_iff) · [`Arbitrary.Requests.modal_to_letters`](Arbitrary.md#auditarbitraryrequestsmodal_to_letters) · [`Arbitrary.Requests.needed_all`](Arbitrary.md#auditarbitraryrequestsneeded_all)
+
+### `Audit.Arbitrary.Requests.Outputs.demands`
+
+[Proof](../../Audit/Arbitrary/Requests.lean#L173) · [Axioms](../axiomas.txt#L1693) · Parameters 5 · Proof parameters 1 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Requests.Outputs.demands.{u} {L : Type u} {S : Audit.Arbitrary.Language L} {P N : Prop}
+  (h : Audit.Arbitrary.Requests.Outputs S P N) : Audit.Arbitrary.Requests.Demands S P N
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Requests.test_no`
+
+[Proof](../../Audit/Arbitrary/Requests.lean#L175) · [Axioms](../axiomas.txt#L1694) · Parameters 3 · Proof parameters 1 · Transitive theorems 1
+
+```lean
+Audit.Arbitrary.Requests.test_no {P N : Prop} (hn : ¬P) :
+  Audit.Arbitrary.Transport.models (Audit.Arbitrary.Requests.routes P N)
+    (Audit.Argument.exampleModel (fun x => Audit.Modal.Value.no) Audit.Modal.Value.yes)
+```
+
+**Direct references** [`Argument.triangle_universal`](General.md#auditargumenttriangle_universal)
+
+### `Audit.Arbitrary.Requests.test_yes`
+
+[Proof](../../Audit/Arbitrary/Requests.lean#L183) · [Axioms](../axiomas.txt#L1695) · Parameters 3 · Proof parameters 1 · Transitive theorems 1
+
+```lean
+Audit.Arbitrary.Requests.test_yes {P N : Prop} (hn : ¬N) :
+  Audit.Arbitrary.Transport.models (Audit.Arbitrary.Requests.routes P N)
+    (Audit.Argument.exampleModel (fun x => Audit.Modal.Value.yes) Audit.Modal.Value.yes)
+```
+
+**Direct references** [`Argument.triangle_universal`](General.md#auditargumenttriangle_universal)
+
+### `Audit.Arbitrary.Requests.to_selective`
+
+[Proof](../../Audit/Arbitrary/Requests.lean#L191) · [Axioms](../axiomas.txt#L1696) · Parameters 5 · Proof parameters 1 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Requests.to_selective {P N : Prop} {V : Type}
+  {M : Audit.Modal.Model V Audit.Argument.Comparison}
+  (h : Audit.Arbitrary.Transport.models (Audit.Arbitrary.Requests.routes P N) M) :
+  Audit.Arbitrary.Requests.selective P N M
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Requests.uniform_outputs`
+
+[Proof](../../Audit/Arbitrary/Requests.lean#L196) · [Axioms](../axiomas.txt#L1697) · Parameters 2 · Proof parameters 0 · Transitive theorems 7
+
+```lean
+Audit.Arbitrary.Requests.uniform_outputs.{u} (P N : Prop) :
+  Audit.Arbitrary.Requests.Outputs (Audit.Arbitrary.instanceOf (Audit.Arbitrary.Requests.uniform P N)) P N
+```
+
+**Direct references** [`Arbitrary.Requests.test_no`](Arbitrary.md#auditarbitraryrequeststest_no) · [`Arbitrary.Requests.test_yes`](Arbitrary.md#auditarbitraryrequeststest_yes) · [`Arbitrary.Requests.uniform_demands`](Arbitrary.md#auditarbitraryrequestsuniform_demands) · [`Argument.free_ground`](General.md#auditargumentfree_ground)
+
+### `Audit.Arbitrary.Requests.selective_outputs`
+
+[Proof](../../Audit/Arbitrary/Requests.lean#L205) · [Axioms](../axiomas.txt#L1698) · Parameters 2 · Proof parameters 0 · Transitive theorems 8
+
+```lean
+Audit.Arbitrary.Requests.selective_outputs.{u} (P N : Prop) :
+  Audit.Arbitrary.Requests.Outputs
+    (Audit.Arbitrary.instanceOf (Audit.Modal.Consequence fun {U} => Audit.Arbitrary.Requests.selective P N))
+    P N
+```
+
+**Direct references** [`Arbitrary.Requests.selective_demands`](Arbitrary.md#auditarbitraryrequestsselective_demands) · [`Arbitrary.Requests.test_no`](Arbitrary.md#auditarbitraryrequeststest_no) · [`Arbitrary.Requests.test_yes`](Arbitrary.md#auditarbitraryrequeststest_yes) · [`Arbitrary.Requests.to_selective`](Arbitrary.md#auditarbitraryrequeststo_selective) · [`Argument.free_ground`](General.md#auditargumentfree_ground)
+
+### `Audit.Arbitrary.Requests.negative_policy`
+
+[Proof](../../Audit/Arbitrary/Requests.lean#L217) · [Axioms](../axiomas.txt#L1699) · Parameters 1 · Proof parameters 0 · Transitive theorems 435
+
+```lean
+Audit.Arbitrary.Requests.negative_policy.{u} (K : Audit.Arbitrary.Table) :
+  Audit.Arbitrary.Requests.Possible Audit.Arbitrary.actual K False True ↔
+    K Audit.Modal.World.ordinary Audit.Argument.Comparison.np → Audit.Machine.P ≠ Audit.Machine.NP
+```
+
+**Direct references** [`Arbitrary.Requests.possible_iff`](Arbitrary.md#auditarbitraryrequestspossible_iff) · [`Arbitrary.actual_opposed`](Arbitrary.md#auditarbitraryactual_opposed)
+
+### `Audit.Arbitrary.Requests.positive_policy`
+
+[Proof](../../Audit/Arbitrary/Requests.lean#L222) · [Axioms](../axiomas.txt#L1700) · Parameters 1 · Proof parameters 0 · Transitive theorems 441
+
+```lean
+Audit.Arbitrary.Requests.positive_policy.{u} (K : Audit.Arbitrary.Table) :
+  Audit.Arbitrary.Requests.WithModality Audit.Arbitrary.actual K True False ↔
+    Audit.Article.ordinaryConclusion
+```
+
+**Direct references** [`Arbitrary.Requests.modal_iff`](Arbitrary.md#auditarbitraryrequestsmodal_iff) · [`Arbitrary.actual_opposed`](Arbitrary.md#auditarbitraryactual_opposed) · [`Arbitrary.all_ordinary_iff`](Arbitrary.md#auditarbitraryall_ordinary_iff)
+
+### `Audit.Arbitrary.Requests.joint_policy`
+
+[Proof](../../Audit/Arbitrary/Requests.lean#L227) · [Axioms](../axiomas.txt#L1701) · Parameters 1 · Proof parameters 0 · Transitive theorems 436
+
+```lean
+Audit.Arbitrary.Requests.joint_policy.{u} (K : Audit.Arbitrary.Table) :
+  Audit.Arbitrary.Requests.Possible Audit.Arbitrary.actual K True True ↔
+    Audit.Article.ordinaryConclusion ∧ ¬K Audit.Modal.World.ordinary Audit.Argument.Comparison.np
+```
+
+**Direct references** [`Arbitrary.Requests.possible_iff`](Arbitrary.md#auditarbitraryrequestspossible_iff) · [`Arbitrary.actual_opposed`](Arbitrary.md#auditarbitraryactual_opposed) · [`Arbitrary.all_ordinary_iff`](Arbitrary.md#auditarbitraryall_ordinary_iff)
+
+### `Audit.Arbitrary.Requests.joint_modal_policy`
+
+[Proof](../../Audit/Arbitrary/Requests.lean#L233) · [Axioms](../axiomas.txt#L1702) · Parameters 1 · Proof parameters 0 · Transitive theorems 441
+
+```lean
+Audit.Arbitrary.Requests.joint_modal_policy.{u} (K : Audit.Arbitrary.Table) :
+  Audit.Arbitrary.Requests.WithModality Audit.Arbitrary.actual K True True ↔
+    Audit.Article.ordinaryConclusion ∧ Audit.Arbitrary.OpenAt K Audit.Modal.World.ordinary
+```
+
+**Direct references** [`Arbitrary.Requests.modal_iff`](Arbitrary.md#auditarbitraryrequestsmodal_iff) · [`Arbitrary.actual_opposed`](Arbitrary.md#auditarbitraryactual_opposed) · [`Arbitrary.all_ordinary_iff`](Arbitrary.md#auditarbitraryall_ordinary_iff)
+
+### `Audit.Arbitrary.Requests.space_only`
+
+[Proof](../../Audit/Arbitrary/Requests.lean#L241) · [Axioms](../axiomas.txt#L1703) · Parameters 0 · Proof parameters 0 · Transitive theorems 467
+
+```lean
+Audit.Arbitrary.Requests.space_only.{u} :
+  have K := fun i c => i = Audit.Modal.World.ordinary ∧ c = Audit.Argument.Comparison.space;
+  Audit.Arbitrary.Requests.Possible Audit.Arbitrary.actual K False True ∧
+    (Audit.Arbitrary.Requests.WithLetters Audit.Arbitrary.actual K False True ↔
+      Audit.Machine.P ≠ Audit.Machine.PSPACE)
+```
+
+**Direct references** [`Arbitrary.Requests.letters_iff`](Arbitrary.md#auditarbitraryrequestsletters_iff) · [`Arbitrary.Requests.modal_iff`](Arbitrary.md#auditarbitraryrequestsmodal_iff) · [`Arbitrary.Requests.negative_policy`](Arbitrary.md#auditarbitraryrequestsnegative_policy) · [`Arbitrary.actual_opposed`](Arbitrary.md#auditarbitraryactual_opposed)
+
 ## [Audit/Arbitrary/Scenarios.lean](../../Audit/Arbitrary/Scenarios.lean)
 
 ### `Audit.Arbitrary.scenario_ext`
 
-[Proof](../../Audit/Arbitrary/Scenarios.lean#L33) · [Axioms](../axiomas.txt#L1680) · Parameters 3 · Proof parameters 1 · Transitive theorems 0
+[Proof](../../Audit/Arbitrary/Scenarios.lean#L33) · [Axioms](../axiomas.txt#L1704) · Parameters 3 · Proof parameters 1 · Transitive theorems 0
 
 ```lean
 Audit.Arbitrary.scenario_ext {s t : Audit.Arbitrary.Scenario}
@@ -2010,7 +2326,7 @@ No direct references to other indexed theorems.
 
 ### `Audit.Arbitrary.actual_case`
 
-[Proof](../../Audit/Arbitrary/Scenarios.lean#L39) · [Axioms](../axiomas.txt#L1681) · Parameters 1 · Proof parameters 0 · Transitive theorems 399
+[Proof](../../Audit/Arbitrary/Scenarios.lean#L39) · [Axioms](../axiomas.txt#L1705) · Parameters 1 · Proof parameters 0 · Transitive theorems 399
 
 ```lean
 Audit.Arbitrary.actual_case (s : Audit.Arbitrary.Scenario) :
@@ -2022,7 +2338,7 @@ Audit.Arbitrary.actual_case (s : Audit.Arbitrary.Scenario) :
 
 ### `Audit.Arbitrary.actual_neither`
 
-[Proof](../../Audit/Arbitrary/Scenarios.lean#L51) · [Axioms](../axiomas.txt#L1682) · Parameters 0 · Proof parameters 0 · Transitive theorems 402
+[Proof](../../Audit/Arbitrary/Scenarios.lean#L51) · [Axioms](../axiomas.txt#L1706) · Parameters 0 · Proof parameters 0 · Transitive theorems 402
 
 ```lean
 Audit.Arbitrary.actual_neither :
@@ -2033,7 +2349,7 @@ Audit.Arbitrary.actual_neither :
 
 ### `Audit.Arbitrary.actual_npOnly`
 
-[Proof](../../Audit/Arbitrary/Scenarios.lean#L61) · [Axioms](../axiomas.txt#L1683) · Parameters 0 · Proof parameters 0 · Transitive theorems 400
+[Proof](../../Audit/Arbitrary/Scenarios.lean#L61) · [Axioms](../axiomas.txt#L1707) · Parameters 0 · Proof parameters 0 · Transitive theorems 400
 
 ```lean
 Audit.Arbitrary.actual_npOnly :
@@ -2045,7 +2361,7 @@ Audit.Arbitrary.actual_npOnly :
 
 ### `Audit.Arbitrary.actual_both`
 
-[Proof](../../Audit/Arbitrary/Scenarios.lean#L67) · [Axioms](../axiomas.txt#L1684) · Parameters 0 · Proof parameters 0 · Transitive theorems 400
+[Proof](../../Audit/Arbitrary/Scenarios.lean#L67) · [Axioms](../axiomas.txt#L1708) · Parameters 0 · Proof parameters 0 · Transitive theorems 400
 
 ```lean
 Audit.Arbitrary.actual_both :
@@ -2056,7 +2372,7 @@ Audit.Arbitrary.actual_both :
 
 ### `Audit.Arbitrary.actual_unique`
 
-[Proof](../../Audit/Arbitrary/Scenarios.lean#L73) · [Axioms](../axiomas.txt#L1685) · Parameters 0 · Proof parameters 0 · Transitive theorems 406
+[Proof](../../Audit/Arbitrary/Scenarios.lean#L73) · [Axioms](../axiomas.txt#L1709) · Parameters 0 · Proof parameters 0 · Transitive theorems 406
 
 ```lean
 Audit.Arbitrary.actual_unique :
@@ -2069,7 +2385,7 @@ Audit.Arbitrary.actual_unique :
 
 ### `Audit.Arbitrary.gap_iff`
 
-[Proof](../../Audit/Arbitrary/Scenarios.lean#L87) · [Axioms](../axiomas.txt#L1686) · Parameters 0 · Proof parameters 0 · Transitive theorems 471
+[Proof](../../Audit/Arbitrary/Scenarios.lean#L87) · [Axioms](../axiomas.txt#L1710) · Parameters 0 · Proof parameters 0 · Transitive theorems 471
 
 ```lean
 Audit.Arbitrary.gap_iff.{u, v} :
@@ -2081,7 +2397,7 @@ Audit.Arbitrary.gap_iff.{u, v} :
 
 ### `Audit.Arbitrary.instance_reindexes`
 
-[Proof](../../Audit/Arbitrary/Scenarios.lean#L124) · [Axioms](../axiomas.txt#L1687) · Parameters 2 · Proof parameters 1 · Transitive theorems 0
+[Proof](../../Audit/Arbitrary/Scenarios.lean#L124) · [Axioms](../axiomas.txt#L1711) · Parameters 2 · Proof parameters 1 · Transitive theorems 0
 
 ```lean
 Audit.Arbitrary.instance_reindexes.{u} {R : Audit.Existence.Logic}
@@ -2092,7 +2408,7 @@ No direct references to other indexed theorems.
 
 ### `Audit.Arbitrary.system_reindexes`
 
-[Proof](../../Audit/Arbitrary/Scenarios.lean#L135) · [Axioms](../axiomas.txt#L1688) · Parameters 2 · Proof parameters 1 · Transitive theorems 2
+[Proof](../../Audit/Arbitrary/Scenarios.lean#L135) · [Axioms](../axiomas.txt#L1712) · Parameters 2 · Proof parameters 1 · Transitive theorems 2
 
 ```lean
 Audit.Arbitrary.system_reindexes.{u} {R : Audit.Existence.Logic} (h : Audit.Modal.System R) :
@@ -2103,7 +2419,7 @@ Audit.Arbitrary.system_reindexes.{u} {R : Audit.Existence.Logic} (h : Audit.Moda
 
 ### `Audit.Arbitrary.Admits.reindex`
 
-[Proof](../../Audit/Arbitrary/Scenarios.lean#L138) · [Axioms](../axiomas.txt#L1689) · Parameters 7 · Proof parameters 2 · Transitive theorems 0
+[Proof](../../Audit/Arbitrary/Scenarios.lean#L138) · [Axioms](../axiomas.txt#L1713) · Parameters 7 · Proof parameters 2 · Transitive theorems 0
 
 ```lean
 Audit.Arbitrary.Admits.reindex.{u} {L : Type u} {S : Audit.Arbitrary.Language L}
@@ -2116,7 +2432,7 @@ No direct references to other indexed theorems.
 
 ### `Audit.Arbitrary.HasSpectra.nested`
 
-[Proof](../../Audit/Arbitrary/Scenarios.lean#L164) · [Axioms](../axiomas.txt#L1690) · Parameters 5 · Proof parameters 1 · Transitive theorems 8
+[Proof](../../Audit/Arbitrary/Scenarios.lean#L164) · [Axioms](../axiomas.txt#L1714) · Parameters 5 · Proof parameters 1 · Transitive theorems 8
 
 ```lean
 Audit.Arbitrary.HasSpectra.nested.{u} {L : Type u} {S : Audit.Arbitrary.Language L}
@@ -2127,7 +2443,7 @@ Audit.Arbitrary.HasSpectra.nested.{u} {L : Type u} {S : Audit.Arbitrary.Language
 
 ### `Audit.Arbitrary.endpoints_of_reindex`
 
-[Proof](../../Audit/Arbitrary/Scenarios.lean#L167) · [Axioms](../axiomas.txt#L1691) · Parameters 6 · Proof parameters 2 · Transitive theorems 1
+[Proof](../../Audit/Arbitrary/Scenarios.lean#L167) · [Axioms](../axiomas.txt#L1715) · Parameters 6 · Proof parameters 2 · Transitive theorems 1
 
 ```lean
 Audit.Arbitrary.endpoints_of_reindex.{u} {L : Type u} {S : Audit.Arbitrary.Language L}
@@ -2140,7 +2456,7 @@ Audit.Arbitrary.endpoints_of_reindex.{u} {L : Type u} {S : Audit.Arbitrary.Langu
 
 ### `Audit.Arbitrary.HasSpectra.atomic`
 
-[Proof](../../Audit/Arbitrary/Scenarios.lean#L182) · [Axioms](../axiomas.txt#L1692) · Parameters 6 · Proof parameters 2 · Transitive theorems 11
+[Proof](../../Audit/Arbitrary/Scenarios.lean#L182) · [Axioms](../axiomas.txt#L1716) · Parameters 6 · Proof parameters 2 · Transitive theorems 11
 
 ```lean
 Audit.Arbitrary.HasSpectra.atomic.{u} {L : Type u} {S : Audit.Arbitrary.Language L}
@@ -2154,7 +2470,7 @@ Audit.Arbitrary.HasSpectra.atomic.{u} {L : Type u} {S : Audit.Arbitrary.Language
 
 ### `Audit.Arbitrary.required_eq`
 
-[Proof](../../Audit/Arbitrary/Separation.lean#L23) · [Axioms](../axiomas.txt#L1693) · Parameters 3 · Proof parameters 0 · Transitive theorems 0
+[Proof](../../Audit/Arbitrary/Separation.lean#L23) · [Axioms](../axiomas.txt#L1717) · Parameters 3 · Proof parameters 0 · Transitive theorems 0
 
 ```lean
 Audit.Arbitrary.required_eq.{u} {L : Type u} (S : Audit.Arbitrary.Language L) (T : Audit.Arbitrary.Table) :
@@ -2165,7 +2481,7 @@ No direct references to other indexed theorems.
 
 ### `Audit.Arbitrary.forbidden_eq`
 
-[Proof](../../Audit/Arbitrary/Separation.lean#L35) · [Axioms](../axiomas.txt#L1694) · Parameters 4 · Proof parameters 0 · Transitive theorems 0
+[Proof](../../Audit/Arbitrary/Separation.lean#L35) · [Axioms](../axiomas.txt#L1718) · Parameters 4 · Proof parameters 0 · Transitive theorems 0
 
 ```lean
 Audit.Arbitrary.forbidden_eq.{u} {L : Type u} (S : Audit.Arbitrary.Language L)
@@ -2177,7 +2493,7 @@ No direct references to other indexed theorems.
 
 ### `Audit.Arbitrary.admits_visible`
 
-[Proof](../../Audit/Arbitrary/Separation.lean#L47) · [Axioms](../axiomas.txt#L1695) · Parameters 4 · Proof parameters 0 · Transitive theorems 7
+[Proof](../../Audit/Arbitrary/Separation.lean#L47) · [Axioms](../axiomas.txt#L1719) · Parameters 4 · Proof parameters 0 · Transitive theorems 7
 
 ```lean
 Audit.Arbitrary.admits_visible.{u} {L : Type u} {S : Audit.Arbitrary.Language L}
@@ -2191,7 +2507,7 @@ Audit.Arbitrary.admits_visible.{u} {L : Type u} {S : Audit.Arbitrary.Language L}
 
 ### `Audit.Arbitrary.visible_listing`
 
-[Proof](../../Audit/Arbitrary/Separation.lean#L55) · [Axioms](../axiomas.txt#L1696) · Parameters 5 · Proof parameters 1 · Transitive theorems 6
+[Proof](../../Audit/Arbitrary/Separation.lean#L55) · [Axioms](../axiomas.txt#L1720) · Parameters 5 · Proof parameters 1 · Transitive theorems 6
 
 ```lean
 Audit.Arbitrary.visible_listing.{u} {L : Type u} {S : Audit.Arbitrary.Language L}
@@ -2204,7 +2520,7 @@ Audit.Arbitrary.visible_listing.{u} {L : Type u} {S : Audit.Arbitrary.Language L
 
 ### `Audit.Arbitrary.baseline_size`
 
-[Proof](../../Audit/Arbitrary/Separation.lean#L59) · [Axioms](../axiomas.txt#L1697) · Parameters 1 · Proof parameters 0 · Transitive theorems 0
+[Proof](../../Audit/Arbitrary/Separation.lean#L59) · [Axioms](../axiomas.txt#L1721) · Parameters 1 · Proof parameters 0 · Transitive theorems 0
 
 ```lean
 Audit.Arbitrary.baseline_size (T : Audit.Arbitrary.Table) :
@@ -2215,7 +2531,7 @@ No direct references to other indexed theorems.
 
 ### `Audit.Arbitrary.admits_sequents`
 
-[Proof](../../Audit/Arbitrary/Separation.lean#L68) · [Axioms](../axiomas.txt#L1698) · Parameters 4 · Proof parameters 1 · Transitive theorems 14
+[Proof](../../Audit/Arbitrary/Separation.lean#L68) · [Axioms](../axiomas.txt#L1722) · Parameters 4 · Proof parameters 1 · Transitive theorems 14
 
 ```lean
 Audit.Arbitrary.admits_sequents.{u} {T K : Audit.Arbitrary.Table} {R : Audit.Existence.Logic}
@@ -2231,7 +2547,7 @@ Audit.Arbitrary.admits_sequents.{u} {T K : Audit.Arbitrary.Table} {R : Audit.Exi
 
 ### `Audit.Arbitrary.models_baseline`
 
-[Proof](../../Audit/Arbitrary/Separation.lean#L81) · [Axioms](../axiomas.txt#L1699) · Parameters 4 · Proof parameters 0 · Transitive theorems 3
+[Proof](../../Audit/Arbitrary/Separation.lean#L81) · [Axioms](../axiomas.txt#L1723) · Parameters 4 · Proof parameters 0 · Transitive theorems 3
 
 ```lean
 Audit.Arbitrary.models_baseline {T : Audit.Arbitrary.Table} {U : Type}
@@ -2245,7 +2561,7 @@ No direct references to other indexed theorems.
 
 ### `Audit.Arbitrary.separation_iff`
 
-[Proof](../../Audit/Arbitrary/Separation.lean#L85) · [Axioms](../axiomas.txt#L1700) · Parameters 3 · Proof parameters 0 · Transitive theorems 22
+[Proof](../../Audit/Arbitrary/Separation.lean#L85) · [Axioms](../axiomas.txt#L1724) · Parameters 3 · Proof parameters 0 · Transitive theorems 22
 
 ```lean
 Audit.Arbitrary.separation_iff.{u} {T K : Audit.Arbitrary.Table}
@@ -2260,7 +2576,7 @@ Audit.Arbitrary.separation_iff.{u} {T K : Audit.Arbitrary.Table}
 
 ### `Audit.Arbitrary.point_admits`
 
-[Proof](../../Audit/Arbitrary/Separation.lean#L104) · [Axioms](../axiomas.txt#L1701) · Parameters 8 · Proof parameters 3 · Transitive theorems 23
+[Proof](../../Audit/Arbitrary/Separation.lean#L104) · [Axioms](../axiomas.txt#L1725) · Parameters 8 · Proof parameters 3 · Transitive theorems 23
 
 ```lean
 Audit.Arbitrary.point_admits.{u} {T K : Audit.Arbitrary.Table}
@@ -2275,7 +2591,7 @@ Audit.Arbitrary.point_admits.{u} {T K : Audit.Arbitrary.Table}
 
 ### `Audit.Arbitrary.canonical_admits`
 
-[Proof](../../Audit/Arbitrary/Separation.lean#L109) · [Axioms](../axiomas.txt#L1702) · Parameters 3 · Proof parameters 0 · Transitive theorems 24
+[Proof](../../Audit/Arbitrary/Separation.lean#L109) · [Axioms](../axiomas.txt#L1726) · Parameters 3 · Proof parameters 0 · Transitive theorems 24
 
 ```lean
 Audit.Arbitrary.canonical_admits.{u} {T K : Audit.Arbitrary.Table} {C : Audit.Arbitrary.Row → Prop} :
@@ -2290,7 +2606,7 @@ Audit.Arbitrary.canonical_admits.{u} {T K : Audit.Arbitrary.Table} {C : Audit.Ar
 
 ### `Audit.Arbitrary.Sharpness.classical_at_B`
 
-[Proof](../../Audit/Arbitrary/Sharpness.lean#L36) · [Axioms](../axiomas.txt#L1703) · Parameters 6 · Proof parameters 3 · Transitive theorems 7
+[Proof](../../Audit/Arbitrary/Sharpness.lean#L36) · [Axioms](../axiomas.txt#L1727) · Parameters 6 · Proof parameters 3 · Transitive theorems 7
 
 ```lean
 Audit.Arbitrary.Sharpness.classical_at_B {V : Type} {M : Audit.Modal.Model V Audit.Argument.Comparison}
@@ -2304,7 +2620,7 @@ Audit.Arbitrary.Sharpness.classical_at_B {V : Type} {M : Audit.Modal.Model V Aud
 
 ### `Audit.Arbitrary.Sharpness.substitutes`
 
-[Proof](../../Audit/Arbitrary/Sharpness.lean#L57) · [Axioms](../axiomas.txt#L1704) · Parameters 0 · Proof parameters 0 · Transitive theorems 11
+[Proof](../../Audit/Arbitrary/Sharpness.lean#L57) · [Axioms](../axiomas.txt#L1728) · Parameters 0 · Proof parameters 0 · Transitive theorems 11
 
 ```lean
 Audit.Arbitrary.Sharpness.substitutes :
@@ -2315,7 +2631,7 @@ Audit.Arbitrary.Sharpness.substitutes :
 
 ### `Audit.Arbitrary.Sharpness.modal`
 
-[Proof](../../Audit/Arbitrary/Sharpness.lean#L72) · [Axioms](../axiomas.txt#L1705) · Parameters 0 · Proof parameters 0 · Transitive theorems 15
+[Proof](../../Audit/Arbitrary/Sharpness.lean#L72) · [Axioms](../axiomas.txt#L1729) · Parameters 0 · Proof parameters 0 · Transitive theorems 15
 
 ```lean
 Audit.Arbitrary.Sharpness.modal :
@@ -2327,7 +2643,7 @@ Audit.Arbitrary.Sharpness.modal :
 
 ### `Audit.Arbitrary.Sharpness.excludes_certification`
 
-[Proof](../../Audit/Arbitrary/Sharpness.lean#L76) · [Axioms](../axiomas.txt#L1706) · Parameters 1 · Proof parameters 0 · Transitive theorems 23
+[Proof](../../Audit/Arbitrary/Sharpness.lean#L76) · [Axioms](../axiomas.txt#L1730) · Parameters 1 · Proof parameters 0 · Transitive theorems 23
 
 ```lean
 Audit.Arbitrary.Sharpness.excludes_certification.{u} (s : Audit.Arbitrary.Scenario) :
@@ -2339,7 +2655,7 @@ Audit.Arbitrary.Sharpness.excludes_certification.{u} (s : Audit.Arbitrary.Scenar
 
 ### `Audit.Arbitrary.Sharpness.excludes_middle`
 
-[Proof](../../Audit/Arbitrary/Sharpness.lean#L82) · [Axioms](../axiomas.txt#L1707) · Parameters 0 · Proof parameters 0 · Transitive theorems 32
+[Proof](../../Audit/Arbitrary/Sharpness.lean#L82) · [Axioms](../axiomas.txt#L1731) · Parameters 0 · Proof parameters 0 · Transitive theorems 32
 
 ```lean
 Audit.Arbitrary.Sharpness.excludes_middle.{u} :
@@ -2351,7 +2667,7 @@ Audit.Arbitrary.Sharpness.excludes_middle.{u} :
 
 ### `Audit.Arbitrary.Sharpness.endpoint`
 
-[Proof](../../Audit/Arbitrary/Sharpness.lean#L90) · [Axioms](../axiomas.txt#L1708) · Parameters 2 · Proof parameters 1 · Transitive theorems 36
+[Proof](../../Audit/Arbitrary/Sharpness.lean#L90) · [Axioms](../axiomas.txt#L1732) · Parameters 2 · Proof parameters 1 · Transitive theorems 36
 
 ```lean
 Audit.Arbitrary.Sharpness.endpoint.{u} (s : Audit.Arbitrary.Scenario)
@@ -2364,7 +2680,7 @@ Audit.Arbitrary.Sharpness.endpoint.{u} (s : Audit.Arbitrary.Scenario)
 
 ### `Audit.Arbitrary.Sharpness.exceptional_spectra`
 
-[Proof](../../Audit/Arbitrary/Sharpness.lean#L104) · [Axioms](../axiomas.txt#L1709) · Parameters 0 · Proof parameters 0 · Transitive theorems 42
+[Proof](../../Audit/Arbitrary/Sharpness.lean#L104) · [Axioms](../axiomas.txt#L1733) · Parameters 0 · Proof parameters 0 · Transitive theorems 42
 
 ```lean
 Audit.Arbitrary.Sharpness.exceptional_spectra.{u} :
@@ -2376,7 +2692,7 @@ Audit.Arbitrary.Sharpness.exceptional_spectra.{u} :
 
 ### `Audit.Arbitrary.Sharpness.extension`
 
-[Proof](../../Audit/Arbitrary/Sharpness.lean#L115) · [Axioms](../axiomas.txt#L1710) · Parameters 3 · Proof parameters 1 · Transitive theorems 0
+[Proof](../../Audit/Arbitrary/Sharpness.lean#L115) · [Axioms](../axiomas.txt#L1734) · Parameters 3 · Proof parameters 1 · Transitive theorems 0
 
 ```lean
 Audit.Arbitrary.Sharpness.extension ⦃Γ : List (Audit.Modal.Formula Audit.Argument.Comparison)⦄
@@ -2388,7 +2704,7 @@ No direct references to other indexed theorems.
 
 ### `Audit.Arbitrary.Sharpness.reindexes`
 
-[Proof](../../Audit/Arbitrary/Sharpness.lean#L117) · [Axioms](../axiomas.txt#L1711) · Parameters 0 · Proof parameters 0 · Transitive theorems 13
+[Proof](../../Audit/Arbitrary/Sharpness.lean#L117) · [Axioms](../axiomas.txt#L1735) · Parameters 0 · Proof parameters 0 · Transitive theorems 13
 
 ```lean
 Audit.Arbitrary.Sharpness.reindexes.{u} :
@@ -2399,7 +2715,7 @@ Audit.Arbitrary.Sharpness.reindexes.{u} :
 
 ### `Audit.Arbitrary.Sharpness.pins_iff`
 
-[Proof](../../Audit/Arbitrary/Sharpness.lean#L120) · [Axioms](../axiomas.txt#L1712) · Parameters 1 · Proof parameters 0 · Transitive theorems 74
+[Proof](../../Audit/Arbitrary/Sharpness.lean#L120) · [Axioms](../axiomas.txt#L1736) · Parameters 1 · Proof parameters 0 · Transitive theorems 74
 
 ```lean
 Audit.Arbitrary.Sharpness.pins_iff.{u} (j : Audit.Modal.World) :
@@ -2411,7 +2727,7 @@ Audit.Arbitrary.Sharpness.pins_iff.{u} (j : Audit.Modal.World) :
 
 ### `Audit.Arbitrary.Sharpness.exception_of_gap`
 
-[Proof](../../Audit/Arbitrary/Sharpness.lean#L130) · [Axioms](../axiomas.txt#L1713) · Parameters 4 · Proof parameters 2 · Transitive theorems 6
+[Proof](../../Audit/Arbitrary/Sharpness.lean#L130) · [Axioms](../axiomas.txt#L1737) · Parameters 4 · Proof parameters 2 · Transitive theorems 6
 
 ```lean
 Audit.Arbitrary.Sharpness.exception_of_gap {W C : Audit.Arbitrary.Spectrum}
@@ -2423,7 +2739,7 @@ Audit.Arbitrary.Sharpness.exception_of_gap {W C : Audit.Arbitrary.Spectrum}
 
 ### `Audit.Arbitrary.Sharpness.away_iff`
 
-[Proof](../../Audit/Arbitrary/Sharpness.lean#L141) · [Axioms](../axiomas.txt#L1714) · Parameters 2 · Proof parameters 0 · Transitive theorems 110
+[Proof](../../Audit/Arbitrary/Sharpness.lean#L141) · [Axioms](../axiomas.txt#L1738) · Parameters 2 · Proof parameters 0 · Transitive theorems 110
 
 ```lean
 Audit.Arbitrary.Sharpness.away_iff.{u} (W C : Audit.Arbitrary.Spectrum) :
@@ -2442,7 +2758,7 @@ Audit.Arbitrary.Sharpness.away_iff.{u} (W C : Audit.Arbitrary.Spectrum) :
 
 ### `Audit.Arbitrary.Sharpness.names_iff`
 
-[Proof](../../Audit/Arbitrary/Sharpness.lean#L158) · [Axioms](../axiomas.txt#L1715) · Parameters 3 · Proof parameters 0 · Transitive theorems 121
+[Proof](../../Audit/Arbitrary/Sharpness.lean#L158) · [Axioms](../axiomas.txt#L1739) · Parameters 3 · Proof parameters 0 · Transitive theorems 121
 
 ```lean
 Audit.Arbitrary.Sharpness.names_iff.{u} (J : Audit.Modal.World → Prop) (W C : Audit.Arbitrary.Spectrum) :
@@ -2460,7 +2776,7 @@ Audit.Arbitrary.Sharpness.names_iff.{u} (J : Audit.Modal.World → Prop) (W C : 
 
 ### `Audit.Arbitrary.Structural.anchor_stable`
 
-[Proof](../../Audit/Arbitrary/Structural.lean#L33) · [Axioms](../axiomas.txt#L1716) · Parameters 1 · Proof parameters 0 · Transitive theorems 8
+[Proof](../../Audit/Arbitrary/Structural.lean#L33) · [Axioms](../axiomas.txt#L1740) · Parameters 1 · Proof parameters 0 · Transitive theorems 8
 
 ```lean
 Audit.Arbitrary.Structural.anchor_stable (s : Audit.Arbitrary.Scenario) :
@@ -2471,7 +2787,7 @@ Audit.Arbitrary.Structural.anchor_stable (s : Audit.Arbitrary.Scenario) :
 
 ### `Audit.Arbitrary.Structural.stable`
 
-[Proof](../../Audit/Arbitrary/Structural.lean#L39) · [Axioms](../axiomas.txt#L1717) · Parameters 2 · Proof parameters 0 · Transitive theorems 11
+[Proof](../../Audit/Arbitrary/Structural.lean#L39) · [Axioms](../axiomas.txt#L1741) · Parameters 2 · Proof parameters 0 · Transitive theorems 11
 
 ```lean
 Audit.Arbitrary.Structural.stable (W C : Audit.Arbitrary.Spectrum) :
@@ -2482,7 +2798,7 @@ Audit.Arbitrary.Structural.stable (W C : Audit.Arbitrary.Spectrum) :
 
 ### `Audit.Arbitrary.Structural.system`
 
-[Proof](../../Audit/Arbitrary/Structural.lean#L52) · [Axioms](../axiomas.txt#L1718) · Parameters 2 · Proof parameters 0 · Transitive theorems 23
+[Proof](../../Audit/Arbitrary/Structural.lean#L52) · [Axioms](../axiomas.txt#L1742) · Parameters 2 · Proof parameters 0 · Transitive theorems 23
 
 ```lean
 Audit.Arbitrary.Structural.system (W C : Audit.Arbitrary.Spectrum) :
@@ -2494,7 +2810,7 @@ Audit.Arbitrary.Structural.system (W C : Audit.Arbitrary.Spectrum) :
 
 ### `Audit.Arbitrary.Structural.anchored`
 
-[Proof](../../Audit/Arbitrary/Structural.lean#L67) · [Axioms](../axiomas.txt#L1719) · Parameters 2 · Proof parameters 0 · Transitive theorems 7
+[Proof](../../Audit/Arbitrary/Structural.lean#L67) · [Axioms](../axiomas.txt#L1743) · Parameters 2 · Proof parameters 0 · Transitive theorems 7
 
 ```lean
 Audit.Arbitrary.Structural.anchored (s : Audit.Arbitrary.Scenario) (a : Audit.Modal.Value) :
@@ -2505,7 +2821,7 @@ Audit.Arbitrary.Structural.anchored (s : Audit.Arbitrary.Scenario) (a : Audit.Mo
 
 ### `Audit.Arbitrary.Structural.clean`
 
-[Proof](../../Audit/Arbitrary/Structural.lean#L81) · [Axioms](../axiomas.txt#L1720) · Parameters 1 · Proof parameters 0 · Transitive theorems 0
+[Proof](../../Audit/Arbitrary/Structural.lean#L81) · [Axioms](../axiomas.txt#L1744) · Parameters 1 · Proof parameters 0 · Transitive theorems 0
 
 ```lean
 Audit.Arbitrary.Structural.clean (s : Audit.Arbitrary.Scenario) :
@@ -2516,7 +2832,7 @@ No direct references to other indexed theorems.
 
 ### `Audit.Arbitrary.Structural.dirty`
 
-[Proof](../../Audit/Arbitrary/Structural.lean#L86) · [Axioms](../axiomas.txt#L1721) · Parameters 1 · Proof parameters 0 · Transitive theorems 3
+[Proof](../../Audit/Arbitrary/Structural.lean#L86) · [Axioms](../axiomas.txt#L1745) · Parameters 1 · Proof parameters 0 · Transitive theorems 3
 
 ```lean
 Audit.Arbitrary.Structural.dirty (s : Audit.Arbitrary.Scenario) :
@@ -2527,7 +2843,7 @@ Audit.Arbitrary.Structural.dirty (s : Audit.Arbitrary.Scenario) :
 
 ### `Audit.Arbitrary.Structural.supports`
 
-[Proof](../../Audit/Arbitrary/Structural.lean#L91) · [Axioms](../axiomas.txt#L1722) · Parameters 3 · Proof parameters 1 · Transitive theorems 0
+[Proof](../../Audit/Arbitrary/Structural.lean#L91) · [Axioms](../axiomas.txt#L1746) · Parameters 3 · Proof parameters 1 · Transitive theorems 0
 
 ```lean
 Audit.Arbitrary.Structural.supports {a : Audit.Modal.Value} (ha : a.pos) (s : Audit.Arbitrary.Scenario) :
@@ -2541,7 +2857,7 @@ No direct references to other indexed theorems.
 
 ### `Audit.Arbitrary.Structural.realize_clean`
 
-[Proof](../../Audit/Arbitrary/Structural.lean#L101) · [Axioms](../axiomas.txt#L1723) · Parameters 5 · Proof parameters 2 · Transitive theorems 34
+[Proof](../../Audit/Arbitrary/Structural.lean#L101) · [Axioms](../axiomas.txt#L1747) · Parameters 5 · Proof parameters 2 · Transitive theorems 34
 
 ```lean
 Audit.Arbitrary.Structural.realize_clean.{u} {s : Audit.Arbitrary.Scenario} {W C : Audit.Arbitrary.Spectrum}
@@ -2554,7 +2870,7 @@ Audit.Arbitrary.Structural.realize_clean.{u} {s : Audit.Arbitrary.Scenario} {W C
 
 ### `Audit.Arbitrary.Structural.realize_weak`
 
-[Proof](../../Audit/Arbitrary/Structural.lean#L111) · [Axioms](../axiomas.txt#L1724) · Parameters 4 · Proof parameters 1 · Transitive theorems 41
+[Proof](../../Audit/Arbitrary/Structural.lean#L111) · [Axioms](../axiomas.txt#L1748) · Parameters 4 · Proof parameters 1 · Transitive theorems 41
 
 ```lean
 Audit.Arbitrary.Structural.realize_weak.{u} {s : Audit.Arbitrary.Scenario} {W : Audit.Arbitrary.Spectrum}
@@ -2567,7 +2883,7 @@ Audit.Arbitrary.Structural.realize_weak.{u} {s : Audit.Arbitrary.Scenario} {W : 
 
 ### `Audit.Arbitrary.Structural.transfer`
 
-[Proof](../../Audit/Arbitrary/Structural.lean#L123) · [Axioms](../axiomas.txt#L1725) · Parameters 9 · Proof parameters 3 · Transitive theorems 6
+[Proof](../../Audit/Arbitrary/Structural.lean#L123) · [Axioms](../axiomas.txt#L1749) · Parameters 9 · Proof parameters 3 · Transitive theorems 6
 
 ```lean
 Audit.Arbitrary.Structural.transfer {V : Type} {M : Audit.Modal.Model V Audit.Argument.Comparison}
@@ -2581,7 +2897,7 @@ Audit.Arbitrary.Structural.transfer {V : Type} {M : Audit.Modal.Model V Audit.Ar
 
 ### `Audit.Arbitrary.Structural.common_backward`
 
-[Proof](../../Audit/Arbitrary/Structural.lean#L130) · [Axioms](../axiomas.txt#L1726) · Parameters 3 · Proof parameters 1 · Transitive theorems 7
+[Proof](../../Audit/Arbitrary/Structural.lean#L130) · [Axioms](../axiomas.txt#L1750) · Parameters 3 · Proof parameters 1 · Transitive theorems 7
 
 ```lean
 Audit.Arbitrary.Structural.common_backward {V : Type} {M : Audit.Modal.Model V Audit.Argument.Comparison}
@@ -2592,7 +2908,7 @@ Audit.Arbitrary.Structural.common_backward {V : Type} {M : Audit.Modal.Model V A
 
 ### `Audit.Arbitrary.Structural.upper_support`
 
-[Proof](../../Audit/Arbitrary/Structural.lean#L136) · [Axioms](../axiomas.txt#L1727) · Parameters 5 · Proof parameters 2 · Transitive theorems 7
+[Proof](../../Audit/Arbitrary/Structural.lean#L136) · [Axioms](../axiomas.txt#L1751) · Parameters 5 · Proof parameters 2 · Transitive theorems 7
 
 ```lean
 Audit.Arbitrary.Structural.upper_support {V : Type} {M : Audit.Modal.Model V Audit.Argument.Comparison}
@@ -2606,7 +2922,7 @@ Audit.Arbitrary.Structural.upper_support {V : Type} {M : Audit.Modal.Model V Aud
 
 ### `Audit.Arbitrary.Structural.lower_support`
 
-[Proof](../../Audit/Arbitrary/Structural.lean#L140) · [Axioms](../axiomas.txt#L1728) · Parameters 6 · Proof parameters 3 · Transitive theorems 7
+[Proof](../../Audit/Arbitrary/Structural.lean#L140) · [Axioms](../axiomas.txt#L1752) · Parameters 6 · Proof parameters 3 · Transitive theorems 7
 
 ```lean
 Audit.Arbitrary.Structural.lower_support {V : Type} {M : Audit.Modal.Model V Audit.Argument.Comparison}
@@ -2620,7 +2936,7 @@ Audit.Arbitrary.Structural.lower_support {V : Type} {M : Audit.Modal.Model V Aud
 
 ### `Audit.Arbitrary.Structural.locate`
 
-[Proof](../../Audit/Arbitrary/Structural.lean#L146) · [Axioms](../axiomas.txt#L1729) · Parameters 7 · Proof parameters 3 · Transitive theorems 9
+[Proof](../../Audit/Arbitrary/Structural.lean#L146) · [Axioms](../axiomas.txt#L1753) · Parameters 7 · Proof parameters 3 · Transitive theorems 9
 
 ```lean
 Audit.Arbitrary.Structural.locate {V : Type} {M : Audit.Modal.Model V Audit.Argument.Comparison}
@@ -2633,7 +2949,7 @@ Audit.Arbitrary.Structural.locate {V : Type} {M : Audit.Modal.Model V Audit.Argu
 
 ### `Audit.Arbitrary.Structural.certified_only`
 
-[Proof](../../Audit/Arbitrary/Structural.lean#L165) · [Axioms](../axiomas.txt#L1730) · Parameters 5 · Proof parameters 2 · Transitive theorems 35
+[Proof](../../Audit/Arbitrary/Structural.lean#L165) · [Axioms](../axiomas.txt#L1754) · Parameters 5 · Proof parameters 2 · Transitive theorems 35
 
 ```lean
 Audit.Arbitrary.Structural.certified_only.{u} {t : Audit.Arbitrary.Scenario}
@@ -2648,7 +2964,7 @@ Audit.Arbitrary.Structural.certified_only.{u} {t : Audit.Arbitrary.Scenario}
 
 ### `Audit.Arbitrary.Structural.lower_test`
 
-[Proof](../../Audit/Arbitrary/Structural.lean#L181) · [Axioms](../axiomas.txt#L1731) · Parameters 5 · Proof parameters 2 · Transitive theorems 33
+[Proof](../../Audit/Arbitrary/Structural.lean#L181) · [Axioms](../axiomas.txt#L1755) · Parameters 5 · Proof parameters 2 · Transitive theorems 33
 
 ```lean
 Audit.Arbitrary.Structural.lower_test.{u} {t : Audit.Arbitrary.Scenario} {W C : Audit.Arbitrary.Spectrum}
@@ -2665,7 +2981,7 @@ Audit.Arbitrary.Structural.lower_test.{u} {t : Audit.Arbitrary.Scenario} {W C : 
 
 ### `Audit.Arbitrary.Structural.upper_test`
 
-[Proof](../../Audit/Arbitrary/Structural.lean#L198) · [Axioms](../axiomas.txt#L1732) · Parameters 5 · Proof parameters 2 · Transitive theorems 33
+[Proof](../../Audit/Arbitrary/Structural.lean#L198) · [Axioms](../axiomas.txt#L1756) · Parameters 5 · Proof parameters 2 · Transitive theorems 33
 
 ```lean
 Audit.Arbitrary.Structural.upper_test.{u} {t : Audit.Arbitrary.Scenario} {W C : Audit.Arbitrary.Spectrum}
@@ -2681,7 +2997,7 @@ Audit.Arbitrary.Structural.upper_test.{u} {t : Audit.Arbitrary.Scenario} {W C : 
 
 ### `Audit.Arbitrary.Structural.weak_only`
 
-[Proof](../../Audit/Arbitrary/Structural.lean#L213) · [Axioms](../axiomas.txt#L1733) · Parameters 5 · Proof parameters 2 · Transitive theorems 35
+[Proof](../../Audit/Arbitrary/Structural.lean#L213) · [Axioms](../axiomas.txt#L1757) · Parameters 5 · Proof parameters 2 · Transitive theorems 35
 
 ```lean
 Audit.Arbitrary.Structural.weak_only.{u} {t : Audit.Arbitrary.Scenario} {W C : Audit.Arbitrary.Spectrum}
@@ -2696,7 +3012,7 @@ Audit.Arbitrary.Structural.weak_only.{u} {t : Audit.Arbitrary.Scenario} {W C : A
 
 ### `Audit.Arbitrary.Structural.spectra`
 
-[Proof](../../Audit/Arbitrary/Structural.lean#L228) · [Axioms](../axiomas.txt#L1734) · Parameters 3 · Proof parameters 1 · Transitive theorems 52
+[Proof](../../Audit/Arbitrary/Structural.lean#L228) · [Axioms](../axiomas.txt#L1758) · Parameters 3 · Proof parameters 1 · Transitive theorems 52
 
 ```lean
 Audit.Arbitrary.Structural.spectra.{u} {W C : Audit.Arbitrary.Spectrum}
@@ -2708,7 +3024,7 @@ Audit.Arbitrary.Structural.spectra.{u} {W C : Audit.Arbitrary.Spectrum}
 
 ### `Audit.Arbitrary.structural_iff`
 
-[Proof](../../Audit/Arbitrary/Structural.lean#L242) · [Axioms](../axiomas.txt#L1735) · Parameters 2 · Proof parameters 0 · Transitive theorems 92
+[Proof](../../Audit/Arbitrary/Structural.lean#L242) · [Axioms](../axiomas.txt#L1759) · Parameters 2 · Proof parameters 0 · Transitive theorems 92
 
 ```lean
 Audit.Arbitrary.structural_iff.{u} (W C : Audit.Arbitrary.Spectrum) :
@@ -2725,7 +3041,7 @@ Audit.Arbitrary.structural_iff.{u} (W C : Audit.Arbitrary.Spectrum) :
 
 ### `Audit.Arbitrary.Transport.row_iff`
 
-[Proof](../../Audit/Arbitrary/Transport.lean#L37) · [Axioms](../axiomas.txt#L1736) · Parameters 3 · Proof parameters 0 · Transitive theorems 0
+[Proof](../../Audit/Arbitrary/Transport.lean#L37) · [Axioms](../axiomas.txt#L1760) · Parameters 3 · Proof parameters 0 · Transitive theorems 0
 
 ```lean
 Audit.Arbitrary.Transport.row_iff {r : Audit.Arbitrary.Transport.Arrows} {P N : Audit.Arbitrary.Table} :
@@ -2737,7 +3053,7 @@ No direct references to other indexed theorems.
 
 ### `Audit.Arbitrary.Transport.test_iff`
 
-[Proof](../../Audit/Arbitrary/Transport.lean#L41) · [Axioms](../axiomas.txt#L1737) · Parameters 7 · Proof parameters 2 · Transitive theorems 2
+[Proof](../../Audit/Arbitrary/Transport.lean#L41) · [Axioms](../axiomas.txt#L1761) · Parameters 7 · Proof parameters 2 · Transitive theorems 2
 
 ```lean
 Audit.Arbitrary.Transport.test_iff.{u} {L : Type u} {S : Audit.Arbitrary.Language L}
@@ -2750,7 +3066,7 @@ Audit.Arbitrary.Transport.test_iff.{u} {L : Type u} {S : Audit.Arbitrary.Languag
 
 ### `Audit.Arbitrary.Transport.fill_flows`
 
-[Proof](../../Audit/Arbitrary/Transport.lean#L69) · [Axioms](../axiomas.txt#L1738) · Parameters 4 · Proof parameters 1 · Transitive theorems 0
+[Proof](../../Audit/Arbitrary/Transport.lean#L69) · [Axioms](../axiomas.txt#L1762) · Parameters 4 · Proof parameters 1 · Transitive theorems 0
 
 ```lean
 Audit.Arbitrary.Transport.fill_flows {r : Audit.Arbitrary.Transport.Arrows} {X : Audit.Arbitrary.Row}
@@ -2762,7 +3078,7 @@ No direct references to other indexed theorems.
 
 ### `Audit.Arbitrary.Transport.exact_of_models`
 
-[Proof](../../Audit/Arbitrary/Transport.lean#L76) · [Axioms](../axiomas.txt#L1739) · Parameters 3 · Proof parameters 1 · Transitive theorems 4
+[Proof](../../Audit/Arbitrary/Transport.lean#L76) · [Axioms](../axiomas.txt#L1763) · Parameters 3 · Proof parameters 1 · Transitive theorems 4
 
 ```lean
 Audit.Arbitrary.Transport.exact_of_models.{u} {r : Audit.Arbitrary.Transport.Arrows}
@@ -2775,7 +3091,7 @@ Audit.Arbitrary.Transport.exact_of_models.{u} {r : Audit.Arbitrary.Transport.Arr
 
 ### `Audit.Arbitrary.Transport.reach_trans`
 
-[Proof](../../Audit/Arbitrary/Transport.lean#L111) · [Axioms](../axiomas.txt#L1740) · Parameters 1 · Proof parameters 0 · Transitive theorems 0
+[Proof](../../Audit/Arbitrary/Transport.lean#L111) · [Axioms](../axiomas.txt#L1764) · Parameters 1 · Proof parameters 0 · Transitive theorems 0
 
 ```lean
 Audit.Arbitrary.Transport.reach_trans (r : Audit.Arbitrary.Transport.Arrows) :
@@ -2786,7 +3102,7 @@ No direct references to other indexed theorems.
 
 ### `Audit.Arbitrary.Transport.flows_paths`
 
-[Proof](../../Audit/Arbitrary/Transport.lean#L117) · [Axioms](../axiomas.txt#L1741) · Parameters 2 · Proof parameters 0 · Transitive theorems 0
+[Proof](../../Audit/Arbitrary/Transport.lean#L117) · [Axioms](../axiomas.txt#L1765) · Parameters 2 · Proof parameters 0 · Transitive theorems 0
 
 ```lean
 Audit.Arbitrary.Transport.flows_paths {r : Audit.Arbitrary.Transport.Arrows} {X : Audit.Arbitrary.Row} :
@@ -2798,7 +3114,7 @@ No direct references to other indexed theorems.
 
 ### `Audit.Arbitrary.Transport.Exact.paths`
 
-[Proof](../../Audit/Arbitrary/Transport.lean#L125) · [Axioms](../axiomas.txt#L1742) · Parameters 4 · Proof parameters 1 · Transitive theorems 1
+[Proof](../../Audit/Arbitrary/Transport.lean#L125) · [Axioms](../axiomas.txt#L1766) · Parameters 4 · Proof parameters 1 · Transitive theorems 1
 
 ```lean
 Audit.Arbitrary.Transport.Exact.paths.{u} {L : Type u} {S : Audit.Arbitrary.Language L}
@@ -2810,7 +3126,7 @@ Audit.Arbitrary.Transport.Exact.paths.{u} {L : Type u} {S : Audit.Arbitrary.Lang
 
 ### `Audit.Arbitrary.Transport.path_test`
 
-[Proof](../../Audit/Arbitrary/Transport.lean#L128) · [Axioms](../axiomas.txt#L1743) · Parameters 6 · Proof parameters 1 · Transitive theorems 6
+[Proof](../../Audit/Arbitrary/Transport.lean#L128) · [Axioms](../axiomas.txt#L1767) · Parameters 6 · Proof parameters 1 · Transitive theorems 6
 
 ```lean
 Audit.Arbitrary.Transport.path_test.{u} {L : Type u} {S : Audit.Arbitrary.Language L}
@@ -2823,7 +3139,7 @@ Audit.Arbitrary.Transport.path_test.{u} {L : Type u} {S : Audit.Arbitrary.Langua
 
 ### `Audit.Arbitrary.Transport.propagate_flows`
 
-[Proof](../../Audit/Arbitrary/Transport.lean#L135) · [Axioms](../axiomas.txt#L1744) · Parameters 2 · Proof parameters 0 · Transitive theorems 0
+[Proof](../../Audit/Arbitrary/Transport.lean#L135) · [Axioms](../axiomas.txt#L1768) · Parameters 2 · Proof parameters 0 · Transitive theorems 0
 
 ```lean
 Audit.Arbitrary.Transport.propagate_flows (r : Audit.Arbitrary.Transport.Arrows) (X : Audit.Arbitrary.Row) :
@@ -2834,7 +3150,7 @@ No direct references to other indexed theorems.
 
 ### `Audit.Arbitrary.Transport.visible_path`
 
-[Proof](../../Audit/Arbitrary/Transport.lean#L140) · [Axioms](../axiomas.txt#L1745) · Parameters 6 · Proof parameters 1 · Transitive theorems 6
+[Proof](../../Audit/Arbitrary/Transport.lean#L140) · [Axioms](../axiomas.txt#L1769) · Parameters 6 · Proof parameters 1 · Transitive theorems 6
 
 ```lean
 Audit.Arbitrary.Transport.visible_path.{u} {L : Type u} {S : Audit.Arbitrary.Language L}
@@ -2846,7 +3162,7 @@ Audit.Arbitrary.Transport.visible_path.{u} {L : Type u} {S : Audit.Arbitrary.Lan
 
 ### `Audit.Arbitrary.Transport.literal_path`
 
-[Proof](../../Audit/Arbitrary/Transport.lean#L157) · [Axioms](../axiomas.txt#L1746) · Parameters 7 · Proof parameters 2 · Transitive theorems 8
+[Proof](../../Audit/Arbitrary/Transport.lean#L157) · [Axioms](../axiomas.txt#L1770) · Parameters 7 · Proof parameters 2 · Transitive theorems 8
 
 ```lean
 Audit.Arbitrary.Transport.literal_path.{u} {L : Type u} {S : Audit.Arbitrary.Language L}
@@ -2861,7 +3177,7 @@ Audit.Arbitrary.Transport.literal_path.{u} {L : Type u} {S : Audit.Arbitrary.Lan
 
 ### `Audit.Arbitrary.Transport.generated`
 
-[Proof](../../Audit/Arbitrary/Transport.lean#L166) · [Axioms](../axiomas.txt#L1747) · Parameters 1 · Proof parameters 0 · Transitive theorems 2
+[Proof](../../Audit/Arbitrary/Transport.lean#L166) · [Axioms](../axiomas.txt#L1771) · Parameters 1 · Proof parameters 0 · Transitive theorems 2
 
 ```lean
 Audit.Arbitrary.Transport.generated (r : Audit.Arbitrary.Transport.Arrows) :
@@ -2872,7 +3188,7 @@ Audit.Arbitrary.Transport.generated (r : Audit.Arbitrary.Transport.Arrows) :
 
 ### `Audit.Arbitrary.Transport.stable`
 
-[Proof](../../Audit/Arbitrary/Transport.lean#L169) · [Axioms](../axiomas.txt#L1748) · Parameters 1 · Proof parameters 0 · Transitive theorems 2
+[Proof](../../Audit/Arbitrary/Transport.lean#L169) · [Axioms](../axiomas.txt#L1772) · Parameters 1 · Proof parameters 0 · Transitive theorems 2
 
 ```lean
 Audit.Arbitrary.Transport.stable (r : Audit.Arbitrary.Transport.Arrows) :
@@ -2883,7 +3199,7 @@ Audit.Arbitrary.Transport.stable (r : Audit.Arbitrary.Transport.Arrows) :
 
 ### `Audit.Arbitrary.Transport.realize`
 
-[Proof](../../Audit/Arbitrary/Transport.lean#L175) · [Axioms](../axiomas.txt#L1749) · Parameters 1 · Proof parameters 0 · Transitive theorems 22
+[Proof](../../Audit/Arbitrary/Transport.lean#L175) · [Axioms](../axiomas.txt#L1773) · Parameters 1 · Proof parameters 0 · Transitive theorems 22
 
 ```lean
 Audit.Arbitrary.Transport.realize.{u} (r : Audit.Arbitrary.Transport.Arrows) :

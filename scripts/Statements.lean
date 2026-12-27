@@ -211,3 +211,13 @@ open Audit
 #check Arbitrary.Disjunction.resolves_iff
 #check Arbitrary.Disjunction.prime_iff
 #check Arbitrary.Disjunction.exactly_two_iff
+#check Arbitrary.Requests.possible_iff
+#check Arbitrary.Requests.letters_iff
+#check Arbitrary.Requests.modal_iff
+#check Arbitrary.Requests.uniform_outputs
+#check Arbitrary.Requests.selective_outputs
+#check Arbitrary.Requests.negative_policy
+#check Arbitrary.Requests.positive_policy
+#check Arbitrary.Requests.joint_policy
+#check Arbitrary.Requests.joint_modal_policy
+#check Arbitrary.Requests.space_only
