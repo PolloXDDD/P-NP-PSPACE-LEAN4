@@ -1542,3 +1542,477 @@ Audit.Arbitrary.Observation.network_limit.{u} {x : Audit.Arbitrary.Refinement.Pl
 ```
 
 **Direct references** [`Arbitrary.Observation.backward_clear`](Observation.md#auditarbitraryobservationbackward_clear) · [`Arbitrary.Observation.network_bound`](Observation.md#auditarbitraryobservationnetwork_bound) · [`Arbitrary.Refinement.Record.negative`](Refinement.md#auditarbitraryrefinementrecordnegative) · [`Arbitrary.Refinement.Record.policy`](Refinement.md#auditarbitraryrefinementrecordpolicy) · [`Arbitrary.Refinement.Record.sources`](Refinement.md#auditarbitraryrefinementrecordsources) · [`Arbitrary.Refinement.Record.system`](Refinement.md#auditarbitraryrefinementrecordsystem)
+
+## [Audit/Arbitrary/Observation/SilentNetworks.lean](../../Audit/Arbitrary/Observation/SilentNetworks.lean)
+
+### `Audit.Arbitrary.Observation.gap_model`
+
+[Proof](../../Audit/Arbitrary/Observation/SilentNetworks.lean#L24) · [Axioms](../axiomas.txt#L2201) · Parameters 1 · Proof parameters 0 · Transitive theorems 5
+
+```lean
+Audit.Arbitrary.Observation.gap_model (x : Audit.Arbitrary.Refinement.Plan) :
+  Audit.Arbitrary.Observation.gapFamily x Audit.Arbitrary.Outputs.silentModel
+```
+
+**Direct references** [`Arbitrary.Outputs.silent_quiet`](Arbitrary.md#auditarbitraryoutputssilent_quiet) · [`Argument.triangle_universal`](General.md#auditargumenttriangle_universal)
+
+### `Audit.Arbitrary.Observation.gap_structural`
+
+[Proof](../../Audit/Arbitrary/Observation/SilentNetworks.lean#L30) · [Axioms](../axiomas.txt#L2202) · Parameters 1 · Proof parameters 0 · Transitive theorems 17
+
+```lean
+Audit.Arbitrary.Observation.gap_structural (x : Audit.Arbitrary.Refinement.Plan) :
+  Audit.Modal.System (Audit.Arbitrary.Observation.gapSystem x) ∧
+    Audit.Modal.DistinguishesPossibility (Audit.Arbitrary.Observation.gapSystem x)
+```
+
+**Direct references** [`Arbitrary.Outputs.quiet_stable`](Arbitrary.md#auditarbitraryoutputsquiet_stable) · [`Arbitrary.Refinement.family_stable`](Refinement.md#auditarbitraryrefinementfamily_stable) · [`Arbitrary.Transport.stable`](Arbitrary.md#auditarbitrarytransportstable) · [`Arbitrary.modal_of_test`](Arbitrary.md#auditarbitrarymodal_of_test) · [`Modal.Pool.four_distinct`](Modal.md#auditmodalpoolfour_distinct) · [`Modal.Pool.four_universal`](Modal.md#auditmodalpoolfour_universal) · [`Modal.semantic_system`](Modal.md#auditmodalsemantic_system)
+
+### `Audit.Arbitrary.Observation.gap_plan`
+
+[Proof](../../Audit/Arbitrary/Observation/SilentNetworks.lean#L39) · [Axioms](../axiomas.txt#L2203) · Parameters 2 · Proof parameters 1 · Transitive theorems 96
+
+```lean
+Audit.Arbitrary.Observation.gap_plan.{u} {x : Audit.Arbitrary.Refinement.Plan}
+  (hx : Audit.Arbitrary.Refinement.ModalPlan x) :
+  Audit.Arbitrary.Refinement.plan (Audit.Arbitrary.instanceOf (Audit.Arbitrary.Observation.gapSystem x)) = x
+```
+
+**Direct references** [`Arbitrary.Observation.gap_structural`](Observation.md#auditarbitraryobservationgap_structural) · [`Arbitrary.Outputs.quiet_never_covers`](Arbitrary.md#auditarbitraryoutputsquiet_never_covers) · [`Arbitrary.Refinement.logic_system`](Refinement.md#auditarbitraryrefinementlogic_system) · [`Arbitrary.Refinement.modal_adequate`](Refinement.md#auditarbitraryrefinementmodal_adequate) · [`Arbitrary.Refinement.model_plan`](Refinement.md#auditarbitraryrefinementmodel_plan) · [`Arbitrary.Refinement.normal`](Refinement.md#auditarbitraryrefinementnormal) · [`Arbitrary.Refinement.plan_eq_iff`](Refinement.md#auditarbitraryrefinementplan_eq_iff) · [`Arbitrary.Refinement.plan_spec`](Refinement.md#auditarbitraryrefinementplan_spec) · [`Arbitrary.admits_sequents`](Arbitrary.md#auditarbitraryadmits_sequents) · [`Arbitrary.instance_regular`](Arbitrary.md#auditarbitraryinstance_regular) · [`Arbitrary.models_baseline`](Arbitrary.md#auditarbitrarymodels_baseline) · [`Arbitrary.scenario_opposed`](Arbitrary.md#auditarbitraryscenario_opposed)
+
+### `Audit.Arbitrary.Observation.no_edge_outward`
+
+[Proof](../../Audit/Arbitrary/Observation/SilentNetworks.lean#L54) · [Axioms](../axiomas.txt#L2204) · Parameters 5 · Proof parameters 2 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Observation.no_edge_outward {x : Audit.Arbitrary.Refinement.Plan} {i j : Audit.Modal.World}
+  (ne : ¬Audit.Arbitrary.Observation.Limit x False False Audit.Modal.World.B Audit.Modal.World.A)
+  (k : Audit.Arbitrary.Observation.Limit x False False i j) : Audit.Arbitrary.Transport.outward i j
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Observation.gap_optimal`
+
+[Proof](../../Audit/Arbitrary/Observation/SilentNetworks.lean#L72) · [Axioms](../axiomas.txt#L2205) · Parameters 3 · Proof parameters 2 · Transitive theorems 104
+
+```lean
+Audit.Arbitrary.Observation.gap_optimal.{u} {x : Audit.Arbitrary.Refinement.Plan}
+  (hx : Audit.Arbitrary.Refinement.ModalPlan x)
+  (ne : ¬Audit.Arbitrary.Observation.Limit x False False Audit.Modal.World.B Audit.Modal.World.A) :
+  Audit.Arbitrary.Observation.Optimal x False False False
+```
+
+**Direct references** [`Arbitrary.Observation.gap_model`](Observation.md#auditarbitraryobservationgap_model) · [`Arbitrary.Observation.gap_plan`](Observation.md#auditarbitraryobservationgap_plan) · [`Arbitrary.Observation.gap_structural`](Observation.md#auditarbitraryobservationgap_structural) · [`Arbitrary.Observation.no_edge_outward`](Observation.md#auditarbitraryobservationno_edge_outward) · [`Arbitrary.Refinement.shared_source`](Refinement.md#auditarbitraryrefinementshared_source) · [`Arbitrary.Refinement.transport_formula`](Refinement.md#auditarbitraryrefinementtransport_formula) · [`Argument.free_ground`](General.md#auditargumentfree_ground)
+
+### `Audit.Arbitrary.Observation.outward_preorder`
+
+[Proof](../../Audit/Arbitrary/Observation/SilentNetworks.lean#L90) · [Axioms](../axiomas.txt#L2206) · Parameters 1 · Proof parameters 0 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Observation.outward_preorder (x : Audit.Arbitrary.Refinement.Plan) :
+  Audit.Arbitrary.Refinement.Preordered (Audit.Arbitrary.Observation.outwardPart x)
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Observation.limit_outward`
+
+[Proof](../../Audit/Arbitrary/Observation/SilentNetworks.lean#L96) · [Axioms](../axiomas.txt#L2207) · Parameters 4 · Proof parameters 1 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Observation.limit_outward {x : Audit.Arbitrary.Refinement.Plan} {i j : Audit.Modal.World}
+  (h : Audit.Arbitrary.Observation.Limit x False False i j) : Audit.Arbitrary.Observation.outwardPart x i j
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Observation.outward_live`
+
+[Proof](../../Audit/Arbitrary/Observation/SilentNetworks.lean#L104) · [Axioms](../axiomas.txt#L2208) · Parameters 6 · Proof parameters 3 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Observation.outward_live {x : Audit.Arbitrary.Refinement.Plan}
+  (hx : Audit.Arbitrary.Refinement.ModalPlan x)
+  (ba : Audit.Arbitrary.Observation.Limit x False False Audit.Modal.World.B Audit.Modal.World.A)
+  {s : Audit.Arbitrary.Scenario} {K : Audit.Arbitrary.Table}
+  (h : Audit.Arbitrary.Transport.Test (Audit.Arbitrary.Observation.outwardPart x) s.table K) : x.live s
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Observation.outward_policy`
+
+[Proof](../../Audit/Arbitrary/Observation/SilentNetworks.lean#L137) · [Axioms](../axiomas.txt#L2209) · Parameters 5 · Proof parameters 2 · Transitive theorems 2
+
+```lean
+Audit.Arbitrary.Observation.outward_policy {x : Audit.Arbitrary.Refinement.Plan}
+  (hx : Audit.Arbitrary.Refinement.ModalPlan x)
+  (ba : Audit.Arbitrary.Observation.Limit x False False Audit.Modal.World.B Audit.Modal.World.A)
+  (s : Audit.Arbitrary.Scenario) (K : Audit.Arbitrary.Table) :
+  Audit.Arbitrary.Transport.Test (Audit.Arbitrary.Observation.outwardPart x) s.table K ↔ x.accepts (s, K)
+```
+
+**Direct references** [`Arbitrary.Observation.limit_outward`](Observation.md#auditarbitraryobservationlimit_outward) · [`Arbitrary.Observation.outward_live`](Observation.md#auditarbitraryobservationoutward_live)
+
+### `Audit.Arbitrary.Observation.low_model`
+
+[Proof](../../Audit/Arbitrary/Observation/SilentNetworks.lean#L156) · [Axioms](../axiomas.txt#L2210) · Parameters 1 · Proof parameters 0 · Transitive theorems 1
+
+```lean
+Audit.Arbitrary.Observation.low_model (x : Audit.Arbitrary.Refinement.Plan) :
+  Audit.Arbitrary.Transport.models (Audit.Arbitrary.Observation.outwardPart x)
+    Audit.Arbitrary.Observation.lowPoint
+```
+
+**Direct references** [`Argument.triangle_universal`](General.md#auditargumenttriangle_universal)
+
+### `Audit.Arbitrary.Observation.low_context`
+
+[Proof](../../Audit/Arbitrary/Observation/SilentNetworks.lean#L165) · [Axioms](../axiomas.txt#L2211) · Parameters 0 · Proof parameters 0 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Observation.low_context :
+  Audit.Modal.Models Audit.Arbitrary.Observation.lowPoint Audit.Modal.World.ordinary Audit.Argument.premises
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Observation.outward_optimal`
+
+[Proof](../../Audit/Arbitrary/Observation/SilentNetworks.lean#L170) · [Axioms](../axiomas.txt#L2212) · Parameters 3 · Proof parameters 2 · Transitive theorems 49
+
+```lean
+Audit.Arbitrary.Observation.outward_optimal.{u} {x : Audit.Arbitrary.Refinement.Plan}
+  (hx : Audit.Arbitrary.Refinement.ModalPlan x)
+  (ba : Audit.Arbitrary.Observation.Limit x False False Audit.Modal.World.B Audit.Modal.World.A) :
+  Audit.Arbitrary.Observation.Optimal x False False False
+```
+
+**Direct references** [`Arbitrary.Observation.limit_outward`](Observation.md#auditarbitraryobservationlimit_outward) · [`Arbitrary.Observation.low_context`](Observation.md#auditarbitraryobservationlow_context) · [`Arbitrary.Observation.low_model`](Observation.md#auditarbitraryobservationlow_model) · [`Arbitrary.Observation.outward_policy`](Observation.md#auditarbitraryobservationoutward_policy) · [`Arbitrary.Observation.outward_preorder`](Observation.md#auditarbitraryobservationoutward_preorder) · [`Arbitrary.Refinement.plan_eq_iff`](Refinement.md#auditarbitraryrefinementplan_eq_iff) · [`Arbitrary.Refinement.unrestricted_source`](Refinement.md#auditarbitraryrefinementunrestricted_source) · [`Arbitrary.Transport.realize`](Arbitrary.md#auditarbitrarytransportrealize) · [`Arbitrary.Transport.test_iff`](Arbitrary.md#auditarbitrarytransporttest_iff)
+
+### `Audit.Arbitrary.Observation.optimal_exists`
+
+[Proof](../../Audit/Arbitrary/Observation/SilentNetworks.lean#L181) · [Axioms](../axiomas.txt#L2213) · Parameters 5 · Proof parameters 1 · Transitive theorems 216
+
+```lean
+Audit.Arbitrary.Observation.optimal_exists.{u} {x : Audit.Arbitrary.Refinement.Plan} {G H J : Prop}
+  (h : Audit.Arbitrary.Refinement.FourSigns x G G H J) : Audit.Arbitrary.Observation.Optimal x G H J
+```
+
+**Direct references** [`Arbitrary.Observation.gap_optimal`](Observation.md#auditarbitraryobservationgap_optimal) · [`Arbitrary.Observation.maximum_reports`](Observation.md#auditarbitraryobservationmaximum_reports) · [`Arbitrary.Observation.outward_optimal`](Observation.md#auditarbitraryobservationoutward_optimal) · [`Arbitrary.Refinement.four_signs_iff`](Refinement.md#auditarbitraryrefinementfour_signs_iff) · [`Arbitrary.Refinement.modal_joint_iff`](Refinement.md#auditarbitraryrefinementmodal_joint_iff)
+
+### `Audit.Arbitrary.Observation.maximum_network`
+
+[Proof](../../Audit/Arbitrary/Observation/SilentNetworks.lean#L197) · [Axioms](../axiomas.txt#L2214) · Parameters 5 · Proof parameters 1 · Transitive theorems 229
+
+```lean
+Audit.Arbitrary.Observation.maximum_network.{u} {x : Audit.Arbitrary.Refinement.Plan} {G H J : Prop}
+  (h : Audit.Arbitrary.Refinement.FourSigns x G G H J) :
+  Audit.Arbitrary.Observation.Network x G H J (Audit.Arbitrary.Observation.Limit x G H) ∧
+    Audit.Arbitrary.Refinement.Preordered (Audit.Arbitrary.Observation.Limit x G H)
+```
+
+**Direct references** [`Arbitrary.Observation.network_limit`](Observation.md#auditarbitraryobservationnetwork_limit) · [`Arbitrary.Observation.optimal_exists`](Observation.md#auditarbitraryobservationoptimal_exists) · [`Arbitrary.Refinement.Record.system`](Refinement.md#auditarbitraryrefinementrecordsystem) · [`Arbitrary.Refinement.source_preorder`](Refinement.md#auditarbitraryrefinementsource_preorder)
+
+### `Audit.Arbitrary.Observation.network_iff`
+
+[Proof](../../Audit/Arbitrary/Observation/SilentNetworks.lean#L207) · [Axioms](../axiomas.txt#L2215) · Parameters 5 · Proof parameters 0 · Transitive theorems 243
+
+```lean
+Audit.Arbitrary.Observation.network_iff.{u} (x : Audit.Arbitrary.Refinement.Plan) (G H J : Prop)
+  (r : Audit.Arbitrary.Transport.Arrows) :
+  Audit.Arbitrary.Observation.Network x G H J r ↔
+    Audit.Arbitrary.Refinement.FourSigns x G G H J ∧
+      Audit.Arbitrary.Refinement.Preordered r ∧
+        ∀ (i j : Audit.Modal.World), r i j → Audit.Arbitrary.Observation.Limit x G H i j
+```
+
+**Direct references** [`Arbitrary.Observation.network_limit`](Observation.md#auditarbitraryobservationnetwork_limit) · [`Arbitrary.Observation.optimal_exists`](Observation.md#auditarbitraryobservationoptimal_exists) · [`Arbitrary.Refinement.Record.exactSigns`](Refinement.md#auditarbitraryrefinementrecordexactsigns) · [`Arbitrary.Refinement.Record.system`](Refinement.md#auditarbitraryrefinementrecordsystem) · [`Arbitrary.Refinement.Record.trimmed`](Refinement.md#auditarbitraryrefinementrecordtrimmed) · [`Arbitrary.Refinement.source_preorder`](Refinement.md#auditarbitraryrefinementsource_preorder) · [`Arbitrary.Refinement.trim_source`](Refinement.md#auditarbitraryrefinementtrim_source)
+
+### `Audit.Arbitrary.Observation.common_theory`
+
+[Proof](../../Audit/Arbitrary/Observation/SilentNetworks.lean#L220) · [Axioms](../axiomas.txt#L2216) · Parameters 5 · Proof parameters 1 · Transitive theorems 245
+
+```lean
+Audit.Arbitrary.Observation.common_theory.{u} {x : Audit.Arbitrary.Refinement.Plan} {G H J : Prop}
+  (h : Audit.Arbitrary.Refinement.FourSigns x G G H J) :
+  ∃ R,
+    Audit.Arbitrary.Refinement.Record R x G H J ∧
+      Audit.Existence.Connects R = Audit.Arbitrary.Observation.Limit x G H ∧
+        ∀ (r : Audit.Arbitrary.Transport.Arrows),
+          Audit.Arbitrary.Observation.Network x G H J r →
+            ∃ S,
+              Audit.Arbitrary.Refinement.Record S x G H J ∧
+                Audit.Existence.Connects S = r ∧
+                  Audit.Arbitrary.Refinement.SameDisputes S R ∧ Audit.Arbitrary.Refinement.SameReadings S R
+```
+
+**Direct references** [`Arbitrary.Observation.maximum_network`](Observation.md#auditarbitraryobservationmaximum_network) · [`Arbitrary.Observation.network_iff`](Observation.md#auditarbitraryobservationnetwork_iff) · [`Arbitrary.Refinement.Record.system`](Refinement.md#auditarbitraryrefinementrecordsystem) · [`Arbitrary.Refinement.Record.trimmed`](Refinement.md#auditarbitraryrefinementrecordtrimmed) · [`Arbitrary.Refinement.trim_admits`](Refinement.md#auditarbitraryrefinementtrim_admits) · [`Arbitrary.Refinement.trim_disputed`](Refinement.md#auditarbitraryrefinementtrim_disputed) · [`Arbitrary.Refinement.trim_source`](Refinement.md#auditarbitraryrefinementtrim_source)
+
+## [Audit/Arbitrary/Observation/FiniteNetworks.lean](../../Audit/Arbitrary/Observation/FiniteNetworks.lean)
+
+### `Audit.Arbitrary.Observation.Links.unique`
+
+[Proof](../../Audit/Arbitrary/Observation/FiniteNetworks.lean#L35) · [Axioms](../axiomas.txt#L2217) · Parameters 3 · Proof parameters 1 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Observation.Links.unique {a b : Audit.Arbitrary.Observation.Links} (e : a.edges = b.edges) :
+  a = b
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Observation.edges_code`
+
+[Proof](../../Audit/Arbitrary/Observation/FiniteNetworks.lean#L46) · [Axioms](../axiomas.txt#L2218) · Parameters 2 · Proof parameters 1 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Observation.edges_code (r : Audit.Modal.World → Audit.Modal.World → Bool)
+  (h : ∀ (i : Audit.Modal.World), r i i = Bool.true) :
+  (Audit.Arbitrary.Observation.relationCode r).edges = fun i j => r i j = Bool.true
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Observation.represent_edges`
+
+[Proof](../../Audit/Arbitrary/Observation/FiniteNetworks.lean#L51) · [Axioms](../axiomas.txt#L2219) · Parameters 2 · Proof parameters 1 · Transitive theorems 1
+
+```lean
+Audit.Arbitrary.Observation.represent_edges {r : Audit.Arbitrary.Transport.Arrows}
+  (h : Audit.Arbitrary.Refinement.Preordered r) : ∃ k, k.edges = r
+```
+
+**Direct references** [`Arbitrary.Observation.edges_code`](Observation.md#auditarbitraryobservationedges_code)
+
+### `Audit.Arbitrary.Observation.all_combinations`
+
+[Proof](../../Audit/Arbitrary/Observation/FiniteNetworks.lean#L65) · [Axioms](../axiomas.txt#L2220) · Parameters 1 · Proof parameters 0 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Observation.all_combinations (k : Audit.Arbitrary.Observation.Links) :
+  k ∈ Audit.Arbitrary.Observation.combinations
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Observation.preorders_spec`
+
+[Proof](../../Audit/Arbitrary/Observation/FiniteNetworks.lean#L77) · [Axioms](../axiomas.txt#L2221) · Parameters 1 · Proof parameters 0 · Transitive theorems 3
+
+```lean
+Audit.Arbitrary.Observation.preorders_spec (k : Audit.Arbitrary.Observation.Links) :
+  k ∈ Audit.Arbitrary.Observation.preorders ↔ Audit.Arbitrary.Refinement.Preordered k.edges
+```
+
+**Direct references** [`Arbitrary.Observation.all_combinations`](Observation.md#auditarbitraryobservationall_combinations)
+
+### `Audit.Arbitrary.Observation.preorder_census`
+
+[Proof](../../Audit/Arbitrary/Observation/FiniteNetworks.lean#L82) · [Axioms](../axiomas.txt#L2222) · Parameters 0 · Proof parameters 0 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Observation.preorder_census :
+  Audit.Arbitrary.Observation.combinations.length = 64 ∧
+    Audit.Arbitrary.Observation.preorders.length = 29 ∧ Audit.Arbitrary.Observation.preorders.Nodup
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Observation.clear_bit`
+
+[Proof](../../Audit/Arbitrary/Observation/FiniteNetworks.lean#L89) · [Axioms](../axiomas.txt#L2223) · Parameters 1 · Proof parameters 0 · Transitive theorems 5
+
+```lean
+Audit.Arbitrary.Observation.clear_bit (b : Audit.Arbitrary.Refinement.Code) :
+  Audit.Arbitrary.Observation.clearBit b = Bool.true ↔ Audit.Arbitrary.Observation.ClearZero b.decode
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Observation.limit_bit`
+
+[Proof](../../Audit/Arbitrary/Observation/FiniteNetworks.lean#L100) · [Axioms](../axiomas.txt#L2224) · Parameters 5 · Proof parameters 0 · Transitive theorems 8
+
+```lean
+Audit.Arbitrary.Observation.limit_bit (b : Audit.Arbitrary.Refinement.Code) (g h : Bool)
+  (i j : Audit.Modal.World) :
+  Audit.Arbitrary.Observation.limitBit b g h i j = Bool.true ↔
+    Audit.Arbitrary.Observation.Limit b.decode (g = Bool.true) (h = Bool.true) i j
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Observation.permitted_spec`
+
+[Proof](../../Audit/Arbitrary/Observation/FiniteNetworks.lean#L109) · [Axioms](../axiomas.txt#L2225) · Parameters 4 · Proof parameters 0 · Transitive theorems 12
+
+```lean
+Audit.Arbitrary.Observation.permitted_spec (b : Audit.Arbitrary.Refinement.Code) (g h : Bool)
+  (k : Audit.Arbitrary.Observation.Links) :
+  k ∈ Audit.Arbitrary.Observation.permittedCodes b g h ↔
+    Audit.Arbitrary.Refinement.Preordered k.edges ∧
+      ∀ (i j : Audit.Modal.World),
+        k.edges i j → Audit.Arbitrary.Observation.Limit b.decode (g = Bool.true) (h = Bool.true) i j
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Observation.networks_unique`
+
+[Proof](../../Audit/Arbitrary/Observation/FiniteNetworks.lean#L115) · [Axioms](../axiomas.txt#L2226) · Parameters 3 · Proof parameters 0 · Transitive theorems 1
+
+```lean
+Audit.Arbitrary.Observation.networks_unique (b : Audit.Arbitrary.Refinement.Code) (g h : Bool) :
+  (Audit.Arbitrary.Observation.permittedCodes b g h).Nodup
+```
+
+**Direct references** [`Arbitrary.Observation.preorder_census`](Observation.md#auditarbitraryobservationpreorder_census)
+
+### `Audit.Arbitrary.Observation.network_spec`
+
+[Proof](../../Audit/Arbitrary/Observation/FiniteNetworks.lean#L118) · [Axioms](../axiomas.txt#L2227) · Parameters 5 · Proof parameters 0 · Transitive theorems 256
+
+```lean
+Audit.Arbitrary.Observation.network_spec.{u} (b : Audit.Arbitrary.Refinement.Code) (g h j : Bool)
+  (k : Audit.Arbitrary.Observation.Links) :
+  b ∈ Audit.Arbitrary.Refinement.signedCodes g g h j ∧
+      k ∈ Audit.Arbitrary.Observation.permittedCodes b g h ↔
+    Audit.Arbitrary.Observation.Network b.decode (g = Bool.true) (h = Bool.true) (j = Bool.true) k.edges
+```
+
+**Direct references** [`Arbitrary.Observation.network_iff`](Observation.md#auditarbitraryobservationnetwork_iff) · [`Arbitrary.Observation.permitted_spec`](Observation.md#auditarbitraryobservationpermitted_spec) · [`Arbitrary.Refinement.signed_spec`](Refinement.md#auditarbitraryrefinementsigned_spec)
+
+### `Audit.Arbitrary.Observation.network_covered`
+
+[Proof](../../Audit/Arbitrary/Observation/FiniteNetworks.lean#L125) · [Axioms](../axiomas.txt#L2228) · Parameters 6 · Proof parameters 1 · Transitive theorems 259
+
+```lean
+Audit.Arbitrary.Observation.network_covered.{u} {x : Audit.Arbitrary.Refinement.Plan}
+  {r : Audit.Arbitrary.Transport.Arrows} {g h j : Bool}
+  (a : Audit.Arbitrary.Observation.Network x (g = Bool.true) (h = Bool.true) (j = Bool.true) r) :
+  ∃ b k,
+    (b ∈ Audit.Arbitrary.Refinement.signedCodes g g h j ∧
+        k ∈ Audit.Arbitrary.Observation.permittedCodes b g h) ∧
+      b.decode = x ∧ k.edges = r
+```
+
+**Direct references** [`Arbitrary.Observation.network_iff`](Observation.md#auditarbitraryobservationnetwork_iff) · [`Arbitrary.Observation.network_spec`](Observation.md#auditarbitraryobservationnetwork_spec) · [`Arbitrary.Observation.represent_edges`](Observation.md#auditarbitraryobservationrepresent_edges) · [`Arbitrary.Refinement.decode_encode`](Refinement.md#auditarbitraryrefinementdecode_encode) · [`Arbitrary.Refinement.four_signs_iff`](Refinement.md#auditarbitraryrefinementfour_signs_iff) · [`Arbitrary.Refinement.modal_joint_iff`](Refinement.md#auditarbitraryrefinementmodal_joint_iff)
+
+### `Audit.Arbitrary.Observation.network_census`
+
+[Proof](../../Audit/Arbitrary/Observation/FiniteNetworks.lean#L146) · [Axioms](../axiomas.txt#L2229) · Parameters 0 · Proof parameters 0 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Observation.network_census :
+  Audit.Arbitrary.Observation.networkBreakdown = [51, 16, 31, 45, 29]
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Observation.network_count`
+
+[Proof](../../Audit/Arbitrary/Observation/FiniteNetworks.lean#L148) · [Axioms](../axiomas.txt#L2230) · Parameters 0 · Proof parameters 0 · Transitive theorems 1
+
+```lean
+Audit.Arbitrary.Observation.network_count : Audit.Arbitrary.Observation.networkBreakdown.sum = 172
+```
+
+**Direct references** [`Arbitrary.Observation.network_census`](Observation.md#auditarbitraryobservationnetwork_census)
+
+### `Audit.Arbitrary.Observation.attributes_iff`
+
+[Proof](../../Audit/Arbitrary/Observation/FiniteNetworks.lean#L156) · [Axioms](../axiomas.txt#L2231) · Parameters 3 · Proof parameters 0 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Observation.attributes_iff (g h j : Bool) :
+  (g, h, j) ∈ Audit.Arbitrary.Observation.attributes ↔ j = Bool.true → g = Bool.true ∧ h = Bool.true
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Observation.profiles_iff`
+
+[Proof](../../Audit/Arbitrary/Observation/FiniteNetworks.lean#L167) · [Axioms](../axiomas.txt#L2232) · Parameters 5 · Proof parameters 0 · Transitive theorems 258
+
+```lean
+Audit.Arbitrary.Observation.profiles_iff.{u} (b : Audit.Arbitrary.Refinement.Code)
+  (k : Audit.Arbitrary.Observation.Links) (g h j : Bool) :
+  ((g, h, j), b, k) ∈ Audit.Arbitrary.Observation.profiles ↔
+    Audit.Arbitrary.Observation.Network b.decode (g = Bool.true) (h = Bool.true) (j = Bool.true) k.edges
+```
+
+**Direct references** [`Arbitrary.Observation.attributes_iff`](Observation.md#auditarbitraryobservationattributes_iff) · [`Arbitrary.Observation.network_iff`](Observation.md#auditarbitraryobservationnetwork_iff) · [`Arbitrary.Observation.network_spec`](Observation.md#auditarbitraryobservationnetwork_spec) · [`Arbitrary.Refinement.four_signs_iff`](Refinement.md#auditarbitraryrefinementfour_signs_iff)
+
+### `Audit.Arbitrary.Observation.unique_encoding`
+
+[Proof](../../Audit/Arbitrary/Observation/FiniteNetworks.lean#L179) · [Axioms](../axiomas.txt#L2233) · Parameters 6 · Proof parameters 2 · Transitive theorems 4
+
+```lean
+Audit.Arbitrary.Observation.unique_encoding {b c : Audit.Arbitrary.Refinement.Code}
+  {k l : Audit.Arbitrary.Observation.Links} (hb : b.decode = c.decode) (hk : k.edges = l.edges) :
+  b = c ∧ k = l
+```
+
+**Direct references** [`Arbitrary.Observation.Links.unique`](Observation.md#auditarbitraryobservationlinksunique) · [`Arbitrary.Refinement.encode_decode`](Refinement.md#auditarbitraryrefinementencode_decode)
+
+### `Audit.Arbitrary.Observation.swap_bits`
+
+[Proof](../../Audit/Arbitrary/Observation/FiniteNetworks.lean#L187) · [Axioms](../axiomas.txt#L2234) · Parameters 9 · Proof parameters 2 · Transitive theorems 22
+
+```lean
+Audit.Arbitrary.Observation.swap_bits.{u} {R : Audit.Existence.Logic} {g h j : Bool}
+  {b : Audit.Arbitrary.Refinement.Code} {k : Audit.Arbitrary.Observation.Links}
+  (hR : Audit.Arbitrary.Refinement.Record R b.decode (g = Bool.true) (h = Bool.true) (j = Bool.true))
+  (e : Audit.Existence.Connects R = k.edges) (c : Audit.Argument.Comparison) :
+  (Audit.Arbitrary.Observation.swapsA ((g, h, j), b, k) = Bool.true ↔
+      Audit.Arbitrary.Observation.Exchange R Audit.Modal.World.A Audit.Modal.World.ordinary c) ∧
+    (Audit.Arbitrary.Observation.swapsB ((g, h, j), b, k) = Bool.true ↔
+      Audit.Arbitrary.Observation.Exchange R Audit.Modal.World.B Audit.Modal.World.ordinary c)
+```
+
+**Direct references** [`Arbitrary.Observation.name_alias`](Observation.md#auditarbitraryobservationname_alias) · [`Arbitrary.Refinement.Record.system`](Refinement.md#auditarbitraryrefinementrecordsystem)
+
+### `Audit.Arbitrary.Observation.live_profile`
+
+[Proof](../../Audit/Arbitrary/Observation/FiniteNetworks.lean#L201) · [Axioms](../axiomas.txt#L2235) · Parameters 1 · Proof parameters 0 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Observation.live_profile (a : Audit.Arbitrary.Observation.Profile) :
+  Audit.Arbitrary.Observation.liveProfile a = Bool.true ↔ ∃ s, a.snd.fst.decode.live s
+```
+
+No direct references to other indexed theorems.
+
+### `Audit.Arbitrary.Observation.incompatible_exchanges`
+
+[Proof](../../Audit/Arbitrary/Observation/FiniteNetworks.lean#L220) · [Axioms](../axiomas.txt#L2236) · Parameters 8 · Proof parameters 5 · Transitive theorems 23
+
+```lean
+Audit.Arbitrary.Observation.incompatible_exchanges.{u} {R : Audit.Existence.Logic}
+  {T K : Audit.Arbitrary.Table} (hs : Audit.Modal.System R) (ht : Audit.Arbitrary.Opposed T)
+  (hr : Audit.Arbitrary.Admits (Audit.Arbitrary.instanceOf R) T K)
+  (ha :
+    Audit.Arbitrary.Observation.Exchange R Audit.Modal.World.A Audit.Modal.World.ordinary
+      Audit.Argument.Comparison.np)
+  (hb :
+    Audit.Arbitrary.Observation.Exchange R Audit.Modal.World.B Audit.Modal.World.ordinary
+      Audit.Argument.Comparison.np) :
+  False
+```
+
+**Direct references** [`Arbitrary.Observation.exchanged_reading`](Observation.md#auditarbitraryobservationexchanged_reading)
+
+### `Audit.Arbitrary.Observation.exact_export`
+
+[Proof](../../Audit/Arbitrary/Observation/FiniteNetworks.lean#L228) · [Axioms](../axiomas.txt#L2237) · Parameters 0 · Proof parameters 0 · Transitive theorems 0
+
+```lean
+Audit.Arbitrary.Observation.exact_export :
+  Audit.Arbitrary.Observation.profiles.Nodup ∧
+    Audit.Arbitrary.Observation.exchangeCounts = [172, 13, 11, 2] ∧
+      Audit.Arbitrary.Observation.liveCounts = [90, 3, 3, 0]
+```
+
+No direct references to other indexed theorems.

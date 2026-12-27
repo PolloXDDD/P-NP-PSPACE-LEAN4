@@ -2603,3 +2603,44 @@ import Audit
 #print axioms Audit.Arbitrary.Observation.check_signs
 #print axioms Audit.Arbitrary.Observation.backward_clear
 #print axioms Audit.Arbitrary.Observation.network_limit
+
+-- Audit/Arbitrary/Observation/SilentNetworks.lean
+#print axioms Audit.Arbitrary.Observation.gap_model
+#print axioms Audit.Arbitrary.Observation.gap_structural
+#print axioms Audit.Arbitrary.Observation.gap_plan
+#print axioms Audit.Arbitrary.Observation.no_edge_outward
+#print axioms Audit.Arbitrary.Observation.gap_optimal
+#print axioms Audit.Arbitrary.Observation.outward_preorder
+#print axioms Audit.Arbitrary.Observation.limit_outward
+#print axioms Audit.Arbitrary.Observation.outward_live
+#print axioms Audit.Arbitrary.Observation.outward_policy
+#print axioms Audit.Arbitrary.Observation.low_model
+#print axioms Audit.Arbitrary.Observation.low_context
+#print axioms Audit.Arbitrary.Observation.outward_optimal
+#print axioms Audit.Arbitrary.Observation.optimal_exists
+#print axioms Audit.Arbitrary.Observation.maximum_network
+#print axioms Audit.Arbitrary.Observation.network_iff
+#print axioms Audit.Arbitrary.Observation.common_theory
+
+-- Audit/Arbitrary/Observation/FiniteNetworks.lean
+#print axioms Audit.Arbitrary.Observation.Links.unique
+#print axioms Audit.Arbitrary.Observation.edges_code
+#print axioms Audit.Arbitrary.Observation.represent_edges
+#print axioms Audit.Arbitrary.Observation.all_combinations
+#print axioms Audit.Arbitrary.Observation.preorders_spec
+#print axioms Audit.Arbitrary.Observation.preorder_census
+#print axioms Audit.Arbitrary.Observation.clear_bit
+#print axioms Audit.Arbitrary.Observation.limit_bit
+#print axioms Audit.Arbitrary.Observation.permitted_spec
+#print axioms Audit.Arbitrary.Observation.networks_unique
+#print axioms Audit.Arbitrary.Observation.network_spec
+#print axioms Audit.Arbitrary.Observation.network_covered
+#print axioms Audit.Arbitrary.Observation.network_census
+#print axioms Audit.Arbitrary.Observation.network_count
+#print axioms Audit.Arbitrary.Observation.attributes_iff
+#print axioms Audit.Arbitrary.Observation.profiles_iff
+#print axioms Audit.Arbitrary.Observation.unique_encoding
+#print axioms Audit.Arbitrary.Observation.swap_bits
+#print axioms Audit.Arbitrary.Observation.live_profile
+#print axioms Audit.Arbitrary.Observation.incompatible_exchanges
+#print axioms Audit.Arbitrary.Observation.exact_export

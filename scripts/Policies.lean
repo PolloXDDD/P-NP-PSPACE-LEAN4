@@ -60,10 +60,27 @@ def compact : IO Unit := do
   IO.println ""
   IO.println "The [projection theorems](../Audit/Arbitrary/Refinement/Projection.lean) recover the [earlier table](Patterns.md) by retaining only permissive and fully certified readings."
 
+open Audit.Arbitrary.Observation
+
+def networkHeader : List String :=
+  ["00","10","11","G","H","J","A->0","B->0","0->A","0->B","A->B","B->A",
+   "exchange A and 0","exchange B and 0","live"]
+
+def network (p : Profile) : List String :=
+  let ((g,h,j),b,k) := p
+  statuses b ++ [g,h,j,k.a0,k.b0,k.za,k.zb,k.ab,k.ba,swapsA p,swapsB p,liveProfile p].map
+    (fun v => if v then "1" else "0")
+
+def networks : IO Unit := do
+  IO.println (String.intercalate "\t" networkHeader)
+  for p in profiles do
+    IO.println (String.intercalate "\t" (network p))
+
 end PolicyReport
 
 def main (args : List String) : IO Unit := do
   match args with
   | [] => PolicyReport.compact
   | ["--tsv"] => PolicyReport.full
-  | _ => throw (IO.userError "Expected no arguments or --tsv")
+  | ["--networks"] => PolicyReport.networks
+  | _ => throw (IO.userError "Expected no arguments, --tsv or --networks")

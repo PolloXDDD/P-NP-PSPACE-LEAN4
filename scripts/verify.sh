@@ -23,6 +23,8 @@ lake env lean --run scripts/Policies.lean > .lake/PolicyTable.md
 diff --unified docs/PolicyTable.md .lake/PolicyTable.md
 lake env lean --run scripts/Policies.lean --tsv > .lake/PolicyMaps.tsv
 diff --unified docs/PolicyMaps.tsv .lake/PolicyMaps.tsv
+lake env lean --run scripts/Policies.lean --networks > .lake/Networks.tsv
+diff --unified docs/Networks.tsv .lake/Networks.tsv
 python3 scripts/links.py
 lake env lean .lake/Readme.lean > .lake/readme.txt
 lake env lean --run scripts/Compare.lean > .lake/calculos.tsv

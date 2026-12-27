@@ -1465,3 +1465,63 @@ Audit.Arbitrary.Observation.backward_clear.{u} {R : Existence.Logic} (hs : Modal
 Audit.Arbitrary.Observation.network_limit.{u} {x : Arbitrary.Refinement.Plan} {G H J : Prop} {i j : Modal.World}
   {R : Existence.Logic} (k : Arbitrary.Refinement.Record R x G H J) (h : Existence.Connects R i j) :
   Arbitrary.Observation.Limit x G H i j
+Audit.Arbitrary.Observation.gap_optimal.{u} {x : Arbitrary.Refinement.Plan} (hx : Arbitrary.Refinement.ModalPlan x)
+  (ne : ¬Arbitrary.Observation.Limit x False False Modal.World.B Modal.World.A) :
+  Arbitrary.Observation.Optimal x False False False
+Audit.Arbitrary.Observation.outward_optimal.{u} {x : Arbitrary.Refinement.Plan} (hx : Arbitrary.Refinement.ModalPlan x)
+  (ba : Arbitrary.Observation.Limit x False False Modal.World.B Modal.World.A) :
+  Arbitrary.Observation.Optimal x False False False
+Audit.Arbitrary.Observation.optimal_exists.{u} {x : Arbitrary.Refinement.Plan} {G H J : Prop}
+  (h : Arbitrary.Refinement.FourSigns x G G H J) : Arbitrary.Observation.Optimal x G H J
+Audit.Arbitrary.Observation.maximum_network.{u} {x : Arbitrary.Refinement.Plan} {G H J : Prop}
+  (h : Arbitrary.Refinement.FourSigns x G G H J) :
+  Arbitrary.Observation.Network x G H J (Arbitrary.Observation.Limit x G H) ∧
+    Arbitrary.Refinement.Preordered (Arbitrary.Observation.Limit x G H)
+Audit.Arbitrary.Observation.network_iff.{u} (x : Arbitrary.Refinement.Plan) (G H J : Prop)
+  (r : Arbitrary.Transport.Arrows) :
+  Arbitrary.Observation.Network x G H J r ↔
+    Arbitrary.Refinement.FourSigns x G G H J ∧
+      Arbitrary.Refinement.Preordered r ∧ ∀ (i j : Modal.World), r i j → Arbitrary.Observation.Limit x G H i j
+Audit.Arbitrary.Observation.common_theory.{u} {x : Arbitrary.Refinement.Plan} {G H J : Prop}
+  (h : Arbitrary.Refinement.FourSigns x G G H J) :
+  ∃ R,
+    Arbitrary.Refinement.Record R x G H J ∧
+      Existence.Connects R = Arbitrary.Observation.Limit x G H ∧
+        ∀ (r : Arbitrary.Transport.Arrows),
+          Arbitrary.Observation.Network x G H J r →
+            ∃ S,
+              Arbitrary.Refinement.Record S x G H J ∧
+                Existence.Connects S = r ∧ Arbitrary.Refinement.SameDisputes S R ∧ Arbitrary.Refinement.SameReadings S R
+Audit.Arbitrary.Observation.preorder_census :
+  Arbitrary.Observation.combinations.length = 64 ∧
+    Arbitrary.Observation.preorders.length = 29 ∧ Arbitrary.Observation.preorders.Nodup
+Audit.Arbitrary.Observation.network_spec.{u} (b : Arbitrary.Refinement.Code) (g h j : Bool)
+  (k : Arbitrary.Observation.Links) :
+  b ∈ Arbitrary.Refinement.signedCodes g g h j ∧ k ∈ Arbitrary.Observation.permittedCodes b g h ↔
+    Arbitrary.Observation.Network b.decode (g = true) (h = true) (j = true) k.edges
+Audit.Arbitrary.Observation.network_covered.{u} {x : Arbitrary.Refinement.Plan} {r : Arbitrary.Transport.Arrows}
+  {g h j : Bool} (a : Arbitrary.Observation.Network x (g = true) (h = true) (j = true) r) :
+  ∃ b k,
+    (b ∈ Arbitrary.Refinement.signedCodes g g h j ∧ k ∈ Arbitrary.Observation.permittedCodes b g h) ∧
+      b.decode = x ∧ k.edges = r
+Audit.Arbitrary.Observation.network_count : Arbitrary.Observation.networkBreakdown.sum = 172
+Audit.Arbitrary.Observation.profiles_iff.{u} (b : Arbitrary.Refinement.Code) (k : Arbitrary.Observation.Links)
+  (g h j : Bool) :
+  ((g, h, j), b, k) ∈ Arbitrary.Observation.profiles ↔
+    Arbitrary.Observation.Network b.decode (g = true) (h = true) (j = true) k.edges
+Audit.Arbitrary.Observation.unique_encoding {b c : Arbitrary.Refinement.Code} {k l : Arbitrary.Observation.Links}
+  (hb : b.decode = c.decode) (hk : k.edges = l.edges) : b = c ∧ k = l
+Audit.Arbitrary.Observation.swap_bits.{u} {R : Existence.Logic} {g h j : Bool} {b : Arbitrary.Refinement.Code}
+  {k : Arbitrary.Observation.Links} (hR : Arbitrary.Refinement.Record R b.decode (g = true) (h = true) (j = true))
+  (e : Existence.Connects R = k.edges) (c : Argument.Comparison) :
+  (Arbitrary.Observation.swapsA ((g, h, j), b, k) = true ↔
+      Arbitrary.Observation.Exchange R Modal.World.A Modal.World.ordinary c) ∧
+    (Arbitrary.Observation.swapsB ((g, h, j), b, k) = true ↔
+      Arbitrary.Observation.Exchange R Modal.World.B Modal.World.ordinary c)
+Audit.Arbitrary.Observation.incompatible_exchanges.{u} {R : Existence.Logic} {T K : Arbitrary.Table}
+  (hs : Modal.System R) (ht : Arbitrary.Opposed T) (hr : Arbitrary.Admits (Arbitrary.instanceOf R) T K)
+  (ha : Arbitrary.Observation.Exchange R Modal.World.A Modal.World.ordinary Argument.Comparison.np)
+  (hb : Arbitrary.Observation.Exchange R Modal.World.B Modal.World.ordinary Argument.Comparison.np) : False
+Audit.Arbitrary.Observation.exact_export :
+  Arbitrary.Observation.profiles.Nodup ∧
+    Arbitrary.Observation.exchangeCounts = [172, 13, 11, 2] ∧ Arbitrary.Observation.liveCounts = [90, 3, 3, 0]

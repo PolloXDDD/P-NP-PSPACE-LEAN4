@@ -374,3 +374,19 @@ open Audit
 #check Arbitrary.Observation.network_reports
 #check Arbitrary.Observation.backward_clear
 #check Arbitrary.Observation.network_limit
+
+#check Arbitrary.Observation.gap_optimal
+#check Arbitrary.Observation.outward_optimal
+#check Arbitrary.Observation.optimal_exists
+#check Arbitrary.Observation.maximum_network
+#check Arbitrary.Observation.network_iff
+#check Arbitrary.Observation.common_theory
+#check Arbitrary.Observation.preorder_census
+#check Arbitrary.Observation.network_spec
+#check Arbitrary.Observation.network_covered
+#check Arbitrary.Observation.network_count
+#check Arbitrary.Observation.profiles_iff
+#check Arbitrary.Observation.unique_encoding
+#check Arbitrary.Observation.swap_bits
+#check Arbitrary.Observation.incompatible_exchanges
+#check Arbitrary.Observation.exact_export

@@ -83,7 +83,8 @@ REFINEMENTS = ['Probes', 'PolicyMap', 'Realizers', 'Regularity',
 
 OBSERVATIONS = ['Terms', 'OneMarker', 'NoMarker', 'Reports',
                 'Identities', 'Quotient', 'Reduction', 'Replacement',
-                'Names', 'Networks', 'Backward']
+                'Names', 'Networks', 'Backward',
+                'SilentNetworks', 'FiniteNetworks']
 
 
 def report_order(rec):

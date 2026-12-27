@@ -108,3 +108,42 @@ The last restriction has a proof independent of any counting argument. Transmiss
 ### When neither report is available
 
 [`backward_clear`](../Audit/Arbitrary/Observation/Backward.lean) supplies an additional necessary test. Suppose $B\to_R A$ and $H$ fails. In every live scenario, every true ordinary entry must allow certification. Replace each letter by $p\lor @_A p$ for a true ordinary entry and by $p\land @_A p$ for a false entry. The two signs at A supply the required support at 0 in either case. A forced objection at a true entry would force the missing objection to $p$ at 0.
+
+### Complete classification
+
+[`network_iff`](../Audit/Arbitrary/Observation/SilentNetworks.lean) is necessary and sufficient even when neither report is available. Fix a feasible signed profile. The candidate relation must be reflexive and transitive, with every edge passing the following tests.
+
+- It preserves both signs of the least row of each live scenario.
+- $A\to 0$ requires $G$ and $B\to 0$ requires $H$.
+- If $G$ holds without $H$, only the identity edge may leave B.
+- If $B\to A$ holds without $H$, every true ordinary entry must allow certification in each live scenario.
+
+[`maximum_network`](../Audit/Arbitrary/Observation/SilentNetworks.lean) proves that all individually permitted edges coexist. [`common_theory`](../Audit/Arbitrary/Observation/SilentNetworks.lean) then realizes every permitted preorder while keeping the **same entire consequence relation on disputed contexts** and the same readings on varying tables.
+
+For the case with neither report, two constructions prove sufficiency. When $B\to A$ fails the test, a gap at 0 removes the reports while retaining the allowed transmissions out of 0. When $B\to A$ passes, all permissions at A disappear and ordinary certification is unrestricted. The shared arrows with no nonidentity edge entering 0 then realize exactly the required policy responses. A three-point countermodel with a gap at 0 and both signs at A and B witnesses absence of both outputs. The witnesses are structural, nonexplosive and distinguish possibility from actuality.
+
+## Reproducing the finite result
+
+[All 172 profiles](Networks.tsv) · [Enumeration and proofs](../Audit/Arbitrary/Observation/FiniteNetworks.lean) · [Lean exporter](../scripts/Policies.lean)
+
+The TSV begins with the three policy columns in the [policy table](PolicyTable.md), then $G,H,J$, then six transmission bits. The last three columns record exchange of A with 0, exchange of B with 0 and whether any of the three scenarios has a reading. A one in an exchange column means the two opposite edges are present. This is equivalent to contextual interchangeability by `swap_bits`.
+
+| Derivable from the article’s premises | Policy maps | Profiles with all transmissions |
+| --- | ---: | ---: |
+| Neither report | 23 | 51 |
+| $G$ only | 2 | 16 |
+| $H$ only | 7 | 31 |
+| $G,H$ without $J$ | 3 | 45 |
+| $G,H,J$ | 1 | 29 |
+| **Total** | **36 signed profiles** | **172** |
+
+Each row of this count fixes the flags first. The same map can occur in multiple rows. The 64 six-bit patterns give exactly 29 preorders. `profiles_iff` proves membership in the exported list equivalent to realization, `network_covered` and `unique_encoding` check coverage and coding, and `exact_export` verifies distinctness and the following counts by kernel reduction.
+
+| Scope | All profiles | Exchange A with 0 | Exchange B with 0 | Both exchanges |
+| --- | ---: | ---: | ---: | ---: |
+| All profiles | 172 | 13 | 11 | 2 |
+| At least one live scenario | 90 | 3 | 3 | 0 |
+
+The exchange columns overlap in the first row. [`incompatible_exchanges`](../Audit/Arbitrary/Observation/FiniteNetworks.lean) proves the final zero directly for **every** opposed truth table and policy. Exchanging both names with 0 would equate the true value at A with the false value at B. There is no need to decide the ordinary comparison in this argument.
+
+Run `lake env lean --run scripts/Policies.lean --networks` after `lake build`. The normal verification script compares every exported line.

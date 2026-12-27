@@ -97,6 +97,8 @@ The [source-selection audit](docs/SourceSelection.md) tests the two displayed eq
 
 **Can the proof simply choose A and drop B?** [Lean separates the two inferences](docs/SourceSelection.md). A second system can preserve every consequence of the original three premises while removing all unconditional rules between distinct names. Including both single-source tests gives [57 profiles](Audit/Arbitrary/Refinement/Selection.lean). [Exchanging A and 0 in every visible expression](Audit/Arbitrary/Observation/Names.lean) requires transmission in both directions. Inbox and Identification agree on choosing A but differ on this exchange.
 
+With all six transmission directions recorded, the [complete theorem](Audit/Arbitrary/Observation/SilentNetworks.lean) yields [172 profiles](docs/Networks.tsv). Of the 90 with a reading in at least one scenario, three allow exchanging A with 0, three allow exchanging B with 0, and none allow both. The [incompatibility proof](Audit/Arbitrary/Observation/FiniteNetworks.lean) applies to every opposed table.
+
 ### What one system can report
 
 The [policy audit](docs/Certification.md) asks which objections must certify falsity. The coarse test uses just the permissive and strict policies. A full response map answers every policy in each of the three hypothetical scenarios. The joint columns also record whether the same system derives both equalities together and whether it derives the objection to P = NP.
