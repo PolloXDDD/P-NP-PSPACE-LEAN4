@@ -95,7 +95,7 @@ The [joint realization theorem](Audit/Arbitrary/Realization.lean) also fixes whi
 
 For [individual certification policies](docs/Certification.md), Lean proves that **12 fixed yes-or-no questions are necessary and sufficient** to recover all policy answers for an arbitrary system. The [lower bound](Audit/Arbitrary/Refinement/Probes.lean) allows group questions and holds even for regular nonexplosive witnesses with a genuine modality and neither derivation.
 
-[Adaptive testing](Audit/Arbitrary/Refinement/Search.lean) reduces the exact minimum to **10**. Every initial question leaves at least 259 possibilities on one branch, too many for eight remaining questions. Lean verifies both branches of the strategy at every step.
+[Adaptive testing](Audit/Arbitrary/Refinement/Search.lean) reduces the exact minimum to **10**. Every initial question leaves at least 259 possibilities on one branch, too many for eight remaining questions. Lean verifies both branches of the strategy at every step. With [all letter maps](Audit/Arbitrary/Refinement/Letters.lean) the exact minima are **9 fixed** or **6 adaptive** questions.
 
 The [exact policy classification](Audit/Arbitrary/Refinement/Realizers.lean) fixes all answers and both derivations at once. For systems admitting every letter map, [regularity adds a genuine restriction](Audit/Arbitrary/Refinement/Regularity.lean). If only the conjunction follows and the upper case is feasible, both ordinary objections must be certifiable in that case.
 
@@ -147,6 +147,7 @@ import Audit
 #check Audit.Arbitrary.JointPatterns.by_output
 #check Audit.Arbitrary.Probes.optimal
 #print axioms Audit.Arbitrary.Probes.optimal
+#check Audit.Arbitrary.Refinement.letter_adaptive
 #check Audit.Arbitrary.Refinement.adaptive_iff
 #print axioms Audit.Arbitrary.Refinement.greedy_ten
 #check Audit.Arbitrary.Refinement.policy_by_output

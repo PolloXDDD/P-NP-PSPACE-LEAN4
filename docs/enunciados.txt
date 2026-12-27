@@ -1056,3 +1056,27 @@ Audit.Arbitrary.Refinement.greedy_ten :
 Audit.Arbitrary.Refinement.adaptive_iff.{u} (n : Nat) :
   (Arbitrary.Refinement.Identifies n Arbitrary.Probes.arbitrary ↔ 10 ≤ n) ∧
     (Arbitrary.Refinement.Identifies n Arbitrary.Probes.quietRegular ↔ 10 ≤ n)
+Audit.Arbitrary.Refinement.fixed_upper {xs : List Arbitrary.Refinement.Code} {C : Arbitrary.Probes.Answer → Prop}
+  {qs : List Arbitrary.Refinement.Question} (h : Arbitrary.Refinement.Separates xs qs = true)
+  (sub : ∀ (a : Arbitrary.Probes.Answer), C a → Arbitrary.Refinement.ResponseIn xs a) :
+  Arbitrary.Probes.Determines C (List.map Arbitrary.Refinement.asQuery qs)
+Audit.Arbitrary.Refinement.fixed_lower {xs : List Arbitrary.Refinement.Code} {C : Arbitrary.Probes.Answer → Prop}
+  {ws : List Arbitrary.Refinement.Pair} (hc : Arbitrary.Refinement.Packing xs ws = true) (hd : ws.Nodup)
+  (hw : Arbitrary.Refinement.Within xs C) {qs : List Arbitrary.Probes.Query} (h : Arbitrary.Probes.Determines C qs) :
+  ws.length ≤ qs.length
+Audit.Arbitrary.Refinement.letter_quiet_iff.{u} (a : Arbitrary.Probes.Answer) :
+  Arbitrary.Refinement.letterQuiet a ↔ Arbitrary.Refinement.letterClass a
+Audit.Arbitrary.Refinement.letter_certificate :
+  Arbitrary.Refinement.Separates Arbitrary.Refinement.atomicCodes Arbitrary.Refinement.nine = true ∧
+    Arbitrary.Refinement.Packing Arbitrary.Refinement.atomicCodes Arbitrary.Refinement.ninePairs = true ∧
+      Arbitrary.Refinement.ninePairs.Nodup ∧
+        Arbitrary.Refinement.succeeds Arbitrary.Refinement.basic 6 Arbitrary.Refinement.atomicCodes = true
+Audit.Arbitrary.Refinement.letter_fixed.{u} :
+  Arbitrary.Probes.Determines Arbitrary.Refinement.letterClass
+      (List.map Arbitrary.Refinement.asQuery Arbitrary.Refinement.nine) ∧
+    (List.map Arbitrary.Refinement.asQuery Arbitrary.Refinement.nine).length = 9 ∧
+      ∀ (qs : List Arbitrary.Probes.Query),
+        Arbitrary.Probes.Determines Arbitrary.Refinement.letterQuiet qs → 9 ≤ qs.length
+Audit.Arbitrary.Refinement.letter_adaptive.{u} (n : Nat) :
+  (Arbitrary.Refinement.Identifies n Arbitrary.Refinement.letterClass ↔ 6 ≤ n) ∧
+    (Arbitrary.Refinement.Identifies n Arbitrary.Refinement.letterQuiet ↔ 6 ≤ n)

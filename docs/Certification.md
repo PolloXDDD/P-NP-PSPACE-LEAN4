@@ -112,6 +112,15 @@ For each of the twelve basic questions, count the candidates on its smaller bran
 
 [`succeeds_sound`](../Audit/Arbitrary/Refinement/Search.lean) proves that the recursive check guarantees identification, and `greedy_ten` checks every branch to depth ten by reduction. Both `sharp_first` and `greedy_ten` have empty axiom reports. The optimality claim concerns this question family and these observable profiles.
 
+## Exact cost when all letter maps are available
+
+The two comparisons may be interchanged or identified. These symmetries reduce the number of possible response maps to **34**. [`letter_quiet_iff`](../Audit/Arbitrary/Refinement/Letters.lean) realizes each of them with a regular witness deriving neither output, so those extra restrictions leave both minima unchanged.
+
+* **Nine fixed questions.** Ask the permissive question in every scenario. At 00 also test $A,p$. At 10 also test $A,p$, $A,q$ and $0,p$. At 11 also test $A,p$ and $0,p$. [`letter_fixed`](../Audit/Arbitrary/Refinement/Letters.lean) verifies that all 34 answer vectors are distinct. Its lower bound uses nine pairs of realizable codes. Every possible group question distinguishes at most one of those nine pairs.
+* **Six adaptive questions.** Five levels provide at most 32 leaves. The same greedy rule identifies the 34 response maps in six. [`letter_adaptive`](../Audit/Arbitrary/Refinement/Letters.lean) proves the exact threshold.
+
+The [general certificate lemmas](../Audit/Arbitrary/Refinement/Panel.lean) check a proposed list of tests and a proposed list of pairs independently. A pair counts toward the lower bound only if both members are realizable, are different and cannot be distinguished by the same question as another listed pair.
+
 ## Verification
 
 Run `lake build` and `bash scripts/verify.sh` with the pinned Lean toolchain. The [theorem index](Indice.md) links the declarations to their types and individual [axiom reports](axiomas.txt). The checks in [`scope.py`](../scripts/scope.py) reject a dependency of the logical bounds on the machine definitions.

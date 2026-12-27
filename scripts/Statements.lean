@@ -275,3 +275,10 @@ open Audit
 #check Arbitrary.Refinement.first_choice
 #check Arbitrary.Refinement.greedy_ten
 #check Arbitrary.Refinement.adaptive_iff
+
+#check Arbitrary.Refinement.fixed_upper
+#check Arbitrary.Refinement.fixed_lower
+#check Arbitrary.Refinement.letter_quiet_iff
+#check Arbitrary.Refinement.letter_certificate
+#check Arbitrary.Refinement.letter_fixed
+#check Arbitrary.Refinement.letter_adaptive

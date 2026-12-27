@@ -2297,3 +2297,19 @@ import Audit
 #print axioms Audit.Arbitrary.Refinement.greedy_ten
 #print axioms Audit.Arbitrary.Refinement.ten_suffice
 #print axioms Audit.Arbitrary.Refinement.adaptive_iff
+
+-- Audit/Arbitrary/Refinement/Panel.lean
+#print axioms Audit.Arbitrary.Refinement.fixed_upper
+#print axioms Audit.Arbitrary.Refinement.only_hit
+#print axioms Audit.Arbitrary.Refinement.fixed_lower
+#print axioms Audit.Arbitrary.Refinement.adaptive_upper
+#print axioms Audit.Arbitrary.Refinement.adaptive_size
+
+-- Audit/Arbitrary/Refinement/Letters.lean
+#print axioms Audit.Arbitrary.Refinement.letter_sub
+#print axioms Audit.Arbitrary.Refinement.letter_codes
+#print axioms Audit.Arbitrary.Refinement.letter_all
+#print axioms Audit.Arbitrary.Refinement.letter_quiet_iff
+#print axioms Audit.Arbitrary.Refinement.letter_certificate
+#print axioms Audit.Arbitrary.Refinement.letter_fixed
+#print axioms Audit.Arbitrary.Refinement.letter_adaptive

@@ -1944,3 +1944,15 @@
 'Audit.Arbitrary.Refinement.greedy_ten' does not depend on any axioms
 'Audit.Arbitrary.Refinement.ten_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.Refinement.adaptive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.fixed_upper' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Refinement.only_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.fixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.adaptive_upper' depends on axioms: [propext]
+'Audit.Arbitrary.Refinement.adaptive_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.letter_sub' does not depend on any axioms
+'Audit.Arbitrary.Refinement.letter_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.letter_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.letter_quiet_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.letter_certificate' does not depend on any axioms
+'Audit.Arbitrary.Refinement.letter_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Refinement.letter_adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
