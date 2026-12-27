@@ -141,12 +141,12 @@ theorem literal_iff (h : Regular S) (Γ : List Literal) (a : Literal) :
     exact k (fun b => d (form S b)) ⟨d,(h _).1,fun _ => Iff.rfl⟩
       (fun _ hb => (h _).2 _ (List.mem_map_of_mem hb))
 
+def pair (i : World) (c : Comparison) : List Literal := [.pos i c,.neg i c]
+
 /-- A single list covers all visible signs. -/
 def literals : List Literal :=
-  [.pos .A .np, .pos .A .space, .pos .B .np, .pos .B .space,
-   .pos .ordinary .np, .pos .ordinary .space,
-   .neg .A .np, .neg .A .space, .neg .B .np, .neg .B .space,
-   .neg .ordinary .np, .neg .ordinary .space]
+  pair .A .np ++ pair .A .space ++ pair .B .np ++ pair .B .space ++
+  pair .ordinary .np ++ pair .ordinary .space
 
 theorem literals_complete (a : Literal) : a ∈ literals := by
   cases a with

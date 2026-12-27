@@ -2,9 +2,9 @@
 
 [Índice](Indice.md) · [Auditoría](Auditoria.md) · [Derivación](Derivacion.md) · [Verificación](Verificacion.md)
 
-Lean extrajo 1587 firmas y examinó 5828 declaraciones locales. En 939 firmas no hay argumentos externos de tipo proposición. Un teorema sin argumentos puede expresar una equivalencia o contener condiciones dentro de una conjunción. Su alcance lo determina el tipo completo.
+Lean extrajo 1621 firmas y examinó 5947 declaraciones locales. En 959 firmas no hay argumentos externos de tipo proposición. Un teorema sin argumentos puede expresar una equivalencia o contener condiciones dentro de una conjunción. Su alcance lo determina el tipo completo.
 
-El inventario incluye 1566 enunciados declarados con `theorem` o `lemma`, 20 proyecciones de campos de prueba y el [resultado local de `unary_change`](firmas/Complementos.md#auditreductionunary_changezero_unary_false). Lean identifica las declaraciones por sus ubicaciones propias, antes de leer las consultas. Las otras 2156 constantes de teorema carecen de ubicación propia. Se revisan junto con las definiciones en el control global de axiomas.
+El inventario incluye 1600 enunciados declarados con `theorem` o `lemma`, 20 proyecciones de campos de prueba y el [resultado local de `unary_change`](firmas/Complementos.md#auditreductionunary_changezero_unary_false). Lean identifica las declaraciones por sus ubicaciones propias, antes de leer las consultas. Las otras 2189 constantes de teorema carecen de ubicación propia. Se revisan junto con las definiciones en el control global de axiomas.
 
 ## Cómo leer las fichas
 
@@ -48,8 +48,11 @@ La columna **fórmulas** detecta `Audit.Modal.Formula`. **Pᴼ** detecta `Audit.
 | [`Arbitrary.certification_iff`](firmas/Arbitrary.md#auditarbitrarycertification_iff) | 0 | 6 | — | — | — | — |
 | [`Arbitrary.joint_certification`](firmas/Arbitrary.md#auditarbitraryjoint_certification) | 0 | 9 | — | — | — | — |
 | [`Arbitrary.literal_equivalence`](firmas/Arbitrary.md#auditarbitraryliteral_equivalence) | 2 | 8 | — | — | — | — |
-| [`Arbitrary.representation_iff`](firmas/Arbitrary.md#auditarbitraryrepresentation_iff) | 0 | 28 | Sí | — | — | — |
-| [`Arbitrary.eliminate_hidden`](firmas/Arbitrary.md#auditarbitraryeliminate_hidden) | 0 | 31 | Sí | — | — | — |
+| [`Arbitrary.representation_iff`](firmas/Arbitrary.md#auditarbitraryrepresentation_iff) | 0 | 29 | Sí | — | — | — |
+| [`Arbitrary.eliminate_hidden`](firmas/Arbitrary.md#auditarbitraryeliminate_hidden) | 0 | 32 | Sí | — | — | — |
+| [`Arbitrary.separation_iff`](firmas/Arbitrary.md#auditarbitraryseparation_iff) | 0 | 22 | Sí | — | — | — |
+| [`Arbitrary.unrestricted_iff`](firmas/Arbitrary.md#auditarbitraryunrestricted_iff) | 0 | 41 | Sí | — | — | — |
+| [`Arbitrary.atomic_iff`](firmas/Arbitrary.md#auditarbitraryatomic_iff) | 0 | 48 | Sí | — | — | — |
 | [`Reduction.Inbox.explicit_derivation`](firmas/Reduction.md#auditreductioninboxexplicit_derivation) | 0 | 52 | Sí | — | — | — |
 | [`Reduction.Inbox.no_explosion_after_delivery`](firmas/Reduction.md#auditreductioninboxno_explosion_after_delivery) | 0 | 56 | Sí | — | — | — |
 | [`Reduction.Inbox.optimal`](firmas/Reduction.md#auditreductioninboxoptimal) | 0 | 2 | Sí | — | — | — |
@@ -93,12 +96,13 @@ La columna **fórmulas** detecta `Audit.Modal.Formula`. **Pᴼ** detecta `Audit.
 | [`Reduction.Unknown.unknown_negative_iff`](firmas/Reduction.md#auditreductionunknownunknown_negative_iff) | 0 | 451 | Sí | Sí | Sí | Sí |
 | [`Arbitrary.positive_hull_iff`](firmas/Arbitrary.md#auditarbitrarypositive_hull_iff) | 0 | 471 | Sí | Sí | Sí | Sí |
 | [`Arbitrary.negative_hull_iff`](firmas/Arbitrary.md#auditarbitrarynegative_hull_iff) | 0 | 461 | Sí | Sí | Sí | Sí |
+| [`Arbitrary.gap_iff`](firmas/Arbitrary.md#auditarbitrarygap_iff) | 0 | 471 | Sí | Sí | Sí | Sí |
 | [`Operational.no_structural_extension`](firmas/General.md#auditoperationalno_structural_extension) | 0 | 42 | Sí | Sí | Sí | Sí |
 | [`Reduction.written_step_iff`](firmas/Reduction.md#auditreductionwritten_step_iff) | 0 | 402 | — | Sí | Sí | Sí |
 
 ## Todas las firmas por carpeta de código
 
-- [Arbitrary](firmas/Arbitrary.md) · 55
+- [Arbitrary](firmas/Arbitrary.md) · 89
 - [Compiler](firmas/Compiler.md) · 169
 - [Complementos](firmas/Complementos.md) · 21
 - [Cook](firmas/Cook.md) · 53

@@ -763,3 +763,16 @@ Audit.Arbitrary.eliminate_hidden.{u, v} {L : Type u} (S : Arbitrary.Language L) 
           Modal.DistinguishesPossibility R ∧
             (∀ (X : Arbitrary.Row), Arbitrary.Realizes (Arbitrary.instanceOf R) X ↔ Arbitrary.Realizes S X) ∧
               ∀ (T K : Arbitrary.Table), Arbitrary.Admits (Arbitrary.instanceOf R) T K ↔ Arbitrary.Admits S T K
+Audit.Arbitrary.actual_unique :
+  ∃ s, Arbitrary.actual = s.table ∧ ∀ (t : Arbitrary.Scenario), Arbitrary.actual = t.table → t = s
+Audit.Arbitrary.gap_iff.{u, v} :
+  ¬Arbitrary.ExistsFaithful ∧ ¬Reduction.Unknown.ExistsNegative ↔ Arbitrary.actual = Arbitrary.Scenario.npOnly.table
+Audit.Arbitrary.separation_iff.{u} {T K : Arbitrary.Table} {D : Modal.Family Argument.Comparison} :
+  Arbitrary.Admits (Arbitrary.instanceOf (Modal.Consequence fun {U} => D)) T K ↔
+    ∀ (a : Arbitrary.Literal),
+      Arbitrary.banned T K a → ∃ U M, D M ∧ Arbitrary.Covers T (Arbitrary.signs M) ∧ ¬Arbitrary.signs M a
+Audit.Arbitrary.unrestricted_iff.{u} (W C : Arbitrary.Spectrum) :
+  (∃ L S, Arbitrary.NonExplosive S ∧ Arbitrary.HasSpectra S W C) ↔ Arbitrary.Nested W C
+Audit.Arbitrary.atomic_iff.{u} (W C : Arbitrary.Spectrum) :
+  (∃ L S, Arbitrary.NonExplosive S ∧ Arbitrary.Reindexes S ∧ Arbitrary.HasSpectra S W C) ↔
+    Arbitrary.AtomicConditions W C

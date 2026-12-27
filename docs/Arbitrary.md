@@ -40,6 +40,30 @@ The representing logic satisfies assumption, weakening and cut, extends the base
 
 The construction preserves readings for all tables and policies simultaneously. It does not assert that the source admits uniform substitution, that the representing logic always admits it, or that one can compute a row table from an arbitrary relation. The twelve signs exclude compound formulas such as the article's conjunction. Regularity alone only guarantees projection. To reconstruct a conjunction from its two parts one also needs an introduction rule.
 
+## Which ordinary cases can one system admit?
+
+The [scenario lemmas](../Audit/Arbitrary/Scenarios.lean) separate three hypothetical tables. A bit is 1 when the corresponding equality holds at the ordinary name, in the order $p,q$. The case 01 is impossible because $P=PSPACE$ implies $P=NP$ in this model.
+
+| Table | Ordinary statement | Original existential question answered positively |
+| --- | --- | --- |
+| 00 | $P \ne NP$ | Certified negative |
+| 10 | $P = NP$ and $P \ne PSPACE$ | Neither |
+| 11 | $P = NP$ and $P = PSPACE$ | Faithful positive |
+
+Exactly one row describes the actual situation. The proof uses classical case analysis and gives no way to choose it. In particular, the two starting questions are mutually exclusive but have a precisely characterized gap, as proved by `gap_iff`.
+
+For a fixed system write $W$ for the set of tables admitting a permissive reading and $C$ for the set admitting a fully certified one. These **spectra** describe compatibility with the whole consequence relation. They do not require it to derive the article's goal or its objection.
+
+**Arbitrary systems.** Each table can be excluded, permissive only, or fully certified. [The unrestricted classification](../Audit/Arbitrary/Atomic.lean) realizes every pair $C \subseteq W$ in a single nonexplosive system. In the construction a permissive-only row adds objections at A. Ordinary entries remain bivalent so different ordinary tables cannot cover each other's six required signs.
+
+**Substitution of letters by letters.** Allow every function on the comparison letters, including identification of both with either one. A reading of 10 pulls back to a reading of 00 by copying the space comparison and to a reading of 11 by copying the NP comparison. This argument works separately for $W$ and $C$. These two implications and inclusion suffice. The converse proof closes the construction under all such functions, including the swap.
+
+### Why single-model tests can fail
+
+For a regular modal system test each forbidden sign against the same six required signs. The list includes a sign for the space comparison at B and both ordinary signs selected by the hypothetical table, in addition to the article's three premises. This is a test of the interpretation, not a new derivation from the article.
+
+For semantic consequence, [the separation theorem](../Audit/Arbitrary/Separation.lean) says that each forbidden sign must be absent from **some** model supporting all six requirements. The separating model may vary with the sign. Intersecting designations can preserve all requirements and eliminate all forbidden signs even when no single model does.
+
 ## Verify
 
 From the repository root, run `lake build` and `bash scripts/verify.sh`. The [statement list](enunciados.txt) includes the main results. The [dependency check](../scripts/scope.py) tests that the compactness and certification results do not depend on machine definitions. The original isolated kernel report linked in the Spanish verification notes concerns its recorded historical revision.

@@ -22,6 +22,7 @@ LOGIC = [
     'Modal.non_explosion', 'Modal.adequacy', 'Modal.Reports.adequacy',
     'Arbitrary.finite_obstruction', 'Arbitrary.certification_iff', 'Arbitrary.joint_certification',
     'Arbitrary.literal_equivalence', 'Arbitrary.representation_iff', 'Arbitrary.eliminate_hidden',
+    'Arbitrary.separation_iff', 'Arbitrary.unrestricted_iff', 'Arbitrary.atomic_iff',
     'Reduction.Inbox.explicit_derivation', 'Reduction.Inbox.no_explosion_after_delivery',
     'Reduction.Inbox.optimal', 'Reduction.Inbox.exact_joint',
     'Reduction.Equivalence.independent_readings', 'Reduction.Equivalence.return_objection',
@@ -39,7 +40,7 @@ MIXED = [
     'Reduction.Inbox.delivery_price', 'Reduction.Sources.actual_reports',
     'Reduction.Identification.cost', 'Existence.sound_derivation',
     'Arbitrary.unknown_iff', 'Reduction.Unknown.unknown_negative_iff',
-    'Arbitrary.positive_hull_iff', 'Arbitrary.negative_hull_iff',
+    'Arbitrary.positive_hull_iff', 'Arbitrary.negative_hull_iff', 'Arbitrary.gap_iff',
     'Operational.no_structural_extension', 'Reduction.written_step_iff',
 ]
 

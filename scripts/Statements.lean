@@ -182,3 +182,8 @@ open Audit
 #check Arbitrary.literal_equivalence
 #check Arbitrary.representation_iff
 #check Arbitrary.eliminate_hidden
+#check Arbitrary.actual_unique
+#check Arbitrary.gap_iff
+#check Arbitrary.separation_iff
+#check Arbitrary.unrestricted_iff
+#check Arbitrary.atomic_iff

@@ -1818,6 +1818,18 @@ import Audit
 #print axioms Audit.Reduction.CommonFacts.guess
 #print axioms Audit.Reduction.unary_change.zero_unary_false
 
+-- Audit/Arbitrary/Atomic.lean
+#print axioms Audit.Arbitrary.Matches.table
+#print axioms Audit.Arbitrary.sample_covers
+#print axioms Audit.Arbitrary.collection_admits
+#print axioms Audit.Arbitrary.collection_spectra
+#print axioms Audit.Arbitrary.collection_modal
+#print axioms Audit.Arbitrary.respects_id
+#print axioms Audit.Arbitrary.respects_all
+#print axioms Audit.Arbitrary.collection_substitution
+#print axioms Audit.Arbitrary.unrestricted_iff
+#print axioms Audit.Arbitrary.atomic_iff
+
 -- Audit/Arbitrary/Certification.lean
 #print axioms Audit.Arbitrary.reads_iff
 #print axioms Audit.Arbitrary.admits_iff
@@ -1877,8 +1889,36 @@ import Audit
 #print axioms Audit.Arbitrary.canonical_extends
 #print axioms Audit.Arbitrary.canonical_regular
 #print axioms Audit.Arbitrary.Moore.top
+#print axioms Audit.Arbitrary.modal_of_test
 #print axioms Audit.Arbitrary.canonical_modal
 #print axioms Audit.Arbitrary.canonical_literal
 #print axioms Audit.Arbitrary.canonical_iff
 #print axioms Audit.Arbitrary.representation_iff
 #print axioms Audit.Arbitrary.eliminate_hidden
+
+-- Audit/Arbitrary/Scenarios.lean
+#print axioms Audit.Arbitrary.scenario_ext
+#print axioms Audit.Arbitrary.actual_case
+#print axioms Audit.Arbitrary.actual_neither
+#print axioms Audit.Arbitrary.actual_npOnly
+#print axioms Audit.Arbitrary.actual_both
+#print axioms Audit.Arbitrary.actual_unique
+#print axioms Audit.Arbitrary.gap_iff
+#print axioms Audit.Arbitrary.instance_reindexes
+#print axioms Audit.Arbitrary.system_reindexes
+#print axioms Audit.Arbitrary.Admits.reindex
+#print axioms Audit.Arbitrary.HasSpectra.nested
+#print axioms Audit.Arbitrary.endpoints_of_reindex
+#print axioms Audit.Arbitrary.HasSpectra.atomic
+
+-- Audit/Arbitrary/Separation.lean
+#print axioms Audit.Arbitrary.required_eq
+#print axioms Audit.Arbitrary.forbidden_eq
+#print axioms Audit.Arbitrary.admits_visible
+#print axioms Audit.Arbitrary.visible_listing
+#print axioms Audit.Arbitrary.baseline_size
+#print axioms Audit.Arbitrary.admits_sequents
+#print axioms Audit.Arbitrary.models_baseline
+#print axioms Audit.Arbitrary.separation_iff
+#print axioms Audit.Arbitrary.point_admits
+#print axioms Audit.Arbitrary.canonical_admits

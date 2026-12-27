@@ -67,12 +67,8 @@ theorem canonical_regular (C : Row → Prop) : Regular (instanceOf.{u} (canonica
 theorem Moore.top (hc : Moore C) : C (fun _ => True) := by
   simpa using hc (fun _ => False) (fun _ h => h.elim)
 
-theorem canonical_modal (hc : Moore C) :
-    Paraconsistent (canonical C) ∧ DistinguishesPossibility (canonical C) := by
-  have ht : namedModels C (Pool.test (α := Comparison)) := by
-    change C (signs (display (fun _ => True)))
-    rw [signs_display]
-    exact hc.top
+theorem modal_of_test {D : Family Comparison} (ht : D Pool.test) :
+    Paraconsistent (Consequence D) ∧ DistinguishesPossibility (Consequence D) := by
   constructor
   · refine ⟨.atom .np,.box (.atom .np),fun h => ?_⟩
     have hm : Models Pool.test (some .A) [.atom Comparison.np,.neg (.atom .np)] :=
@@ -80,6 +76,13 @@ theorem canonical_modal (hc : Moore C) :
     exact (holds_box ..).mp (h Pool.test ht _ hm) none trivial
   · refine ⟨.atom .np,fun h => ?_⟩
     exact h Pool.test ht none ((models_cons ..).mpr ⟨⟨some .A,trivial,trivial⟩,models_nil _ _⟩)
+
+theorem canonical_modal (hc : Moore C) :
+    Paraconsistent (canonical C) ∧ DistinguishesPossibility (canonical C) := by
+  apply modal_of_test
+  change C (signs (display (fun _ => True)))
+  rw [signs_display]
+  exact hc.top
 
 /-- The signed sequents of the representing logic are ordinary implications
 between members of the input rows. -/
