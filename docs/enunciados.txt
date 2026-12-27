@@ -918,3 +918,29 @@ Audit.Arbitrary.Outputs.silence_outputs.{u} (R : Existence.Logic) :
   Arbitrary.Requests.Outputs (Arbitrary.instanceOf (Arbitrary.Outputs.silence R)) False False
 Audit.Arbitrary.Outputs.exact_modal_iff.{u} (W C : Arbitrary.Spectrum) (P N : Prop) :
   Arbitrary.Outputs.ModalFits W C P N ↔ Arbitrary.Outputs.Constraints W C P N
+Audit.Arbitrary.Outputs.exact_arbitrary_iff.{u} (W C : Arbitrary.Spectrum) (P N : Prop) :
+  Arbitrary.Outputs.ArbitraryFits W C P N ↔ Arbitrary.Nested W C ∧ Arbitrary.Outputs.Limits W C P N
+Audit.Arbitrary.Outputs.exact_atomic_iff.{u} (W C : Arbitrary.Spectrum) (P N : Prop) :
+  Arbitrary.Outputs.AtomicFits W C P N ↔ Arbitrary.AtomicConditions W C ∧ Arbitrary.Outputs.Limits W C P N
+Audit.Arbitrary.JointPatterns.profile_complete {W C : Arbitrary.Spectrum} (h : Arbitrary.Nested W C) (P N : Prop) :
+  ∃ x, x.readings.W = W ∧ x.readings.C = C ∧ (x.positive = true ↔ P) ∧ (x.negative = true ↔ N)
+Audit.Arbitrary.JointPatterns.arbitrary_spec.{u} (x : Arbitrary.JointPatterns.Profile) :
+  x ∈ Arbitrary.JointPatterns.arbitrary ↔
+    Arbitrary.Outputs.ArbitraryFits x.readings.W x.readings.C (x.positive = true) (x.negative = true)
+Audit.Arbitrary.JointPatterns.reindex_spec.{u} (x : Arbitrary.JointPatterns.Profile) :
+  x ∈ Arbitrary.JointPatterns.reindex ↔
+    Arbitrary.Outputs.AtomicFits x.readings.W x.readings.C (x.positive = true) (x.negative = true)
+Audit.Arbitrary.JointPatterns.modal_spec.{u} (x : Arbitrary.JointPatterns.Profile) :
+  x ∈ Arbitrary.JointPatterns.modal ↔
+    Arbitrary.Outputs.ModalFits x.readings.W x.readings.C (x.positive = true) (x.negative = true)
+Audit.Arbitrary.JointPatterns.enumeration :
+  Arbitrary.JointPatterns.profiles.Nodup ∧ Arbitrary.JointPatterns.profiles.length = 108
+Audit.Arbitrary.JointPatterns.distinct :
+  Arbitrary.JointPatterns.arbitrary.Nodup ∧ Arbitrary.JointPatterns.reindex.Nodup ∧ Arbitrary.JointPatterns.modal.Nodup
+Audit.Arbitrary.JointPatterns.counts :
+  Arbitrary.JointPatterns.arbitrary.length = 44 ∧
+    Arbitrary.JointPatterns.reindex.length = 27 ∧ Arbitrary.JointPatterns.modal.length = 22
+Audit.Arbitrary.JointPatterns.by_output :
+  Arbitrary.JointPatterns.breakdown Arbitrary.JointPatterns.arbitrary = [27, 3, 12, 2] ∧
+    Arbitrary.JointPatterns.breakdown Arbitrary.JointPatterns.reindex = [14, 3, 8, 2] ∧
+      Arbitrary.JointPatterns.breakdown Arbitrary.JointPatterns.modal = [13, 2, 5, 2]

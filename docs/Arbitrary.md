@@ -161,6 +161,24 @@ There is a more general [preservation theorem](../Audit/Arbitrary/Silence.lean).
 
 A three-world model with A positive, B negative and an ordinary gap on both letters satisfies the article's premises but neither output. It belongs to the added class because atomic consistency extends to all formulas, and ordinary information is included in both source values. No model in that class can satisfy the six required signs of an opposed table. Thus the restriction leaves **all readings of every opposed table under every policy** unchanged at the level of existence. The result even covers the fourth, unordered ordinary table. Knowing all those answers can still leave the original derivations undetermined.
 
+### A complete count for one fixed system
+
+The [classification for arbitrary languages and letter maps](../Audit/Arbitrary/Catalog.lean) needs only the two restrictions common to every language, in addition to the earlier tests on readings. The two one-sided endpoint implications require stronger assumptions. For example, all letter maps still permit a system with no readings in any scenario that derives $H$ alone. Full substitution forces a 00 reading in that case.
+
+For the construction, put a row in the model family for every permitted scenario. A permissive-only row carries objections at A. If $H$ is requested, add objections at the ordinary name. Include a control row supporting the article's premises with exactly the requested outputs. It has both assertions and objections at A, both assertions at B, but only the NP objection at B. The row itself fails the six-premise test. Any reindexing of it that passes the test must copy the NP letter twice. It then carries every assertion and both objections at A, so it cannot supply the missing sign needed for a new reading. A full row again witnesses nonexplosion and genuine modality with the extra point.
+
+[Lean enumerates](../Audit/Arbitrary/JointPatterns.lean) 27 possible triples of statuses times four choices of derivability answers. The lists contain no duplicates. For each candidate a membership theorem is equivalent to existence of one system with precisely that behavior. The resulting [complete table](Patterns.md) counts profiles of observable behavior. Many logics can have the same profile.
+
+| Exactly what follows | Arbitrary | All letter maps | Full modal system |
+| --- | ---: | ---: | ---: |
+| Neither | 27 | 14 | 13 |
+| $G$ alone | 3 | 3 | 2 |
+| $H$ alone | 12 | 8 | 5 |
+| Both | 2 | 2 | 2 |
+| **Total** | **44** | **27** | **22** |
+
+The last row of derivation choices has a short interpretation. A joint derivation is compatible with no readings at all, or with permissive readings of 11 alone and no certified readings. The former possibility illustrates why nonexplosion alone provides no guarantee of a faithful interpretation.
+
 ## Verify
 
 From the repository root, run `lake build` and `bash scripts/verify.sh`. The [statement list](enunciados.txt) includes the main results. The [dependency check](../scripts/scope.py) tests that the compactness and certification results do not depend on machine definitions. The original isolated kernel report linked in the Spanish verification notes concerns its recorded historical revision.

@@ -1850,6 +1850,21 @@ import Audit
 #print axioms Audit.Arbitrary.Transport.literal_conservativity
 #print axioms Audit.Arbitrary.Transport.disjunction_separates
 
+-- Audit/Arbitrary/Catalog.lean
+#print axioms Audit.Arbitrary.Outputs.catalog_modal
+#print axioms Audit.Arbitrary.Outputs.catalog_substitution
+#print axioms Audit.Arbitrary.Outputs.catalog_forces
+#print axioms Audit.Arbitrary.Outputs.catalog_outputs
+#print axioms Audit.Arbitrary.Outputs.separator_banned
+#print axioms Audit.Arbitrary.Outputs.control_covers
+#print axioms Audit.Arbitrary.Outputs.locate_entry
+#print axioms Audit.Arbitrary.Outputs.catalog_weak
+#print axioms Audit.Arbitrary.Outputs.catalog_strict
+#print axioms Audit.Arbitrary.Outputs.catalog_admits
+#print axioms Audit.Arbitrary.Outputs.catalog_fits
+#print axioms Audit.Arbitrary.Outputs.exact_arbitrary_iff
+#print axioms Audit.Arbitrary.Outputs.exact_atomic_iff
+
 -- Audit/Arbitrary/Certification.lean
 #print axioms Audit.Arbitrary.reads_iff
 #print axioms Audit.Arbitrary.admits_iff
@@ -1930,6 +1945,19 @@ import Audit
 #print axioms Audit.Arbitrary.Interpolation.forced_glut
 #print axioms Audit.Arbitrary.interpolate
 #print axioms Audit.Arbitrary.HasSpectra.structural
+
+-- Audit/Arbitrary/JointPatterns.lean
+#print axioms Audit.Arbitrary.JointPatterns.all_profiles
+#print axioms Audit.Arbitrary.JointPatterns.profile_complete
+#print axioms Audit.Arbitrary.JointPatterns.profile_ext
+#print axioms Audit.Arbitrary.JointPatterns.limits_spec
+#print axioms Audit.Arbitrary.JointPatterns.arbitrary_spec
+#print axioms Audit.Arbitrary.JointPatterns.reindex_spec
+#print axioms Audit.Arbitrary.JointPatterns.modal_spec
+#print axioms Audit.Arbitrary.JointPatterns.enumeration
+#print axioms Audit.Arbitrary.JointPatterns.distinct
+#print axioms Audit.Arbitrary.JointPatterns.counts
+#print axioms Audit.Arbitrary.JointPatterns.by_output
 
 -- Audit/Arbitrary/Outputs.lean
 #print axioms Audit.Arbitrary.Outputs.limits

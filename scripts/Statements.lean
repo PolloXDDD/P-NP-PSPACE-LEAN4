@@ -226,3 +226,13 @@ open Audit
 #check Arbitrary.Outputs.silence_iff
 #check Arbitrary.Outputs.silence_outputs
 #check Arbitrary.Outputs.exact_modal_iff
+#check Arbitrary.Outputs.exact_arbitrary_iff
+#check Arbitrary.Outputs.exact_atomic_iff
+#check Arbitrary.JointPatterns.profile_complete
+#check Arbitrary.JointPatterns.arbitrary_spec
+#check Arbitrary.JointPatterns.reindex_spec
+#check Arbitrary.JointPatterns.modal_spec
+#check Arbitrary.JointPatterns.enumeration
+#check Arbitrary.JointPatterns.distinct
+#check Arbitrary.JointPatterns.counts
+#check Arbitrary.JointPatterns.by_output

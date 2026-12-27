@@ -1558,6 +1558,19 @@
 'Audit.Arbitrary.Transport.inbox_system' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.Transport.literal_conservativity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.Transport.disjunction_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Outputs.catalog_modal' depends on axioms: [Quot.sound]
+'Audit.Arbitrary.Outputs.catalog_substitution' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Outputs.catalog_forces' does not depend on any axioms
+'Audit.Arbitrary.Outputs.catalog_outputs' depends on axioms: [Quot.sound]
+'Audit.Arbitrary.Outputs.separator_banned' does not depend on any axioms
+'Audit.Arbitrary.Outputs.control_covers' does not depend on any axioms
+'Audit.Arbitrary.Outputs.locate_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Outputs.catalog_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Outputs.catalog_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Outputs.catalog_admits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Outputs.catalog_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Outputs.exact_arbitrary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Outputs.exact_atomic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.reads_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.admits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.Reads.contains' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1627,6 +1640,17 @@
 'Audit.Arbitrary.Interpolation.forced_glut' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Audit.Arbitrary.HasSpectra.structural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.JointPatterns.all_profiles' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.JointPatterns.profile_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.JointPatterns.profile_ext' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.JointPatterns.limits_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.JointPatterns.arbitrary_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.JointPatterns.reindex_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.JointPatterns.modal_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.JointPatterns.enumeration' does not depend on any axioms
+'Audit.Arbitrary.JointPatterns.distinct' depends on axioms: [propext]
+'Audit.Arbitrary.JointPatterns.counts' does not depend on any axioms
+'Audit.Arbitrary.JointPatterns.by_output' does not depend on any axioms
 'Audit.Arbitrary.Outputs.limits' depends on axioms: [propext]
 'Audit.Arbitrary.Outputs.constant_context' depends on axioms: [propext]
 'Audit.Arbitrary.Outputs.positive_rule' depends on axioms: [propext, Quot.sound]
