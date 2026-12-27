@@ -1827,3 +1827,19 @@
 'Audit.Arbitrary.Transport.generated' does not depend on any axioms
 'Audit.Arbitrary.Transport.stable' depends on axioms: [propext, Quot.sound]
 'Audit.Arbitrary.Transport.realize' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Probes.key_iff' depends on axioms: [propext]
+'Audit.Arbitrary.Probes.single_unique' does not depend on any axioms
+'Audit.Arbitrary.Probes.distinct_from_empty' does not depend on any axioms
+'Audit.Arbitrary.Probes.query_injective' does not depend on any axioms
+'Audit.Arbitrary.Probes.size' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Probes.normalized' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Probes.normalize_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Probes.inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Probes.quiet_arbitrary' does not depend on any axioms
+'Audit.Arbitrary.Probes.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Probes.isolated_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Probes.interval_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Probes.neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Probes.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Probes.optimal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Arbitrary.Probes.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]

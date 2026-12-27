@@ -31,6 +31,7 @@ LOGIC = [
     'Arbitrary.Outputs.lower_iff', 'Arbitrary.Outputs.upper_iff', 'Arbitrary.Outputs.silence_iff',
     'Arbitrary.Outputs.exact_modal_iff',
     'Arbitrary.Outputs.exact_arbitrary_iff', 'Arbitrary.Outputs.exact_atomic_iff',
+    'Arbitrary.Probes.optimal', 'Arbitrary.Probes.optimal_iff',
     'Arbitrary.JointPatterns.modal_spec', 'Arbitrary.JointPatterns.counts',
     'Reduction.Inbox.explicit_derivation', 'Reduction.Inbox.no_explosion_after_delivery',
     'Reduction.Inbox.optimal', 'Reduction.Inbox.exact_joint',
@@ -104,6 +105,7 @@ def validate(data, closures):
                          ('Reduction.Inbox.explicit_derivation', 'Reduction.Inbox.jointTree'),
                          ('Reduction.Inbox.explicit_derivation', 'Modal.Reports.adequacy'),
                          ('Reduction.Identification.cost', 'Results.positive_A'),
+                         ('Arbitrary.Probes.optimal', 'Arbitrary.Probes.neighbors'),
                          ('Arbitrary.structural_iff', 'Arbitrary.interpolate'),
                          ('Arbitrary.structural_iff', 'Arbitrary.Structural.spectra'),
                          ('Reduction.reports_with_sources', 'Separation.B_separates')]:
@@ -119,6 +121,14 @@ def thm_link(rec, from_folder=False):
 
 
 def signature_intro(group):
+    if group == 'Refinement':
+        yield '# Individual certification policies in Lean'
+        yield ''
+        yield '[Research note](../Certification.md) · [Theorem index](../Indice.md) · [Dependencies](../Dependencias.md)'
+        yield ''
+        yield ('The signatures include all hypotheses. The transitive count follows types and '
+               'proof terms through local definitions and generated declarations.')
+        return
     if group == 'Arbitrary':
         yield '# Arbitrary systems in Lean'
         yield ''
@@ -144,7 +154,7 @@ def signature_intro(group):
 
 def signature_page(group, members, records, data, closures):
     yield from signature_intro(group)
-    english = group == 'Arbitrary'
+    english = group in ('Arbitrary', 'Refinement')
     for path, block in groupby(members, key=lambda pair: pair[1].path):
         yield ''
         yield f'## [{path}](../../{path})'

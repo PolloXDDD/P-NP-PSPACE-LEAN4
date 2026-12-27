@@ -2160,3 +2160,21 @@ import Audit
 #print axioms Audit.Arbitrary.Transport.generated
 #print axioms Audit.Arbitrary.Transport.stable
 #print axioms Audit.Arbitrary.Transport.realize
+
+-- Audit/Arbitrary/Refinement/Probes.lean
+#print axioms Audit.Arbitrary.Probes.key_iff
+#print axioms Audit.Arbitrary.Probes.single_unique
+#print axioms Audit.Arbitrary.Probes.distinct_from_empty
+#print axioms Audit.Arbitrary.Probes.query_injective
+#print axioms Audit.Arbitrary.Probes.size
+#print axioms Audit.Arbitrary.Probes.normalized
+#print axioms Audit.Arbitrary.Probes.normalize_iff
+#print axioms Audit.Arbitrary.Probes.inclusion
+#print axioms Audit.Arbitrary.Probes.quiet_arbitrary
+#print axioms Audit.Arbitrary.Probes.sufficient
+#print axioms Audit.Arbitrary.Probes.isolated_spec
+#print axioms Audit.Arbitrary.Probes.interval_realized
+#print axioms Audit.Arbitrary.Probes.neighbors
+#print axioms Audit.Arbitrary.Probes.necessary
+#print axioms Audit.Arbitrary.Probes.optimal_iff
+#print axioms Audit.Arbitrary.Probes.optimal

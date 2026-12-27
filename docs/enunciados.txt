@@ -944,3 +944,23 @@ Audit.Arbitrary.JointPatterns.by_output :
   Arbitrary.JointPatterns.breakdown Arbitrary.JointPatterns.arbitrary = [27, 3, 12, 2] ∧
     Arbitrary.JointPatterns.breakdown Arbitrary.JointPatterns.reindex = [14, 3, 8, 2] ∧
       Arbitrary.JointPatterns.breakdown Arbitrary.JointPatterns.modal = [13, 2, 5, 2]
+Audit.Arbitrary.Probes.inclusion.{u, v} {L : Type u} {M : Type v} {S : Arbitrary.Language L} {R : Arbitrary.Language M}
+  (h : ∀ (q : Arbitrary.Probes.Query), q ∈ Arbitrary.Probes.suite → Arbitrary.Probes.ask S q → Arbitrary.Probes.ask R q)
+  (q : Arbitrary.Probes.Query) : Arbitrary.Probes.ask S q → Arbitrary.Probes.ask R q
+Audit.Arbitrary.Probes.interval_realized.{u} (s : Arbitrary.Scenario) (active : Prop) (allowed : Arbitrary.Table) :
+  Arbitrary.Probes.quietRegular (Arbitrary.Probes.interval s active allowed)
+Audit.Arbitrary.Probes.neighbors.{u} (k : Arbitrary.Probes.Query) (hk : k ∈ Arbitrary.Probes.suite) :
+  ∃ a b,
+    Arbitrary.Probes.quietRegular a ∧
+      Arbitrary.Probes.quietRegular b ∧
+        a k ∧ ¬b k ∧ ∀ (q : Arbitrary.Probes.Query), Arbitrary.Probes.normalize q ≠ k → (a q ↔ b q)
+Audit.Arbitrary.Probes.optimal_iff.{u} (qs : List Arbitrary.Probes.Query) :
+  (Arbitrary.Probes.Determines Arbitrary.Probes.arbitrary qs ↔
+      Arbitrary.Probes.suite ⊆ List.map Arbitrary.Probes.normalize qs) ∧
+    (Arbitrary.Probes.Determines Arbitrary.Probes.quietRegular qs ↔
+      Arbitrary.Probes.suite ⊆ List.map Arbitrary.Probes.normalize qs)
+Audit.Arbitrary.Probes.optimal.{u} :
+  Arbitrary.Probes.Determines Arbitrary.Probes.arbitrary Arbitrary.Probes.suite ∧
+    Arbitrary.Probes.suite.length = 12 ∧
+      ∀ (qs : List Arbitrary.Probes.Query),
+        Arbitrary.Probes.Determines Arbitrary.Probes.quietRegular qs → 12 ≤ qs.length

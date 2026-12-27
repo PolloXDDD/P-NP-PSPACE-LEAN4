@@ -236,3 +236,10 @@ open Audit
 #check Arbitrary.JointPatterns.distinct
 #check Arbitrary.JointPatterns.counts
 #check Arbitrary.JointPatterns.by_output
+
+-- Policy questions for one fixed system
+#check Arbitrary.Probes.inclusion
+#check Arbitrary.Probes.interval_realized
+#check Arbitrary.Probes.neighbors
+#check Arbitrary.Probes.optimal_iff
+#check Arbitrary.Probes.optimal

@@ -71,7 +71,9 @@ def addendum(rec):
 
 
 def entries():
-    yield from sorted(checked_entries(), key=addendum)
+    # Preserve every published line through the first joint classification.
+    yield from sorted(checked_entries(), key=lambda r: (
+        r.path.startswith('Audit/Arbitrary/Refinement/'), addendum(r)))
 
 
 def inventory(records):
@@ -108,6 +110,8 @@ def signature_target(rec):
     """Carpeta de las fuentes y ancla de su encabezado en Markdown."""
     path = Path(rec.path)
     group = path.parts[1] if len(path.parts) > 2 else 'General'
+    if rec.path.startswith('Audit/Arbitrary/Refinement/'):
+        group = 'Refinement'
     if rec.kind != 'explicit' and not addendum(rec):
         group = 'Complementos'
     slug = rec.name.replace('.', '').lower()

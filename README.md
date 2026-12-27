@@ -93,6 +93,8 @@ How can a single system interpret the three possible ordinary cases? Lean proves
 
 The [joint realization theorem](Audit/Arbitrary/Realization.lean) also fixes which of the two conclusions the same modal system derives. Of 108 possible combinations, [Lean counts](Audit/Arbitrary/JointPatterns.lean) **44** for arbitrary systems, **27** with all letter maps and **22** for full modal systems. A [preservation result](Audit/Arbitrary/Silence.lean) removes both derivations while preserving the existence of readings for every opposed table and certification policy.
 
+For [individual certification policies](docs/Certification.md), Lean proves that **12 fixed yes-or-no questions are necessary and sufficient** to recover all policy answers for an arbitrary system. The [lower bound](Audit/Arbitrary/Refinement/Probes.lean) allows group questions and holds even for regular nonexplosive witnesses with a genuine modality and neither derivation.
+
 [Research note](docs/Arbitrary.md) · [Complete tables](docs/Patterns.md) · [Statements and proof dependencies](docs/firmas/Arbitrary.md)
 
 ## What remains open
@@ -137,6 +139,8 @@ import Audit
 #check Audit.Arbitrary.Patterns.counts
 #check Audit.Arbitrary.Outputs.exact_modal_iff
 #check Audit.Arbitrary.JointPatterns.by_output
+#check Audit.Arbitrary.Probes.optimal
+#print axioms Audit.Arbitrary.Probes.optimal
 ```
 
 ## Technical notes in Spanish

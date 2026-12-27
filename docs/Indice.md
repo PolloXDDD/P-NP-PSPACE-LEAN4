@@ -1,6 +1,6 @@
 # Índice de teoremas
 
-Cada uno de los 1829 nombres enlaza con su declaración. Las columnas siguientes llevan al tipo con sus dependencias y al informe de axiomas.
+Cada uno de los 1845 nombres enlaza con su declaración. Las columnas siguientes llevan al tipo con sus dependencias y al informe de axiomas.
 
 Las primeras entradas corresponden a los enunciados con `theorem` o `lemma`. Las [declaraciones complementarias](firmas/Complementos.md) incluyen las proyecciones de prueba y los resultados locales que Lean registra con ubicación propia.
 
@@ -2656,3 +2656,24 @@ Las primeras entradas corresponden a los enunciados con `theorem` o `lemma`. Las
 | [`Audit.Arbitrary.Transport.generated`](../Audit/Arbitrary/Transport.lean#L166) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportgenerated) | [∅](axiomas.txt#L1827) |
 | [`Audit.Arbitrary.Transport.stable`](../Audit/Arbitrary/Transport.lean#L169) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportstable) | [P Q](axiomas.txt#L1828) |
 | [`Audit.Arbitrary.Transport.realize`](../Audit/Arbitrary/Transport.lean#L175) | [Signature](firmas/Arbitrary.md#auditarbitrarytransportrealize) | [P Q](axiomas.txt#L1829) |
+
+## [Audit/Arbitrary/Refinement/Probes.lean](../Audit/Arbitrary/Refinement/Probes.lean)
+
+| Theorem | Scope | Axioms |
+| --- | --- | --- |
+| [`Audit.Arbitrary.Probes.key_iff`](../Audit/Arbitrary/Refinement/Probes.lean#L44) | [Signature](firmas/Refinement.md#auditarbitraryprobeskey_iff) | [P](axiomas.txt#L1830) |
+| [`Audit.Arbitrary.Probes.single_unique`](../Audit/Arbitrary/Refinement/Probes.lean#L54) | [Signature](firmas/Refinement.md#auditarbitraryprobessingle_unique) | [∅](axiomas.txt#L1831) |
+| [`Audit.Arbitrary.Probes.distinct_from_empty`](../Audit/Arbitrary/Refinement/Probes.lean#L58) | [Signature](firmas/Refinement.md#auditarbitraryprobesdistinct_from_empty) | [∅](axiomas.txt#L1832) |
+| [`Audit.Arbitrary.Probes.query_injective`](../Audit/Arbitrary/Refinement/Probes.lean#L61) | [Signature](firmas/Refinement.md#auditarbitraryprobesquery_injective) | [∅](axiomas.txt#L1833) |
+| [`Audit.Arbitrary.Probes.size`](../Audit/Arbitrary/Refinement/Probes.lean#L71) | [Signature](firmas/Refinement.md#auditarbitraryprobessize) | [P Q](axiomas.txt#L1834) |
+| [`Audit.Arbitrary.Probes.normalized`](../Audit/Arbitrary/Refinement/Probes.lean#L77) | [Signature](firmas/Refinement.md#auditarbitraryprobesnormalized) | [P Q](axiomas.txt#L1835) |
+| [`Audit.Arbitrary.Probes.normalize_iff`](../Audit/Arbitrary/Refinement/Probes.lean#L95) | [Signature](firmas/Refinement.md#auditarbitraryprobesnormalize_iff) | [P C Q](axiomas.txt#L1836) |
+| [`Audit.Arbitrary.Probes.inclusion`](../Audit/Arbitrary/Refinement/Probes.lean#L104) | [Signature](firmas/Refinement.md#auditarbitraryprobesinclusion) | [P C Q](axiomas.txt#L1837) |
+| [`Audit.Arbitrary.Probes.quiet_arbitrary`](../Audit/Arbitrary/Refinement/Probes.lean#L131) | [Signature](firmas/Refinement.md#auditarbitraryprobesquiet_arbitrary) | [∅](axiomas.txt#L1838) |
+| [`Audit.Arbitrary.Probes.sufficient`](../Audit/Arbitrary/Refinement/Probes.lean#L135) | [Signature](firmas/Refinement.md#auditarbitraryprobessufficient) | [P C Q](axiomas.txt#L1839) |
+| [`Audit.Arbitrary.Probes.isolated_spec`](../Audit/Arbitrary/Refinement/Probes.lean#L153) | [Signature](firmas/Refinement.md#auditarbitraryprobesisolated_spec) | [P C Q](axiomas.txt#L1840) |
+| [`Audit.Arbitrary.Probes.interval_realized`](../Audit/Arbitrary/Refinement/Probes.lean#L185) | [Signature](firmas/Refinement.md#auditarbitraryprobesinterval_realized) | [P C Q](axiomas.txt#L1841) |
+| [`Audit.Arbitrary.Probes.neighbors`](../Audit/Arbitrary/Refinement/Probes.lean#L201) | [Signature](firmas/Refinement.md#auditarbitraryprobesneighbors) | [P C Q](axiomas.txt#L1842) |
+| [`Audit.Arbitrary.Probes.necessary`](../Audit/Arbitrary/Refinement/Probes.lean#L235) | [Signature](firmas/Refinement.md#auditarbitraryprobesnecessary) | [P C Q](axiomas.txt#L1843) |
+| [`Audit.Arbitrary.Probes.optimal_iff`](../Audit/Arbitrary/Refinement/Probes.lean#L245) | [Signature](firmas/Refinement.md#auditarbitraryprobesoptimal_iff) | [P C Q](axiomas.txt#L1844) |
+| [`Audit.Arbitrary.Probes.optimal`](../Audit/Arbitrary/Refinement/Probes.lean#L254) | [Signature](firmas/Refinement.md#auditarbitraryprobesoptimal) | [P C Q](axiomas.txt#L1845) |
