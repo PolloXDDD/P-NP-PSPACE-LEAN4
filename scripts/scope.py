@@ -136,6 +136,21 @@ LOGIC = [
     'Arbitrary.Observation.swap_bits',
     'Arbitrary.Observation.incompatible_exchanges',
     'Arbitrary.Observation.exact_export',
+    'Arbitrary.Extension.fill_eval',
+    'Arbitrary.Extension.replace_eval',
+    'Arbitrary.Extension.valid_iff',
+    'Arbitrary.Extension.necessary',
+    'Arbitrary.Extension.localize_subst',
+    'Arbitrary.Extension.localize_eval',
+    'Arbitrary.Extension.names_substitution',
+    'Arbitrary.Extension.lift_system',
+    'Arbitrary.Extension.lift_exact',
+    'Arbitrary.Extension.extension_iff',
+    'Arbitrary.Extension.match_iff',
+    'Arbitrary.Extension.unknown_extension_iff',
+    'Arbitrary.Extension.regular_extension',
+    'Arbitrary.Extension.modal_retraction',
+    'Arbitrary.Extension.reports_survive',
     'Arbitrary.Probes.optimal', 'Arbitrary.Probes.optimal_iff',
     'Arbitrary.JointPatterns.modal_spec', 'Arbitrary.JointPatterns.counts',
     'Reduction.Inbox.explicit_derivation', 'Reduction.Inbox.no_explosion_after_delivery',
@@ -249,6 +264,12 @@ def validate(data, closures):
                          ('Arbitrary.Observation.common_theory', 'Arbitrary.Observation.outward_optimal'),
                          ('Arbitrary.Observation.profiles_iff', 'Arbitrary.Observation.network_iff'),
                          ('Arbitrary.Observation.swap_bits', 'Arbitrary.Observation.place_name'),
+                         ('Arbitrary.Extension.extension_iff', 'Arbitrary.Extension.replace_eval'),
+                         ('Arbitrary.Extension.extension_iff', 'Arbitrary.Extension.localize_subst'),
+                         ('Arbitrary.Extension.extension_iff', 'Arbitrary.Extension.localize_eval'),
+                         ('Arbitrary.Extension.unknown_extension_iff', 'Arbitrary.Observation.finite_visible'),
+                         ('Arbitrary.Extension.unknown_extension_iff', 'Arbitrary.Extension.lift_observations'),
+                         ('Arbitrary.Extension.reports_survive', 'Arbitrary.Observation.disputed_separation'),
                          ('Arbitrary.Probes.optimal', 'Arbitrary.Probes.neighbors'),
                          ('Arbitrary.structural_iff', 'Arbitrary.interpolate'),
                          ('Arbitrary.structural_iff', 'Arbitrary.Structural.spectra'),
@@ -265,6 +286,14 @@ def thm_link(rec, from_folder=False):
 
 
 def signature_intro(group):
+    if group == 'Extension':
+        yield '# Modal extensions of arbitrary systems in Lean'
+        yield ''
+        yield '[Research note](../Extensions.md) · [Full index](../Indice.md) · [Dependencies](../Dependencias.md)'
+        yield ''
+        yield ('Each signature includes its hypotheses. The dependency count follows types, '
+               'definitions, proof terms and generated declarations.')
+        return
     if group == 'Observation':
         yield '# Observations of arbitrary systems in Lean'
         yield ''
@@ -306,7 +335,7 @@ def signature_intro(group):
 
 def signature_page(group, members, records, data, closures):
     yield from signature_intro(group)
-    english = group in ('Arbitrary', 'Refinement', 'Observation')
+    english = group in ('Arbitrary', 'Refinement', 'Observation', 'Extension')
     for path, block in groupby(members, key=lambda pair: pair[1].path):
         yield ''
         yield f'## [{path}](../../{path})'

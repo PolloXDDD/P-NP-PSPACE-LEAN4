@@ -87,7 +87,13 @@ OBSERVATIONS = ['Terms', 'OneMarker', 'NoMarker', 'Reports',
                 'SilentNetworks', 'FiniteNetworks']
 
 
+EXTENSIONS = ['Patterns', 'Retraction', 'ModalLift', 'Complete']
+
+
 def report_order(rec):
+    if rec.path.startswith('Audit/Arbitrary/Extension/'):
+        name = Path(rec.path).stem
+        return 2000 + (EXTENSIONS.index(name) if name in EXTENSIONS else len(EXTENSIONS))
     if rec.path.startswith('Audit/Arbitrary/Observation/'):
         name = Path(rec.path).stem
         return 1000 + (OBSERVATIONS.index(name) if name in OBSERVATIONS else len(OBSERVATIONS))
@@ -139,6 +145,8 @@ def signature_target(rec):
         group = 'Refinement'
     if rec.path.startswith('Audit/Arbitrary/Observation/'):
         group = 'Observation'
+    if rec.path.startswith('Audit/Arbitrary/Extension/'):
+        group = 'Extension'
     if rec.kind != 'explicit' and not addendum(rec):
         group = 'Complementos'
     slug = rec.name.replace('.', '').lower()

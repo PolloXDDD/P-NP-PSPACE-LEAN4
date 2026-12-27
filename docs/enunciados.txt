@@ -1525,3 +1525,70 @@ Audit.Arbitrary.Observation.incompatible_exchanges.{u} {R : Existence.Logic} {T 
 Audit.Arbitrary.Observation.exact_export :
   Arbitrary.Observation.profiles.Nodup ∧
     Arbitrary.Observation.exchangeCounts = [172, 13, 11, 2] ∧ Arbitrary.Observation.liveCounts = [90, 3, 3, 0]
+Audit.Arbitrary.Extension.fill_eval {V : Type} {N : Modal.Model V Argument.Comparison} (a : Arbitrary.Extension.Pattern)
+  (i : Modal.World) (w : V) :
+  Modal.eval N w (Arbitrary.Observation.formula (Arbitrary.Extension.Pattern.fill i a)) =
+    Modal.eval N (N.name i) a.render
+Audit.Arbitrary.Extension.replace_eval {V : Type} {N : Modal.Model V Argument.Comparison}
+  (σ : Arbitrary.Extension.Assignment) (p : Arbitrary.Observation.Term) (w : V) :
+  Modal.eval N w (Arbitrary.Observation.formula (Arbitrary.Extension.replace σ p)) =
+    Modal.eval N w (Modal.Formula.subst (Arbitrary.Extension.Pattern.render ∘ σ) (Arbitrary.Observation.formula p))
+Audit.Arbitrary.Extension.valid_iff (Γ : List Arbitrary.Observation.Term) (p : Arbitrary.Observation.Term) :
+  Arbitrary.Extension.valid Γ p ↔
+    Modal.Entails (List.map Arbitrary.Observation.formula Γ) (Arbitrary.Observation.formula p)
+Audit.Arbitrary.Extension.necessary.{u} {R : Existence.Logic} (h : Modal.System R) :
+  Arbitrary.Extension.Criterion (Arbitrary.Observation.direct (Arbitrary.instanceOf R))
+Audit.Arbitrary.Extension.localize_subst (σ : Argument.Comparison → Argument.Statement) (i : Modal.World)
+  (p : Argument.Statement) :
+  Arbitrary.Extension.localize i (Modal.Formula.subst σ p) =
+    Arbitrary.Extension.replace (Arbitrary.Extension.simplify ∘ σ) (Arbitrary.Extension.localize i p)
+Audit.Arbitrary.Extension.localize_eval (v : Arbitrary.Extension.Values) (i : Modal.World) (p : Argument.Statement) :
+  Arbitrary.Extension.read v (Arbitrary.Extension.localize i p) = Modal.eval (Arbitrary.Extension.diagonal v) i p
+Audit.Arbitrary.Extension.names_substitution {D : Arbitrary.Observation.Rules} (h : Arbitrary.Extension.Criterion D) :
+  Modal.Substitution (Arbitrary.Extension.atNames D)
+Audit.Arbitrary.Extension.lift_system {D : Arbitrary.Observation.Rules} (h : Arbitrary.Extension.Criterion D) :
+  Modal.System (Arbitrary.Extension.lift D)
+Audit.Arbitrary.Extension.lift_exact.{u} (D : Arbitrary.Observation.Rules) :
+  Arbitrary.Observation.direct (Arbitrary.instanceOf (Arbitrary.Extension.lift D)) = D
+Audit.Arbitrary.Extension.extension_iff.{u} (D : Arbitrary.Observation.Rules) :
+  Arbitrary.Extension.Extendible D ↔ Arbitrary.Extension.Criterion D
+Audit.Arbitrary.Extension.match_iff.{v} (C : Arbitrary.Observation.Collection) (D : Arbitrary.Observation.Rules) :
+  Arbitrary.Extension.CompleteMatch C D ↔
+    Arbitrary.Observation.Presented C ∧
+      D = Arbitrary.Observation.consequence C ∧ Arbitrary.Extension.ExtendsBase D ∧ Arbitrary.Extension.Uniform D
+Audit.Arbitrary.Extension.unknown_extension_iff.{u, v} {L : Type u} (S : Arbitrary.Language L) :
+  (∃ R,
+      Modal.System R ∧
+        Modal.DistinguishesPossibility R ∧
+          Arbitrary.Observation.views (Arbitrary.instanceOf R) = Arbitrary.Observation.views S ∧
+            Arbitrary.Observation.direct (Arbitrary.instanceOf R) = Arbitrary.Observation.direct S ∧
+              ∀ (T K : Arbitrary.Table), Arbitrary.Admits (Arbitrary.instanceOf R) T K ↔ Arbitrary.Admits S T K) ↔
+    Arbitrary.Observation.direct S = Arbitrary.Observation.consequence (Arbitrary.Observation.views S) ∧
+      Arbitrary.Extension.ExtendsBase (Arbitrary.Observation.direct S) ∧
+        Arbitrary.Extension.Uniform (Arbitrary.Observation.direct S)
+Audit.Arbitrary.Extension.regular_extension.{u, v} {L : Type u} {S : Arbitrary.Language L} (hr : Arbitrary.Regular S) :
+  Arbitrary.Extension.CompleteMatch (Arbitrary.Observation.views S) (Arbitrary.Observation.direct S) ↔
+    Arbitrary.Extension.ExtendsBase (Arbitrary.Observation.direct S) ∧
+      Arbitrary.Extension.Uniform (Arbitrary.Observation.direct S)
+Audit.Arbitrary.Extension.modal_retraction.{u, v} {R : Existence.Logic} (hs : Modal.System R) :
+  have S := Arbitrary.instanceOf R;
+  have R' := Arbitrary.Extension.lift (Arbitrary.Observation.direct S);
+  Modal.System R' ∧
+    Modal.DistinguishesPossibility R' ∧
+      Arbitrary.Observation.direct (Arbitrary.instanceOf R') = Arbitrary.Observation.direct S ∧
+        Arbitrary.Observation.views (Arbitrary.instanceOf R') = Arbitrary.Observation.views S ∧
+          ∀ (T K : Arbitrary.Table), Arbitrary.Admits (Arbitrary.instanceOf R') T K ↔ Arbitrary.Admits S T K
+Audit.Arbitrary.Extension.reports_survive.{u} {L : Type u} {S : Arbitrary.Language L} {T K : Arbitrary.Table}
+  (ht : Arbitrary.Opposed T) (hr : Arbitrary.Admits S T K)
+  (h : Arbitrary.Observation.Pair (Arbitrary.Observation.direct S))
+  (hc : Arbitrary.Extension.Criterion (Arbitrary.Observation.direct S)) :
+  have R := Arbitrary.Extension.lift (Arbitrary.Observation.direct S);
+  Modal.System R ∧
+    Modal.DistinguishesPossibility R ∧
+      R Argument.premises Argument.goal ∧
+        R Argument.premises (Argument.separation Modal.World.ordinary Argument.Comparison.np) ∧
+          ¬R Argument.premises (Argument.equality Modal.World.B Argument.Comparison.np) ∧
+            ¬R
+                [Argument.equality Modal.World.ordinary Argument.Comparison.np,
+                  Argument.separation Modal.World.ordinary Argument.Comparison.np]
+                (Argument.equality Modal.World.B Argument.Comparison.np)

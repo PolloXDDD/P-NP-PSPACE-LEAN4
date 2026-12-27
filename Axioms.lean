@@ -2644,3 +2644,47 @@ import Audit
 #print axioms Audit.Arbitrary.Observation.live_profile
 #print axioms Audit.Arbitrary.Observation.incompatible_exchanges
 #print axioms Audit.Arbitrary.Observation.exact_export
+
+-- Audit/Arbitrary/Extension/Patterns.lean
+#print axioms Audit.Arbitrary.Extension.fill_eval
+#print axioms Audit.Arbitrary.Extension.replace_eval
+#print axioms Audit.Arbitrary.Extension.read_eval
+#print axioms Audit.Arbitrary.Extension.valid_iff
+#print axioms Audit.Arbitrary.Extension.direct_formula
+#print axioms Audit.Arbitrary.Extension.necessary
+
+-- Otras declaraciones de teorema con ubicación propia en Lean
+
+-- Audit/Arbitrary/Extension/Patterns.lean
+#print axioms Audit.Arbitrary.Extension.Criterion.base
+#print axioms Audit.Arbitrary.Extension.Criterion.cut
+#print axioms Audit.Arbitrary.Extension.Criterion.uniform
+
+-- Audit/Arbitrary/Extension/Retraction.lean
+#print axioms Audit.Arbitrary.Extension.localize_formula
+#print axioms Audit.Arbitrary.Extension.localize_subst
+#print axioms Audit.Arbitrary.Extension.diagonal_box
+#print axioms Audit.Arbitrary.Extension.diagonal_dia
+#print axioms Audit.Arbitrary.Extension.localize_eval
+#print axioms Audit.Arbitrary.Extension.localize_base
+
+-- Audit/Arbitrary/Extension/ModalLift.lean
+#print axioms Audit.Arbitrary.Extension.Criterion.member
+#print axioms Audit.Arbitrary.Extension.names_tarski
+#print axioms Audit.Arbitrary.Extension.names_substitution
+#print axioms Audit.Arbitrary.Extension.isolated_stable
+#print axioms Audit.Arbitrary.Extension.lifted_modal
+#print axioms Audit.Arbitrary.Extension.lift_system
+#print axioms Audit.Arbitrary.Extension.isolated_visible
+#print axioms Audit.Arbitrary.Extension.lift_exact
+#print axioms Audit.Arbitrary.Extension.extension_iff
+
+-- Audit/Arbitrary/Extension/Complete.lean
+#print axioms Audit.Arbitrary.Extension.collection_ext
+#print axioms Audit.Arbitrary.Extension.semantic_cut
+#print axioms Audit.Arbitrary.Extension.lift_observations
+#print axioms Audit.Arbitrary.Extension.match_iff
+#print axioms Audit.Arbitrary.Extension.unknown_extension_iff
+#print axioms Audit.Arbitrary.Extension.regular_extension
+#print axioms Audit.Arbitrary.Extension.modal_retraction
+#print axioms Audit.Arbitrary.Extension.reports_survive

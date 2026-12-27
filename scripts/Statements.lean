@@ -390,3 +390,19 @@ open Audit
 #check Arbitrary.Observation.swap_bits
 #check Arbitrary.Observation.incompatible_exchanges
 #check Arbitrary.Observation.exact_export
+
+#check Arbitrary.Extension.fill_eval
+#check Arbitrary.Extension.replace_eval
+#check Arbitrary.Extension.valid_iff
+#check Arbitrary.Extension.necessary
+#check Arbitrary.Extension.localize_subst
+#check Arbitrary.Extension.localize_eval
+#check Arbitrary.Extension.names_substitution
+#check Arbitrary.Extension.lift_system
+#check Arbitrary.Extension.lift_exact
+#check Arbitrary.Extension.extension_iff
+#check Arbitrary.Extension.match_iff
+#check Arbitrary.Extension.unknown_extension_iff
+#check Arbitrary.Extension.regular_extension
+#check Arbitrary.Extension.modal_retraction
+#check Arbitrary.Extension.reports_survive

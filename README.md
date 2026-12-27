@@ -85,6 +85,8 @@ For a direct test of oracle removal, let `tail O k` answer false on words shorte
 
 ## Arbitrary paraconsistent systems
 
+**Which unknown systems admit a modal realization?** The [exact extension criterion](docs/Extensions.md) tests bilateral validity, cut and uniform replacement by local and fixed expressions. [The construction](Audit/Arbitrary/Extension/ModalLift.lean) preserves all visible direct sequents. To [keep all visible interpretations as well](Audit/Arbitrary/Extension/Complete.lean), direct answers must coincide with what every closed designation forces. This last condition holds for regular systems.
+
 The [full-language audit](docs/Observations.md) now covers every expression built from the six named comparisons by negation and conjunction. [One extra formula suffices](Audit/Arbitrary/Observation/OneMarker.lean) to preserve all direct answers and all visible closed theories of any system. [Sometimes it is necessary](Audit/Arbitrary/Observation/NoMarker.lean). In the presence of an opposed reading and both reports, [the article itself supplies a visible counterexample to explosion](Audit/Arbitrary/Observation/Reports.lean).
 
 For a fixed language and consequence relation, the [least designation theorem](Audit/Arbitrary/Certification.lean) gives an exact test for a faithful reading. One designation works for all feasible choices of which objections must certify falsity. If the test fails, [finitely many sequents](Audit/Arbitrary/Compactness.lean) witness the failure, even in an infinite language.
@@ -162,6 +164,7 @@ import Audit
 #check Audit.Arbitrary.JointPatterns.by_output
 #check Audit.Arbitrary.Probes.optimal
 #print axioms Audit.Arbitrary.Probes.optimal
+#check Audit.Arbitrary.Extension.unknown_extension_iff
 #check Audit.Arbitrary.Refinement.independent_selection
 #check Audit.Arbitrary.Refinement.modal_joint_iff
 #check Audit.Arbitrary.Refinement.modal_adaptive

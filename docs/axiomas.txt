@@ -2235,3 +2235,35 @@
 'Audit.Arbitrary.Observation.live_profile' depends on axioms: [propext]
 'Audit.Arbitrary.Observation.incompatible_exchanges' depends on axioms: [propext, Quot.sound]
 'Audit.Arbitrary.Observation.exact_export' depends on axioms: [propext, Classical.choice]
+'Audit.Arbitrary.Extension.fill_eval' depends on axioms: [propext]
+'Audit.Arbitrary.Extension.replace_eval' depends on axioms: [propext]
+'Audit.Arbitrary.Extension.read_eval' depends on axioms: [propext]
+'Audit.Arbitrary.Extension.valid_iff' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Extension.direct_formula' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Extension.necessary' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Extension.Criterion.base' does not depend on any axioms
+'Audit.Arbitrary.Extension.Criterion.cut' does not depend on any axioms
+'Audit.Arbitrary.Extension.Criterion.uniform' does not depend on any axioms
+'Audit.Arbitrary.Extension.localize_formula' does not depend on any axioms
+'Audit.Arbitrary.Extension.localize_subst' depends on axioms: [propext]
+'Audit.Arbitrary.Extension.diagonal_box' depends on axioms: [propext]
+'Audit.Arbitrary.Extension.diagonal_dia' depends on axioms: [propext]
+'Audit.Arbitrary.Extension.localize_eval' depends on axioms: [propext]
+'Audit.Arbitrary.Extension.localize_base' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Extension.Criterion.member' does not depend on any axioms
+'Audit.Arbitrary.Extension.names_tarski' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Extension.names_substitution' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Extension.isolated_stable' does not depend on any axioms
+'Audit.Arbitrary.Extension.lifted_modal' depends on axioms: [propext]
+'Audit.Arbitrary.Extension.lift_system' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Extension.isolated_visible' depends on axioms: [propext]
+'Audit.Arbitrary.Extension.lift_exact' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Extension.extension_iff' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Extension.collection_ext' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Extension.semantic_cut' does not depend on any axioms
+'Audit.Arbitrary.Extension.lift_observations' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Extension.match_iff' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Extension.unknown_extension_iff' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Extension.regular_extension' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Extension.modal_retraction' depends on axioms: [propext, Quot.sound]
+'Audit.Arbitrary.Extension.reports_survive' depends on axioms: [propext, Quot.sound]
